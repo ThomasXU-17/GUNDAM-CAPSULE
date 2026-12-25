@@ -91,9 +91,32 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 **遇到生成物冲突时**，例如两份 PR 都改到 `Combined.blend`，先合入其中一份。后一份从更新后的 `main` 新建分支，只移植源码提交，逐处解决脚本冲突。重新构建和验证，确认两份修正都保留后再提交生成物。不要直接选用任一方的旧 `.blend`、手拼清单或改写哈希。
 
-试渲图附在 PR 中。`build/`、`cache/`、`renders/`、`exports/` 的临时文件、个人路径、凭据和临时签名链接不入库。工程和分件清单只用装配名。版本号只用于里程碑目录，发布时按 [README](README.md#使用-powershell-重建) 用 `scripts/preview.py` 在新的 `previews/vN/` 下生成四张七视图，保留历史目录。
+试渲图附在 PR 中。`build/`、`cache/`、`renders/`、`exports/` 的临时文件、个人路径、凭据和临时签名链接不入库。工程和分件清单只用装配名。
 
-### PR 说明模板
+## 网页与发行版
+
+**发布状态 · 2026-12-26（UTC+8）核对**
+
+| 入口 | 核对结果 |
+| --- | --- |
+| [本地离线网页](release/index.html) | `v1` 已生成并通过快照校验。可查看 Armor 42 件、Frame 30 件、Cockpit 37 件和 Combined 98 件，以及[四张七视图](previews/v1/)。 |
+| [v1 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v1) · [下载 index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v1/index.html) | 对应标签 [`v1`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v1) 和提交 [`35e0b52`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/commit/35e0b523ff0551637c6f479b960e8f94015dc836)。已重新下载并逐字节比对。SHA-256 为 `18b401c7c8b01a1fbce48de03231f715de8445646318cdda56fe585df90949f7`。下载附件需要仓库访问权限。 |
+| [GitHub Pages](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [v1 固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v1/) | 已验证未登录访问。根路径进入最新版，历史链接保留各自的模型。可直接用「保存网页」下载离线副本。详见[部署说明](viewer/README.md#在线浏览)。 |
+
+用浏览器离线打开 `index.html`，可按 ID 查询零件、单独查看、展开装配或对照七视图。反馈问题时附上左上角显示的版本、工程哈希前缀和视角截图。网页只装入可见件，驾驶舱备用瞄准镜请切到 Combined 查看。网页网格经过压缩，测量与打印请回到建模源码。
+
+修改网页时同步维护中文和英文界面。用同一零件检查按编号搜索、切换语言、隔离显示和复位，再保存网页并断网重开，核对语言、视角和所选零件。
+
+| 环节 | 维护者的操作与验收 |
+| --- | --- |
+| 准备新版本 | 工程和清单只用装配名。验证四套工程后，在新的 `previews/vN/` 生成四张七视图。按[网页构建说明](viewer/README.md)用 `npm ci --prefix viewer` 安装依赖。 |
+| 试做网页 | 用 `npm run build --prefix viewer -- vN` 写入 `exports/index.html`，用 `npm test --prefix viewer` 检查交互与离线打开。 |
+| 核对附件 | 用 `npm run milestone --prefix viewer -- vN` 生成 `release/index.html`。用 `npm run verify --prefix viewer -- vN` 和 `npm test --prefix viewer -- --release` 检查实际附件。现有 `v1` 可直接验证。 |
+| 发布与回查 | 用同名标签指向包含模型、清单、图版和网页的提交。推送标签将触发[发布工作流](.github/workflows/viewer.yml)。从 Release 下载 `index.html`，离线打开并对照编号、零件数和哈希。更新上表的核对日期和链接。保留旧标签和附件，修订用新里程碑。 |
+
+`vN` 要换成实际的正整数版本。日常模型 PR 不发标签。工作流核验附件后会更新 `gh-pages` 分支。按[在线浏览说明](viewer/README.md#在线浏览)启用 Pages 后，仍需实际打开根路径和版本链接，确认匿名访问可用。**网页发行与打印验证分别记录。** 若日后随 Release 提供制造文件，应另列零件清单、尺寸、工艺、校验值、实测记录和未验证范围。
+
+## PR 说明模板
 
 ```markdown
 ## 修正内容

@@ -1,5 +1,11 @@
 # RX-78-2 GUNDAM · EXCEED MODEL TRINITY
 
+[**在线查看模型 · Open 3D viewer**](https://thomasxu-17.github.io/GUNDAM-CAPSULE/)　·　[v1 固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v1/)　·　[v1 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v1)　·　[离线下载](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v1/index.html)
+
+用浏览器即可查看四套装配，无需安装 Blender。默认中文，点页眉的 **English** 切换英文。可旋转、拆解、按编号单独查看零件，也能对照七视图。点「保存网页」即可离线打开。版本与附件信息见[网页与发行版](CONTRIBUTING.md#网页与发行版)。
+
+Open the viewer and select **English** in the header. Choose **Save page** for an offline copy. No Blender installation or GitHub account is needed to view the model.
+
 用 Blender 5.3.1 按[四册装配图](Official_Manual/README.md)建立的分件模型。可直接打开[合体工程](checkpoints/Combined.blend)查看和编辑，几何、材质和标记均已保存在文件内。浏览工程无需运行脚本。
 
 [110 件编号图](references/Parts_Index.png) · [说明书对照](references/README.md) · [里程碑预览](previews/) · [工程哈希](manifests/assets.json)
@@ -75,6 +81,8 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 ```powershell
 & $blender @flags scripts/preview.py -- --milestone v2
 ```
+
+每个里程碑同时保留一份可交互网页。生成七视图后，按[网页构建与发布说明](viewer/README.md)运行 `npm run milestone --prefix viewer -- v2`，把 `release/index.html` 和对应模型一起提交。推送同名标签后，[发布工作流](.github/workflows/viewer.yml)校验版本并将网页附到对应 Release。旧网页由各自的标签和 Release 保留。
 
 Git 跟踪源文件、说明书、工程、清单、编号图和里程碑预览。ModelScope 的整目录镜像是独立的备份步骤。备份前检查未跟踪文件、缓存和凭据，确保临时文件清理完毕。
 

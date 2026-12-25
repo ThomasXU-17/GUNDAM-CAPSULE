@@ -2,7 +2,9 @@
 
 ## 只想看模型
 
-下载 [release/index.html](../release/index.html) 后用浏览器打开。每个版本只需要这一个文件，模型、图片、字体和渲染代码都在里面。网页不依赖 CDN。左上角的版本号可以查看工程哈希前缀和装入件数。
+[打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [查看 v1](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v1/) · [v1 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v1)
+
+在线查看无需登录。点「保存网页」即可保留离线副本。有仓库访问权限的读者也可从 Release 下载原版 [index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v1/index.html)，或在本机打开 [release/index.html](../release/index.html)。每个版本只需要这一个文件，模型、图片、字体和渲染代码都在里面。网页不依赖 CDN。左上角的版本号可以查看工程哈希前缀和装入件数。
 
 **中文 / English**　发行版默认中文。用页眉的「中文 / English」切换语言，视角、拆解程度、选中件和搜索内容保持不变。两种界面都支持按中英文名称和编号查找零件。「保存网页」生成的副本会保留保存时的语言。
 
