@@ -1,11 +1,12 @@
 {
   "height": 1600,
+  "board": {"width": 4200, "height": 2700, "samples": 28},
   "samples": 36,
   "views": {
-    "Armor": [0.89, -1.55, 0.52],
+    "Armor": [0.93, -1.55, 0.443],
     "Frame": [0.86, -1.4, 0.52],
     "Cockpit": [1.18, -1.45, 0.64],
-    "Combined": [0.95, -1.46, 0.40]
+    "Combined": [1.03, -1.41, 0.319]
   },
   "width_ratios": {"Armor": 0.84, "Frame": 0.84, "Cockpit": 1.20, "Combined": 0.72}
 }

@@ -1,6 +1,7 @@
 """RX-78-2 helmet. Longitudinal stations trace the shell and the face plates."""
 from geometry import *
 from math import sqrt,atan2
+from surfaces import sheet, span, spline, badge
 
 def skin(rows,mat,thickness,bevel=.012,soft=False):
     # Grid of surface points with an inward return. All edges are closed.
@@ -24,6 +25,26 @@ def loft(rows,mat,bevel=.012,soft=False):
             a=k+j;b=k+(j+1)%n
             fs.append((a,b,b+n,a+n))
     mesh([v for row in rows for v in row],fs,mat,bevel,soft)
+def trim(path,r,mat):
+    """Sweep a seam with shared edges and a parallel-transported frame."""
+    pts=[Vector(path[0])]
+    for raw in path[1:]:
+        if (Vector(raw)-pts[-1]).length>r*.58:
+            pts.append(Vector(raw))
+    if len(pts)<2:
+        return
+    rows=[]
+    for i,p in enumerate(pts):
+        axis=(pts[min(len(pts)-1,i+1)]-pts[max(i-1,0)]).normalized()
+        if not i:
+            u=axis.orthogonal().normalized()
+        else:
+            u=prev.rotation_difference(axis)@u
+        v=axis.cross(u)
+        rows.append([p+(u*cos(k*pi/5)+v*sin(k*pi/5))*r for k in range(10)])
+        prev=axis
+    loft(rows,mat,0,True)
+
 def yz(s,x,points,width,mat,bevel=.015):
     poly([(x*s,y,z) for y,z in points],(s*width,0,0),mat,bevel)
 def frontal(points,y,d,mat,bevel=.01):
@@ -43,52 +64,66 @@ stations=[(-1.94,.37,2.09,2.32),(-1.77,.68,2.03,2.62),(-1.47,.99,1.99,2.87),
           (.78,1.42,2.15,3.22),(1.13,1.20,2.12,3.00),(1.37,.90,2.08,2.74),
           (1.52,.56,2.06,2.49),(1.57,.32,2.045,2.37)]
 def sample(y):
-    for a,b in zip(stations,stations[1:]):
-        if a[0]<=y<=b[0]:
-            f=(y-a[0])/(b[0]-a[0])
-            return [(1-f)*aa+f*bb for aa,bb in zip(a[1:],b[1:])]
-    return stations[-1][1:]
-def hood(s,y,t):
+    return spline(stations,y)
+
+def hood(s,y,t,offset=0):
     w,b,h=sample(y)
-    return (s*(.255+(w-.255)*sin(t*pi/2)),y,b+(h-b)*cos(t*pi/2))
+    a=t*pi/2
+    return Vector((s*(.255+(w-.255)*sin(a)),y,b+(h-b)*cos(a)))+Vector((s*sin(a),0,cos(a)))*offset
 
 def helmet(refined):
     for s,idx in [(-1,3),(1,4)]:
         part(idx,'Vulcan_Cowling')
-        skin([[hood(s,y,k/16) for k in range(17)] for y,*_ in stations],
-             'white',lambda v:(-.076*s*(abs(v.x)-.24),0,-.078*max(.08,v.z-2)),.009,True)
-        # Recess and heat shield for the barrel.
-        base=Vector((s*.927,-1.318,2.476))
-        axis=Vector((s*.602,-.673,.43)).normalized()
-        def escutcheon(p,axis,rx,ry,d,mat):
-            u=Vector((s*.76,.67,.0)).normalized()
-            v=axis.cross(u).normalized()
-            ring=[p+rx*cos(i*pi/20)*u+ry*sin(i*pi/20)*v for i in range(40)]
-            poly(ring,-d*axis,mat,.01)
-        escutcheon(base+axis*.066,axis,.433,.185,.125,'pearl')
-        escutcheon(base+axis*.072,axis,.407,.155,.05,'black')
-        # Twin flush service covers and louvers.
-        for width,height,f,mat in [(.48,.286,.0,'gunmetal'),(.435,.25,.022,'pearl')]:
-            box((s*(1.398+f),-.577,2.61+f*.66),(.08,width,height),mat,.028,(0,-s*.55,-s*.25))
+        shell=lambda y,t,d=0:hood(s,y,t,d)
+        ys=span(-1.94,-1.70,7)[:-1]+span(-1.70,-.88,24)[:-1]+span(-.88,1.335,48)[:-1]+span(1.335,1.57,12)
+        ts=span(0,1,40)
+        # The breech sits behind a slotted, rolled aperture through the cowling.
+        aperture=(7,31,14,36,-1.29,.624,.309,.132,2.83,.103)
+        sheet(shell,ys,ts,'white',lambda u,v,p:shell(u,v,-.067)-p,.007,[aperture])
+        badge(shell,-1.296,.622,.793,.401,'black',-.055,.16,.082,.065)
+        badge(shell,-.661,.642,.454,.188,'gunmetal',.008,.028,.02,-.013)
+        badge(shell,-.661,.642,.421,.17,'pearl',.015,.023,.015,-.013)
         for k in range(3):
-            box((s*(1.435+.025*k),-.731+.097*k,2.66),(.039,.042,.185),'black',.014,(0,-s*.55,-s*.25))
-        for y in (-.82,.315):
-            line([hood(s,y,t) for t in (.88,.94,1)],.013,'dark')
+            badge(shell,-.79+.095*k,.645,.043,.108,'black',.021,.02,.012,.11)
+        for y in (-.815,.342):
+            badge(shell,y,.945,.019,.109,'dark',.004,.004,.011,-.121)
         if refined:
-            screw(hood(s,.41,.69),(s,.05,.5),.054)
-            little_mark(s,1.529,.13,2.39)
+            badge(shell,.508,.685,.151,.118,'pearl',.006,.04)
+            badge(shell,.508,.685,.125,.095,'dark',.011,.041)
+            screw(shell(.489,.677,.017),(s,.115,.62),.046)
+            for k in range(4):
+                badge(shell,.652,.68+.012*k,.10 if k!=1 else .064,.006,'gunmetal',.008,.002)
             for i in range(3):
-                box((s*(1.438-i*.017),.66+i*.057,2.36),(.032,.027,.092),'dark',.001,(.4,-s*.22,s*.31))
-        cyl((s*.284,-.18,3.28),(s*.485,-.18,3.28),.108,'gunmetal')
+                badge(shell,.58+i*.049,.815,.029,.049,'dark',.009,.004,angle=.219)
+            badge(shell,.661,.842,.208,.01,'gunmetal',.008,.002)
+            badge(shell,.957,.421,.139,.07,'pearl',.009,.018)
+            for i in range(3):
+                badge(shell,.934,.405+.013*i,.067,.006,'red',.012,.002)
+        cyl((s*.284,-.18,3.28),(s*.445,-.18,3.28),.088,'gunmetal')
     for s,num in [(-1,9),(1,10)]:
         part(num,'Vulcan_Barrel')
         cyl((.36*s,-.952,2.493),(.946*s,-.952,2.493),.075,'gunmetal')
-        cyl((.94*s,-.88,2.49),(.94*s,-1.684,2.49),.122,'brass',40,.012)
-        cyl((.94*s,-1.55,2.49),(.94*s,-1.702,2.49),.114,'gold',40,.009)
-        torus((s*.94,-1.702,2.49),(0,1,0),.092,.014,'gold')
-        cyl((s*.94,-1.702,2.49),(s*.94,-1.705,2.49),.082,'black',32,0)
-        for y in [-1.60,-1.63]:
-            torus((s*.94,y,2.49),(0,1,0),.115,.004,'brass')
+        x=s*.937
+        cyl((x,-.88,2.49),(x,-1.414,2.49),.114,'brass',48,.008)
+        # Turn the lip and the bore around a common axis. The black backstop
+        # sits behind the bevel, so the cavity changes with the view direction.
+        def sleeve(profile,material):
+            n=48
+            pts=[(x+r*cos(i*2*pi/n),y,2.49+r*sin(i*2*pi/n))
+                 for y,r in profile for i in range(n)]
+            quads=[]
+            for j in range(len(profile)):
+                for i in range(n):
+                    a,b=j*n+i,j*n+(i+1)%n
+                    quads.append((a,b,(b+n)%len(pts),(a+n)%len(pts)))
+            mesh(pts,quads,material,0,True)
+        sleeve([(-1.402,.112),(-1.536,.112),(-1.548,.108),(-1.552,.101),
+                (-1.552,.084),(-1.546,.077),(-1.402,.077)],'gold')
+        sleeve([(-1.414,.078),(-1.544,.078),(-1.539,.069),(-1.414,.069)],'gunmetal')
+        cyl((x,-1.407,2.49),(x,-1.419,2.49),.079,'black',48,.001)
+        for y in [-1.409,-1.432]:
+            torus((x,y,2.49),(0,1,0),.112,.0035,'brass')
+
 
 def crown(refined):
     part(2,'Sensor_Chassis','A')
@@ -101,27 +136,39 @@ def crown(refined):
     box((0,1.3,2.11),(.5,.35,.34),'black')
     cyl((-.38,1.41,2.07),(.38,1.41,2.07),.086,'steel')
     part(2,'Crown_Shell','B')
-    yz(1,-.355,[(-1.38,2.96),(-1.19,3.583),(-.46,3.695),(.20,3.695),(.72,3.592),
-        (1.391,3.172),(1.68,2.815),(1.61,2.315),(1.326,2.315),(.71,2.936),
-        (.09,3.13),(-.29,3.137),(-.312,3.35),(-.39,3.45),(-.51,3.45),(-.61,3.36),(-.62,3.11)],.71,'white',.032)
+    # Continuous upper profile and a scalloped edge around the pivot.
+    arc=[(-1.19,3.583),(-.46,3.695),(.20,3.688),(.72,3.56),(1.37,3.172),(1.68,2.815)]
+    roof=[(y,spline(arc,y)[0]) for y in span(-1.19,1.68,55)]
+    yz(1,-.355,[(-1.38,2.96)]+roof+[(1.61,2.315),(1.326,2.315),(.71,2.936),
+        (.09,3.13),(-.29,3.137),(-.312,3.35),(-.39,3.45),(-.51,3.45),(-.61,3.36),(-.62,3.11)],.71,'white',.021)
+    def lid(x,y,d=0):
+        return (x,y,spline(arc,y)[0]+d)
     box((0,1.655,2.604),(.569,.094,.346),'gunmetal',.039,(-.12,0,0))
     box((0,1.699,2.603),(.49,.055,.253),'crimson',.029,(-.12,0,0))
     for s in (-1,1):
         rot=(pi/2,0,s*pi/2)
-        label('E.F.S.F.',(.358*s,.124,3.42),.20,'black',rot)
-        label('SPACE FORCE',(.359*s,.12,3.276),.067,'dark',rot)
+        label('E.F.S.F.',(.358*s,.124,3.49),.183,'black',rot)
+        label('SPACE FORCE',(.359*s,.12,3.39),.057,'dark',rot)
         little_mark(s,.357,-.926,3.46,'red')
-        box((s*.149,-.682,3.678),(.105,.29,.035),'dark',.012,(.15,0,0))
-        box((s*.149,1.37,3.19),(.076,.224,.038),'gunmetal',.01,(-.615,0,0))
+        for y in (-.729,1.338):
+            badge(lid,s*.149,y,.097,.238,'dark',.021,.016,.032)
+            badge(lid,s*.149,y,.064,.183,'gunmetal',.026,.008,.011)
     if refined:
-        box((0,.393,3.666),(.42,.454,.027),'pearl',.01,(-.19,0,0))
-        for k in range(4): box((-.127+.08*k,.362,3.686),(.041,.201,.009),'steel',.002,(-.19,0,0))
+        badge(lid,0,.422,.44,.427,'gray',.008,.021,.02)
+        badge(lid,0,.422,.424,.405,'pearl',.013,.014)
+        for k in range(4):
+            badge(lid,-.127+.084*k,.39,.041,.201,'gunmetal',.016,.009)
+        for y in (.542,.564):
+            badge(lid,0,y,.26,.009,'dark',.016,.002)
     part(2,'Forehead_Camera','C')
     yz(1,-.36,[(-1.642,2.769),(-1.512,3.496),(-1.219,3.58),(-1.078,2.94),(-1.28,2.70)],.72,'white',.036)
-    box((0,-1.585,3.119),(.60,.098,.617),'dark',.043,(-.17,0,0))
-    box((0,-1.635,3.118),(.495,.088,.487),'black',.028,(-.17,0,0))
-    box((0,-1.68,3.12),(.393,.087,.403),'crimson',.022,(-.17,0,0))
-    box((0,-1.72,3.12),(.33,.028,.349),'lens',.021,(-.17,0,0))
+    def window(d,w,a,h,thick,mat,r):
+        poly([(x,-1.59+.176*z-d,3.121+z) for x,z in
+             [(-w,-h),(w,-h),(a,h),(-a,h)]],(0,thick,0),mat,r)
+    window(.05,.311,.276,.309,.116,'dark',.033)
+    window(.089,.268,.225,.261,.086,'black',.024)
+    window(.105,.223,.181,.218,.057,'crimson',.017)
+    window(.118,.193,.154,.193,.05,'ruby',.019)
     for s in [-1,1]:
         little_mark(s,.364,-1.473,3.38)
     label('CAUTION',(0,-1.352,3.552),.069,'red',(.26,0,0))
@@ -133,103 +180,209 @@ def crown(refined):
         cyl((-.191,-1.319,z),(.191,-1.319,z),.131,'gunmetal')
         cyl((-.21,-1.319,z),(.21,-1.319,z),.065,'steel')
 
+def bottom(y):
+    return spline([(-1.54,.095),(-1.15,.072),(-.48,.096),(.064,.112),(.45,.19),(1.028,.163),(1.398,.199)],y)[0]
+
+def top(y):
+    # Angled split line between the side armour and the upper rear band.
+    return min(sample(y)[1]-.018, spline([(-1.54,2.09),(-.55,2.08),(-.125,2.11),
+        (.031,1.937),(.31,1.828),(.89,1.81),(1.29,1.72),(1.398,1.602)],y)[0])
+
+def flange(s,y,z,d=0):
+    w=sample(y)[0]
+    bow=.098*sin(pi*min(1,max(0,z/2.13)))
+    taper=.032*(1-z/2.1)
+    return Vector((s*(w+bow-taper+d),y,z))
+
 def shell(refined):
-    # Hinged rear shell, visor walls, and inset exhaust banks.
     for s,l in ((1,'L'),(-1,'R')):
         part(1,'Side_Armor',l)
-        rows=[]
-        for y in [-1.32,-1.22,-1.03,-.86,-.69,-.35,0,.4,.78,1.13,1.37,1.52,1.57]:
-            w,b,h=sample(y)
-            lower=.076+max(0,y-.1)*.066
-            top=b-.02-max(0,y-.08)*.34
-            rows.append([(s*(w+.036*sin(pi*t)-.016*t),y,lower+(top-lower)*t) for t in (0,.2,.5,.8,1)])
-        skin(rows,'white',lambda v:(-.121*s,-.088*max(0,v.y),0),.016,True)
-        # Reinforcing rails inside both shell halves.
+        # Rolled cheek armour wraps around the dark exhaust duct and meets the hatch.
+        def wall(y,t):
+            return flange(s,y,bottom(y)*(1-t)+top(y)*t)
+        def inset(y,t,p):
+            return (-s*.094,-.096*max(0,y-.12),0)
+        side=lambda y,z,d=0:flange(s,y,z,d)
+        ys=span(-.632,-.117,14)[:-1]+span(-.117,.316,14)[:-1]+span(.316,1.398,32)
+        sheet(wall,ys,span(0,1,20),'white',inset,.014)
+        # Dark gasket under the upper chamfer and at the stepped panel joint.
+        trim([side(y,top(y),.002) for y in span(-.632,1.378,59)],.009,'dark')
+        sheet(wall,span(-1.376,-1.13,10),span(0,1,18),'white',inset,.01)
         for z in (.28,1.33):
             rod((s*1.2,-.61,z),(s*1.223,.69,z),.137,'dark')
             rod((s*1.223,.69,z),(s*.67,1.27,z),.137,'gunmetal')
             cyl((s*1.185,.68,z-.118),(s*1.185,.68,z+.118),.11,'steel')
-        # Detached front return of each cheek guard.
-        yz(s,.908,[(-1.485,.079),(-1.54,1.206),(-1.306,1.413),(-1.306,1.952),
-                   (-.904,1.951),(-.89,.076)],.235,'white',.033)
-        yz(s,1.1,[(-1.50,.074),(-1.558,1.23),(-1.413,1.265),(-1.377,.078)],.097,'pearl',.017)
-        # Black recessed louvers with raised thermal fins.
-        yz(s,1.336,[(-1.107,.233),(-1.109,1.827),(-.741,1.925),(-.556,1.77),(-.555,.284)],.167,'black',.024)
-        yz(s,1.485,[(-.749,.292),(-.703,1.905),(-.483,1.859),(-.16,1.66),(-.124,.346)],.126,'pearl',.034)
+        # Cheek lip climbs up in two steps to meet the eye aperture.
+        lip=[(.082,-1.535,.926),(.6,-1.558,.91),(1.207,-1.567,.889),
+             (1.262,-1.533,.90),(1.406,-1.315,.96),(1.897,-1.305,.994),(1.961,-1.298,1.033)]
+        def front(z,t):
+            y,x=spline(lip,z)
+            return Vector((s*(x+(1.273-x)*t+.021*sin(pi*t)),y+(-1.117-y)*t**1.31,z))
+        zs=[]
+        for a,b in zip(lip,lip[1:]):
+            zs+=span(a[0],b[0],max(3,round((b[0]-a[0])/.055)))[:-1]
+        sheet(front,zs+[lip[-1][0]],span(0,1,13),'white',lambda z,t,p:(-s*.085,.077,0),.014)
+        def lip_face(z,t):
+            y,x=spline(lip,z)
+            return (s*(x-.035+.135*t),y-.038+.059*t,z)
+        sheet(lip_face,span(.088,1.228,14),span(0,1,4),'pearl',(-s*.044,.147,0),.014)
+        for z in (.446,1.081):
+            p=front(z,.522)
+            cyl(p+Vector((-.03*s,.03,0)),p+Vector((.012*s,-.014,0)),.024,'dark',14,.002)
+        # Six tapered landing lips frame five actual exhaust slots. The blades
+        # wrap the same convex hull as the two adjacent painted panels.
+        sheet(lambda y,t:wall(y,t)-Vector((s*.095,0,0)),
+              span(-1.145,-.609,18),span(0,1,15),'black',inset,.008)
         for i in range(6):
-            z=.264+i*.305
-            yy=-1.153+.034*abs(i-2)
-            poly([(s*x,y,z) for x,y in [(1.205,yy+.084),(1.35,yy-.038),(1.586,yy+.028),(1.634,-.684),(1.55,-.632),(1.328,-.68)]],
-                (0,.01,.077),'white',.018)
-            if i<5:box((1.503*s,-.857,z+.18),(.021,.174,.046),'gunmetal',.003)
-        for z in (.435,1.599):
-            screw((s*1.608,-.446,z),(s,0,0),.061)
-            if refined:little_mark(s,1.615,-.515,z-.108)
-        for z in (.348,1.033):
-            box((s*1.222,-1.261,z),(.039,.09,.024),'dark',.006,(0,0,-s*.549))
+            mid=.226+i*.321
+            half=.047 if i in (1,2,4) else .055
+            def rib(u,v):
+                y=-1.259+.65*u
+                z=mid+v*half+.013*sin(pi*u)
+                d=.014+.063*sin(pi*u)**.65+.041*(1-u)
+                if i==2:d+=.073*(1-u)
+                return side(y,z,d)
+            sheet(rib,span(0,1,18),[-1,1],'white',(-s*.169,.001,0),.014)
+            if i<5:
+                for k in range(3):
+                    y=-.87+.047*k
+                    rod(side(y,mid+.045,-.083),side(y,mid+.254,-.082),.031,'gunmetal',.004)
+        for i in (0,1):
+            def lip_cap(y,t):
+                lower=bottom(y) if i==0 else 1.821
+                upper=.24 if i==0 else top(y)
+                return side(y,lower+(upper-lower)*t)
+            sheet(lip_cap,span(-1.143,-.615,16),[0,.33,.67,1],'white',(-s*.142,0,0),.012)
+        # Flexible seal under the edge of the detachable side panel.
+        for z in (.381,.723):
+            badge(side,-.602,z,.038,.15,'gray',.005,.009)
+        # Satin panel with fasteners and the L-shaped notch on its rear edge.
+        def cover(t,v):
+            y0=-.663
+            y1=spline([(.19,-.28),(.386,-.157),(.921,-.126),(.952,.096),(1.735,.102),
+                      (1.863,-.009),(1.985,-.182)],v)[0]
+            return side(y0+(y1-y0)*t,v,.027)
+        sheet(cover,span(0,1,15),sorted(set(span(.19,1.985,42)+[.921,.952])), 'pearl',(-s*.089,0,0),.012)
+        for z,y in [(.565,-.454),(1.566,-.346)]:
+            badge(side,y,z,.232,.109,'gunmetal',.033,.045)
+            screw(side(y-.058,z,.034),(s,-.16,.01),.051)
+            if refined:
+                for k,w in enumerate([.137,.112,.082,.042]):
+                    badge(side,y+.018,z-.114-.021*k,w,.012,'dark',.032,.003)
+        trim([side(spline([(.19,-.28),(.386,-.157),(.921,-.126),(.952,.096),(1.735,.102),
+                       (1.863,-.009),(1.985,-.182)],z)[0],z,.027)
+              for z in sorted(set(span(.19,1.985,42)+[.921,.952]))],.009,'dark')
+        badge(side,-.025,.94,.262,.074,'gunmetal',.003,.006)
+        badge(side,.098,1.375,.022,.828,'gunmetal',.002,.002)
         if refined:
-            box((s*1.583,.322,1.59),(.016,.328,.013),'gray',.004,(0,0,s*.134))
-            little_mark(s,1.587,.168,1.532)
-            cyl((s*1.557,.113,1.587),(s*1.619,.113,1.587),.049,'red')
-            cyl((s*1.617,.113,1.587),(s*1.621,.113,1.587),.03,'white')
-            line([(s*(sample(y)[0]+.013),y,z) for y,z in ((.595,.124),(.595,.26),(.695,.347),(.695,.667))],.012,'gray')
-        # Removable gasket above the hatch.
+            for k in range(3):
+                badge(side,.421,1.548-.02*k,.201-.024*k,.011,'gunmetal',.003,.003)
+            badge(side,.251,1.54,.103,.103,'red',.004,.049)
+            badge(side,.251,1.54,.061,.061,'white',.009,.029)
+            badge(side,.996,.226,.031,.099,'black',.004,.006)
+            for k in range(3):
+                badge(side,.008+.057*k,.238,.043,.188-k*.054,'gunmetal',.006,.003,angle=.257)
     part(1,'Rear_Coronet','C')
     for s in (-1,1):
-        rows=[]
-        for y in [.058,.4,.78,1.13,1.37,1.52,1.57]:
-            w,b,h=sample(y)
-            rows.append([(s*(w-.002),y,b-.025),(s*(w+.029),y,b-.006-max(0,y-.08)*.34)])
-        skin(rows,'white',(-s*.094,-.036,0),.012,True)
+        def band(y,t):
+            b=sample(y)[1]-.018
+            a=top(y)+.012 if y<=1.398 else 1.609
+            z=a+(b-a)*t
+            return flange(s,y,z,.009)
+        sheet(band,span(-.032,1.57,61),span(0,1,9),'white',(-s*.092,-.057,0),.009)
         if refined:
-            box((s*1.485,.615,2.023),(.069,.512,.163),'white',.013,(0,0,s*.305))
-            label('RX-78-2',(s*1.52,.626,2.023),.111,'dark',(pi/2,0,s*1.876))
-        box((s*.378,1.563,1.874),(.49,.115,.46),'white',.028)
-    box((0,1.581,1.896),(.752,.158,.463),'white',.022)
-    box((0,1.576,2.157),(.766,.093,.174),'dark',.015)
-    label('E.F.S.F.',(0,1.663,1.904),.107,'dark',(pi/2,0,pi))
+            # The marking follows the shell without a separate floating nameplate.
+            def place(p):
+                y=.539+p.x*s
+                return flange(s,y,1.974+p.y,.014+p.z)
+            label('RX-78-2',(0,0,0),.145,'dark',(0,0,0),.002,warp=place)
+        box((s*.393,1.555,1.84),(.56,.15,.394),'white',.027)
+    box((0,1.575,1.86),(.819,.169,.427),'white',.023)
+    box((0,1.557,2.161),(.825,.128,.179),'dark',.018)
+    for s in (-1,1):
+        for i in range(3):
+            w=.207-.066*i
+            box((s*(.058+w*.5),1.661,1.956-.049*i),(w,.009,.031),'gunmetal',.003)
+        box((s*.066,1.663,1.859),(.04,.01,.216),'gray',.003,(0,s*.22,0))
     part(1,'Rear_Hatch','D')
-    box((0,1.478,.949),(1.747,.264,1.51),'white',.085)
+    # One wrap-around hatch with separate painted inserts and a central spine.
+    def back(x,z,d=0):
+        return Vector((x,1.652-.264*x*x+.048*sin(pi*(z-.174)/1.461)+d,z))
+    sheet(lambda x,t:back(x,.178+(1.49-.045*abs(x))*t),
+          span(-.952,.952,44),span(0,1,18),'white',(0,-.155,0),.017)
     box((0,1.277,1.268),(1.624,.225,.909),'dark',.035)
     for s in (-1,1):
-        box((s*.504,1.594,.93),(.738,.135,1.355),'pearl',.049,(0,0,-.089*s))
-        box((s*.504,1.588,.933),(.76,.115,1.385),'gunmetal',.033,(0,0,-.089*s))
-        for z in (.388,1.475):
-            screw((s*.744,1.642,z),(0,1,0),.036)
+        for yoff,mat,expand in [(.007,'gunmetal',.013),(.024,'pearl',0)]:
+            def inset_panel(t,z):
+                xmin=spline([(.284,.185),(.74,.184),(.775,.139),(1.178,.132),
+                     (1.203,.189),(1.567,.194)],z)[0]
+                chamfer=max(0,.368-z,z-1.467)
+                xlo=xmin+.85*chamfer-expand
+                xhi=.866-.77*chamfer+expand
+                return back(s*(xlo+(xhi-xlo)*t),z,yoff)
+            sheet(inset_panel,span(0,1,13),span(.284-expand,1.567+expand,58),
+                  mat,(0,-.047,0),.007)
+        for z in (.419,1.436):
+            screw(back(.751*s,z,.023),(.42*s,1,0),.028)
+        screw(back(.27*s,.438,.023),(.141*s,1,0),.024)
         if refined:
-            label('CAUTION',(s*.414,1.671,1.392),.073,'dark',(pi/2,0,pi-.089*s))
-            for i in range(5): box((s*.396,1.672,1.318-i*.028),(.29-i*.024,.007,.011),'gray',.001,(0,0,-.089*s))
-            label('KEEP CLEAR',(s*.462,1.668,.411),.067,'red',(pi/2,0,pi-.089*s))
-    box((0,1.625,.932),(.227,.107,1.431),'white',.02)
-    for x in (-.54,.54):cyl((x-.126,1.33,.223),(x+.126,1.33,.223),.116,'dark')
+            def legend(p):
+                return back(.451*s-p.x,1.368+p.y,.027+p.z)
+            label('CAUTION',(0,0,0),.068,'dark',(0,0,0),.002,warp=legend)
+            for i in range(6):
+                badge(back,.452*s,1.302-i*.026,.280-.013*i,.012,'gray',.028,.003)
+            for i in range(3):
+                badge(back,.477*s,.394-.023*i,.217+.028*i,.013,'red',.029,.002)
+            badge(back,.358*s,1.082,.015,.124,'dark',.028,.002)
+            badge(back,.358*s,1.01,.047,.027,'dark',.028,.004)
+        cyl((s*.54-.126,1.33,.223),(s*.54+.126,1.33,.223),.116,'dark')
+    badge(back,0,.916,.016,1.459,'gray',.004,.005)
+
 
 def face(combined):
     part(21,'Mandible_Yoke')
     for s in (-1,1):
         rod((0,-1.247,.786),(.639*s,-.945,.885),.149,'dark')
         cyl((s*.639,-.945,.767),(s*.639,-.945,1.037),.105,'gunmetal')
+    sections=[(.248,.348,-1.732),(.455,.50,-1.864),(.865,.682,-2.094),
+              (1.049,.735,-2.108),(1.244,.74,-2.079),(1.401,.704,-2.04)]
+    def chin(u,z,d=0):
+        w,y=spline(sections,z)
+        x=w*u
+        return Vector((x,y+w*(.43*abs(u)+.224*u*u)-d,z-.178*abs(x)))
     for s,num in [(-1,19),(1,20)]:
         part(num,'Cheek_Plate')
-        skin([[(s*.36,-1.47,.23),(s*.638,-1.492,1.302)],
-            [(s*.682,-1.288,.221),(s*.935,-1.249,1.398)],
-            [(s*.885,-.85,.276),(s*.973,-.828,1.315)]],'pearl',(-.082*s,0,0),.012)
+        def cheek(u,z):
+            # Match the perimeter of the respirator before rolling into the side lip.
+            x,y,h=chin(s,z)
+            t=(z-.248)/1.153
+            locations=[(0,x*s-.012,y+.019,h),(.43,.904-.052*t,y*.3-.992,h+.068*t-.018),
+                       (1,.894+.086*t,-.845,.25+1.09*t)]
+            x,y,h=spline(locations,u)
+            return (s*x,y,h)
+        sheet(cheek,span(0,1,23),span(.248,1.401,26),'pearl',(-.072*s,.078,0),.009)
         cyl((.614*s,-.94,.89),(.863*s,-.94,.89),.102,'gray')
+        rod((s*.76,-1.503,.268),(s*.839,-1.437,1.251),.048,'gray')
+        for z in (.482,1.048):
+            y,x=spline([(.082,-1.535,.926),(.6,-1.558,.91),(1.207,-1.567,.889)],z)
+            box((s*(x-.012),y-.034,z),(.044,.034,.035),'dark',.006)
     part(18,'Respirator')
-    # Two actual open notches in a creased, tapering respirator.
-    def chin(x,z):
-        return (x,-2.092+.629*abs(x)+.57*max(0,.972-z)+.11*max(0,z-1.11),z-.184*abs(x))
-    for s in [-1,1]:
-        for lo,hi in [(.266,.894),(.966,1.067),(1.14,1.389)]:
-            skin([[chin(s*x,z) for x in (0,.254)] for z in (lo,hi)],'white',(0,.107,0),.012)
-        for lo,hi in [(.894,.966),(1.067,1.14)]:
-            skin([[Vector(chin(s*x,z))+Vector((0,.044,0)) for x in (0,.267)] for z in (lo-.02,hi+.02)],'black',(0,.102,0),.006)
-            for k in range(3):
-                x=s*(.103+k*.043)
-                rod(Vector(chin(x,lo))+Vector((0,.042,0)),Vector(chin(x,hi))+Vector((0,.042,0)),.014,'brass',.001)
-        skin([[chin(s*x,z) for x in (.254,w)] for z,w in [(.266,.382),(.497,.547),(.899,.71),(1.184,.747),(1.389,.712)]],
-             'white',(0,.099,0),.011)
-    loft([[(-w,y,z),(w,y,z),(w*.92,back,z),(-w*.92,back,z)] for w,y,z,back in [
-        (.122,-1.962,.019,-1.547),(.233,-2.203,.226,-1.508),(.166,-2.059,.542,-1.717)]],'red',.027)
+    # A drawn mask with two through slots, an inset dark liner and brass vanes.
+    zs=span(.248,.846,18)[:-1]+span(.846,1.004,6)[:-1]+span(1.004,1.183,6)[:-1]+span(1.183,1.401,7)
+    openings=[(12,36,18,24,0,.922,.348,.041,6,0),(12,36,24,30,0,1.095,.348,.041,6,0)]
+    sheet(chin,span(-1,1,48),zs,'white',(0,.085,0),.008,openings)
+    sheet(lambda x,z:chin(x,z,-.074),span(-.377,.377,18),span(.853,1.171,7),'black',(0,.061,0),.006)
+    for s in (-1,1):
+        trim([chin(s,z,.002) for z in span(.251,1.394,32)],.012,'dark')
+    for i in range(-4,5):
+        for z in (.922,1.095):
+            x=i*.069
+            rod(chin(x,z-.049,-.062),chin(x,z+.049,-.062),.017,'brass',.003)
+    def jaw(z,w,y,rear):
+        return [(-w*.78,y,z),(w*.78,y,z),(w,y+.088,z),(w*.84,rear,z),
+                (-w*.84,rear,z),(-w,y+.088,z)]
+    loft([jaw(.019,.125,-1.972,-1.528),jaw(.207,.225,-2.211,-1.513),
+          jaw(.251,.224,-2.216,-1.52),jaw(.559,.156,-2.079,-1.729)],'red',.021)
     for s in [-1,1]:
         rod((s*.14,-1.675,.249),(s*.14,-1.344,.502),.136,'crimson')
     part(17,'Optical_Visor')
@@ -242,8 +395,9 @@ def face(combined):
               [visor(0,2.011),visor(.501*s,2.164),visor(s*1.057,2.136)]],'visor_black',(0,.19,0),.017)
         for x in (.364,.718):
             rod(visor(s*x,1.384-min(.097,x*.182),-.006),visor(s*x,1.513,-.005),.013,'crimson',.001)
-        outline=[(.143,1.712),(.566,1.595),(.829,1.701),(.85,1.905),(.158,1.799)]
-        poly([visor(x*s,z,-.05) for x,z in outline],(0,.073,0),'amber',.019)
+        outline=[(.152,1.727),(.566,1.656),(.819,1.728),(.835,1.887),(.158,1.792)]
+        poly([visor(x*s,z,-.023) for x,z in outline],(0,.073,0),'black',.013)
+        poly([visor((.5+(x-.5)*.962)*s,z,-.039) for x,z in outline],(0,.057,0),'amber',.013)
     for s,l in [(-1,'R'),(1,'L')]:
         part(6,'Reflector_Foil',l)
         poly([visor(x*s,z,.021) for x,z in outline],(0,.008,0),'silver',.001)
@@ -262,12 +416,32 @@ def crest(combined,refined):
         box((s*.189,-1.904,2.314),(.12,.623,.118),'dark')
     part(13,'Visor_Brim')
     for s in (-1,1):
-        skin([[(s*x,y,z) for x,y,z in row] for row in [
-           [(0,-2.274,1.766),(.33,-2.164,1.826),(.742,-1.843,1.917),(1.116,-1.356,1.966)],
-           [(0,-2.222,2.108),(.33,-2.076,2.122),(.742,-1.796,2.087),(1.078,-1.341,2.018)],
-           [(0,-1.996,2.408),(.33,-1.928,2.335),(.742,-1.682,2.223),(.972,-1.323,2.059)]]],
-           'white',(0,.195,.018),.012)
-        line([(s*.314,-1.953,2.346),(s*.601,-1.854,2.283),(s*.805,-1.676,2.191),(s*1.097,-1.369,1.983)],.01,'dark')
+        # Soft brow crown with a sharp central ridge and raised trailing edge.
+        profiles=[
+            [(0,-2.274,1.754),(.33,-2.164,1.819),(.742,-1.843,1.906),(1.116,-1.356,1.966)],
+            [(0,-2.222,2.108),(.33,-2.076,2.122),(.742,-1.796,2.087),(1.078,-1.341,2.018)],
+            [(0,-1.996,2.408),(.33,-1.928,2.335),(.742,-1.682,2.223),(.972,-1.323,2.059)]]
+        def arch(t,v):
+            pts=[]
+            for i,r in enumerate(profiles):
+                x=t*r[-1][0]
+                pts.append((i,x*s,*spline(r,x)))
+            return Vector(spline(pts,v))
+        sheet(arch,span(0,1,32),span(0,2,12),'white',(0,.181,.015),.009)
+        # The trim follows the arch until the side cowl crosses it.
+        edge=[]
+        for t in span(.27,.995,48):
+            low,high=0,2
+            for _ in range(13):
+                x,y,z=arch(t,(low+high)*.5)
+                w,b,h=sample(y)
+                inside=(max(0,abs(x)-.255)/(w-.255))**2+((z-b)/(h-b))**2<=1
+                if inside and z>=b and y>=stations[0][0]:
+                    high=(low+high)*.5
+                else:
+                    low=(low+high)*.5
+            edge.append(arch(t,low))
+        trim(edge,.009,'dark')
     box((0,-1.7,2.524),(.534,.475,.459),'white',.047)
     part(14,'Crest_Keystone')
     front=[(0,1.988),(.346,2.31),(.243,2.742),(-.243,2.742),(-.346,2.31)]
@@ -287,7 +461,7 @@ def crest(combined,refined):
               blade(.662,-2.049,2.703,.15,.115)],'white',.009)
         loft([blade(.646,-2.049,2.697,.135,.102),blade(.704,-2.046,2.737,.131,.1),
              blade(2.264,-1.979,4.036,.012,.011)],'white',.004)
-        rod((.242*s,-2.154,2.463),(.602*s,-2.132,2.718),.041,'steel',.004)
+        rod((.293*s,-2.156,2.571),(.571*s,-2.119,2.771),.035,'steel',.005)
 
 def build(combined=False,refined=True):
     shell(refined)

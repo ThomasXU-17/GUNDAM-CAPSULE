@@ -1,7 +1,7 @@
 """Build numbered Blender checkpoints. Usage in README."""
-import bpy,sys,json,argparse
+import bpy,sys,json,argparse,math
+from mathutils import Vector, Quaternion
 from pathlib import Path
-from mathutils import Vector
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/'scripts'))
 import workspace
@@ -16,43 +16,44 @@ def collection(name,parent):
     parent.children.link(c)
     return c
 
-def build(stage,quick=False,rear=False):
+def build(name,quick=False,rear=False):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene
-    edition=cfg['stages'][stage-1]
-    name=f'v{stage:03d}_{edition}'
     scene.name=name
-    combined=edition=='Combined'
-    refined=stage>3
+    combined=name=='Combined'
     scene['ScaleNote']='Reference proportions only. No measured dimensions.'
     scene['Product']=cfg['product']
-    scene['Revision']=stage
+    scene['AssemblyMode']=name
     scene.unit_settings.system='NONE'
     g.OBJECTS.clear()
-    if combined or edition=='Armor':
+    head_groups=[]
+    if combined or name=='Armor':
         armor=collection('01  Armor',scene.collection)
         g.begin('Armor',collection('Armor | Support',armor))
-        armor_body.build(combined,refined)
-        g.begin('Armor',collection('Armor | Helmet',armor),(0,0,cfg['head_bottom'][edition]))
-        armor_head.build(combined,refined)
+        armor_body.build(combined)
+        helmet=collection('Armor | Helmet',armor)
+        head_groups.append(helmet)
+        g.begin('Armor',helmet,(0,0,cfg['head_bottom'][name]))
+        armor_head.build(combined)
         g.finish()
-    if combined or edition=='Frame':
+    if combined or name=='Frame':
         inner=collection('02  Frame',scene.collection)
         head=collection('Frame | Head',inner)
+        head_groups.append(head)
         rest=collection('Frame | Support',inner)
         g.begin('Frame',rest)
-        frame.build(combined,refined)
+        frame.build(combined)
         g.finish()
         for o in list(rest.objects):
             if o['manual_number'] in (2,4,5,*range(7,15)):
                 rest.objects.unlink(o)
                 head.objects.link(o)
-                o.location.z+=cfg['head_bottom'][edition]
-    if combined or edition=='Cockpit':
+                o.location.z+=cfg['head_bottom'][name]
+    if combined or name=='Cockpit':
         air=collection('03  Cockpit',scene.collection)
         main=collection('Cockpit | Airframe',air)
         g.begin('Cockpit',main)
-        cockpit.build(combined,refined)
+        cockpit.build(combined)
         g.finish()
         for category,numbers in [('Station',[2,9]),('Display',[1,13,19,23,24])]:
             group=collection('Cockpit | '+category,air)
@@ -66,9 +67,17 @@ def build(stage,quick=False,rear=False):
             g.finish()
             for o in spare.objects:
                 o.hide_render=True;o.hide_set(True)
+    # Rotate both shells about one neck joint. Keep the support and the rods fixed.
+    if head_groups:
+        pivot=Vector((0,.04,cfg['head_bottom'][name]+.49))
+        rotation=Quaternion((1,0,0),math.radians(cfg['head_pitch_deg'][name]))
+        for group in head_groups:
+            for obj in group.objects:
+                obj.location=pivot+rotation@(obj.location-pivot)
+                obj.rotation_euler=rotation.to_euler()
     bpy.context.view_layer.update()
     for k,maxnum in cfg['number_ranges'].items():
-        if not combined and edition!=k:continue
+        if not combined and name!=k:continue
         actual={o['manual_number'] for o in g.OBJECTS if o['capsule']==k}
         expected=set(range(1,maxnum+1))-set(cfg['combined_omit'][k] if combined else [])
         assert actual==expected,(k,actual^expected)
@@ -78,8 +87,8 @@ def build(stage,quick=False,rear=False):
         obj['assembly_rot']=list(obj.rotation_euler)
         obj['assembly_scale']=list(obj.scale)
         assert obj.data.polygons and len(obj.name)<63
-    render.setup(scene,900 if quick else rc['height'],6 if quick else rc['samples'],rc['width_ratios'][edition])
-    direction=rc['views'][edition] if not rear else (-.78,1.43,.56)
+    render.setup(scene,900 if quick else rc['height'],6 if quick else rc['samples'],rc['width_ratios'][name])
+    direction=rc['views'][name] if not rear else (-.78,1.43,.56)
     center,span=camera.frame(scene,g.OBJECTS,direction,1.115)
     lighting.setup(scene,center,span)
     for area in bpy.context.screen.areas:
@@ -105,23 +114,19 @@ def build(stage,quick=False,rear=False):
     info=[]
     for o in sorted(g.OBJECTS,key=lambda obj:obj.name):
         info.append(dict(id=o['part_id'],name=o.name,capsule=o['capsule'],number=o['manual_number'],
-                 instance=o['instance'],installed=not o.hide_render,origin=[round(v,5) for v in o.location],
+                 instance=o['instance'],installed=not o.hide_render,rotation_xyz=[round(v,6) for v in o.rotation_euler],
+                 origin=[round(v,5) for v in o.location],
                  dimensions=[round(v,5) for v in o.dimensions],faces=len(o.data.polygons)))
     (ROOT/'manifests'/(name+'.json')).write_text(json.dumps(info,indent=2),encoding='utf-8')
     bpy.context.preferences.filepaths.save_version=0
     out=ROOT/'checkpoints'/(name+'.blend')
     bpy.ops.wm.save_as_mainfile(filepath=str(out),compress=True,relative_remap=False)
-    render.still(scene,ROOT/'previews'/(name+'.png'))
-    if combined:
-        scene.camera.rotation_euler=Vector((-.9,1.41,.45)).to_track_quat('Z','Y').to_euler()
-        scene.camera.location=center+Vector((-.9,1.41,.45)).normalized()*span*3
-        scene.camera.data.ortho_scale*=1.05
-        render.still(scene,ROOT/'previews'/(name+'_Rear.png'))
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--stage',type=int,choices=range(1,8),default=7)
-    parser.add_argument('--quick',action='store_true')
+    parser.add_argument('--mode',choices=cfg['modes'],help='Build one assembly. Default builds all four.')
+    parser.add_argument('--quick',action='store_true',help='Only render a test image in cache.')
     parser.add_argument('--rear',action='store_true')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
-    build(args.stage,args.quick,args.rear)
+    for mode in [args.mode] if args.mode else cfg['modes']:
+        build(mode,args.quick,args.rear)

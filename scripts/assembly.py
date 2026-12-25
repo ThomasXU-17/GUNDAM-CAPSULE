@@ -33,7 +33,7 @@ class RX78_OT_arrange(bpy.types.Operator):
         ('RESET','Fit all','Restore installed parts to the original pose')])
     @classmethod
     def poll(cls,context):
-        return context.mode=='OBJECT' and 'Revision' in context.scene
+        return context.mode=='OBJECT' and 'AssemblyMode' in context.scene
     def execute(self,context):
         source=pieces(context.scene)
         if self.action=='EXPAND':spread(context.scene)
@@ -50,7 +50,7 @@ class RX78_PT_parts(bpy.types.Panel):
     bl_region_type='UI'
     bl_category='RX-78-2'
     @classmethod
-    def poll(cls,context):return 'Revision' in context.scene
+    def poll(cls,context):return 'AssemblyMode' in context.scene
     def draw(self,context):
         l=self.layout
         o=context.active_object

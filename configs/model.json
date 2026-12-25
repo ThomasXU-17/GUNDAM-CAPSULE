@@ -2,7 +2,9 @@
   "product": "EXCEED MODEL TRINITY RX-78-2",
   "units": "relative",
   "head_bottom": {"Armor": 1.85, "Frame": 2.4, "Combined": 6.0},
+  "head_pitch_deg": {"Armor": 7.5, "Frame": 5, "Combined": 9.5},
+  "part_counts": {"Armor": 42, "Frame": 30, "Cockpit": 38, "Combined": 98},
   "number_ranges": {"Armor": 34, "Frame": 21, "Cockpit": 30},
   "combined_omit": {"Armor": [22], "Frame": [2], "Cockpit": [10, 15, 16, 18, 20, 21, 23, 24]},
-  "stages": ["Armor", "Frame", "Cockpit", "Armor", "Frame", "Cockpit", "Combined"]
+  "modes": ["Armor", "Frame", "Cockpit", "Combined"]
 }

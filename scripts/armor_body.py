@@ -1,17 +1,39 @@
 """Capsule 01 display frame and collar.
 
 The same collar, louvre and hinge components index to the free-standing
-display and the combined breastplate.  Stand centreline runs along +Y.
+display and the combined breastplate. Stand centreline runs along +Y.
 Plate 31 is the marked front crosspiece in the inventory. Part 27, the
 plain rear bridge, is also called out as 27 in the last standalone panel.
 """
-from math import atan2, sqrt
-from geometry import Vector, pi, part, poly, box, rod, cyl, torus, label
+from math import atan2, sqrt, sin, cos
+from geometry import (Vector, pi, part, poly, box, cyl, torus, label,
+                      line, mesh)
 
 
-def _rail_x(y):
-    # Tapered rail extends from the shoulder to a narrower leading edge.
-    return 1.51 + .236 * min(y + .93, 0)
+def _round_loop(points, radius, n=4):
+    """A rounded section with corresponding corner stations for lofting."""
+    out=[]
+    pts=list(map(Vector,points))
+    for j,b in enumerate(pts):
+        a,c=pts[j-1],pts[(j+1)%len(pts)]
+        reach=min(radius,.42*(b-a).length,.42*(c-b).length)
+        p=b+reach*(a-b).normalized()
+        q=b+reach*(c-b).normalized()
+        for i in range(n+1):
+            t=i/n
+            out.append((1-t)**2*p+2*t*(1-t)*b+t*t*q)
+    return out
+
+
+def _ring(loops, material, bevel=.008):
+    """Bridge closed paths in sequence, then join the final path to the first."""
+    n=len(loops[0])
+    count=len(loops)*n
+    faces=[]
+    for i in range(count):
+        j=i+1 if (i+1)%n else i+1-n
+        faces.append((i,j,(j+n)%count,(i+n)%count))
+    mesh([p for path in loops for p in path],faces,material,bevel)
 
 
 def _screw(center, normal, r=.05, rim='steel'):
@@ -21,144 +43,276 @@ def _screw(center, normal, r=.05, rim='steel'):
     cyl(p + .22*r*n, p + .27*r*n, r*.43, 'black', 6, r*.02)
 
 
-def _side_badge(p, s, text, size=.085, col='dark', angle=0.0):
-    label(text, p, size, col, rot=(pi*.5, 0, s*pi*.5 + angle))
+def _slotted(center, normal, radius, angle, cap='silver'):
+    """Flush slotted fastener with a raised annular seat and a chamfered head."""
+    p=Vector(center)
+    n=Vector(normal).normalized()
+    u=Vector((0,1,0))
+    u=(u-n*n.dot(u)).normalized()
+    v=n.cross(u)
+    r=radius
+    def band(a,b,outer,inner,paint):
+        cyl(p+n*a*r,p+n*b*r,r*outer,paint,28,0,r*inner)
+    band(-.21,.025,1.09,1.09,'dark')
+    band(.023,.13,1.04,.904,'steel' if cap=='silver' else 'brass')
+    band(.127,.134,.825,.825,'black')
+    band(.129,.24,.737,.666,cap)
+    d=(cos(angle)*u+sin(angle)*v)*r
+    w=n.cross(d)
+    line_center=p+.239*r*n
+    poly([line_center+i*.639*d+j*.124*w for i,j in
+          [(-1,-1),(1,-1),(1,1),(-1,1)]],n*.024*r,'black',.0005)
 
 
 def _shoulder_rails(dz, refined):
-    """The outer rails have separately moulded, keyed yellow/black inserts."""
-    for s, number in ((-1, 29), (1, 30)):
+    """Separate rear and forward mouldings with black inboard pivot inserts."""
+    # The mating edge leans forward, as seen in 00_img_23. Both front
+    # and rear mouldings swell outward slightly at the lower edge.
+    for s, number in ((-1,29),(1,30)):
+        def back(y,z,depth=0):
+            return Vector((s*(1.51-.105*(z-5.12)-depth),y,dz+z))
+        def front(y,z,depth=0):
+            seam=-.83-.255*(z-4.81)
+            return back(y,z,depth-.236*(y-seam))
+        def panel(points,depth,width,paint,bev=.01,face=back):
+            poly([face(y,z,depth) for y,z in points],(-s*width,0,0),paint,bev)
         part(number, 'Collar_Rail')
-        def sheet(profile, depth, material, inset=0, bevel=.014):
-            pts=[(s*(_rail_x(y)-inset), y, dz+z) for y,z in profile]
-            poly(pts, (-s*depth,0,0),material,bevel)
-        # The second pass cuts the bottom corner back to clear the 0.574
-        # radius of Frame 01. This same moulding fits the standalone cradle.
-        tab = ([(.0,4.75),(-.117,4.738),(-.261,4.69),(-.388,4.592),
-                (-.478,4.579),(-.581,4.82)] if refined else
-               [(.0,4.59),(-.35,4.56),(-.50,4.82)])
-        sheet([(-.93,4.81),(-.93,5.51),(-.70,5.59),(.94,5.54),
-               (1.17,4.87),(.98,4.87),(.97,5.00),(.925,5.00),(.895,4.89),
-               (.09,4.88),(.09,5.00),(.045,5.00),*tab], .145,'yellow',bevel=.026)
-        sheet([(.1,4.88),(.1,5.09),(.95,5.09),(.95,4.88)],
-              .12,'dark',.081,.009)
-        sheet([(-.90,4.83),(-.90,5.45),(-.63,5.51),(.87,5.49),
-               (1.04,4.93),(.04,4.93),(-.09,4.77),(-.37,4.77),(-.49,4.83)],
-              .079,'dark',.139)
-        for yy in (-.26,.24,.73):
-            box((1.28*s,yy,dz+5.223),(.07,.35,.41),'gunmetal',.019)
-        for yy in (-.5,.82):
-            _screw((s*1.51,yy,dz+5.455),(s,0,0),.049,'silver')
+        # The lower corner sits clear of the shoulder rotor on Frame 01.
+        tab=([(-.038,4.739),(-.139,4.722),(-.227,4.693),(-.322,4.639),
+              (-.428,4.576),(-.481,4.57),(-.615,4.819)] if refined else
+             [(-.038,4.59),(-.35,4.56),(-.50,4.819)])
+        rear=[(-.824,4.812),(-.996,5.493),(-.718,5.594),(-.646,5.598),
+              (.938,5.56),(1.172,4.864),(.959,4.87),(.924,5.077),
+              (.887,5.076),(.898,4.872),(.074,4.875),(.062,5.095),
+              (.023,5.095),*tab]
+        panel(rear,0,.116,'yellow',.026)
+        # Moulded reinforcing wall, clip lugs and shallow rectangular ribs.
+        panel([(-.834,4.94),(-.756,5.511),(-.52,5.52),(.004,5.508),
+               (-.051,4.959),(-.32,4.835)],.107,.037,'yellow',.012)
+        panel([(.014,4.90),(.023,5.464),(.856,5.446),(1.023,4.929),
+               (.91,4.868),(.09,4.862)],.106,.078,'dark',.015)
+        for yy in (.247,.687):
+            panel([(yy-.18,4.88),(yy-.18,5.333),(yy+.144,5.334),
+                   (yy+.17,4.877)],.177,.083,'gunmetal',.019)
+        panel([(-.88,5.372),(-.815,5.444),(-.478,5.447),(-.212,5.146),
+               (-.224,4.877),(-.796,4.862)],.121,.057,'dark',.014)
+        for yy in (.204,.457,.702):
+            panel([(yy-.075,4.905),(yy-.075,4.844),(yy-.039,4.802),
+                   (yy+.039,4.802),(yy+.075,4.844),(yy+.075,4.905)],
+                  .134,.044,'gunmetal',.008)
+        for y,z in [(-.53,5.452),(.797,5.43)]:
+            _slotted(back(y,z),(s,0,.105),.055,.89)
         if refined:
-            for yy in (.2,.45,.7):
-                box((1.39*s,yy,dz+4.891),(.067,.11,.072),'gunmetal',.008)
-            _side_badge((1.516*s,-.251,5.465+dz),s,'CAUTION',.071)
-            _side_badge((1.516*s,.53,4.986+dz),s,'E.F.S.F.',.077)
-            for yy,zz in ((-.24,5.394),(.53,4.936)):
-                for i in range(2):
-                    box((s*1.513,yy,dz+zz-.025*i),(.007,.23-i*.07,.012),'dark',.001)
-            for i in range(3):
-                box((s*1.515,-.515+.03*i,dz+5.366),(.01,.017,.033),'dark',.002,(-.35,0,0))
+            def ink(x,z,w,h,colour='dark'):
+                panel([(x,z),(x+w,z),(x+w,z+h),(x,z+h)],-.002,.003,colour,.0003)
+            def marking(text,y,z,size,colour='dark'):
+                label(text,back(y,z,-.002),size,colour,
+                      rot=(pi/2-atan2(.105,1),0,s*pi/2),depth=.0015)
+            # Curved index marks for the two silver fasteners. Registration
+            # bars and fine print follow the orientation of each mould half.
+            for yy,zz,flip in [(-.53,5.452,1),(.797,5.43,-1)]:
+                line([back(yy+flip*.085*cos(a),zz+.085*sin(a),-.001)
+                      for a in [-2.05+i*.13 for i in range(17)]],.007,'dark')
+            ink(-.418,5.429,.294,.074)
+            marking('CAUTION',-.27,5.468,.059,'yellow')
+            for y,z,w in [(-.396,5.405,.242),(-.387,5.38,.165),
+                          (-.376,5.355,.215),(.502,5.489,.159),
+                          (.502,5.466,.117),(.525,5.442,.077)]:
+                ink(y,z,w,.011)
+            ink(.484,4.975,.292,.056)
+            marking('SERVICE',.63,5.005,.044,'yellow')
+            ink(.451,4.949,.341,.01)
+            ink(.547,4.925,.245,.011)
+            ink(.529,5.341,.073,.064)
+            ink(.539,5.351,.053,.044,'yellow')
 
-        # Outer trim and diagonal collar brace. The visible aperture in the
-        # forward skirt exposes the port and its brass fastener.
         part(number+3,'Collar_Insert')
-        sheet([(-2.929,4.591),(-2.929,5.004),(-.944,5.507),
-               (-.944,4.812)],.145,'yellow',bevel=.021)
-        sheet([(-2.72,4.684),(-2.71,4.94),(-.995,5.37),
-               (-.967,4.86)],.085,'dark',.14)
-        sheet([(-1.46,4.97),(-1.46,5.25),(-.955,5.367),
-               (-.947,4.852),(-1.16,4.847)],.033,'gunmetal',.224)
-        sheet([(-1.68,4.896),(-1.607,5.183),(-1.229,5.307),
-               (-1.131,4.941),(-1.178,4.900)],.016,'gold',-.003,.006)
-        sheet([(-1.636,4.922),(-1.577,5.157),(-1.250,5.261),
-               (-1.166,4.956),(-1.194,4.931)],.014,'black',-.015,.004)
-        for yy,zz in ((-1.505,5.053),(-1.34,5.123)):
-            _screw((s*(_rail_x(yy)+.02),yy,dz+zz),(s,-.236,0),.078,'brass')
+        # Pierced yellow forward rail with a genuinely recessed inspection
+        # window. Both apertures expose the dark backing and slotted studs.
+        outside=[(-2.927,4.594),(-2.927,5.003),(-1.012,5.489),(-.839,4.81)]
+        aperture=[(-1.704,4.863),(-1.664,5.166),(-1.237,5.306),(-1.153,4.986)]
         if refined:
-            for yy in (-1.577,-1.459):
-                p=(s*(_rail_x(yy)+.021),yy,4.946+dz)
-                q=(s*(_rail_x(yy+.036)+.021),yy+.036,5.162+dz)
-                rod(p,q,.019,'silver',.003)
-            for i in range(3):
-                yy=-2.703+.057*i
-                p=(s*(_rail_x(yy)+.003),yy,4.735+dz)
-                q=(s*(_rail_x(yy+.033)+.003),yy+.033,4.813+dz)
-                rod(p,q,.016,'dark',.002)
-        # Rear of the black insert, with the collar's inboard pivot bush.
+            rim=_round_loop(outside,.025)
+            bore=_round_loop(aperture,.057)
+            _ring([[front(y,z,t) for y,z in path]
+                   for path,t in [(rim,0),(bore,0),(bore,.092),(rim,.092)]],
+                  'yellow',.013)
+        else:
+            panel(outside,0,.092,'yellow',.015,front)
+        # Boxed rail sides, including the socket for the front crosspiece.
+        for ys in ([(-2.927,4.594),(-2.927,4.666),(-.861,4.883),(-.839,4.81)],
+                   [(-2.927,4.928),(-2.927,5.003),(-1.012,5.489),(-.991,5.422)]):
+            panel(ys,.076,.092,'yellow',.009,front)
+        panel([(-2.334,4.741),(-2.297,5.081),(-1.05,5.423),
+               (-.923,4.851)],.09,.087,'dark',.011,front)
+        for yy in (-2.18,-1.854,-1.158):
+            h=4.785+(yy+2.18)*.1
+            panel([(yy,h),(yy-.042,h+.226),(yy+.019,h+.24),
+                   (yy+.07,h+.007)],.166,.044,'gunmetal',.007,front)
+        if refined:
+            for yy,zz,r in [(-1.383,5.189,.063),(-1.292,5.07,.071)]:
+                _slotted(front(yy,zz,.083),(s,-.236,.045),r,-.83*s,'gold')
+            for delta in (0,.101):
+                route=[(-1.703,4.94+delta),(-1.536,5.003+delta),
+                       (-1.508,5.031+delta),(-1.50,5.163+delta)]
+                line([front(y,z,.072) for y,z in route],.017,'silver')
+            panel([(-2.86,4.703),(-2.861,4.803),(-2.401,4.86),
+                   (-2.387,4.754)],.087,.015,'gold',.005,front)
+        # Recessed tongue locks the forward insert to the rear shoulder.
+        panel([(-1.113,4.945),(-1.126,5.261),(-.764,5.325),(-.615,5.171),
+               (-.651,4.951)],.104,.161,'dark',.011)
+        # Pivot and fork for #07. The insert continues behind #29 or #30.
         poly([(s*1.275,y,z+dz) for y,z in
-              [(-1.05,4.878),(-1.05,5.296),(-.675,5.282),(-.31,4.989),
+              [(-1.14,4.879),(-1.108,5.292),(-.72,5.291),(-.31,4.989),
                (-.415,4.781),(-.83,4.798)]],(-s*.113,0,0),'dark',.024)
         c=Vector((s*1.26,-.59,4.875+dz))
         v=Vector((-s,0,0))
         cyl(c,c+v*.242,.137,'gunmetal',32,.018)
         cyl(c+v*.239,c+v*.246,.094,'black',32,.003)
-        torus(c+v*.241,v,.114,.012,'steel')
+        torus(c+v*.241,v,.114,.012,'steel',28)
+    _bridges(dz,refined)
 
+
+def _bridges(dz,refined):
     part(27,'Collar_Back_Bridge')
-    poly([(-1.423,1.14,dz+4.88),(-1.151,1.14,dz+4.88),
-          (-1.129,1.14,dz+5.138),(1.129,1.14,dz+5.138),
-          (1.151,1.14,dz+4.88),(1.423,1.14,dz+4.88),
-          (1.423,1.14,dz+5.492),(-1.423,1.14,dz+5.492)],
-         (0,-.131,0),'yellow',.026)
+    rear=[(-1.439,4.875),(-1.149,4.875),(-1.146,5.069),(-1.129,5.109),
+          (-1.086,5.135),(1.086,5.135),(1.129,5.109),(1.146,5.069),
+          (1.149,4.875),(1.439,4.875),(1.393,5.516),(-1.393,5.516)]
+    poly([(x,1.149-.25*(z-4.875),dz+z) for x,z in rear],(0,-.112,0),'yellow',.025)
     for s in (-1,1):
-        box((s*1.321,.986,dz+5.196),(.136,.137,.467),'yellow')
-        _screw((s*1.251,1.14,dz+5.353),(0,1,0),.048)
+        poly([(s*1.287,y,dz+z) for y,z in
+              [(.895,4.925),(1.084,4.925),(.983,5.433),(.768,5.442)]],
+             (s*.087,0,0),'yellow',.019)
+        box((s*1.368,.887,dz+5.278),(.132,.144,.149),'yellow',.009)
+        box((s*1.35,.966,dz+5.016),(.144,.15,.085),'yellow',.006)
     part(31,'Collar_Front_Bridge')
-    poly([(x,-2.964,z+dz) for x,z in
-          [(-1.052,4.591),(-.617,4.591),(-.576,4.794),(.576,4.794),
-           (.617,4.591),(1.052,4.591),(1.052,5.008),(-1.052,5.008)]],
-         (0,.119,0),'yellow',.019)
-    label('E.F.S.F.',(-.797,-2.968,dz+4.895),.117,'dark')
-    label('RX-78-2',(.797,-2.968,dz+4.895),.102,'dark')
+    def front(x,z,depth=0):
+        return (x,-2.987+.103*(z-4.59)+depth,z+dz)
+    profile=[(-1.054,4.59),(-.607,4.59),(-.566,4.741),(-.551,4.773),
+             (-.532,4.79),(-.501,4.798),(.501,4.798),(.532,4.79),
+             (.551,4.773),(.566,4.741),(.607,4.59),(1.054,4.59),
+             (1.03,4.977),(1.013,5.005),(-1.013,5.005),(-1.03,4.977)]
+    poly([front(x,z) for x,z in profile],(0,.129,0),'yellow',.017)
+    for s in (-1,1):
+        box((s*.951,-2.783,dz+4.785),(.086,.22,.203),'yellow',.017)
+        box((s*.912,-2.731,dz+4.786),(.055,.064,.103),'yellow',.006)
+    # Compact block stencils, including the anchor next to E.F.S.F.
+    def mark(coords):
+        poly([front(x,z,-.002) for x,z in coords],(0,.0032,0),'dark',.00024)
+    paths={
+        'E': [(0,0),(5,0),(5,1.8),(2,1.8),(2,4.1),(4.6,4.1),(4.6,5.87),
+              (2,5.87),(2,8.22),(5,8.22),(5,10),(0,10)],
+        'F': [(0,0),(2,0),(2,4.25),(4.56,4.25),(4.56,6),(2,6),(2,8.22),
+              (5,8.22),(5,10),(0,10)],
+        'S': [(0,1.16),(1.14,0),(4.15,0),(5.16,1.12),(5.16,4.54),(2.03,6.68),
+              (2.03,8.22),(3.13,8.22),(3.13,7.06),(5.16,7.06),(5.16,8.94),
+              (4.15,10),(1.13,10),(0,8.94),(0,5.73),(3.13,3.61),(3.13,1.75),
+              (2.03,1.75),(2.03,3.14),(0,3.14)],
+        '.': [(0,0),(1.69,0),(1.69,1.88),(0,1.88)],
+        'X': [(0,0),(1.82,0),(2.79,3.33),(3.79,0),(5.67,0),(4.03,5.07),
+              (5.58,10),(3.75,10),(2.79,6.74),(1.88,10),(.03,10),(1.59,5.07)],
+        '-': [(0,4.23),(3.24,4.23),(3.24,5.84),(0,5.84)],
+        '7': [(0,8.17),(3.17,8.17),(.78,0),(2.93,0),(5.4,8.69),(5.4,10),(0,10)],
+        '2': [(0,0),(5.4,0),(5.4,1.84),(2.07,1.84),(2.07,3.19),(5.4,6.56),
+              (5.4,8.96),(4.42,10),(1.06,10),(0,8.96),(0,6.92),(2.05,6.92),
+              (2.05,8.22),(3.33,8.22),(3.33,6.91),(0,3.49)],
+        'R': [(0,0),(1.98,0),(1.98,3.89),(2.49,3.89),(3.76,0),(5.8,0),
+              (4.26,4.07),(5.35,5.09),(5.35,8.87),(4.21,10),(0,10)],
+        '8': [(0,1),(1,0),(4.44,0),(5.44,1),(5.44,4.16),(4.76,5.01),(5.44,5.84),
+              (5.44,8.98),(4.44,10),(1,10),(0,8.98),(0,5.84),(.67,5),(0,4.16)]
+    }
+    def word(text,start,unit,z):
+        offset=start
+        for ch in text:
+            pts=paths[ch]
+            mark([(offset+x*unit,z+y*unit) for x,y in pts])
+            # These are opaque yellow counter shapes printed over the ink layer.
+            for yy in ([5.72] if ch=='R' else [1.74,5.81] if ch=='8' else []):
+                poly([front(offset+x*unit,z+(yy+y)*unit,-.0025)
+                      for x,y in [(1.95,0),(3.38,0),(3.38,2.39),(1.95,2.39)]],
+                     (0,.001,0),'yellow',.0001)
+            offset+=unit*(max(x for x,y in pts)+1)
+    word('E.F.S.F.',-.863,.00842,4.829)
+    word('RX-78-2',.649,.00835,4.829)
     if refined:
-        for s in (-1,1):
-            box((s*.798,-2.968,dz+4.817),(.31,.006,.013),'dark',.002)
-            _screw((s*.902,-2.855,5.008+dz),(0,0,1),.031)
+        anchor=[(0,-.057),(.053,-.018),(.057,.002),(.01,-.025),(.006,.021),
+                (.047,.014),(.049,.027),(.006,.034),(0,.062),
+                (-.006,.034),(-.049,.027),(-.047,.014),(-.006,.021),
+                (-.01,-.025),(-.057,.002),(-.053,-.018)]
+        mark([(-.937+.869*x,4.871+.869*y) for x,y in anchor])
 
 
 def _grille(dz,refined):
-    """A stamped radiator assembly and a blue transverse bumper."""
+    """Three overlapping plates feed a sloping bank of seventeen cooling vanes."""
     part(28,'Chest_Louvre')
     def deck(points,mat,z,depth,bev=.012):
         poly([(x,y,z+dz) for x,y in points],(0,0,-depth),mat,bev)
     deck([(-.956,-1.337),(-.755,-2.732),(.755,-2.732),(.956,-1.337)],
-         'dark',4.72,.162,.028)
-    deck([(-.94,-1.262),(-.735,-2.712),(-.527,-2.712),
-          (-.527,-2.482),(.527,-2.482),(.527,-2.712),(.735,-2.712),
-          (.94,-1.262),(.74,-1.262),(.704,-1.405),(-.704,-1.405),
-          (-.74,-1.262)],'yellow',4.822,.117,.022)
-    box((0,-2.869,dz+4.629),(1.065,.847,.118),'black',.023)
-    for i in range(-7,8):
-        x=i*.067
-        box((x,-2.874,dz+4.727),(.043,.818,.139),'silver',.008)
-        if refined:
-            box((x,-2.871,dz+4.799),(.012,.783,.009),'pearl',.003)
+         'dark',4.712,.154,.028)
+    # Separate panel edges provide the fine join lines visible from above.
+    for pts in [
+        [(-.94,-1.248),(-.86,-1.782),(.86,-1.782),(.94,-1.248),
+         (.74,-1.248),(.704,-1.405),(-.704,-1.405),(-.74,-1.248)],
+        [(-.859,-1.786),(-.801,-2.189),(.801,-2.189),(.859,-1.786)],
+        [(-.800,-2.193),(-.727,-2.69),(-.525,-2.69),(-.525,-2.451),
+         (.525,-2.451),(.525,-2.69),(.727,-2.69),(.800,-2.193)]]:
+        deck(pts,'yellow',4.822,.116,.009)
     for s in (-1,1):
-        for yy,x in [(-1.539,.764),(-1.813,.621),(-2.015,.691),
-                     (-2.267,.573),(-2.57,.63)]:
-            _screw((s*x,yy,4.822+dz),(0,0,1),.059,'silver')
+        for j in range(3):
+            # Three slotted studs alternating with square panel latches.
+            y=-1.516-.407*j
+            x=s*(.782-.069*j)
+            _slotted((x,y,dz+4.822),(0,0,1),.054,.085*pi if j!=1 else .513*pi)
+            xx=s*(.585-.023*j)
+            yy=y-.157
+            box((xx,yy,dz+4.824),(.081,.139,.013),'dark',.003)
+            box((xx,yy,dz+4.83),(.073,.081,.015),'silver',.004)
+            if refined:
+                for t in (-1,1):
+                    box((xx+t*.036,yy,dz+4.841),(.013,.053,.015),'gunmetal',.001)
+                    box((xx,yy+t*.054,dz+4.837),(.046,.009,.012),'steel',.001)
+        # Receiver under the grille and two captive hinge sleeves at the sides.
         box((s*.771,-1.731,dz+4.562),(.24,.41,.21),'gunmetal')
         cyl((s*.82,-1.781,dz+4.56),(s*.973,-1.781,dz+4.56),.097,'steel')
-    for yy,w in ((-1.89,1.663),(-2.174,1.582)):
-        box((0,yy,dz+4.824),(w,.009,.006),'gold',.001)
-    box((0,-3.19,4.435+dz),(.326,.357,.251),'gunmetal',.031)
-    cyl((-.179,-3.242,4.403+dz),(.179,-3.242,4.403+dz),.087,'steel')
+        for yy in (-1.783,-2.175):
+            xx=s*(.928 if yy>-2 else .856)
+            cyl((xx,yy-.154,dz+4.64),(xx,yy+.154,dz+4.64),.066,'gunmetal',24)
+            cyl((xx,yy-.066,dz+4.64),(xx,yy+.066,dz+4.64),.068,'dark',24,.003)
+    # Longitudinal vanes descend from the deck to the upper face of #34.
+    # Their buried lower return locks into the black moulding.
+    def vane(x,width,path,mat,b):
+        poly([(x-width*.5,y,z+dz) for y,z in path],(width,0,0),mat,b)
+    vane(0,1.04,[(-3.306,4.556),(-3.287,4.603),(-2.484,4.774),(-2.426,4.77),
+                 (-2.426,4.575),(-2.695,4.562)],'black',.013)
+    for i in range(-8,9):
+        x=i*.06
+        vane(x,.035,[(-3.286,4.572),(-3.286,4.626),(-3.222,4.644),(-2.494,4.804),
+                     (-2.433,4.804),(-2.433,4.722)],'silver',.005)
+    box((0,-3.134,4.422+dz),(.366,.396,.226),'gunmetal',.027)
+    cyl((-.195,-3.242,4.403+dz),(.195,-3.242,4.403+dz),.087,'steel')
     if refined:
         for s in (-1,1):
-            _screw((s*.179,-3.242,4.403+dz),(s,0,0),.06)
-        label('CAUTION',(0,-1.605,4.826+dz),.068,'gold',(0,0,0))
+            _screw((s*.195,-3.242,4.403+dz),(s,0,0),.067)
+            box((s*.424,-2.811,dz+4.541),(.12,.342,.067),'gunmetal',.016)
+        box((0,-2.896,4.548+dz),(.603,.582,.11),'dark',.019)
+        box((0,-2.679,4.494+dz),(.355,.244,.04),'gunmetal',.012)
+
     part(34,'Chest_Blue_Spoiler')
-    poly([(x,y,4.628+dz) for x,y in
-          [(-.931,-3.483),(-.931,-3.08),(-.546,-3.08),(-.522,-3.264),
-           (.522,-3.264),(.546,-3.08),(.931,-3.08),(.931,-3.483)]],
-         (0,0,-.104),'blue',.019)
+    lip=[(-.929,-3.502),(-.959,-3.469),(-.959,-3.08),(-.56,-3.08),
+         (-.54,-3.104),(-.539,-3.214),(-.518,-3.241),(.518,-3.241),
+         (.539,-3.214),(.54,-3.104),(.56,-3.08),(.959,-3.08),
+         (.959,-3.469),(.929,-3.502)]
+    poly([(x,y,4.641+dz) for x,y in lip],(0,0,-.086),'blue',.013)
     for s in (-1,1):
-        box((s*.756,-3.371,dz+4.474),(.301,.239,.105),'gunmetal',.012)
-        box((s*.756,-3.487,dz+4.477),(.251,.019,.063),'steel',.008)
+        poly([(s*x,-3.473,dz+z) for x,z in
+              [(.679,4.453),(.877,4.453),(.938,4.531),
+               (.938,4.566),(.631,4.566),(.631,4.531)]],
+             (0,.218,0),'gunmetal',.008)
+        box((s*.777,-3.47,dz+4.508),(.25,.014,.073),'steel',.009)
         if refined:
-            for i in (-1,0,1):
-                box((s*.756+.055*i,-3.498,dz+4.477),(.018,.009,.028),'dark',.002)
+            for i in (-1,1):
+                _screw((s*.777+i*.083,-3.477,dz+4.508),(0,-1,0),.018)
+            cyl((s*.789,-3.212,4.525+dz),(s*.789,-3.212,4.562+dz),.076,'navy')
 
 
 def _shoe(base, refined):
@@ -174,13 +328,14 @@ def _shoe(base, refined):
         if refined:
             for z in (.076,.121):
                 box((s*.685,.652,base+z),(.011,.398,.012),'dark',.002)
-            box((s*.48,-.221,base+.244),(.103,.139,.015),'steel',.003)
+            box((s*.48,-.221,base+.244),(.103,.139,.015),'dark',.003)
+            box((s*.495,.978,base+.282),(.188,.181,.031),'gunmetal',.012)
+            box((s*.504,.462,base+.25),(.346,.053,.016),'dark',.006)
     box((0,-.294,base+.12),(1.28,.235,.24),'gunmetal',.021)
     box((0,.511,base+.112),(.694,.218,.224),'dark',.022)
     box((0,.525,base+.247),(1.312,.079,.038),'gunmetal',.008)
     if refined:
-        box((0,-.413,base+.12),(.784,.019,.128),'dark',.01)
-        label('RX-78-2',(0,-.424,base+.12),.098,'steel')
+        box((0,-.356,base+.247),(1.272,.086,.04),'gunmetal',.01)
         for s in (-1,1):
             _screw((s*.504,-.412,base+.12),(0,-1,0),.05)
 
@@ -209,6 +364,22 @@ def _spine(base,combined,refined):
         if refined:
             _screw((s*.336,.456,base+.65),(s,0,0),.059)
     box((0,.358,1.315+base),(.483,.427,.233),'gunmetal',.018)
+    if refined:
+        # Twin journal and hexagonal sockets above the truss axle.
+        for s in (-1,1):
+            x=Vector((s,0,0))
+            p=Vector((0,-.055,base+1.877))
+            poly([(s*.008,y,z+base) for y,z in
+                  [(-.193,1.601),(-.205,1.89),(.04,1.968),
+                   (.234,1.789),(.226,1.572)]],(.283*s,0,0),'gunmetal',.013)
+            cyl(p+.004*x,p+.306*x,.158,'gunmetal',36,.008)
+            cyl(p+.304*x,p+.313*x,.094,'black',6,.003)
+            cyl(p+.311*x,p+.315*x,.074,'dark',6,.001)
+            q=Vector((0,-.11,base+1.617))
+            cyl(q+.004*x,q+.317*x,.134,'gunmetal',32,.009)
+            cyl(q+.312*x,q+.322*x,.074,'black',24,.003)
+            for y,z in ((.39,.546),(.475,.744),(.578,.761)):
+                _screw((s*.336,y,base+z),(s,0,0),.018)
     for z in (.617,.745,.877,1.201):
         box((0,.592,z+base),(.583,.151,.066),'steel',.008)
 
@@ -241,10 +412,13 @@ def _spine(base,combined,refined):
         c=a.lerp(b,f)+guide
         cyl(c-.077*v,c+.077*v,.073,'red')
     if refined:
-        c=a.lerp(b,.26)
+        d=a.lerp(b,.143)+guide*.837
         for s in (-1,1):
-            box((s*.143,c.y,c.z),(.014,.081,.218),'crimson',.003,
+            box((s*.17,d.y,d.z),(.047,.212,.153),'red',.009,
                 (atan2(-v.y,v.z),0,0))
+            for n in range(4):
+                pt=d+s*Vector((.194,0,0))+(.036-n*.025)*v
+                line([pt-.405*guide,pt+.405*guide],.004,'white')
 
 
 def _link_pair(combined,base,refined):
@@ -288,13 +462,15 @@ def _link_pair(combined,base,refined):
             _screw(xy(1.017,0,.124),out,.041)
         part(8,'Double_Clevis','R' if s<0 else 'L')
         cyl(xy(0,0,-.354),xy(0,0,.289),.086,'steel')
-        box(xy(0,0,.266),(.143,.24,.163),'gunmetal')
+        box(xy(0,0,.266),(.143,.24,.163),'gunmetal',.022)
+        tangent=Vector((s*.42,0,.9075)).normalized()
         for sign in (-1,1):
-            c=xy(0,.081*sign,.308)
-            cyl(c-out*.086,c+out*.069,.091,'gunmetal',20,.013)
-            cyl(c+out*.068,c+out*.078,.054,'black',16,.003)
+            c=xy(0,0,.306)+Vector((0,.094*sign,0))
+            cyl(c-tangent*.092,c+tangent*.106,.099,'gunmetal',28,.011)
+            cyl(c+tangent*.105,c+tangent*.112,.061,'black',24,.003)
             if refined:
-                torus(c+out*.076,out,.069,.009,'steel',20)
+                torus(c+tangent*.109,tangent,.073,.009,'steel',24)
+                cyl(c-tangent*.024,c+tangent*.008,.103,'steel',24,.004)
 
         part(7,'Shoulder_Pin','R' if s<0 else 'L')
         pos=Vector((s*1.52,0,4.12)) if combined else Vector((s*1.133,.50,1.022))
@@ -324,7 +500,7 @@ def _deck_mount(dz,refined):
         for yy,r in ((-1.037,.124),(-1.328,.077)):
             x=s*(.536 if yy> -1.2 else .553)
             cyl((x,yy,z-.017),(x,yy,z+.065),r,'gunmetal')
-            _screw((x,yy,z+.067),(0,0,1),r*.748,'gold')
+            _slotted((x,yy,z+.067),(0,0,1),r*.724,.658*s,'gold')
         for j in range(3):
             x=s*(.345+j*.095)
             y=-1.489+j*.038
@@ -334,7 +510,9 @@ def _deck_mount(dz,refined):
     box((0,-1.314,z+.005),(.438,.176,.056),'dark',.012)
     cyl((-.17,-1.314,z+.058),(.17,-1.314,z+.058),.045,'crimson')
     for i in (-1,1):
-        cyl((i*.145,-1.314,z+.058),(i*.197,-1.314,z+.058),.048,'brass')
+        cyl((i*.021,-1.314,z+.058),(i*.107,-1.314,z+.058),.052,'gold',12,.007)
+        cyl((i*.117,-1.314,z+.058),(i*.134,-1.314,z+.058),.051,'brass')
+        cyl((i*.157,-1.314,z+.058),(i*.193,-1.314,z+.024),.042,'red')
     if refined:
         label('INLET',(0,-.525,z+.004),.069,'steel',(0,0,0))
         for s in (-1,1):

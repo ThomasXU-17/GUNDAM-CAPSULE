@@ -141,7 +141,7 @@ def torus(center,axis,r,tube,mat,n=40):
 def line(points,r,mat):
     for a,b in zip(points,points[1:]):cyl(a,b,r,mat,12,0)
     for p in points[1:-1]:ball(p,r,mat)
-def label(text,center,size,mat,rot=(pi/2,0,0),depth=.002):
+def label(text,center,size,mat,rot=(pi/2,0,0),depth=.002,warp=None):
     curve=bpy.data.curves.new('Lettering','FONT')
     curve.body=str(text)
     curve.align_x='CENTER';curve.align_y='CENTER'
@@ -153,7 +153,7 @@ def label(text,center,size,mat,rot=(pi/2,0,0),depth=.002):
     tmp=result.to_mesh()
     if mat not in _MATS:_MATS.append(mat)
     M=Matrix.Translation(Vector(center))@Euler(rot).to_matrix().to_4x4()
-    verts=[_BM.verts.new(M@v.co) for v in tmp.vertices]
+    verts=[_BM.verts.new(warp(M@v.co) if warp else M@v.co) for v in tmp.vertices]
     for p in tmp.polygons:
         try: _BM.faces.new([verts[i] for i in p.vertices]).material_index=_MATS.index(mat)
         except ValueError:pass

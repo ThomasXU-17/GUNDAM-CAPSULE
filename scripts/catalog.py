@@ -9,7 +9,7 @@ import render
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
 scene.name='Parts Index'
-combined={o['id'] for o in json.loads((root/'manifests/v007_Combined.json').read_text())}
+combined={o['id'] for o in json.loads((root/'manifests/Combined.json').read_text())}
 scene.world=bpy.data.worlds.new('Studio')
 scene.world.use_nodes=True
 scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.36,.4,.51,1)
@@ -55,15 +55,15 @@ txt('EXCEED MODEL TRINITY    /    110 PIECES',27.15,-.744,.319,gray,'RIGHT')
 txt('98 INSTALLED     +     12 SET ASIDE',27.15,-1.163,.28,yellow,'RIGHT')
 bar(.82,-1.54,26.36,.019,rule)
 y=-2.27
-for stage,kit in [(4,'Armor'),(5,'Frame'),(6,'Cockpit')]:
-    path=root/'checkpoints'/f'v{stage:03d}_{kit}.blend'
+for index,kit in enumerate(('Armor','Frame','Cockpit'),1):
+    path=root/'checkpoints'/f'{kit}.blend'
     with bpy.data.libraries.load(str(path),link=False) as (src,dst):
         dst.objects=[n for n in src.objects if n.startswith(kit+'_')]
     pieces=sorted(dst.objects,key=lambda o:o.name)
     print(kit,len(pieces))
     group=bpy.data.collections.new(kit)
     scene.collection.children.link(group)
-    txt(f'0{stage-3}',.83,y,.47,yellow)
+    txt(f'0{index}',.83,y,.47,yellow)
     txt(kit.upper(),1.77,y,.48,white)
     txt(f'{len(pieces)} PARTS',27.15,y,.304,gray,'RIGHT')
     y-=.31
@@ -109,4 +109,4 @@ for aim,energy,color,size in [((-.46,.61,1),2.8,(1,.93,.87),.52),((.85,-.1,.72),
     o.rotation_euler=Vector(aim).to_track_quat('Z','Y').to_euler()
     scene.collection.objects.link(o)
 render.setup(scene,round(height*92),10,28/height)
-render.still(scene,root/'previews/Parts_Index.png')
+render.still(scene,root/'references/Parts_Index.png')

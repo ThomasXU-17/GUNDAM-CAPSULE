@@ -3,7 +3,11 @@
 Coordinates use X port/starboard, Y aft, Z up.  The head always uses a local
 neck datum at z = 0.  Assembly translation is assigned by the scene builder.
 """
+import numpy as np
+
+import geometry
 from geometry import *
+from materials import COLORS
 
 G, D, B, T, S, K, R, N = 'gunmetal','dark','black','steel','silver','brass','red','navy'
 C = 'crimson'
@@ -30,8 +34,241 @@ def sleeve(a,b,t0,t1,r,m,n=24,bvl=.006,r2=None):
     cyl(a.lerp(b,t0),a.lerp(b,t1),r,m,n,bvl,r2)
 
 
+# A low-saturation copper finish on the face circuitry differentiates it from
+# the bright brass cooling fins. The palette is local to this capsule.
+COPPER='frame_copper'
+PEWTER='frame_pewter'
+BLUED='frame_blued'
+COLORS.setdefault(COPPER,('C99983',.71,.31))
+COLORS.setdefault(PEWTER,('89959D',.68,.38))
+COLORS.setdefault(BLUED,('273845',.62,.32))
+
+
+def spline(controls,steps=6):
+    """Cubic interpolating path through the supplied section centers."""
+    v=list(map(Vector,controls))
+    pts=[]
+    for i in range(len(v)-1):
+        a,b,c,d=v[max(0,i-1)],v[i],v[i+1],v[min(i+2,len(v)-1)]
+        for j in range(steps):
+            t=j/steps
+            pts.append(b+.5*((c-a)*t+(2*a-5*b+4*c-d)*(t*t)+
+                             (3*(b-c)+d-a)*(t**3)))
+    return pts+v[-1:]
+
+
+def loft_sections(rows,material,bevel=.0,smooth=True,closed=False):
+    """Join regularly sampled, consistently oriented perimeter loops."""
+    n=len(rows[0])
+    end=(len(rows)-1)*n
+    faces=[]
+    for i in range(len(rows) if closed else len(rows)-1):
+        a=i*n; b=n*((i+1)%len(rows))
+        for j in range(n):
+            k=(j+1)%n
+            faces.append([a+j,a+k,b+k,b+j])
+    if not closed:
+        faces.extend([list(reversed(range(n))),list(range(end,end+n))])
+    mesh([pt for row in rows for pt in row],faces,material,bevel,smooth)
+
+
+def rounded_path(path,fillet=.055):
+    points=list(map(Vector,path))
+    out=[points[0]]
+    for a,b,c in zip(points,points[1:],points[2:]):
+        v,w=a-b,c-b
+        d=min(fillet,v.length*.42,w.length*.42)
+        incoming=b+v.normalized()*d
+        outgoing=b+w.normalized()*d
+        for j in range(6):
+            t=j/5
+            out.append(incoming*(1-t)**2+b*(2*t*(1-t))+outgoing*t*t)
+    return out+[points[-1]]
+
+
+def pipe_sections(path,radial):
+    # Parallel transport prevents a kink where a pipe changes local axis.
+    pts=list(map(Vector,path))
+    u=(pts[1]-pts[0]).orthogonal().normalized()
+    for i,p in enumerate(pts):
+        normal=(pts[min(i+1,len(pts)-1)]-pts[max(i-1,0)]).normalized()
+        u=(u-normal*u.dot(normal)).normalized()
+        v=normal.cross(u)
+        yield [p+u*c+v*d for c,d in radial]
+
+
+def pipe(path,r,m,n=12):
+    ring=[(r*cos(i*2*pi/n),r*sin(i*2*pi/n)) for i in range(n)]
+    loft_sections(list(pipe_sections(path,ring)),m)
+
+
 def tube(path,r,m):
-    line(path,r,m)
+    pipe(rounded_path(path,r*3.6),r,m)
+
+
+def rail(path,w,d,m,bevel=.008):
+    # A continuous rectangular rib with curved corners.
+    loft_sections(list(pipe_sections(path,[(-w,-d),(w,-d),(w,d),(-w,d)])),m,bevel)
+
+
+def turn(a,b,profile,m,n=56):
+    """Revolve a closed radial section. Distances measured along axis a to b."""
+    a,b=Vector(a),Vector(b)
+    v=b-a
+    u=v.orthogonal().normalized()
+    w=v.normalized().cross(u)
+    rows=[]
+    for i in range(n):
+        t=i*2*pi/n
+        direction=u*cos(t)+w*sin(t)
+        rows.append([a+v*z+direction*r for z,r in profile])
+    loft_sections(rows,m,closed=True)
+
+
+def hardline(path,r,m,join='steel'):
+    """Conduit with end ferrules and strain relief."""
+    tube(path,r,m)
+    for a,b in (path[:2],path[:-3:-1]):
+        p=Vector(a);q=p+(Vector(b)-p).normalized()*(r*1.55)
+        cyl(p,q,r*1.42,join,16,.002)
+        sleeve(p,q,.72,.84,r*1.5,D,16,.001)
+
+
+def conform_case():
+    """Form the inventory pieces around the egg-shaped cranial profile.
+
+    Map side plates and back detail through the same curvature field so the
+    inspection rails and removable rear hatch stay registered to the case.
+    """
+    obj=finish()
+    data=obj.data
+    verts=np.empty(len(data.vertices)*3,dtype=np.float32)
+    data.vertices.foreach_get('co',verts)
+    arr=verts.reshape((-1,3))
+    points=arr+np.asarray(obj.location-geometry.OFFSET)
+    x,y,z=points.T
+    q=np.clip((np.abs(x)-.40)/.58,0.,1.)
+    q=q*q*(3-2*q)
+    # Crown recedes from the midline. Rear plates meet on an uninterrupted arc.
+    arr[:,0]-=x*q*(.118*np.maximum(y-.12,0)**2+.082*np.maximum(-y-.36,0)**2+
+                    .037*(z-.88)**2)
+    arr[:,1]-=.204*x*x*np.clip((y-.21)*1.16,0.,1.)
+    # Allow the cheek cowls to flare slightly toward the lower edge.
+    arr[:,1]-=.147*q*np.clip(-y/.73,0,1)*np.clip((1.27-z)/.99,0,1)
+    data.vertices.foreach_set('co',verts)
+    data.update()
+
+
+def gantry(s,refined):
+    """Raised arch, coolant manifold, cutaway cannon port and crown slats."""
+    # Longitudinal crown arch with an inboard shadow reveal.
+    path=spline([(.70*s,-1.25,1.81),(.688*s,-1.15,2.035),(.651*s,-.915,2.234),
+                 (.617*s,-.572,2.37),(.618*s,-.099,2.407),(.647*s,.28,2.321),
+                 (.714*s,.605,2.111),(.845*s,.841,1.743),(.875*s,.849,1.512)],5)
+    sections=[]
+    for i,p in enumerate(path):
+        tangent=(path[min(i+1,len(path)-1)]-path[max(i-1,0)]).normalized()
+        radial=Vector((0,-tangent.z,tangent.y)).normalized()
+        outward=Vector((s,0,0))
+        section=[(-.108,-.059),(.088,-.059),(.105,-.033),(.094,.045),
+                 (.066,.071),(-.074,.071),(-.108,.042)]
+        sections.append([p+outward*e+radial*h for e,h in section])
+    loft_sections(sections,G,.008)
+    pipe([p+Vector((.083*s,0,.026)) for p in path[3:33]],.011,T)
+    # Curved radiator wall beneath, with the central bay explicitly open.
+    yz(.204*s,[(-1.244,1.768),(-1.064,2.041),(-.726,2.222),(-.398,2.307),
+              (.36,2.213),(.787,1.91),(.897,1.506),(.864,1.179),(-.243,1.21),
+              (-.952,1.472)],.551*s,D,.044)
+    yz(.671*s,[(-1.096,1.604),(-.742,2.051),(-.112,2.129),(.512,1.994),
+               (.803,1.738),(.835,1.46),(.14,1.369),(-.73,1.529)],.279*s,B,.04)
+    # Louvered return over the forehead.  Each vane follows the arc above.
+    arch=spline([(.09*s,-1.316,1.853),(.106*s,-1.136,2.113),
+                 (.154*s,-.77,2.316),(.169*s,-.352,2.394),(.166*s,.054,2.392)],5)
+    loft_sections([[p+Vector((dx*s,dy,dz)) for dx,dy,dz in
+                      ((-.094,0,-.08),(.42,0,-.113),(.422,-.033,.003),
+                       (.023,-.031,.033),(-.094,0,.009))] for p in arch],G,.012)
+    for i in range(5):
+        y=-.981+.117*i
+        z=2.251+.069*i-.0066*i*i
+        a=.552-.091*i
+        box((.367*s,y,z),(.324,.097,.048),B,.012,(a,0,0))
+        box((.369*s,y+.003,z+.014),(.277,.061,.046),PEWTER,.009,(a,0,0))
+    # Outer shroud designed around an elliptical bore, with a genuine depth
+    # transition between the rolled lip and the inset sleeve.
+    pos=Vector((.927*s,-1.091,1.948))
+    normal=Vector((.695*s,-.667,.393)).normalized()
+    tangent=Vector((.696*s,.699,0)).normalized()
+    vertical=normal.cross(tangent).normalized()*s
+    tangent=vertical.cross(normal)*s
+    # The axis follows the turret's local pitch, not the global Y axis.
+    loops=[]
+    for j in range(60):
+        u=2*pi*j/60
+        a,b=cos(u),sin(u)
+        axis=tangent*(a*.326)+vertical*(b*.183+a*.076)
+        loops.append([pos+normal*h+axis*r for h,r in
+                     ((-.169,1.44),(.005,1.39),(.061,1.257),(.072,1.009),
+                      (.058,.966),(-.049,.91),(-.062,.891),(-.162,.888))])
+    loft_sections(loops,G,.002,True,True)
+    loops=[]
+    for j in range(60):
+        u=j*pi/30
+        a,b=cos(u),sin(u)
+        axis=tangent*(a*.326)+vertical*(b*.183+a*.076)
+        loops.append([pos+normal*h+axis*r for h,r in
+                      ((.053,1.005),(.059,.941),(-.062,.854),(-.096,.933),(-.097,1.012))])
+    loft_sections(loops,BLUED,.0,True,True)
+    poly([pos-normal*.069+tangent*(cos(t*pi/30)*.309)+vertical*(sin(t*pi/30)*.17+
+          cos(t*pi/30)*.069) for t in range(60)],-normal*.138,B,.008)
+    center=pos+tangent*.049+vertical*.016
+    turn(center,center+normal,[(-.071,.119),(.028,.119),(.044,.104),(.044,.083),
+                                (.039,.075),(-.071,.077)],G,40)
+    turn(center,center+normal,[(-.062,.079),(.033,.079),(.041,.074),(.036,.063),
+                                (-.065,.064)],T,40)
+    # Dorsal bank, exposed fluid pipes and ribbed loom.
+    for j in range(5):
+        y=-.708+j*.128
+        pts=spline([(.649*s,y,2.301),(.78*s,y,2.25),(.953*s,y,2.075),
+                    (1.024*s,y,1.853),(1.034*s,y,1.562)],5)
+        pipe(pts,.048,G if j%2==0 else T)
+        if refined:
+            pipe([p+Vector((.026*s,0,.03)) for p in pts],.012,S if j%2 else D)
+    a,b=(1.038*s,-.667,1.996),(1.035*s,.435,1.92)
+    sleeve(a,b,0,1,.07,T,36)
+    for t in (.02,.124,.15,.39,.52,.56,.81,.94):
+        sleeve(a,b,t,t+.034,.089,G,24)
+    for k in range(14):
+        u=k*pi/7
+        dx,dz=.097*s*cos(u),.097*sin(u)
+        box((1.035*s+dx,.131,1.94+dz),(.033,.054,.037),PEWTER,.005,(0,-s*u,0))
+    sidebolt(1.136*s,.13,1.934,.092,s,G)
+    for j in range(6):
+        y=.132+j*.048
+        box((1.04*s,y,1.728),(.113,.029,.326),K,.006,(.22,0,0))
+    if refined:
+        for i in range(3):
+            y=.372+i*.054
+            hardline([(.519*s,y,2.163),(.701*s,y,2.125),(.936*s,y,1.941),
+                      (1.054*s,y,1.71)],.023,'gold' if i==1 else K)
+        sidebolt(1.012*s,.516,1.839,.089,s,K)
+        for j in range(3):
+            y=-.398+j*.158
+            hardline([(1.028*s,y,1.958),(1.13*s,y,1.817),
+                      (1.139*s,y+.08,1.749),(1.147*s,y+.08,1.503)],.017,T)
+    # Swept temple rim, its radius tightening near the muzzle and the nape.
+    path=spline([(.688*s,-1.202,1.647),(.915*s,-1.13,1.61),
+                 (1.072*s,-.929,1.554),(1.119*s,-.705,1.572),(1.181*s,-.487,1.523),
+                 (1.2*s,-.23,1.483),(1.202*s,.474,1.52),(1.09*s,.85,1.585),
+                 (.83*s,1.081,1.535),(.487*s,1.194,1.503)],5)
+    loops=[]
+    for i,p in enumerate(path):
+        u=path[min(i+1,len(path)-1)]-path[max(0,i-1)]
+        n=Vector((s*u.y,-s*u.x,0)).normalized()
+        loops.append([p+n*w+Vector((0,0,h)) for w,h in
+                      ((-.126,-.069),(.031,-.092),(.094,-.071),(.102,.048),
+                       (.074,.061),(-.107,.082))])
+    loft_sections(loops,G,.009)
+    pipe([r[4] for r in loops[3:-5]],.008,T)
 
 
 def frame_strip(path,width,depth,color):
@@ -50,56 +287,7 @@ def side_case(sign,refined):
     # Recessed casing below the inspection rails
     yz(.83*s,[(-.63,.04),(.68,.04),(1.16,.30),(1.22,1.19),(.82,1.60),
               (-.35,1.7),(-.69,1.49),(-.73,.80)],.318*s,D,.058)
-    yz(.29*s,[(-.69,1.50),(-.24,1.22),(.86,1.12),(1.03,1.58),(.73,2.03),
-              (.20,2.30),(-.48,2.39),(-1.08,2.19),(-1.31,1.89),(-1.27,1.7)],.58*s,G,.039)
-    # Crown gantry over the front sensor bay. A series of separate ribs and
-    # interleaved slots rather than a sphere makes the internal mechanism visible.
-    yz(.68*s,[(-.96,1.59),(.51,1.31),(.90,1.48),(.73,1.90),(.13,2.28),
-              (-.61,2.24),(-1.10,1.94)],.35*s,B,.04)
-    crown=[(-1.22,1.80),(-1.17,1.99),(-.94,2.20),(-.56,2.38),(-.20,2.41),
-           (.21,2.33),(.54,2.16),(.75,1.93),(.87,1.60),(.74,1.59),
-           (.61,1.87),(.43,2.07),(.12,2.21),(-.21,2.27),(-.53,2.24),
-           (-.88,2.06),(-1.07,1.88),(-1.09,1.76)]
-    yz(.64*s,crown,.174*s,T,.025)
-    yz(.18*s,[(-1.28,1.78),(-1.19,2.0),(-.79,2.29),(-.55,2.36),(-.46,2.16),
-              (-.98,1.76)],.52*s,G,.027)
-    # Triangular cannon mount, hollow at its forward end
-    yz(.83*s,[(-1.27,1.72),(-1.22,1.97),(-.80,2.19),(-.70,2.1),
-               (-.75,1.74),(-1.10,1.62)],.27*s,T,.021)
-    a,b=(.79*s,-.57,2.13),(.79*s,-1.29,1.91)
-    sleeve(a,b,.1,.92,.154,D)
-    sleeve(a,b,.83,.95,.154,G)
-    sleeve(a,b,.95,.96,.129,B)
-    sleeve(a,b,.96,.98,.093,N)
-    sleeve(a,b,.98,1,.072,B)
-    # Temporal bridge around perimeter
-    rail=[(-1.18,1.76),(-.43,1.60),(-.18,1.51),(.83,1.58),(.83,1.42),
-          (-.24,1.34),(-.48,1.45),(-1.01,1.57)]
-    yz(1.035*s,rail,.165*s,G,.024)
-    for j in range(5):
-        y=-.70+j*.125
-        tube([(.72*s,y,2.20),(.95*s,y,2.10),(1.053*s,y,1.92),
-              (1.09*s,y,1.60)],.039,S if j in (1,3) else G)
-    a,b=(1.02*s,-.66,1.985),(1.02*s,.37,1.96)
-    sleeve(a,b,0,1,.066,T)
-    for t in (.02,.13,.39,.52,.81,.94):
-        sleeve(a,b,t,t+.055,.095,G)
-    for j in range(6):
-        y=.08+j*.046
-        box((1.084*s,y,1.75),(.112,.031,.30),K,.006,(.22,0,0))
-    if refined:
-        # Slotted inner fairing on each side of the main sensor.
-        yz(.199*s,[(-1.25,1.871),(-.788,2.219),(-.567,2.32),
-                   (-.558,2.153),(-1.087,1.815)],.342*s,D,.026)
-        for j in range(4):
-            y=-1.081+j*.101
-            z=2.083+j*.071
-            box((s*.474,y,z),(.202,.059,.042),T,.005,(.58,0,0))
-        for i in range(3):
-            y=.352+i*.071
-            tube([(.525*s,y,2.172),(.666*s,y,2.121),(.943*s,y,1.864),
-                  (1.06*s,y,1.71)],.026,'gold' if i==1 else K)
-        sidebolt(.986*s,.519,1.879,.089,s,K)
+    gantry(s,refined)
     # Lateral gold heatsinks and stepped carrier casting
     lip=[(-.78,.04),(-.80,.66),(-.69,1.10),(-.69,1.53),(-.37,1.52),
          (-.38,1.07),(-.51,.66),(-.51,.05)]
@@ -109,9 +297,11 @@ def side_case(sign,refined):
         z=.20+.261*j
         y=-.776+max(0,min(z-.63,.44))*.25
         box((1.21*s,y+.136,z),(.084,.282,.213),B,.011)
+        box((1.114*s,y-.002,z),(.205,.047,.231),B,.013)
+        box((1.011*s,y-.012,z),(.037,.057,.231),G,.007)
         for i in range(5):
             box((1.248*s,y+.111,z-.078+i*.039),(.086,.231,.029),K,.004)
-            box((1.13*s,y-.009,z-.078+i*.039),(.192,.05,.024),K,.004)
+            box((1.13*s,y-.019,z-.078+i*.039),(.192,.05,.024),K,.004)
     for j in (-1,1):
         y=.005 if j<0 else .71
         z=.42 if j<0 else .89
@@ -183,12 +373,16 @@ def side_case(sign,refined):
         for z in (.565,.61,.655):
             box((s*.405,1.279,z),(.197,.015,.012),R,.002)
     box((.858*s,1.024,1.35),(.45,.26,.45),N,.04,(.325,0,0))
+    conform_case()
     part(4 if s>0 else 5,'Occipital_Rail')
     outline=[(.115,.122),(.806,.122),(.968,.297),(.968,1.077),(.83,1.197),(.59,1.197),
              (.514,1.124),(.13,1.124),(.13,.783),(.09,.69),(.09,.55),(.115,.457),(.115,.122)]
     frame_strip([(x*s,1.267,z) for x,z in outline],.094,.097,G)
     for x,z in [(.115,.34),(.966,.515),(.921,.984)]:
         cyl((s*x,1.23,z),(s*x,1.31,z),.044,T,16)
+
+
+    conform_case()
 
 
 def upper_scanner(refined):
@@ -228,14 +422,33 @@ def upper_scanner(refined):
     cyl((0,1.046,2.583),(0,1.072,2.583),.115,'cyan',32)
     torus((0,1.066,2.583),(0,1,0),.116,.026,T)
     for s in (-1,1):
-        tube([(.12*s,-.818,2.974),(.132*s,-.67,3.077),(.111*s,-.39,3.116),
-              (.111*s,-.249,3.106)],.043,R)
+        hose=spline([(.117*s,-.839,2.937),(.121*s,-.777,3.021),
+                     (.123*s,-.643,3.098),(.112*s,-.48,3.126),
+                     (.105*s,-.332,3.106)],7)
+        pipe(hose,.038,R,16)
+        # Flexible red sleeving, with positive ferrule seats at each end.
+        for j in range(2,len(hose)-2,2):
+            t=(hose[j+1]-hose[j-1]).normalized()
+            length=.007 if 2<j<24 else .016
+            cyl(hose[j]-length*t,hose[j]+length*t,.043,
+                C if 2<j<24 else T,16,.002)
         a,b=(.264*s,-.49,3.01),(.264*s,.11,2.963)
         sleeve(a,b,0,1,.078,R)
         for j in range(4):
             sleeve(a,b,j*.22+.18,j*.22+.25,.097,C)
-        sidebolt(.308*s,-.606,2.854,.175,s,G)
-        sidebolt(.328*s,.381,2.768,.142,s,T)
+        # Two stepped bearing plates on each side, with a recessed screw
+        # surrounded by radial pawl teeth and an inset retaining ring.
+        for y,z,r in ((-.606,2.854,.175),(.381,2.768,.142)):
+            a=Vector((.244*s,y,z))
+            b=Vector((.367*s,y,z))
+            sleeve(a,b,0,.92,r,D,40)
+            turn(a,b,[(.75,r*.69),(.79,r*.98),(.84,r),(.96,r),
+                      (1.01,r*.94),(1.01,r*.79),(.96,r*.74),(.75,r*.67)],G,48)
+            for i in range(14):
+                t=2*pi*i/14
+                box((s*.368,y+.874*r*cos(t),z+.874*r*sin(t)),
+                    (.014,.143*r,.081*r),PEWTER,.002,(t,0,0))
+            sidebolt(.352*s,y,z,r*.66,s,T)
         yz(.26*s,[(.012,2.347),(.062,2.593),(.249,2.68),(.764,2.466),
                   (.717,2.352),(.383,2.26)],.07*s,G,.019)
         if refined:
@@ -250,66 +463,174 @@ def upper_scanner(refined):
                 sidebolt(.339*s,y,z,.027,s,S,False)
 
 
+def conform_mask():
+    """Wrap the flat sensor carrier into the narrowing curve of the jaw."""
+    obj=finish()
+    data=obj.data
+    verts=np.empty(len(data.vertices)*3,dtype=np.float32)
+    data.vertices.foreach_get('co',verts)
+    arr=verts.reshape((-1,3))
+    x,y,z=(arr+np.asarray(obj.location-geometry.OFFSET)).T
+    forward=np.clip((-y-.49)/.719,0.,1.)
+    t=np.clip((.952-z)/.87,0.,1.)
+    cheek=np.clip((abs(x)-.24)/.45,0.,1.)
+    arr[:,0]-=x*(.33*t**1.44+.029*t)*np.clip(forward+.22,0.,1.)
+    arr[:,1]-=forward*(.039+.069*np.exp(-((z-.782)/.36)**2)+
+                        .052*np.exp(-((abs(x)-.44)/.18)**2))
+    arr[:,1]+=cheek*forward*.19*t
+    arr[:,2]-=np.clip((.6-z)/.51,0.,1.)*.073*forward
+    data.vertices.foreach_set('co',verts)
+    data.update()
+
+
 def face(refined):
     part(14,'Face_Optics')
-    # The cheek surfaces turn back towards the hinge, with a flat section at
-    # the respirator rather than a single coplanar plate.
-    yz(-.32,[(-1.33,.17),(-1.44,.53),(-1.405,1.05),(-1.251,1.36),(-.72,1.4),
-              (-.23,.81),(-.68,.22)],.64,B,.055)
+    yz(-.313,[(-1.315,.17),(-1.41,.45),(-1.412,1.022),(-1.251,1.36),(-.72,1.4),
+              (-.23,.81),(-.68,.22)],.626,B,.055)
     for s in (-1,1):
         def surface(x,z,offset=0):
             return (s*x,-1.426+.68*(x-.29)+offset,z)
         def shield(points,off,deep,m,bvl=.009):
             poly([surface(x,z,off) for x,z in points], (0,deep,0),m,bvl)
-        shield([(.256,.228),(.812,.381),(.87,1.06),(.654,1.263),(.246,1.036)],0,.413,D,.032)
-        shield([(.278,.292),(.476,.31),(.691,.422),(.781,.764),(.757,1.019),
-                (.276,.892)],-.021,.087,G)
-        shield([(.33,.83),(.746,.937),(.761,.778),(.548,.395),(.476,.359),
-                (.341,.363)],-.04,.035,B)
-        for j in range(12):
-            z=.427+.036*j
-            x=.561+.147*j/11
-            rod(surface(.44,z,-.046),surface(x,z+.063,-.046),.014,T,.002)
+        def facebolt(x,z,r=.019,base=-.061,m=T):
+            p=Vector(surface(x,z,base))
+            n=Vector((.68*s,-1,0)).normalized()
+            cyl(p-.012*n,p+.003*n,r,D,16,.002)
+            cyl(p+.003*n,p+.009*n,r*.69,m,8,.002)
+            cyl(p+.009*n,p+.011*n,r*.32,B,8,.001)
+        # Mandible and cooling vanes. The gold strip terminates in the return
+        # sockets instead of floating above the angled surface.
+        shield([(.225,.267),(.718,.337),(.855,.663),(.86,1.153),(.73,1.256),
+                (.196,1.05)],0,.447,D,.04)
+        shield([(.252,.305),(.666,.361),(.798,.686),(.779,1.016),
+                (.269,.913)],-.036,.107,G,.019)
+        shield([(.345,.894),(.729,.961),(.744,.764),(.621,.417),(.344,.392)],
+               -.059,.053,B,.017)
+        for j in range(23):
+            z=.423+.0194*j
+            x=.61+.107*min(1.,j/18)
+            rod(surface(.472+.096*min(j/18,1),z,-.068),surface(x,z+.067,-.068),.009,T,.001)
         for j in range(3):
-            z=.349+j*.147
-            shield([(.318,z),(.448+j*.038,z+.032),(.437+j*.053,z+.128),
-                   (.318,z+.116)],-.065,.035,'brass',.004)
-        barrel_a,barrel_b=surface(.307,.763,-.092),surface(.786,.878,-.092)
+            z=.395+j*.142
+            shield([(.31,z),(.431+j*.048,z+.026),(.458+j*.042,z+.124),
+                   (.312,z+.113)],-.093,.055,COPPER,.006)
+        shield([(.31,.895),(.543,.933),(.62,.911),(.318,.845)],-.075,.031,COPPER,.007)
+        barrel_a,barrel_b=surface(.301,.761,-.113),surface(.783,.868,-.111)
         sleeve(barrel_a,barrel_b,0,1,.031,'gold')
-        for t in (0,.12,.61,.81):
-            sleeve(barrel_a,barrel_b,t,t+.07,.043,K)
-        # Left and right sensor supports
-        box((.782*s,-.638,1.064),(.26,.623,.563),D,.04)
-        shield([(.285,.927),(.837,1.049),(.85,1.373),(.285,1.139)],-.012,.282,K)
-        shield([(.329,1.045),(.735,1.17),(.795,1.336),(.31,1.154)],-.04,.073,B)
-        shield([(.406,1.094),(.721,1.208),(.757,1.29),(.4,1.171)],-.058,.045,'amber')
+        for t in (0,.11,.61,.81):
+            sleeve(barrel_a,barrel_b,t,t+.066,.041,K)
+        for t in (0,.85):
+            sleeve(barrel_a,barrel_b,t,t+.119,.042,'gold',6)
+        # Optical block, copper conductor surround and protective black glass.
+        # The exposed frame has dark lenses under the brow. The golden irises
+        # belong to the separate outer optical visor in the Armor kit.
+        box((.762*s,-.64,1.064),(.267,.619,.533),D,.04)
+        shield([(.194,.884),(.758,1.032),(.861,1.142),(.837,1.392),
+                (.238,1.172)],-.024,.28,COPPER)
+        shield([(.282,.963),(.601,1.042),(.763,1.119),(.771,1.203),(.362,1.083)],
+               -.052,.061,K,.008)
+        shield([(.265,1.071),(.683,1.151),(.822,1.255),(.774,1.353),(.265,1.204)],
+               -.067,.091,D,.019)
+        shield([(.313,1.107),(.672,1.177),(.786,1.254),(.748,1.327),(.303,1.211)],
+               -.077,.053,B,.011)
+        shield([(.353,1.138),(.647,1.196),(.742,1.257),(.704,1.287),(.337,1.193)],
+               -.084,.046,BLUED,.009)
+        for i in range(5):
+            x=.37+.061*i
+            pipe([surface(x,1.173+i*.009,-.093),
+                  surface(x+.037,1.196+i*.01,-.093)],.006,K)
+        tube([surface(.348,1.105,-.084),surface(.65,1.159,-.084),
+              surface(.739,1.21,-.084)],.009,'gold')
+        tube([surface(.303,1.056,-.068),surface(.581,1.127,-.068),
+              surface(.661,1.112,-.068),surface(.784,1.19,-.068)],.009,S)
         for j in range(4):
-            x=.41+j*.108
-            a=surface(x,.986+.022*j,-.046)
-            cyl(a,(a[0],a[1]-.022,a[2]),.017,S,12,.002)
-        yz(.787*s,[(-1.03,.427),(-.68,.532),(-.45,.985),(-.48,1.178),
-                   (-.889,1.198)],.079*s,G,.017)
-        # Positive locking tabs at the rear of the face
+            facebolt(.377+j*.092,.997+.025*j,.017,-.068,COPPER)
+        facebolt(.784,1.077,.025,-.055,S)
+        facebolt(.711,.987,.021,-.048,PEWTER)
+        yz(.785*s,[(-1.067,.453),(-.678,.527),(-.447,.985),(-.49,1.202),
+                   (-.869,1.226)],.083*s,G,.022)
         cyl((.66*s,-.55,1.13),(.997*s,-.55,1.13),.127,G,24)
         for j in range(3):
             sidebolt(.858*s,-.94+j*.096,.716+.091*j,.027,s,T,False)
-        # Micro-coil pair with perimeter armor
-        xz(-1.425,[(0,.295),(.134*s,.329),(.311*s,.528),(.311*s,.891),
-                    (.147*s,.995),(0,.992)],.348,G,.022)
-        xz(-1.449,[(0,.406),(.299*s,.601),(.298*s,.833),(0,.883)],.055,D,.007)
-        box((s*.097,-1.445,.727),(.171,.071,.361),K,.034)
-        box((s*.097,-1.485,.727),(.141,.033,.309),D,.017)
-        for j in range(10):
-            box((s*.097,-1.507,.597+j*.029),(.133,.019,.018),'gold',.003)
+        # Routing at each chin corner, enclosed by a chamfered lower rail.
+        xz(-1.43,[(0,.267),(.148*s,.322),(.302*s,.521),(.318*s,.897),
+                    (.233*s,.991),(0,.951)],.116,G,.013)
+        xz(-1.458,[(0,.383),(.245*s,.447),(.307*s,.596),(.282*s,.892),
+                    (.072*s,.932),(0,.923)],.04,D,.009)
+        xz(-1.474,[(.119*s,.414),(.25*s,.47),(.315*s,.615),
+                   (.281*s,.852),(.131*s,.837)],.052,B,.008)
         if refined:
             for j in range(3):
-                tube([(.165*s,-1.48,.503+.104*j),(.201*s,-1.479,.572+.104*j),
-                      (.256*s,-1.478,.584+.104*j),(.302*s,-1.467,.641+.104*j)],
-                     .013,S if j!=1 else R)
-        xz(-1.374,[(0,.08),(.149*s,.115),(.11*s,.294),(.079*s,.326),(0,.353)],.255,K,.009)
-        rod((.036*s,-1.392,.117),(.076*s,-1.392,.31),.032,T,.007)
-    xz(-1.383,[(-.31,.891),(0,.845),(.31,.891),(.32,1.218),(0,1.313),(-.32,1.218)],.52,K)
-    xz(-1.402,[(-.307,1.045),(0,.994),(.307,1.045),(.311,1.205),(-.311,1.205)],.04,D)
+                hardline([(.134*s,-1.493,.451+.12*j),(.202*s,-1.495,.555+.114*j),
+                          (.249*s,-1.491,.556+.114*j),(.292*s,-1.484,.642+.103*j)],
+                         .014,S if j!=1 else C)
+        # Copper bow around the lower chin connector.
+        xz(-1.389,[(0,.082),(.204*s,.157),(.154*s,.275),(.09*s,.344),(0,.347)],.275,COPPER)
+        xz(-1.405,[(.021*s,.117),(.148*s,.169),(.103*s,.244),(.079*s,.25),
+                   (.043*s,.201)],.031,K,.005)
+        rod((.045*s,-1.423,.118),(.103*s,-1.423,.316),.034,COPPER,.009)
+        hardline([(.038*s,-1.407,.123),(.093*s,-1.407,.096),
+                  (.179*s,-1.406,.113),(.184*s,-1.407,.179)],.011,COPPER)
+        # Recessed heat exchanger with stamped, bowed vent blades.
+        box((s*.091,-1.486,.681),(.181,.097,.36),G,.041)
+        box((s*.091,-1.534,.684),(.174,.038,.341),K,.023)
+        box((s*.091,-1.558,.684),(.146,.023,.31),D,.013)
+        for j in range(14):
+            z=.549+j*.0206
+            arch=[(s*x,-1.572-.007*sin(pi*(x-.027)/.131),z)
+                  for x in [.027,.063,.108,.158]]
+            loft_sections([[(x,y,z-.007),(x,y-.009,z+.001),(x,y-.008,z+.008),(x,y+.022,z+.004)]
+                           for x,y,z in arch],'gold',.002)
+        for x in [.017,.166]:
+            cyl((s*x,-1.571,.542),(s*x,-1.571,.831),.011,K,16,.002)
+        # Surround for the nose bridge and routing on the central optical board.
+        xz(-1.447,[(0,.902),(.301*s,.928),(.325*s,1.067),(.267*s,1.182),
+                   (0,1.264)],.165,COPPER)
+        xz(-1.462,[(0,1.042),(.286*s,1.071),(.292*s,1.219),
+                   (0,1.275)],.085,D)
+        xz(-1.469,[(.031*s,1.041),(.245*s,1.083),(.269*s,1.155),
+                   (.09*s,1.185)],.03,BLUED,.007)
+        tube([(.072*s,-1.46,.964),(.207*s,-1.46,.984),(.271*s,-1.46,1.028)],.01,K)
+        for i in range(3):
+            cyl((s*(.09+i*.063),-1.454,1.002+.011*i),
+                (s*(.09+i*.063),-1.473,1.002+.011*i),.009,S,12,.001)
+    xz(-1.503,[(-.065,.964),(0,.944),(.065,.964),(.048,1.162),(0,1.204),(-.048,1.162)],.126,COPPER)
+    xz(-1.534,[(-.031,1.014),(.031,1.014),(.031,1.153),(-.031,1.153)],.04,G,.009)
+    conform_mask()
+
+
+def brow():
+    part(12,'Frontal_Visor')
+    # The leading edge is one continuous band with offset inner and outer
+    # rails.  Station spacing controls the transitions at the flared corners.
+    stations=spline([(0,-1.552,1.51,1.226),(.206,-1.53,1.516,1.246),
+                     (.459,-1.472,1.525,1.302),(.666,-1.396,1.54,1.362),
+                     (.768,-1.345,1.625,1.394),(.827,-1.282,1.764,1.421),
+                     (.918,-1.17,1.717,1.458),(1.027,-.925,1.654,1.526)],5)
+    rows=[]
+    for x,y,t,b in stations:
+        rows.append([(x,y,t),(x,y-.049,b+.031),(x,y-.034,b),(x,y+.09,b+.014),
+                     (x,y+.173,t)])
+    loft_sections([[(-x,y,z) for x,y,z in row] for row in rows[:0:-1]]+rows,G,.009)
+    for s in (-1,1):
+        pts=[(x*s,y+.061,z+.009) for x,y,z,b in stations]
+        pipe(pts,.014,PEWTER)
+        xz(-1.353,[(0,1.522),(.616*s,1.577),(.718*s,1.763),(0,1.769)],.42,B)
+        inner=spline([(.039*s,-1.446,1.727),(.253*s,-1.424,1.731),
+                      (.537*s,-1.369,1.738),(.873*s,-1.117,1.817)],5)
+        rail(inner,.044,.047,D)
+        for j in range(3):
+            x=s*(.115+.131*j)
+            y=-1.453+.027*j
+            box((x,y,1.654),(.096,.032,.062),BLUED,.008,(0,0,s*.21))
+            box((x,y-.02,1.65),(.062,.012,.013),T,.003,(0,0,s*.21))
+        for i in (24,30):
+            x,y,t,b=stations[i]
+            p=Vector((s*x,y-.034,b+.079))
+            n=Vector((s*.61,-1,0)).normalized()
+            cyl(p-.017*n,p+.006*n,.022,D,16,.002)
+            cyl(p+.005*n,p+.011*n,.013,T,12,.001)
+        rod((.096*s,-1.354,1.714),(.263*s,-1.257,1.931),.143,D,.023)
 
 
 def crest(combined,refined):
@@ -345,24 +666,13 @@ def crest(combined,refined):
         if refined:
             rod((.189*s,y-.036,z-.021),(.709*s,y-.066,z+.369),.044,G,.006)
             sidebolt(.203*s,y+.019,z-.018,.062,s)
-    part(12,'Frontal_Visor')
-    # Bent brow band below the antenna. Each vertical section records the
-    # height of the corresponding break in the armoured rim.
-    for s in (-1,1):
-        sections=[(0,-1.443,1.521,1.261),(.22,-1.411,1.53,1.305),
-                  (.56,-1.32,1.553,1.39),(.766,-1.227,1.757,1.449),
-                  (1.02,-.909,1.626,1.507)]
-        verts=[];faces=[]
-        for i,(x,y,top,btm) in enumerate(sections):
-            verts.extend([(s*x,y,top),(s*x,y-.047,btm),(s*x,y+.108,btm),(s*x,y+.143,top)])
-            if i:
-                for j in range(4):
-                    q=4*i+j;r=4*i+(j+1)%4
-                    faces.append([q-4,r-4,r,q])
-        mesh(verts,faces+[[0,1,2,3],[19,18,17,16]],G,.013)
-        box((.256*s,-1.16,1.62),(.489,.286,.154),B,.021)
-        frame_strip([(.038*s,-1.342,1.702),(.54*s,-1.285,1.715),(.87*s,-.984,1.779)],.085,.108,G)
-        rod((.096*s,-1.354,1.714),(.263*s,-1.257,1.931),.143,D,.023)
+            # A coaxial sleeve and plated clamp anchor the antenna.
+            for j in (0,1):
+                t=.077+j*.054
+                sleeve(a,b,t,t+.023,.095-.004*j,D,8,.003)
+                sleeve(a,b,t+.002,t+.009,.096-.004*j,T,8,.002)
+            rod((.234*s,y-.059,z+.021),(.474*s,y-.083,z+.209),.021,T,.004)
+    brow()
 
 
 def head(combined,refined):
@@ -373,15 +683,37 @@ def head(combined,refined):
     face(refined)
     if not combined:
         part(2,'Rear_Access_Hatch')
+        # Curved exhaust deck on the removable center cover. The ends of the
+        # two return pipes fold beneath it and into the optical bay.
+        yz(-.239,[(.41,2.287),(.725,2.184),(.931,1.988),(1.226,1.582),
+                  (1.148,1.386),(.421,1.393)],.478,B,.034)
+        for s in (-1,1):
+            profile=spline([(.442*s,.343,2.217),(.453*s,.63,2.128),
+                            (.475*s,.871,1.989),(.464*s,1.077,1.806),
+                            (.376*s,1.194,1.544)],5)
+            loft_sections([[p+Vector((s*dx,dy,dz)) for dx,dy,dz in
+                            ((-.237,-.142,-.081),(.128,-.152,-.081),(.122,.006,.006),
+                             (.089,.039,.024),(-.219,.039,.024))] for p in profile],G,.009)
+            pipe([p+Vector((.033*s,.04,.016)) for p in profile],.016,T)
+            hardline([(.129*s,.403,2.262),(.136*s,.682,2.254),
+                      (.133*s,.943,2.036),(.104*s,1.105,1.769),
+                      (.104*s,1.162,1.58)],.032,PEWTER)
+            for i in range(5):
+                x,y,z=profile[5+2*i]
+                a=.36+i*.158
+                box((x-.09*s,y+.031,z+.017),(.165,.054,.035),D,.006,(-a,0,0))
         for i in range(-2,3):
             x=i*.218
             y=1.263-abs(x)*.133
             box((x,y,1.37),(.209,.182,.61),N if abs(i)==2 else G,.017,(.27,0,0))
             box((x,y+.116,1.288),(.202,.031,.024),D,.002,(.27,0,0))
             box((x,y+.12,1.312),(.041,.047,.059),T,.006,(.27,0,0))
-
-
-
+            for j in range(3):
+                z=1.451+.041*j
+                box((x,y+.073-.011*j,z),(.127,.018,.022),D,.003,(.27,0,0))
+            cyl((x,y+.128,1.181),(x,y+.154,1.181),.03,B,18,.003)
+            cyl((x,y+.145,1.181),(x,y+.162,1.181),.019,T,6,.002)
+        conform_case()
 
 
 def neck_socket(z):
@@ -448,19 +780,31 @@ def hub(sign,combined):
     if combined:
         o-=.169*v
     a,b=o,o+v
-    for low,up,r,m,r_end in [
-            (.0,.074,.572,N,.572),(.058,.131,.574,N,.574),
-            (.114,.295,.574,N,.521),(.285,.318,.521,N,.521),
-            (.312,.319,.439,D,.438),(.315,.33,.402,T,.401),(.321,.34,.353,B,.353),
-            (.32,.349,.291,G,.29),(.345,.392,.207,T,.18),(.38,.397,.144,D,.144),
-            (.392,.402,.095,S,.095)]:
-        sleeve(a,b,low,up,r,m,48,.005,r_end)
+    # A hollow spun housing holds the recessed race, flange and shaft.
+    turn(a,b,[(.0,.532),(.0,.549),(.004,.56),(.014,.569),(.022,.572),
+              (.062,.572),(.071,.57),(.077,.563),(.082,.563),
+              (.087,.574),(.112,.574),(.126,.573),(.142,.569),
+              (.279,.526),(.29,.524),(.305,.523),(.311,.52),
+              (.316,.511),(.318,.501),(.318,.459),(.313,.442),(.309,.431),
+              (.237,.431),(.221,.426),(.214,.413),(.214,.058),(.0,.058)],N,84)
+    sleeve(a,b,.081,.281,.439,D,64,.008)
+    sleeve(a,b,.27,.31,.405,B,64,.008)
+    turn(a,b,[(.256,.414),(.306,.423),(.316,.422),(.324,.412),
+              (.329,.394),(.337,.387),(.339,.374),(.339,.352),(.333,.348),
+              (.268,.348)],PEWTER,72)
+    sleeve(a,b,.278,.328,.349,B,64,.004)
+    sleeve(a,b,.308,.344,.296,G,64,.005)
+    turn(a,b,[(.326,.261),(.342,.261),(.351,.251),(.351,.216),(.36,.202),
+              (.381,.189),(.393,.173),(.393,.151),(.383,.146),(.325,.146)],T,72)
+    sleeve(a,b,.322,.394,.152,D,48,.004)
+    sleeve(a,b,.344,.405,.106,S,12,.004)
+    sleeve(a,b,.401,.406,.048,B,6,.001)
     torus(o+v*.335,v,.313,.021,S)
     torus(o+v*.333,v,.432,.027,N)
     for j in range(10):
         u=j*pi/5
         t=Vector((0,cos(u),sin(u))) if combined else Vector((cos(u),sin(u),0))
-        cyl(o+v*.325+t*.353,o+v*.344+t*.353,.022,G,12,.002)
+        cyl(o+v*.325+t*.365,o+v*.344+t*.365,.022,G,12,.002)
 
 
 def piston(sign,top,base,shaft,casing,copy,refined):
@@ -468,9 +812,10 @@ def piston(sign,top,base,shaft,casing,copy,refined):
     a,b=Vector(top),Vector(base)
     index='L' if s>0 else 'R'
     part(shaft,('Hinged_Rod' if shaft==16 else 'Ball_Rod'),copy)
-    sleeve(a,b,.03,.647,.069,S)
-    sleeve(a,b,.034,.076,.082,G)
-    sleeve(a,b,.065,.08,.096,T)
+    sleeve(a,b,.03,.647,.069,S,40)
+    turn(a,b,[(.028,.066),(.036,.083),(.053,.083),(.062,.089),(.071,.089),
+              (.078,.082),(.08,.067),(.079,.059),(.028,.059)],G,36)
+    sleeve(a,b,.065,.075,.096,T,36,.003)
     if shaft==17:
         ball(a,.094,T)
         sleeve(a,b,.054,.087,.078,D)
@@ -480,27 +825,41 @@ def piston(sign,top,base,shaft,casing,copy,refined):
         sidebolt(a.x+.062*s,a.y,a.z,.077,s,T)
     part(casing, {18:'Rear_Actuator',19:'Jaw_Actuator',20:'Jaw_Actuator',
                   21:'Pivot_Actuator'}[casing],index if casing in (18,21) else '')
-    sleeve(a,b,.334,.903,.146,R,32,.015)
-    sleeve(a,b,.311,.366,.16,R)
-    sleeve(a,b,.332,.34,.162,C)
-    sleeve(a,b,.365,.406,.169,R)
-    sleeve(a,b,.783,.873,.162,R)
-    sleeve(a,b,.799,.808,.163,C)
-    sleeve(a,b,.878,.913,.123,C)
-    sleeve(a,b,.316,.324,.109,B)
+    # Return lip and piston bore around the telescopic chrome rod.
+    turn(a,b,[(.309,.113),(.309,.143),(.311,.152),(.316,.16),(.329,.16),
+              (.332,.156),(.339,.156),(.342,.16),(.356,.16),(.362,.153),
+              (.365,.153),(.369,.167),(.374,.169),(.397,.169),
+              (.402,.167),(.407,.152),(.409,.146),(.777,.146),
+              (.783,.149),(.788,.16),(.791,.162),(.799,.162),(.801,.155),
+              (.806,.155),(.809,.162),(.856,.162),(.872,.157),
+              (.879,.142),(.88,.121),(.881,.11),(.881,.074),
+              (.701,.074),(.701,.069),(.318,.069),(.316,.107)],R,44)
+    sleeve(a,b,.331,.34,.157,C,40,.001)
+    sleeve(a,b,.8,.807,.156,C,40,.001)
+    sleeve(a,b,.878,.913,.123,C,40,.006)
+    turn(a,b,[(.3,.074),(.301,.091),(.307,.108),(.314,.112),(.32,.108),
+              (.32,.066),(.301,.066)],B,40)
+    sleeve(a,b,.302,.306,.102,PEWTER,36,.002)
     if refined:
-        stripe=Vector((.134*s,-.044,0))
-        sleeve(a+stripe,b+stripe,.398,.817,.019,R,12,.002)
-        # Small white calibration ticks wrapped around the external cylinder
-        for j in range(4):
-            t=.429+.01*j if casing in (19,20) else .74+.01*j
+        # A hydraulic return line follows the barrel between two elbow fittings.
+        v=(b-a).normalized()
+        normal=Vector((.45*s,-1,0))
+        normal=(normal-v*normal.dot(v)).normalized()
+        w=v.cross(normal)
+        q=(w*s-.29*normal).normalized()
+        hardline([a.lerp(b,t)+q*d for t,d in
+                  ((.387,.142),(.394,.174),(.429,.179),(.763,.179),
+                   (.803,.174),(.817,.143))],.013,C,R)
+        for t in (.435,.749):
             p=a.lerp(b,t)
-            v=(b-a).normalized()
-            normal=Vector((.45*s,-1,0))
-            normal=(normal-v*normal.dot(v)).normalized()
-            w=v.cross(normal)
+            cyl(p+.136*q,p+.187*q,.023,R,12,.002)
+        # Calibration ticks printed onto the curved surface.
+        for j in range(4):
+            t=.429+.01*j if casing in (19,20) else .734+.01*j
+            p=a.lerp(b,t)
             span=.39 if j!=1 else .265
-            line([p+.146*(normal*cos(t2)+w*sin(t2)) for t2 in (-span,-.18,0,.18,span)],.005,'pearl')
+            pipe([p+.146*(normal*cos(u)+w*sin(u))
+                  for u in (span*(i/4-1) for i in range(9))],.0046,'pearl',8)
     sleeve(a,b,.905,.993,.092,R)
     if casing==21:
         # Pivot yoke lands on either the flat base or the standalone rotor
@@ -520,7 +879,6 @@ def piston(sign,top,base,shaft,casing,copy,refined):
         ball(b,.107,R)
         cyl(b-Vector((s*.316,0,0)),b+Vector((s*.04,0,0)),.064,T,24)
         sidebolt(b.x+s*.092,b.y,b.z,.061,s,S,False)
-
 
 
 def actuator_carrier(s,combined,refined):
