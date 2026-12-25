@@ -11,7 +11,7 @@
 | 建议起点 | 从哪里改 | 怎么判断有所改善 |
 | --- | --- | --- |
 | 左轮轴 `landing_axle` | [C11](../assembly/Cockpit.md#C11) · [cockpit.py](../../scripts/cockpit.py) 的 `landing()` | `Cockpit_24_L` 能沿轴向装到 `Cockpit_23`，转动不蹭支架，有保持也能取下。改共用轴时复测右轮。 |
-| 舱盖 `canopy_hinge` | [C01](../assembly/Cockpit.md#C01) · `canopy()` 和 `flightdeck()` | 先补 `Cockpit_02_E` 内外壁和边缘，再核对两侧 `Cockpit_02_C`、`Cockpit_02_D`。验证开合、销轴取出及换装瞄准镜。 |
+| 舱盖 `canopy_hinge` | [C01](../assembly/Cockpit.md#C01) · `canopy()` 和 `flightdeck()` | 核对 `Cockpit_02_E` 的内外壁、封边及两侧 `Cockpit_02_C`、`Cockpit_02_D`。验证开合、销轴取出及换装瞄准镜。 |
 | 肩销 `shoulder` | [A14](../assembly/Armor.md#A14) · [F05](../assembly/Frame.md#F05) · [M22–M23](../assembly/Combined.md#M22) | 核对 `Armor_07_L` 的长短端、`Frame_01_L` 盘孔、台阶避让及承力位置。用同一实体换装，并检查反向退出空间。 |
 
 ## 2. 独立构建
@@ -20,10 +20,12 @@
 
 ```powershell
 $env:BLENDER = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
-python -m pip install --target cache/print_audit/lib --only-binary=:all: numpy==2.4.4 scipy==1.17.1 manifold3d==4.0.0
+python -m pip install --target cache/print_audit/lib --only-binary=:all: numpy==2.4.4 scipy==1.17.1 manifold3d==4.0.0 libigl==2.6.3
 if ($LASTEXITCODE) { throw 'Install failed' }
 python scripts/test_dimensions.py
 if ($LASTEXITCODE) { throw 'Dimension tests failed' }
+python scripts/test_solids.py
+if ($LASTEXITCODE) { throw 'Solid tests failed' }
 python scripts/test_print_build.py
 if ($LASTEXITCODE) { throw 'Print build tests failed' }
 ```
@@ -40,6 +42,40 @@ python scripts/print_build.py --mode Cockpit --parts Cockpit_23 Cockpit_24_L --s
 - `--process` 选取[工艺配置](../../configs/manufacturing.json)。当前 `design`、`fdm`、`resin`、`sls` 和 `mjf` 都没有实测标定值。选择工艺只记录配置，现有几何没有自动补偿。**`null` 表示未标定，不能按零处理。**
 - [构建脚本](../../scripts/print_build.py)在临时目录从源码重建四套装配，重新扫描、审计，然后只为所选零件检查 STL。每次在 `build/print/<装配>-<UTC时间>/` 留下独立结果。它不读旧的审计缓存来判断修复效果，也不替换正式工程、里程碑或网页。
 
+### 按母件导出整套试件
+
+先按[静态检查流程](README.md#重跑)用 Blender 执行 `scripts/verify.py`。它会从四个场景回读母件和局部坐标。系统会检查工程、母件库及缓存哈希，再按 `geometry_id` 导出，每种形状只生成一个文件。
+
+```powershell
+python scripts/trial_set.py
+python scripts/trial_set.py --size compact --check-only
+python scripts/trial_set.py --size large --check-only
+```
+
+默认输出在 `build/print/original/design/Parts/`，包含 108 个 `*.trial.stl`、`Inventory.csv`、`Assembly.json` 和 `Report.json`。按用量表的 `quantity` 和 `instances` 备料，三册合计 120 个实物实例，含备用瞄准镜和合体留出的零件。`Armor`、`Frame`、`Cockpit`、`Combined` 四列分别是该形态的装入数量。只做合体时，选 `Combined` 大于零的 97 个文件，按该列数量合计 108 件。每列都是同一套母件换装后的用量。试件采用局部轴和毫米坐标，尚未设定摆放方向、支撑或工艺补偿。每个文件写出后重新还原顶点索引，检查单一闭合、方向、自交及体积。`--check-only` 检查后不保留 STL。若已保留的同名试件不同，脚本会停止以便先另存旧试件。
+
+[STL 复装检查](../../scripts/trial_layouts.py)会把写出的文件重新读入，重建实际三角面及顶点索引，逐面核对绕向和毫米换算。随后对同一批文件复原四种形态，重新检查全部装入件对、表面穿越、近邻连通和指定接口。`Report.json` 中的 `assemblies` 给出各形态的最小净距和相对 Blender 的最大顶点位置误差。
+
+`Assembly.json` 的 `modes → Combined → parts` 按实例编号索引。每条记录包含母件号、STL 文件名和 `matrix_mm`。矩阵按行存储，局部点与世界点都使用毫米。示例用 NumPy 计算同一个母件在合体左前杆位置的世界坐标，`v` 为从该 STL 读取的 N×3 顶点矩阵。
+
+```python
+import json
+from pathlib import Path
+import numpy as np
+
+folder = Path('build/print/original/design/Parts')
+layout = json.loads((folder/'Assembly.json').read_text(encoding='utf-8'))
+rod = layout['modes']['Combined']['parts']['Frame_17_Front_L']
+transform = np.asarray(rod['matrix_mm'])
+
+def world_mm(v):
+    return np.asarray(v) @ transform[:3, :3].T + transform[:3, 3]
+```
+
+无需再次缩放。位姿表用于检查组装，实际切片时各件应分开排布并选择成形方向。
+
+需要转移文件时，在根目录运行 `python scripts/bundle.py --trials`。它会核对母件库、工程和用量表哈希，在 `exports/` 分别写入 `Blender.zip` 与 `TrialParts.zip`。后者只包含默认尺寸，按毫米导入。
+
 ## 3. 判读报告
 
 | 结果 | 需要核对的内容 |
@@ -51,17 +87,17 @@ python scripts/print_build.py --mode Cockpit --parts Cockpit_23 Cockpit_24_L --s
 
 **退出码 0** 表示所选件通过单件筛查。**退出码 3** 表示有件被拦截，查看同批报告，通过的件仍可单独输出。参数错误或构建中断时先看终端报错。如果运行中脚本或配置发生变化，终端会列出变化的文件，本次结果不予保留。等改动完成后重跑。
 
-脚本遇到开放边、非流形、疑似自交、排除岛或反向壳等问题会跳过该件。它将同一件的正向闭壳按实心求并集，要求结果连通，并用 STL 的单精度坐标复核流形、三角形和体积。这个方法不判断空腔意图、最小壁厚、支撑或活动关系。用截面检查孔道和内腔是否保留，活动子件不能靠布尔并集连死。
+遇到开放边、非流形、疑似自交、多层分离壳或排除岛时，脚本会跳过该件。STL 写入前用单精度坐标重新索引，再检查连通表面、朝向、三角形、实体体积和自交。贯穿孔和开口凹槽应与外表面连续。封闭内壳会被拦截，避免内部滞留树脂。仍需逐层核对孔道、壁厚与支撑，活动子件要分别成形。
 
 | `blockers` 中的常见结果 | 下一步 |
 | --- | --- |
 | `not_installed` | 对照清单切换到实际装入该件的模式。 |
 | `open_edges`、`nonmanifold_vertices`、`flipped_edges` | 在 Blender 检查边界环、共享顶点和面朝向。先区分铭文接缝、缺壁和未封口的截面。 |
 | `self_hits`、`excluded_islands`、`reversed_islands` | 分岛检查自交、体积和法线。被排除的几何未参与干涉计算，相关配合需重新核对。 |
-| `separate_groups`、`not_one_shell` | 查找脱离主体的细节，决定并入、改为表面标记还是单独制造。 |
+| `separate_groups`、`multiple_surfaces`、`not_one_shell` | 查找脱离主体的细节和封闭内壳，核对设计意图与连通性。 |
 | `roundtrip_failed`、`nonmanifold_stl`、`zero_area_triangle` | 检查毫米坐标写入 STL 后是否出现重合顶点、极薄面或退化三角形。修正几何后重新导出。 |
 
-**用轮轴和舱盖核对结果。** 当前基线中，`Cockpit_23` 与 `Cockpit_24_L` 均能生成试件，但就位时仍约有 0.003364 BU³ 交叠，不能据此认可轮轴配合。舱盖 `Cockpit_02_E` 有 316 条原始开放边及 3 个被排除的岛，按下方命令会留下报告并拦截导出。数字随修复变化，以当次报告为准。
+**用轮轴和舱盖核对结果。** 旧版轮轴与左轮交叠约 0.003364 BU³，舱盖有 316 条开放边。v0.2.0 中，`Cockpit_23`、`Cockpit_24_L` 和 `Cockpit_02_E` 均为单层闭合网格，可以导出试件。轮轴与左轮就位无重叠。左右轮的 360° 转动与舱盖的 90° 开合见[运动记录](../assembly/Travel.csv)。实物旋转阻力、保持力和销轴取出仍待实测。
 
 ```powershell
 python scripts/print_build.py --mode Cockpit --parts Cockpit_02_E --size original --process fdm --stl

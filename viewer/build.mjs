@@ -47,7 +47,14 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
 async function pack(mode) {
   const doc = await io.read(join(cache, mode + '.glb'));
   await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: 15 }));
-  const ids = doc.getRoot().listNodes().map(n => n.getExtras().part_id).sort();
+  const nodes = doc.getRoot().listNodes();
+  const ids = nodes.map(n => n.getExtras().part_id).sort();
+  const expected = new Map(json('manifests/' + mode + '.json').filter(p => p.installed)
+    .map(p => [p.id, p.geometry_id]));
+  for (const node of nodes) {
+    const item = node.getExtras();
+    assert.equal(item.geometry_id, expected.get(item.part_id), mode + ' lost a master ID');
+  }
   const bytes = gzipSync(await io.writeBinary(doc), { level: 9 });
   const thumb = await sharp(join(cache, mode + '.png')).trim({ threshold: 2 })
     .webp({ quality: 94 }).toBuffer();

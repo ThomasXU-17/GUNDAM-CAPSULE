@@ -2,6 +2,8 @@ import { language } from './i18n.js';
 
 // Display names only. The original English names and IDs remain searchable.
 const labels = {
+  Rear_Carrier: '后脑承架', Swing_Ram: '支柱伸缩杆', Swivel_Housing: '颈部转座',
+  Swing_Link: '摆臂连杆', Pivot_Foot: '枢轴底脚', Access_Door: '机腹舱门',
   Rear_Coronet: '头部后箍', Rear_Hatch: '头部后盖', Side_Armor: '侧面装甲',
   Sensor_Chassis: '传感器骨架', Crown_Shell: '头顶外壳', Forehead_Camera: '前额摄像头',
   Vulcan_Cowling: '火神炮护罩', Pedestal_Foot: '支架底脚', Reflector_Foil: '反光贴',

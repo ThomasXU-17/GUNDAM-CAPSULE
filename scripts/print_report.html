@@ -27,17 +27,18 @@ summary{font-weight:bold;cursor:pointer}code{font-family:Consolas,monospace;over
 </style>
 <header><div><small>RX-78-2 &nbsp; / &nbsp; EXCEED MODEL TRINITY</small>
 <h1>打印与装配检查</h1>
-<p><strong>当前工程未通过实物装配检查。</strong> 点击零件编号查看相关干涉对。所有计算使用 Blender 相对单位 BU，体积用 BU³。</p>
+<p><strong>实物装拆尚未测试。</strong> 点击零件编号可查相邻件或干涉对。所有计算使用 Blender 相对单位 BU，体积用 BU³。</p>
 </div></header>
 <main>
 <nav id="modes" aria-label="装配方式"></nav>
 <section id="summary"></section>
+<p id="proof"></p>
 <nav id="tabs" aria-label="检查内容"></nav>
 <div class="tools"><input type="search" placeholder="搜索零件，如 Frame_11" id="search" aria-label="搜索零件"><select id="filter" aria-label="过滤结果"></select>
 <button id="clear">清除筛选</button><span class="fill"></span><span id="count" aria-live="polite"></span></div>
 <p id="notes" class="muted"></p>
 <div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
-<footer><span>下载全量表格</span><a href="Parts.csv" download>零件</a> · <a href="Pairs.csv" download>干涉与待复核对</a> · <a href="Motion.csv" download>装拆抽样</a><span class="fill"></span><a href="../Parts_Index.png">零件编号总览</a></footer>
+<footer><span>下载全量表格</span><a href="Parts.csv" download>零件</a> · <a href="Pairs.csv" download>干涉与待复核对</a> · <a href="Motion.csv" download>装拆抽样</a><span id="more"></span></footer>
 <details open><summary>检查口径与限制</summary>
 <p>开放边是原网格中只属于一个面的边。试焊使用 10⁻⁶ BU 的顶点合并距离，只处理副本。铭文的重合缝可能消失，也可能出现新的非流形边。试焊后边数为零不能证明可打印。</p>
 <p>网格岛按共享顶点划分。分离组按各岛包围盒间距计算，超过一组表明确有分离几何。单组不保证已连成一个实体。自交候选使用同岛内不共享顶点的三角面相交测试，含可能的接触和数值误差。</p>
@@ -58,7 +59,8 @@ const link=k=>'<button class="link" data-key="'+esc(k)+'">'+esc(k)+'</button>';
 const filters=[
   ['全部零件','原网格有开放边','存在分离组','疑似岛内自交','有件内重叠','凸包变化超过 0.1%','有排除的网格岛'],
   ['全部零件对','体积干涉','仅表面待复核','重叠超过较小件的 10%','跨分册干涉'],
-  ['全部抽样','检测到干涉','未检出体积干涉']
+  ['全部抽样','检测到干涉','未检出体积干涉'],
+  ['全部近邻','同分册','跨分册']
 ];
 function menu(id,items,selected,fn){
   const el=$(id);el.replaceChildren();
@@ -68,13 +70,19 @@ function menu(id,items,selected,fn){
 function setup(key=''){
   const p=doc.parts;
   menu('modes',docs.map(d=>d.mode),docs.indexOf(doc),i=>{doc=docs[i];setup()});
-  menu('tabs',['逐件检查','零件间干涉','装拆路径抽样'],tab,i=>{tab=i;setup()});
+  const tabs=['逐件检查','零件间干涉','两件装拆抽样'];
+  if(doc.geometry)tabs.push('相邻零件与间隙');
+  if(tab>=tabs.length)tab=0;
+  menu('tabs',tabs,tab,i=>{tab=i;setup()});
+  const g=doc.geometry;
+  $('proof').textContent=g?'已检查 '+g.closed_single_solids+' 个单一闭合实体，'+g.pairs_checked.toLocaleString('zh-CN')+' 对装入件。'+g.contact_pairs+' 对间距在 0.002 BU 内，整套形成 '+g.attachment_groups+' 组。最小净距 '+g.min_gap_bu.toFixed(7)+' BU，按场景比例约 '+(g.min_gap_bu*doc.mm_per_bu).toFixed(4)+' mm。工艺公差尚未标定。':'本次独立检查不含整套装配的严格几何验收。';
+  $('more').innerHTML=g?' · <a href="Contacts.csv" download>近邻与净距</a> · <a href="../Parts_Index.png">零件编号总览</a>':'';
   const stats=[['装入 / 对象总数',p.filter(x=>x.installed).length+' / '+p.length],['有开放边的对象',p.filter(x=>x.open_edges).length],
     ['有分离几何的对象',p.filter(x=>x.separate_groups>1).length],['体积干涉对',doc.pairs.length]];
-  $('summary').innerHTML=stats.map(([k,v],i)=>'<div><small>'+k+'</small><b class="num '+(i===3?'warn':'')+'">'+v+'</b></div>').join('');
+  $('summary').innerHTML=stats.map(([k,v],i)=>'<div><small>'+k+'</small><b class="num '+(i&&v?'warn':'')+'">'+v+'</b></div>').join('');
   $('filter').innerHTML=filters[tab].map(s=>'<option>'+s+'</option>').join('');
   $('search').value=key;
-  $('source').innerHTML='Blender '+esc(doc.blender)+' · Manifold '+esc(doc.manifold)+' · 外包尺寸 XYZ 为 '+doc.bounds.map(x=>x.toFixed(5)).join(' × ')+' BU<br>工程 SHA-256 &nbsp;<code>'+esc(doc.sha256)+'</code>';
+  $('source').innerHTML='Blender '+esc(doc.blender)+' · Manifold '+esc(doc.manifold)+' · 外包尺寸 XYZ 为 '+doc.bounds.map(x=>x.toFixed(5)).join(' × ')+' BU<br>工程 SHA-256 &nbsp;<code>'+esc(doc.sha256)+'</code>'+(doc.parts_sha256?'<br>母件库 SHA-256 &nbsp;<code>'+esc(doc.parts_sha256)+'</code>':'');
   draw();
 }
 function draw(){
@@ -84,11 +92,11 @@ function draw(){
   let heads;
   if(tab===0){
     heads=['零件编号','开放边','试焊后开放边','网格岛','分离组','自交候选','件内重叠 BU³','排除岛','干涉对','凸包变化'];
-    $('notes').textContent='按干涉对数排序。点击编号可查与之重叠或仍需复核的零件，隐藏件不参与装配干涉计算。';
+    $('notes').textContent='母件编号不同时在名称下方标注。点击编号可查近邻，有干涉时优先列出干涉对。隐藏件只查几何。';
     for(const r of [...doc.parts].sort((a,b)=>b.interferences-a.interferences)){
       const change=r.hull_change_pct;
-      if(!match(r.name,r.id)||![true,r.open_edges,r.separate_groups>1,r.self_hits,r.internal_excess>limit,Math.abs(change)>.1,r.excluded_islands][i])continue;
-      rows.push([link(r.id)+'<small>'+esc(r.name.slice(r.id.length+1))+(r.installed?'':' · 备用隐藏')+'</small>',num(r.open_edges),num(r.welded_open),r.islands,
+      if(!match(r.name,r.id,r.geometry_id||'')||![true,r.open_edges,r.separate_groups>1,r.self_hits,r.internal_excess>limit,Math.abs(change)>.1,r.excluded_islands][i])continue;
+      rows.push([link(r.id)+'<small>'+esc(r.name.slice(r.id.length+1))+(r.installed?'':' · 备用隐藏')+'</small>'+(r.geometry_id&&r.geometry_id!==r.id?'<small>共用 '+esc(r.geometry_id)+'</small>':''),num(r.open_edges),num(r.welded_open),r.islands,
         r.separate_groups>1?num(r.separate_groups):1,num(r.self_hits),r.internal_excess>limit?vol(r.internal_excess):'≤ 10⁻⁶',r.excluded_islands,
         r.installed?num(r.interferences):'—',change===undefined?'—':Math.abs(change)>.1?'<strong class="warn">'+change.toFixed(2)+'%</strong>':'≤ 0.1%']);
     }
@@ -102,6 +110,14 @@ function draw(){
       if(!match(r.a,r.b)||![true,has,!has,r.pct_smaller>10,has&&r.a.split('_')[0]!==r.b.split('_')[0]][i])continue;
       rows.push([link(r.a),link(r.b),has?'<strong class="warn">体积干涉</strong>':'<span class="tag">表面待复核</span>',
           has?vol(r.intersection):'—',has?r.pct_smaller.toFixed(2)+'%':'—',excl[r.a]+' / '+excl[r.b]]);
+    }
+  }else if(tab===3){
+    heads=['零件 A','零件 B','最小净距 BU','折算 mm','来源'];
+    $('notes').textContent='按最小净距升序排列，列出不超过 0.002 BU 的近邻。数值反映设计姿态，不能据此判断摩擦、保持力或工艺余量。';
+    for(const [a,b,gap] of [...doc.contacts].sort((a,b)=>a[2]-b[2])){
+      const same=a.split('_')[0]===b.split('_')[0];
+      if(!match(a,b)||![true,same,!same][i])continue;
+      rows.push([link(a),link(b),gap.toFixed(8),(gap*doc.mm_per_bu).toFixed(5),same?'同分册':'跨分册']);
     }
   }else{
     heads=['固定件','运动件','假设方向','离位量 / 转角','重叠体积 BU³','结果'];
@@ -119,7 +135,13 @@ function draw(){
   $('count').textContent='显示 '+rows.length+' 条';
   document.querySelector('.scroll').scrollTop=0;
 }
-$('rows').onclick=e=>{if(e.target.dataset.key){tab=1;setup(e.target.dataset.key)}};
+$('rows').onclick=e=>{
+  const key=e.target.dataset.key;
+  if(!key)return;
+  const hits=doc.pairs.some(r=>r.a===key||r.b===key)||doc.surface_only.some(r=>r.includes(key));
+  tab=tab===0?(hits||!doc.geometry?1:3):0;
+  setup(key);
+};
 $('filter').onchange=draw;$('search').oninput=draw;$('clear').onclick=()=>setup();
 setup();
 </script>

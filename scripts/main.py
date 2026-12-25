@@ -6,16 +6,11 @@ ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/'scripts'))
 import workspace
 import dimensions
-import geometry as g, camera, lighting, render, armor_body, armor_head, cockpit, frame
+import geometry as g, camera, lighting, render, part_library
 
 def load(file):return json.loads((ROOT/'configs'/file).read_text(encoding='utf-8-sig'))
 cfg=load('model.json')
 rc=load('render.json')
-
-def collection(name,parent):
-    c=bpy.data.collections.new(name)
-    parent.children.link(c)
-    return c
 
 def measure(name, spec):
     """Report the installed envelope in the requested scale without writing a file."""
@@ -40,6 +35,9 @@ def measure(name, spec):
 
 def build(name,quick=False,rear=False,*,spec=None,output=ROOT):
     spec = spec or dimensions.resolve()
+    if quick and output==ROOT and not part_library.ready(ROOT):
+        output=ROOT/'cache/inspection'
+    part_library.prepare(output)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene
     scene.name=name
@@ -47,56 +45,7 @@ def build(name,quick=False,rear=False,*,spec=None,output=ROOT):
     spec.configure_scene(scene)
     scene['Product']=cfg['product']
     scene['AssemblyMode']=name
-    g.OBJECTS.clear()
-    head_groups=[]
-    if combined or name=='Armor':
-        armor=collection('01  Armor',scene.collection)
-        g.begin('Armor',collection('Armor | Support',armor))
-        armor_body.build(combined)
-        helmet=collection('Armor | Helmet',armor)
-        head_groups.append(helmet)
-        g.begin('Armor',helmet,(0,0,cfg['head_bottom'][name]))
-        armor_head.build(combined)
-        g.finish()
-    if combined or name=='Frame':
-        inner=collection('02  Frame',scene.collection)
-        head=collection('Frame | Head',inner)
-        head_groups.append(head)
-        rest=collection('Frame | Support',inner)
-        g.begin('Frame',rest)
-        frame.build(combined)
-        g.finish()
-        for o in list(rest.objects):
-            if o['manual_number'] in (2,4,5,*range(7,15)):
-                rest.objects.unlink(o)
-                head.objects.link(o)
-                o.location.z+=cfg['head_bottom'][name]
-    if combined or name=='Cockpit':
-        air=collection('03  Cockpit',scene.collection)
-        main=collection('Cockpit | Airframe',air)
-        g.begin('Cockpit',main)
-        cockpit.build(combined)
-        g.finish()
-        for category,numbers in [('Station',[2,9]),('Display',[1,13,19,23,24])]:
-            group=collection('Cockpit | '+category,air)
-            for o in list(main.objects):
-                if o['manual_number'] in numbers:
-                    main.objects.unlink(o);group.objects.link(o)
-        if not combined:
-            spare=collection('Cockpit | Spare gunsight',air)
-            g.begin('Cockpit',spare)
-            cockpit.spare()
-            g.finish()
-            for o in spare.objects:
-                o.hide_render=True;o.hide_set(True)
-    # Rotate both shells about one neck joint. Keep the support and the rods fixed.
-    if head_groups:
-        pivot=Vector((0,.04,cfg['head_bottom'][name]+.49))
-        rotation=Quaternion((1,0,0),math.radians(cfg['head_pitch_deg'][name]))
-        for group in head_groups:
-            for obj in group.objects:
-                obj.location=pivot+rotation@(obj.location-pivot)
-                obj.rotation_euler=rotation.to_euler()
+    library=part_library.place(name,scene,output)
     bpy.context.view_layer.update()
     for k,maxnum in cfg['number_ranges'].items():
         if not combined and name!=k:continue
@@ -137,12 +86,15 @@ def build(name,quick=False,rear=False,*,spec=None,output=ROOT):
     info=[]
     for o in sorted(g.OBJECTS,key=lambda obj:obj.name):
         info.append(dict(id=o['part_id'],name=o.name,capsule=o['capsule'],number=o['manual_number'],
-                 instance=o['instance'],installed=not o.hide_render,rotation_xyz=[round(v,6) for v in o.rotation_euler],
+                 geometry_id=o['geometry_id'],instance=o['instance'],installed=not o.hide_render,rotation_xyz=[round(v,6) for v in o.rotation_euler],
                  origin=[round(v,5) for v in o.location],
                  dimensions=[round(v,5) for v in o.dimensions],faces=len(o.data.polygons)))
-    (output/'manifests'/(name+'.json')).write_text(json.dumps(info,indent=2),encoding='utf-8')
+    (output/'manifests'/(name+'.json')).write_text(json.dumps(info,indent=2),encoding='utf-8',newline='\n')
     bpy.context.preferences.filepaths.save_version=0
     out=output/'checkpoints'/(name+'.blend')
+    # Resolve absolutely while placing in the unsaved scene. Persist a portable
+    # sibling link relative to checkpoints, including in isolated print runs.
+    library.filepath='//../assets/Parts.blend'
     bpy.ops.wm.save_as_mainfile(filepath=str(out),compress=True,relative_remap=False)
 
 if __name__=='__main__':
@@ -156,6 +108,8 @@ if __name__=='__main__':
     size.add_argument('--height-mm',type=float,help='Override nominal Combined height in mm')
     parser.add_argument('--process',help='Manufacturing profile. Does not change meshes.')
     parser.add_argument('--rear',action='store_true')
+    parser.add_argument('--rebuild-parts',action='store_true',
+                        help='Regenerate the common masters and all dependent checkpoints.')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
     try:
         spec=dimensions.resolve(args.size,args.process,args.height_mm)
@@ -165,7 +119,17 @@ if __name__=='__main__':
     output=ROOT/'build'/'sizes'/spec.size/spec.process if variant else ROOT
     print(f'{spec.size} / {spec.process}: {spec.mm_per_bu:.8f} mm/BU, '
           f'nominal Combined height {spec.reference_height_mm:.3f} mm',flush=True)
-    for mode in [args.mode] if args.mode else cfg['modes']:
+    modes=[args.mode] if args.mode else cfg['modes']
+    if not args.measure:
+        if args.quick:
+            # A draft must not rewrite the committed library.
+            output=ROOT/'cache/inspection'
+        changed=part_library.prepare(output,force=args.rebuild_parts)
+        if changed and not args.quick and any((output/'checkpoints').glob('*.blend')):
+            # All existing scenes must still match the same library, even
+            # if only one view was requested when a master changed.
+            modes=cfg['modes']
+    for mode in modes:
         if args.measure:
             measure(mode,spec)
         else:

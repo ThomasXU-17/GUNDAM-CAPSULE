@@ -21,6 +21,8 @@ def export(kit, dest, direction):
     path = ROOT / 'checkpoints' / f'{mode}.blend'
     if hashlib.sha256(path.read_bytes()).hexdigest() != kit['sha256']:
         raise ValueError(f'{mode}: checkpoint changed. Run scripts/verify.py.')
+    if kit.get('parts_sha256') and hashlib.sha256((ROOT / 'assets/Parts.blend').read_bytes()).hexdigest() != kit['parts_sha256']:
+        raise ValueError(f'{mode}: incorrect shared library')
     bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
     scene = bpy.context.scene
     if scene.name != mode:
@@ -32,6 +34,11 @@ def export(kit, dest, direction):
     if (len(parts) != len(expected) or len(parts) != kit['installed']
             or {o['part_id']: o.name for o in parts} != expected):
         raise ValueError(f'{mode}: part list and installed geometry differ')
+    if kit.get('parts_sha256'):
+        ids = {row['id']: row['geometry_id'] for row in records}
+        if any(not o.data.library or o['geometry_id'] != ids[o['part_id']] or
+               o.data.name != o['geometry_id'] for o in parts):
+            raise ValueError(f'{mode}: master mesh differs from manifest')
     bpy.ops.object.select_all(action='DESELECT')
     for part in parts:
         part.select_set(True)

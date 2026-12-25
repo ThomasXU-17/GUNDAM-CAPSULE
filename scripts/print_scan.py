@@ -53,9 +53,9 @@ def scan(ob, folder):
     for a, b in tree.overlap(tree):
         if a != b and not any(v in triangles[b] for v in triangles[a]):
             hits.add((min(a, b), max(a, b)))
-    np.savez(folder / (key + '.npz'), xyz=coords, triangles=tris,
+    np.savez(folder / (key + '.npz'), xyz=coords, local_xyz=xyz, triangles=tris,
              crossings=np.asarray(sorted(hits), dtype=np.int32).reshape(-1, 2))
-    info = dict(id=key, name=ob.name, installed=not ob.hide_render,
+    info = dict(id=key, name=ob.name, geometry_id=ob.get('geometry_id',key), installed=not ob.hide_render,
                 vertices=len(xyz), triangles=len(tris), **raw,
                 welded_open=welded['open_edges'], welded_overused=welded['overused_edges'],
                 welded_flipped=welded['flipped_edges'])
@@ -85,9 +85,15 @@ def main(*, checkpoints=ROOT / 'checkpoints', cache=CACHE):
                 trees[info['id']] = tree
         surfaces = [(a, b) for a, b in combinations(trees, 2) if trees[a].overlap(trees[b])]
         trees.clear()
-        result = dict(mode=mode, sha256=sha, blender=bpy.app.version_string, weld=WELD,
+        library=checkpoints.parent/'assets/Parts.blend'
+        parts_hash=hashlib.sha256(library.read_bytes()).hexdigest() if library.is_file() else None
+        if parts_hash and scene.get('PartsLibrarySHA256')!=parts_hash:
+            raise ValueError(f'Mismatched part library in {mode}')
+        result = dict(mode=mode, sha256=sha, parts_sha256=parts_hash, blender=bpy.app.version_string, weld=WELD,
                       bounds=(hi-lo).tolist(), units=scene.unit_settings.system,
-                      mm_per_bu=scene.get('MMPerBU'), parts=rows, surfaces=surfaces)
+                      mm_per_bu=scene.get('MMPerBU'), parts=rows, surfaces=surfaces,
+                      arrays_sha256={r['id']: hashlib.sha256((folder/(r['id']+'.npz')).read_bytes()).hexdigest()
+                                     for r in rows})
         (folder / 'scan.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
         print(mode, 'parts', len(rows), 'bounds', hi-lo,
               'open', sum(r['open_edges'] > 0 for r in rows), 'welded open',

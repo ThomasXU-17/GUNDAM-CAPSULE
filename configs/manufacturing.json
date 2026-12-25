@@ -18,15 +18,211 @@
   },
   "interfaces": {
     "shoulder": {
-      "pairs": [["Armor_07_L", "Frame_01_L"], ["Armor_07_R", "Frame_01_R"]],
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_07_L", "Frame_01_L"],
+        ["Armor_07_R", "Frame_01_R"]
+      ],
       "overrides_mm": {}
     },
     "canopy_hinge": {
-      "pairs": [["Cockpit_02_C", "Cockpit_02_E"], ["Cockpit_02_D", "Cockpit_02_E"]],
+      "modes": ["Cockpit"],
+      "pairs": [
+        ["Cockpit_02_C", "Cockpit_02_E"],
+        ["Cockpit_02_D", "Cockpit_02_E"]
+      ],
       "overrides_mm": {}
     },
     "landing_axle": {
-      "pairs": [["Cockpit_23", "Cockpit_24_L"], ["Cockpit_23", "Cockpit_24_R"]],
+      "modes": ["Cockpit"],
+      "pairs": [
+        ["Cockpit_23", "Cockpit_24_L"],
+        ["Cockpit_23", "Cockpit_24_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "shoulder_spindle": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_07_L", "Cockpit_08"],
+        ["Armor_07_R", "Cockpit_07"]
+      ],
+      "overrides_mm": {}
+    },
+    "collar_pin": {
+      "modes": ["Armor"],
+      "pairs": [
+        ["Armor_07_L", "Armor_11"],
+        ["Armor_07_R", "Armor_11"],
+        ["Armor_07_L", "Armor_33"],
+        ["Armor_07_R", "Armor_32"]
+      ],
+      "overrides_mm": {}
+    },
+    "neck_ram": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_11", "Armor_11_Ram"]
+      ],
+      "overrides_mm": {}
+    },
+    "head_socket": {
+      "modes": ["Armor"],
+      "pairs": [
+        ["Armor_01_Frame", "Armor_11_Ram"]
+      ],
+      "overrides_mm": {}
+    },
+    "trunk_socket": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_11_Ram", "Frame_03_A"],
+        ["Armor_24", "Cockpit_22_R"],
+        ["Armor_25", "Cockpit_22_L"]
+      ],
+      "overrides_mm": {}
+    },
+    "helmet_carrier": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_01_Frame", "Armor_02_A"],
+        ["Armor_01_Frame", "Armor_02_A_R"],
+        ["Armor_01_Frame", "Armor_01_D"],
+        ["Armor_02_A", "Armor_02_A_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "barrel_bridge": {
+      "modes": ["Armor"],
+      "pairs": [
+        ["Armor_09", "Armor_22"],
+        ["Armor_10", "Armor_22"]
+      ],
+      "overrides_mm": {}
+    },
+    "barrel_chassis": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_09", "Frame_07"],
+        ["Armor_10", "Frame_08"]
+      ],
+      "overrides_mm": {}
+    },
+    "crest_key": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_12", "Armor_13"]
+      ],
+      "overrides_mm": {}
+    },
+    "neck_guide": {
+      "modes": ["Frame", "Combined"],
+      "pairs": [
+        ["Frame_07", "Frame_15"],
+        ["Frame_08", "Frame_15"],
+        ["Frame_03_Neck", "Frame_15"]
+      ],
+      "overrides_mm": {}
+    },
+    "neck_links": {
+      "modes": ["Frame", "Combined"],
+      "pairs": [
+        ["Frame_03_Link_L", "Frame_03_Neck"],
+        ["Frame_03_Link_R", "Frame_03_Neck"]
+      ],
+      "overrides_mm": {}
+    },
+    "ball_rods": {
+      "modes": ["Frame", "Combined"],
+      "pairs": [
+        ["Frame_15", "Frame_17_Front_L"],
+        ["Frame_15", "Frame_17_Front_R"],
+        ["Frame_15", "Frame_17_Rear_L"],
+        ["Frame_15", "Frame_17_Rear_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "front_actuators": {
+      "modes": ["Frame", "Combined"],
+      "pairs": [
+        ["Frame_17_Front_L", "Frame_19"],
+        ["Frame_17_Front_R", "Frame_20"]
+      ],
+      "overrides_mm": {}
+    },
+    "stand_actuators": {
+      "modes": ["Frame"],
+      "pairs": [
+        ["Frame_16_L", "Frame_18_L"],
+        ["Frame_16_R", "Frame_18_R"],
+        ["Frame_17_Rear_L", "Frame_21_L"],
+        ["Frame_17_Rear_R", "Frame_21_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "chest_actuators": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Frame_16_L", "Frame_21_L"],
+        ["Frame_16_R", "Frame_21_R"],
+        ["Frame_17_Rear_L", "Frame_18_L"],
+        ["Frame_17_Rear_R", "Frame_18_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "pivot_foot": {
+      "modes": ["Frame", "Combined"],
+      "pairs": [
+        ["Frame_21_L", "Frame_21_Foot_L"],
+        ["Frame_21_R", "Frame_21_Foot_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "stand_disks": {
+      "modes": ["Frame"],
+      "pairs": [
+        ["Frame_01_L", "Frame_21_Foot_L"],
+        ["Frame_01_R", "Frame_21_Foot_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "plinth_feet": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Cockpit_01", "Frame_21_Foot_L"],
+        ["Cockpit_01", "Frame_21_Foot_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "seat_guide": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Cockpit_02_C", "Cockpit_14"],
+        ["Cockpit_02_D", "Cockpit_14"]
+      ],
+      "overrides_mm": {}
+    },
+    "chest_hinge": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_28", "Cockpit_17"]
+      ],
+      "overrides_mm": {}
+    },
+    "access_leaves": {
+      "modes": ["Cockpit", "Combined"],
+      "pairs": [
+        ["Cockpit_17", "Cockpit_17_Door_L"],
+        ["Cockpit_17", "Cockpit_17_Door_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "landing_mount": {
+      "modes": ["Cockpit"],
+      "pairs": [
+        ["Cockpit_17", "Cockpit_23"],
+        ["Cockpit_01", "Cockpit_23"]
+      ],
       "overrides_mm": {}
     }
   }

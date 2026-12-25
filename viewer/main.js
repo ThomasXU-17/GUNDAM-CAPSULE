@@ -162,6 +162,11 @@ function reflectParts() {
     $('partCode').textContent = part.id;
     $('partName').textContent = label(part);
     $('partName').title = label(part);
+    const key = part.node.userData.geometry_id;
+    const peers = key ? Array.from(viewer.parts.values()).filter(p => p.node.userData.geometry_id === key) : [];
+    $('master').hidden = peers.length < 2 && key === part.id || !key;
+    $('master').textContent = key ? t('master', { id: key }) : '';
+    $('master').title = peers.map(p => p.id).join(' · ');
     $('isolate').querySelector('span').textContent = t(viewer.isolated ? 'rejoin' : 'isolate');
     $('hidePart').hidden = !!viewer.isolated;
   }
@@ -201,7 +206,7 @@ function listParts() {
   for (const id of current().ids || []) {
     const part = viewer.parts.get(id);
     const name = label(part), hidden = viewer.hidden.has(id);
-    const names = [id, label(part, 'zh-CN'), label(part, 'en'), part.name, part.node.name, t(part.kit, {}, 'zh-CN')];
+    const names = [id, part.node.userData.geometry_id, label(part, 'zh-CN'), label(part, 'en'), part.name, part.node.name, t(part.kit, {}, 'zh-CN')];
     if (!names.join(' ').toLowerCase().includes(term)) continue;
     number++;
     const row = document.createElement('div');

@@ -2,6 +2,8 @@
 
 ## 只想看模型
 
+**本地 v0.2.0**　打开 [release/index.html](../release/index.html) 查看共享母件版。下面的公共链接保留初始版。
+
 [打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [查看 v0.1.0](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.1.0/) · [v0.1.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.1.0)
 
 在线查看无需登录。点「保存网页」即可保留离线副本。也可从 Release 下载原版 [index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.1.0/index.html)，或在本机打开 [release/index.html](../release/index.html)。每个版本只需要这一个文件，模型、图片、字体和渲染代码都在里面。网页不依赖 CDN。左上角的版本号可以查看工程哈希前缀和装入件数。
@@ -16,38 +18,38 @@ The release opens in Chinese. Select **English** in the header to switch languag
 - **保存分享页**　选择装配、视角、光照和拆解程度后点「保存网页」。打开副本就能回到该状态。相机按钮只保存当前模型视图的 PNG。
 - **临时看其他模型**　「导入 GLB」在本机读取内嵌资源的 GLB 2.0 文件。支持普通网格和 Meshopt，不包含 Draco 或 KTX2 解码器。保存导入模型时，分享页仅包含该模型，不带工程的发布数据。发布前请确认可以分享其中的几何与贴图。
 
-实时画面由 Three.js 渲染。GLB 做了网格量化和压缩，七视图由原始 PNG 转为 WebP。模型固定共用一个场景比例，相机按装配范围自动取景，屏幕上的大小不能用于测量。滑杆遵循 [assembly.py](../scripts/assembly.py) 的展示性展开规则，未模拟装配运动或碰撞。驾驶舱只展示已装入的 37 件，备用瞄准镜仅随合体出现。
+实时画面由 Three.js 渲染。GLB 做了网格量化和压缩，七视图由原始 PNG 转为 WebP。模型固定共用一个场景比例，相机按装配范围自动取景，屏幕上的大小不能用于测量。滑杆遵循 [assembly.py](../scripts/assembly.py) 的展示性展开规则，未模拟装配运动或碰撞。驾驶舱只展示已装入的 39 件，备用瞄准镜仅随合体出现。共用网格的零件会显示母件编号。搜索 `Frame_17_Front_L` 可查同一母件的四根杆，点其中之一仍只选中该实例。
 
 ## 制作一个新版本
 
 维护者需要 Git、Node.js 24、Blender 5.3.1 和 Chrome。默认查找 Windows 或 macOS 上的标准安装位置，也可设置 `BLENDER` 和 `CHROME` 为完整可执行文件路径。以下命令在仓库根目录运行。
 
-按[版本号约定](../CONTRIBUTING.md#版本号约定)选择标签。初始版本是 `0.1.0`。下例假设只修改模型，因此使用 `v0.1.1`。实际发布时需把所有命令中的示例标签替换成同一个目标标签。
+按[版本号约定](../CONTRIBUTING.md#版本号约定)选择标签。初始版本是 `0.1.0`。下例假设从本地 `v0.2.0` 开始只修改模型，因此使用 `v0.2.1`。实际发布时需把所有命令中的示例标签替换成同一个目标标签。
 
-1. 按[重建说明](../README.md#使用-powershell-重建)更新工程和清单，通过 `scripts/verify.py` 后用 `scripts/preview.py -- --milestone v0.1.1` 生成新目录。四张 PNG 和对应工程应来自同一次建模结果。已有图版会按 Git 首次提交时的工程和清单进行核对。
+1. 按[重建说明](../README.md#使用-powershell-重建)更新工程和清单，通过 `scripts/verify.py` 后用 `scripts/preview.py -- --milestone v0.2.1` 生成新目录。四张 PNG 和对应工程应来自同一次建模结果。已有图版会按 Git 首次提交时的工程和清单进行核对。JSON 清单按 Git 的 LF 换行规则计算哈希，工程、母件库与 PNG 按文件原始字节计算。
 2. 第一次使用或依赖变化后安装锁定版本。试构建写入 `exports/index.html`，不会替换发布文件。
 
 ```powershell
 npm ci --prefix viewer
-npm run build --prefix viewer -- v0.1.1
+npm run build --prefix viewer -- v0.2.1
 npm test --prefix viewer
 ```
 
 3. 在浏览器中检查试构建。确认后用相同编号生成正式单文件，再验证实际附件。
 
 ```powershell
-npm run milestone --prefix viewer -- v0.1.1
-npm run verify --prefix viewer -- v0.1.1
+npm run milestone --prefix viewer -- v0.2.1
+npm run verify --prefix viewer -- v0.2.1
 npm test --prefix viewer -- --release
 ```
 
-正式构建会重新读取四个检查点，校验 SHA-256、已装入的零件 ID 和预览图。仅在旧网页已提交且新版本号更大时才替换 `release/index.html`。同一版本的日常页面调试可以用 `npm run build --prefix viewer -- v0.1.1 --ui-only` 复用上次导出的缓存。模型、预览或版本变化后应完整构建。
+正式构建会重新读取四个检查点及共享母件库，校验 SHA-256、母件映射、已装入的零件 ID 和预览图。仅在旧网页已提交且新版本号更大时才替换 `release/index.html`。同一版本的日常页面调试可以用 `npm run build --prefix viewer -- v0.2.1 --ui-only` 复用上次导出的缓存。模型、预览或版本变化后应完整构建。
 
-4. 把已核对的工程、清单、预览、网页及相关代码随同一版本纳入 Git。标签指向包含全部文件的提交。初始版 [release/index.html](../release/index.html) 可直接运行 `npm run verify --prefix viewer -- v0.1.0` 验证。以下推送命令会触发对外发布，只在确定发布时执行。
+4. 把已核对的工程、清单、预览、网页及相关代码随同一版本纳入 Git。标签指向包含全部文件的提交。本地 [release/index.html](../release/index.html) 可直接运行 `npm run verify --prefix viewer -- v0.2.0` 验证。以下推送命令会触发对外发布，只在确定发布时执行。
 
 ```powershell
-git tag -a v0.1.1 -m "RX-78-2 v0.1.1"
-git push origin v0.1.1
+git tag -a v0.2.1 -m "RX-78-2 v0.2.1"
+git push origin v0.2.1
 ```
 
 [发布工作流](../.github/workflows/viewer.yml)按标签检查版本、四个工程、清单、图版及内嵌数据。GitHub 托管环境用 `npm test --prefix viewer -- --release --hosted` 在离线 Chrome 中验证实际 3D 加载、触屏语言切换、四张图版、无 WebGL 降级和版本链接。拖动过程截图、选件、保存与重开等完整交互按第 3 步在本机验收，避免在无显卡的机器上反复渲染运动中的场景。通过后用 [GitHub CLI](https://cli.github.com/manual/gh_release_create) 新建 Release 或给已有 Release 补上标签中的 `index.html`。已存在的同名附件必须逐字节一致，工作流不会覆盖它。此后继续更新主分支时，历史网页仍在对应标签和 Release 中。

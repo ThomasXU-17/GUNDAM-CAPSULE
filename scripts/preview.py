@@ -253,7 +253,12 @@ def main():
     output=ROOT/'previews'/version
     if not args.quick and output.exists():
         ap.error('This release already exists. Choose a new version.')
-    checks={r['scene']:r['sha256'] for r in read('manifests/assets.json')}
+    verified=read('manifests/assets.json')
+    checks={r['scene']:r['sha256'] for r in verified}
+    if not args.quick:
+        library=hashlib.sha256((ROOT/'assets/Parts.blend').read_bytes()).hexdigest()
+        if any(r.get('parts_sha256')!=library for r in verified):
+            ap.error('Shared part library has changed. Run scripts/verify.py before publishing.')
     for mode in modes:
         if args.mode and args.mode!=mode:continue
         sha=hashlib.sha256((ROOT/'checkpoints'/(mode+'.blend')).read_bytes()).hexdigest()

@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { root, read, block, verify } from './snapshot.mjs';
+import { root, read, block, verify, digest, manifestDigest } from './snapshot.mjs';
 import { site } from './site.mjs';
 import { compareTags, isReleaseTag } from './version.mjs';
 
@@ -16,6 +16,9 @@ mkdirSync(work, { recursive: true });
 const html = read(file).toString('utf8');
 const record = block(html, 'record');
 verify(record.version, html);
+const sheet = read('manifests/Combined.json').toString('utf8').replace(/\r\n/g, '\n');
+assert.equal(manifestDigest(Buffer.from(sheet.replace(/\n/g, '\r\n'))), digest(sheet));
+assert.notEqual(manifestDigest(Buffer.from(sheet + ' ')), digest(sheet));
 for (const tag of ['v1', 'v0.1', '0.1.0', 'v0.01.0', 'v01.0.0', 'v0.1.00', 'v0.1.0-rc', 'v0.1.0/..']) {
   assert.ok(!isReleaseTag(tag), tag);
 }
@@ -150,20 +153,20 @@ async function fullTest() {
   const p = await open();
   const pressed = id => p.getAttribute(id, 'aria-pressed');
   assert.equal(await pressed('#live'), 'true');
-  assert.equal(await p.textContent('#count'), '98 个零件');
+  assert.equal(await p.textContent('#count'), record.sources.Combined.installed + ' 个零件');
   assert.equal(await p.getAttribute('html', 'lang'), 'zh-CN');
   assert.equal(await pressed(chinese), 'true');
   const desktop = await p.screenshot({ path: join(work, 'Desktop.png') });
   await p.click(english);
   assert.equal(await p.getAttribute('html', 'lang'), 'en');
   assert.equal(await pressed(english), 'true');
-  assert.equal(await p.textContent('#count'), '98 parts');
+  assert.equal(await p.textContent('#count'), record.sources.Combined.installed + ' parts');
   assert.equal(await p.getAttribute('#capture', 'aria-label'), 'Save current view as PNG');
   assert.deepEqual(await p.locator('#choices span').allTextContents(), ['Combined', 'Armor', 'Frame', 'Cockpit']);
   await p.screenshot({ path: join(work, 'English.png') });
   await p.click('#version');
   assert.equal(await p.textContent('#infoTitle'), 'RX-78-2 · Version ' + record.version);
-  assert.match(await p.textContent('#checks'), /98 parts/);
+  assert.match(await p.textContent('#checks'), new RegExp(record.sources.Combined.installed + ' parts'));
   await p.click('#info button');
   await p.click('#still');
   await p.click('#more');
@@ -201,6 +204,13 @@ async function fullTest() {
   assert.equal(await p.getAttribute('#filter', 'placeholder'), 'Search by ID or name');
   await p.fill('#filter', '天线');
   assert.ok((await p.locator('#rows').innerText()).includes('V-Fin Antenna'));
+  if (record.sources.Combined.library) {
+    await p.fill('#filter', 'Frame_17_Front_L');
+    assert.equal(await p.locator('#rows>div').count(), 4);
+    await p.locator('#rows>div').last().locator('button').first().click();
+    assert.equal(await p.textContent('#master'), 'Master Frame_17_Front_L');
+    assert.ok(await p.isVisible('#master'));
+  }
   await p.fill('#filter', 'Armor_15');
   assert.equal(await p.locator('#rows>div').count(), 1);
   await p.click('#rows button:first-child');

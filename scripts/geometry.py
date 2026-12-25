@@ -87,6 +87,9 @@ def mesh(verts,faces,mat,bevel=0,smooth=False):
     edges={e for f in fs for e in f.edges}
     sharp=[e for e in edges if e.is_manifold and e.calc_face_angle(0)>.56]
     if bevel and bevel>0 and sharp:
+        # The overlap clamp can collapse the middle belt into coincident edges.
+        # Bound offsets before beveling (especially on thin fastener heads).
+        bevel=min(bevel,min(e.calc_length() for e in edges)*.41)
         result=bmesh.ops.bevel(bm,geom=sharp,offset=bevel,segments=3 if bevel>.014 else 2,
                     affect='EDGES',profile=.5,clamp_overlap=True,material=idx)
         for f in result['faces']:
@@ -119,7 +122,7 @@ def cyl(a,b,r,mat,n=32,bevel=.01,r2=None):
     pts=[q@Vector((cos(i*2*pi/n),sin(i*2*pi/n),0)) for i in range(n)]
     sides=[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]
     mesh([a+t*max(.0001,r) for t in pts]+[b+t*max(.0001,r2) for t in pts],
-        [list(reversed(range(n))), list(range(n,n*2))]+sides,mat,bevel,n>=12)
+        [list(reversed(range(n))), list(range(n,n*2))]+sides,mat,min(bevel,.28*min(r,r2),.35*(b-a).length),n>=12)
 def ball(center,r,mat,scale=(1,1,1)):
     if mat not in _MATS:_MATS.append(mat)
     M=Matrix.Translation(Vector(center))@Matrix.Diagonal(Vector((*scale,1)))
@@ -153,7 +156,18 @@ def label(text,center,size,mat,rot=(pi/2,0,0),depth=.002,warp=None):
     tmp=result.to_mesh()
     if mat not in _MATS:_MATS.append(mat)
     M=Matrix.Translation(Vector(center))@Euler(rot).to_matrix().to_4x4()
-    verts=[_BM.verts.new(warp(M@v.co) if warp else M@v.co) for v in tmp.vertices]
+    # Only the caps and side walls of one inscription share duplicate positions.
+    # Keep the visible surface intact and let the reverse enter the substrate.
+    shared={}
+    verts=[]
+    for v in tmp.vertices:
+        p=v.co.copy()
+        if p.z<0:
+            p.z-=.010
+        key=tuple(round(co,7) for co in p)
+        if key not in shared:
+            shared[key]=_BM.verts.new(warp(M@p) if warp else M@p)
+        verts.append(shared[key])
     for p in tmp.polygons:
         try: _BM.faces.new([verts[i] for i in p.vertices]).material_index=_MATS.index(mat)
         except ValueError:pass

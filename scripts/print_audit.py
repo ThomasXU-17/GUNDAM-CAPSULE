@@ -118,11 +118,28 @@ def audit(mode, standalone, *, checkpoints=ROOT / 'checkpoints', cache=CACHE):
     path = checkpoints / f'{mode}.blend'
     if hashlib.sha256(path.read_bytes()).hexdigest() != doc['sha256']:
         raise RuntimeError(f'Rerun print_scan.py for {mode}')
+    if doc.get('parts_sha256'):
+        library=checkpoints.parent/'assets/Parts.blend'
+        if hashlib.sha256(library.read_bytes()).hexdigest()!=doc['parts_sha256']:
+            raise RuntimeError(f'Rerun print_scan.py for {mode}: library changed')
+    # A trial may deliberately inspect a broken model. Only display the
+    # stricter assembly data if the entire verified scan is still current.
+    attestation = cache / 'solids.json'
+    if attestation.is_file():
+        proof = json.loads(attestation.read_text(encoding='utf-8')).get(mode, {})
+        if (proof.get('sha256') == doc['sha256']
+                and proof.get('parts_sha256') == doc.get('parts_sha256')
+                and proof.get('scan_sha256') == hashlib.sha256((folder / 'scan.json').read_bytes()).hexdigest()):
+            doc['geometry'] = proof['summary']
+            doc['contacts'] = proof['contacts']
     solids, bounds, records = {}, {}, {}
     print('Auditing', mode, flush=True)
     for row in doc['parts']:
         key = row['id']
-        with np.load(folder / (key + '.npz')) as z:
+        dump = folder / (key + '.npz')
+        if 'arrays_sha256' in doc and hashlib.sha256(dump.read_bytes()).hexdigest() != doc['arrays_sha256'][key]:
+            raise RuntimeError(f'Rerun print_scan.py for {mode}: stale arrays for {key}')
+        with np.load(dump) as z:
             info, components = inspect_arrays(z['xyz'], z['triangles'], z['crossings'])
             bounds[key] = (z['xyz'].min(axis=0), z['xyz'].max(axis=0))
         row.update(info)
@@ -168,6 +185,8 @@ def audit(mode, standalone, *, checkpoints=ROOT / 'checkpoints', cache=CACHE):
 def spreadsheet(name, rows, out=OUT):
     with (out / (name + '.csv')).open('w', encoding='utf-8-sig', newline='') as stream:
         columns = list(dict.fromkeys(k for row in rows for k in row))
+        if name=='Pairs':
+            columns=['status','mode','a','b','intersection','pct_smaller']
         writer = csv.DictWriter(stream, columns, lineterminator='\n')
         writer.writeheader()
         for row in rows:
@@ -188,6 +207,10 @@ def publish(docs, *, checkpoints=ROOT / 'checkpoints', out=OUT):
         for a,b in doc['surface_only']:
             pairs.append(dict(status='surface_review', mode=mode, a=a, b=b))
         paths.extend(doc['paths'])
+    if all('contacts' in d for d in docs):
+        spreadsheet('Contacts', [dict(mode=d['mode'], a=a, b=b, gap_BU=gap,
+                                      nominal_gap_mm=gap*d['mm_per_bu'])
+                                 for d in docs for a,b,gap in sorted(d['contacts'],key=lambda p:p[2])], out)
     spreadsheet('Parts', parts, out)
     spreadsheet('Pairs', pairs, out)
     spreadsheet('Motion', paths, out)

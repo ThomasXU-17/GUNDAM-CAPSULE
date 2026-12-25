@@ -1,8 +1,10 @@
 # RX-78-2 分件装配与设计检查
 
-**现阶段可用来核对编号、外观和装配关系，按说明书做成可拆装实物仍有阻碍。** 四个工程的对象、取舍、接触连通和复位检查均通过，但已发现应当相接的部位分离、活动件合在同一网格、刚体互穿三类问题。建议先修承重和定位接口，再调整外壳。
+**v0.2.0 核对结果**　120 个实物实例对应 108 份母件。四个工程共 228 个对象，包含 1 个隐藏备件。每件通过闭合、单实体、法向、非流形和自交检查。已装入的零件之间未检出体积重叠或表面相交。装配顺序来自原图，隐藏配合面、轴心和行程按模型推定。实物锁止、可重复拆装和打印误差尚未测试。
 
-[四册说明书](../Official_Manual/README.md) · [110 件编号图](Parts_Index.png) · [逐步零件清单](assembly/Steps.csv) · [按步骤查干涉](assembly/PairsByStep.csv) · [装入路径](assembly/Paths.csv) · [接口分离](assembly/Gaps.csv)
+[共享母件与验收范围](Solids.md) · [组件分组](assembly/Groups.csv) · [接口与净距](assembly/Interfaces.csv) · [运动区间](assembly/Travel.csv)
+
+[四册说明书](../Official_Manual/README.md) · [120 件编号图](Parts_Index.png) · [逐步零件清单](assembly/Steps.csv) · [按步骤查干涉](assembly/PairsByStep.csv) · [装入路径](assembly/Paths.csv) · [接口分离](assembly/Gaps.csv)
 
 ## 按要装的形态选一册
 
@@ -10,12 +12,30 @@
 
 | 装配文档 | 顺序概览 | 已装 / 对象 | 体积重叠对 | 另需表面复核 | 有开放边的对象 |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [外甲 A01–A17](assembly/Armor.md) | 夹装面柱 → 面部和头炮 → 合盔、装天线 → 颈柱与领框 → 接头 | 42 / 42 | 75 | 14 | 8 |
-| [内构 F01–F12](assembly/Frame.md) | 摆臂与侧缸 → 颈座、四杆和后盘 → 合基座 → 夹装头架 → 锁头 | 30 / 30 | 42 | 3 | 0 |
-| [驾驶舱 C01–C13](assembly/Cockpit.md) | 收好瞄准镜 → 舱与机首 → 机身与进气模块 → 轮架上座 → 开扉接机身 | 37 / 38 | 73 | 0 | 5 |
-| [合体 M01–M36](assembly/Combined.md) | 躯干与底座 → 滑动舱和胸甲 → 六缸与肩盘 → 另组头部 → 头颈锁合 | 98 / 98 | 231 | 25 | 12 |
+| [外甲 A01–A17](assembly/Armor.md) | 夹装面柱 → 面部和头炮 → 合盔、装天线 → 颈柱与领框 → 接头 | 45 / 45 | 0 | 0 | 0 |
+| [内构 F01–F12](assembly/Frame.md) | 摆臂与侧缸 → 颈座、四杆和后盘 → 合基座 → 夹装头架 → 锁头 | 35 / 35 | 0 | 0 | 0 |
+| [驾驶舱 C01–C13](assembly/Cockpit.md) | 收好瞄准镜 → 舱与机首 → 机身与进气模块 → 轮架上座 → 开扉接机身 | 39 / 40 | 0 | 0 | 0 |
+| [合体 M01–M36](assembly/Combined.md) | 躯干与底座 → 滑动舱和胸甲 → 六缸与肩盘 → 另组头部 → 头颈锁合 | 108 / 108 | 0 | 0 | 0 |
 
-三个独立工程共 110 个编号实例。独立驾驶舱隐藏备用瞄准镜 `Cockpit_02_F`，合体用回瞄准镜并留出 12 件，计 41 件外甲、29 件内构和 28 件驾驶舱。合体重复使用独立件，四行不能相加当作独有问题数。初检针对[当前四个检查点](../manifests/assets.json)，SHA-256 前 12 位按表中顺序为 `1717f31b4ffd`、`26f8dd84b8e7`、`89f787444ad4`、`7402110d17a7`。
+独立驾驶舱隐藏备用瞄准镜 `Cockpit_02_F`，合体时装入，另把透明舱盖 `Cockpit_02_E` 留出。合体由 44 件外甲、34 件内构和 30 件驾驶舱组成，共 108 件。由 M23 的 72 件躯干与 M35 的 36 件头部对接。详见[工程与实体检查清单](../manifests/assets.json)。
+
+## 装配与运动复核
+
+78 个步骤逐一核对装入件及其近邻关系。C04、M10、M22 先做左右两个独立组件，随后再合入整体，其余步骤的目标均为一个组件。对 25 类配合另查 79 处指定零件对是否直接邻近，避免同一总成内靠其他件间接相连。还保留最初发现分离的 9 处专门检查。
+
+| 模式 | 步骤 | 关键接口 | 运动段 | 抽样位置数 | 主要测试内容 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Armor | 17 | 13 | 13 | 1,817 | 额架、头炮、侧甲脱开、定位键和眉檐、肩销、前横梁、头部 |
+| Frame | 12 | 19 | 9 | 1,329 | 六组杆缸、两个后盘与底脚、头部 |
+| Cockpit | 13 | 8 | 10 | 1,498 | 起落架插入与后倾、左右轮和双扉、机身落座、舱盖 |
+| Combined | 36 | 39 | 21 | 3,321 | 头部、头炮、侧甲、双层天线、滑舱、胸门、肩销与肩盘、六组杆缸 |
+
+[逐姿态记录](assembly/Paths.csv)共 7,965 行，[运动区间表](assembly/Travel.csv)列出每段的移动件、固定件及上下限。共复核 82,368 个区间，未检出碰撞。只检查所列部件之间的相对运动。例如 M14 开合时两侧盖尚未合拢，M30 单独检查炮管和已取下的内框。直线脱开段只验证对应的局部空间。全套装配仍包含尚未模拟的弧形转动、卡扣变形和多件协同操作。
+
+<details>
+<summary>修复前的设计排查记录 · 仅供回溯旧工程</summary>
+
+以下为旧检查点的原始测量和修正依据。哈希前缀依次为 `1717f31b4ffd`、`26f8dd84b8e7`、`89f787444ad4`、`7402110d17a7`。表格文件已更新为当前结果，历史文字中的数字对应旧件。
 
 ## 修正先后
 
@@ -48,28 +68,32 @@
 
 **结果边界。** 同一段相邻样点之间仍可能发生碰撞。不同段可能共用一个端点。表中的首个命中样点不能当作精确碰撞位置。未验证全部装配动作的连续路径、柔性卡扣的弹性让位、摩擦保持力或实物公差。独立舱盖另有[原抽样](print/Motion.csv)，C02_E 与 C02_D 在 19 个开合姿态均重叠。
 
+</details>
+
 ## 如何查件和更新
 
 1. 先从分册打开对应步骤的 PDF。图上清楚画出的顺序和方向优先。字母后缀、接口尺寸和隐藏结构是项目标注或推定。外甲第 13 页前横梁标号重复，本文依[清单与外形](assembly/Armor.md#A16)采用 31，后梁用 27。
 2. 在 [Steps.csv](assembly/Steps.csv) 按 `parts` 搜完整 `part_id`。每个装配的已装实例仅登记一次。`join` 引用本步合入的前序组件，以空格分隔。空白表示新开一组。只有合并动作的步骤可不增加新件，例如 M36 将 M23 与 M35 对接。暂拆、翻转、换向和回装以文字为准。
-3. 在 [PairsByStep.csv](assembly/PairsByStep.csv) 按 `mode`、`step` 或 `a/b` 筛选。`step_a/b` 是两件的登记步骤，`step` 是它们第一次归入同一组件的步骤。数据取最终姿态回溯，不能据此判断装到一半时哪一刻第一次接触。例子是 C17 在 M13 登记，C02_B 在 M07 登记，二者冲突归到装胸甲的 M14。
-4. 在 [Paths.csv](assembly/Paths.csv) 看 `offset` 和 `unit`，`hit_count` 为当前样点超过阈值的跨组件对数，`max_pair_BU3` 是最大单对体积。末列按“移动件/固定件 交集体积”列出全部命中。[Gaps.csv](assembly/Gaps.csv) 另查 9 组疑似漏接。将 `axis` 归一化后投影所有原始顶点，第二件的最小投影减第一件的最大投影若为正，即可证明分离。该差值只是距离下界，结果为零不能证明接触。
+3. 在 [PairsByStep.csv](assembly/PairsByStep.csv) 按 `mode`、`step` 或 `a/b` 筛选。`step_a/b` 是两件的登记步骤，`step` 是它们第一次归入同一组件的步骤。数据取最终姿态回溯，不能据此判断装到一半时哪一刻第一次接触。例子是 C17 在 M13 登记，C02_B 在 M07 登记，两者第一次同属一个组件是在 M14。
+4. 在 [Paths.csv](assembly/Paths.csv) 看 `offset` 和 `unit`，`hit_count` 为当前样点超过阈值的跨组件对数，`max_pair_BU3` 是最大单对体积。末列按“移动件/固定件 交集体积”列出全部命中。[Gaps.csv](assembly/Gaps.csv) 另查 9 组原先疑似漏接的部件。`gap_BU` 是实体间最小净距，`near` 判断是否在 0.002 BU 内。将 `axis` 归一化后投影所有原始顶点，第二件的最小投影减第一件的最大投影若为正，即可证明分离。该差值只是距离下界，结果为零不能证明接触。
 5. 修改零件后同时复测独立版和合体版。记录步骤、两件 ID、原图页、修改前后交集或净距、装入和拆出结果、工程哈希及剩余疑点。对象拆分时同步维护清单、步骤表和脚本中的路径分组。
 
 ### 数值口径与复算
 
-沿用[打印检查](print/README.md)的闭壳布尔方法。只统计可用闭壳交集大于 10⁻⁶ BU³ 的件对，`pct_smaller` 以较小件参与计算的体积为分母。`surface_review` 只代表表面检测命中，可能只是接触。开口、疑似自交等异常网格岛从体积计算中排除，可能漏检。装饰件的重叠、压配和不可接受的硬干涉仍须逐对区分。交集体积不能直接换算成扩孔量。
+分步干涉表沿用[打印检查](print/README.md)的闭壳布尔方法。只统计可用闭壳交集大于 10⁻⁶ BU³ 的件对，`pct_smaller` 以较小件参与计算的体积为分母。`surface_review` 只代表表面检测命中，可能只是接触。开口、疑似自交等异常网格岛从体积计算中排除，可能漏检。装饰件的重叠、压配和不可接受的硬干涉仍须逐对区分。交集体积不能直接换算成扩孔量。
 
-按[尺寸基准](Dimensions.md)，名义 200 mm 时 1 BU 约 20.62924 mm。文中长度和体积均来自当前模型，不能当作实测尺寸。[工艺配置](../configs/manufacturing.json)中的 `null` 表示待标定。打印前还需验证壁厚、轴孔补偿和装拆后的保持力。现有网格的开放边与分离细节见[逐件报告](print/Parts.csv)。
+按[尺寸基准](Dimensions.md)，名义 200 mm 时 1 BU 约 20.62924 mm。文中长度和体积均来自当前模型，不能当作实测尺寸。[工艺配置](../configs/manufacturing.json)中的 `null` 表示待标定。打印前还需验证壁厚、轴孔补偿和装拆后的保持力。每件的网格检查见[逐件报告](print/Parts.csv)。
 
 在项目根目录执行。依赖及版本见[打印检查的重跑说明](print/README.md)。如只修订文字，无须重跑。
 
 ```powershell
 $blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
-& $blender -b --factory-startup --python-exit-code 1 -P scripts/print_scan.py
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/verify.py
 if ($LASTEXITCODE) { throw 'Scan failed' }
 python scripts/assembly_review.py
 if ($LASTEXITCODE) { throw 'Assembly review failed' }
+python scripts/motion_check.py
+if ($LASTEXITCODE) { throw 'Motion interval check failed' }
 ```
 
-[复核脚本](../scripts/assembly_review.py)检查缓存与工程哈希、已装实例覆盖、组件合并及路径终态，重写 `PairsByStep.csv`、`Paths.csv`、`Gaps.csv`。不会改动 `Steps.csv`、模型、说明书或分册正文。数值变化后请同步更新本文和分册结论。
+[复核脚本](../scripts/assembly_review.py)检查缓存与工程哈希、已装实例覆盖、组件合并及路径终态，重写 `PairsByStep.csv`、`Paths.csv`、`Groups.csv`、`Interfaces.csv` 和 `Gaps.csv`。[运动区间脚本](../scripts/motion_check.py)写入 `Travel.csv`。不会改动 `Steps.csv`、模型、说明书或分册正文。数值变化后请同步更新本文和分册结论。

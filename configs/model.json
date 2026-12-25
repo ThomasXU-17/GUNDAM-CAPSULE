@@ -3,7 +3,7 @@
   "units": "relative",
   "head_bottom": {"Armor": 1.85, "Frame": 2.4, "Combined": 6.0},
   "head_pitch_deg": {"Armor": 7.5, "Frame": 5, "Combined": 9.5},
-  "part_counts": {"Armor": 42, "Frame": 30, "Cockpit": 38, "Combined": 98},
+  "part_counts": {"Armor": 45, "Frame": 35, "Cockpit": 40, "Combined": 108},
   "number_ranges": {"Armor": 34, "Frame": 21, "Cockpit": 30},
   "combined_omit": {"Armor": [22], "Frame": [2], "Cockpit": [10, 15, 16, 18, 20, 21, 23, 24]},
   "modes": ["Armor", "Frame", "Cockpit", "Combined"]

@@ -1,9 +1,10 @@
 """Map the print audit to the manual's subassemblies and sample rigid motions.
 
-Run print_scan.py in Blender first. Only the three generated CSVs in
+Run verify.py in Blender first. Only the generated CSVs in
 references/assembly and the ignored print_audit cache are written.
 """
 from collections import Counter
+from dataclasses import dataclass
 from itertools import combinations
 from pathlib import Path
 import csv
@@ -11,7 +12,9 @@ import json
 import math
 
 import print_audit as audit
+import placements
 from print_audit import np
+from solid_check import clusters, required_interfaces
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'references/assembly'
@@ -19,7 +22,10 @@ OUT = ROOT / 'references/assembly'
 
 def write_table(filename, rows):
     with (OUT / filename).open('w', encoding='utf-8-sig', newline='') as stream:
-        writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
+        fields=list(rows[0]) if rows else [
+            'mode','step','pages','label','status','a','b','step_a','step_b',
+            'intersection_BU3','pct_smaller']
+        writer = csv.DictWriter(stream, fields, lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
 
@@ -65,47 +71,137 @@ def assemble(mode, steps, doc):
     return groups, contacts
 
 
+@dataclass(frozen=True)
+class Hinge:
+    """A rotation in degrees about one fixed, signed world axis."""
+    center: tuple
+    axis: int = 0
+    sign: int = 1
+
+    def __call__(self, body, value):
+        angles = [0., 0., 0.]
+        angles[self.axis] = self.sign * value
+        return body.translate(tuple(-x for x in self.center)).rotate(angles).translate(self.center)
+
+    def speed(self, points):
+        r = points - self.center
+        r[:, self.axis] = 0.
+        return float(np.linalg.norm(r, axis=1).max()) * math.pi / 180 * abs(self.sign)
+
+
+@dataclass(frozen=True)
+class Slide:
+    """A linear stroke, optionally after a fixed rotation (the landing strut)."""
+    direction: tuple
+    initial: tuple = ()
+
+    def __call__(self, body, value):
+        if self.initial:
+            hinge, angle = self.initial
+            body = hinge(body, angle)
+        return body.translate(tuple(value * d for d in self.direction))
+
+    def speed(self, points):
+        return math.hypot(*self.direction)
+
+
 def routes(mode, g):
     """Offsets from the saved pose. Angles and distances are probes, not specified travel."""
-    vertical = [1.5, 1, .75, .6, .5, .4, .3, .25, .2, .15, .1, .05, .02, 0]
-    def shift(v):
-        return lambda m, t: m.translate(tuple(t * x for x in v))
-
-    def swing(m, center, degrees):
-        return m.translate(tuple(-x for x in center)).rotate((degrees, 0, 0)).translate(center)
+    def samples(limit):
+        return sorted({i/80 for i in range(1+round(limit*80))} |
+                      {i/1000 for i in range(1+min(75,round(limit*1000)))})
+    vertical = samples(1.5)[::-1]
+    angles = sorted({i/10 for i in range(51)} | {i for i in range(91)} |
+                    {90-i/10 for i in range(51)})
 
     if mode in ('Armor', 'Frame', 'Combined'):
         step, head, body = {'Armor': ('A17', 'A09', 'A16'), 'Frame': ('F12', 'F11', 'F06'),
                             'Combined': ('M36', 'M35', 'M23')}[mode]
-        yield step, 'head +Z', 'BU', g[head], g[body], vertical, shift((0, 0, 1))
+        yield step, 'head +Z', 'BU', g[head], g[body], vertical, Slide((0, 0, 1))
+    if mode in ('Armor','Combined'):
+        solo = mode == 'Armor'
+        h = placements.head(mode)[:3, :3]
+        forward = Slide(tuple(-h[:, 1]))
+        up = Slide(tuple(h[:, 2]))
+        key = {'Armor_12'}
+        crest = g['A09'] - g['A07'] if solo else g['M34']
+        yield 'A09' if solo else 'M34', 'key local +Z', 'BU', key, crest-key, samples(.5), up
+        if solo:
+            yield 'A05','brow local -Y','BU',{'Armor_22'},g['A04'],vertical,forward
+            yield 'A09','crest local -Y','BU',crest,g['A07'],vertical,forward
+            yield 'A16','front bridge -Y','BU',{'Armor_31'},g['A16']-{'Armor_31'},samples(.8),Slide((0,-1,0))
+        for sign,side in placements.SIDES:
+            out = Slide((sign,0,0))
+            cannon = {'Armor_10' if sign>0 else 'Armor_09'}
+            # In M30, the keyed socket is temporarily removed before fitting the barrel.
+            socket = {'Frame_08' if sign>0 else 'Frame_07'}
+            yield ('A05' if solo else 'M30'),f'barrel {side} outward','BU',cannon, (
+                g['A05']-cannon if solo else socket),samples(.65),out
+            panel = {'Armor_01_'+side}
+            yield ('A06' if solo else 'M32'),f'side panel {side} release','BU',panel, (
+                g['A05'] if solo else g['M31']),samples(.45),out
+            if solo:
+                pin = {'Armor_07_'+side}
+                rail = {'Armor_33' if sign>0 else 'Armor_32'}
+                yield 'A14',f'pin {side} outward','BU',pin,g['A13'],samples(1.),out
+                yield 'A16',f'rail {side} off pin','BU',rail,pin,samples(.425),out
+    if mode in ('Frame','Combined'):
+        # First check each telescoping pair in isolation. Shaft and cylinder
+        # swap roles between layouts. The casing's local Z points away from the rod.
+        poses = placements.frame(mode)
+        solo = mode=='Frame'
+        for sign,side in placements.SIDES:
+            for shaft,tube,step in (
+                ('16',('18_' if solo else '21_')+side,'F03' if solo else 'M16'),
+                ('17_Front','19' if sign>0 else '20','F05' if solo else 'M19'),
+                ('17_Rear',('21_' if solo else '18_')+side,'F05' if solo else 'M19')):
+                a,b='Frame_'+shaft+'_'+side,'Frame_'+tube
+                axis=poses[b][:3,2]
+                if not np.allclose(poses[a][:3,2],axis,atol=1.e-9):
+                    raise ValueError('Non-axial actuator pair '+a+' '+b)
+                yield step,f'tube {tube} off {shaft} {side}', 'BU',{b},{a},samples(1.),Slide(tuple(axis))
+            if solo:
+                yield 'F05',f'foot disk {side} -Z','BU',{'Frame_01_'+side}, {
+                    'Frame_21_Foot_'+side},samples(.45),Slide((0,0,-1))
     if mode == 'Cockpit':
         # Estimate the upright pose by aligning the wheel axle and the top block.
         angle = math.degrees(math.atan2(.513, 1.24 - .305))
-        def upright(m, a):
-            return swing(m, (0, .48, .52 + .305), a)
-        yield 'C12', 'upright +Z', 'BU', g['C11'], g['C10'], [.4, .2, .1, .05, .02, 0], (
-            lambda m, t: upright(m, angle).translate((0, 0, t)))
-        yield 'C12', 'tilt +RX', 'deg', g['C11'], g['C10'], [angle, 25, 20, 15, 10, 5, 0], upright
-        yield 'C13', 'airframe +Z', 'BU', g['C09'], g['C12'], vertical, shift((0, 0, 1))
+        upright = Hinge((0, 1.362, .52 + .305))
+        yield 'C12', 'upright +Z', 'BU', g['C11'], g['C10'], samples(.4)[::-1], Slide((0,0,1), (upright,angle))
+        yield 'C12', 'tilt +RX', 'deg', g['C11'], g['C10'], [angle]+[i/4 for i in range(115,-1,-1)], upright
+        yield 'C13', 'airframe +Z', 'BU', g['C09'], g['C12'], vertical, Slide((0, 0, 1))
+        # The two bottom leaves move before installation on the strut.
+        for side,sign in (('L',1),('R',-1)):
+            close=Hinge((-sign*.365,1.875,1.712),1,-sign)
+            leaf={f'Cockpit_17_Door_{side}'}
+            yield 'C13',f'access door {side}', 'deg', leaf, g['C09']-leaf, angles, close
+            wheel={f'Cockpit_24_{side}'}
+            yield 'C11',f'wheel {side} outward','BU',wheel,g['C11']-wheel, (
+                samples(.2)), Slide((sign,0,0))
+            yield 'C12',f'wheel {side} rotation','deg',wheel,g['C12']-wheel,range(0,361,2),(
+                Hinge((0,1.362,.825)))
+        canopy={'Cockpit_02_E'}
+        yield 'C09','canopy -RX','deg',canopy,g['C09']-canopy,angles,(
+            Hinge((0,-.246,3.981),sign=-1))
     if mode != 'Combined':
         return
-    yield 'M08', 'seat -Y', 'BU', g['M07'], g['M08'] - g['M07'], (
-        0, .05, .1, .15, .2, .3, .4, .5, .6), shift((0, -1, 0))
-    # hatch() rotates the local X pin at (0,.048,.025) by -90 degrees about X.
+    yield 'M08', 'seat -Y', 'BU', g['M07'], g['M08'] - g['M07'], samples(.6), Slide((0, -1, 0))
+    # hatch() rotates the local X pin at (0,.054,-.257) by -90 degrees about X.
     # Side covers are still open. Omit them and keep only the center front panel.
-    def door(m, angle):
-        return swing(m, (0, -2.839 + .025, 4.425 - .048), -angle)
-
+    door=Hinge((0, -2.925 - .257, 4.251 - .054),sign=-1)
     center = g['M12'] | {'Armor_28', 'Armor_34'}
-    yield 'M14', 'door -RX', 'deg', {'Cockpit_17'}, center, range(90, -1, -5), door
+    yield 'M14', 'door -RX', 'deg', {'Cockpit_17','Cockpit_17_Door_L','Cockpit_17_Door_R'}, center, angles[::-1], door
     for side, sign in [('L', 1), ('R', -1)]:
         pair = {f'Armor_07_{side}', f'Frame_01_{side}'}
-        yield 'M23', f'shoulder {side} outward', 'BU', pair, g['M21'], (
-            1.5, 1.2, 1, .85, .7, .55, .4, .3, .2, .1, .05, 0), shift((sign, 0, 0))
+        yield 'M23', f'shoulder {side} outward','BU',pair,g['M21'],vertical,Slide((sign,0,0))
+        rotor={f'Frame_01_{side}'}
+        yield 'M22',f'rotor {side} outward','BU',rotor,pair-rotor,vertical,Slide((sign,0,0))
+        yield 'M23',f'rotor {side} rotation','deg',rotor,g['M23']-rotor,range(0,361,2),(
+            Hinge((0,0,4.12)))
     settings = json.loads((ROOT / 'configs/model.json').read_text(encoding='utf-8-sig'))
     pitch = math.radians(settings['head_pitch_deg'][mode])
     yield 'M35', 'crest local -Y', 'BU', g['M34'], g['M33'], vertical, (
-        shift((0, -math.cos(pitch), -math.sin(pitch))))
+        Slide((0, -math.cos(pitch), -math.sin(pitch))))
 
 
 def sample(mode, groups, doc):
@@ -135,8 +231,13 @@ def sample(mode, groups, doc):
                 for b, target in bounds.items():
                     if any(box[d+3] <= target[d] or target[d+3] <= box[d] for d in range(3)):
                         continue
+                    # Containment can be a volume hit even with separated surfaces.
+                    inside = (all(box[d]>=target[d] and box[d+3]<=target[d+3] for d in range(3))
+                              or all(box[d]<=target[d] and box[d+3]>=target[d+3] for d in range(3)))
+                    if not inside and moved.min_gap(body(b),.0001) > .00001:
+                        continue
                     volume = audit.collision(moved, body(b))
-                    if volume > audit.VOLUME:
+                    if volume > 1.e-10:
                         hits.append((volume, a, b))
             hits.sort(reverse=True)
             if offset == 0 and name != 'upright +Z':
@@ -153,7 +254,24 @@ def sample(mode, groups, doc):
     return rows
 
 
-def separation(mode, groups):
+def check_steps(mode, groups, clearance):
+    # C04, M10 and M22 each prepare two independent modules, one per side.
+    # They are deliberately joined only in a later step.
+    for step, ids in groups.items():
+        graph={part:set() for part in ids}
+        for a,b,gap in clearance['contacts']:
+            if a in ids and b in ids:
+                graph[a].add(b)
+                graph[b].add(a)
+        components=clusters(graph)
+        expected=2 if step in {'C04','M10','M22'} else 1
+        yield dict(mode=mode,step=step,installed=len(ids),
+                   expected_groups=expected,groups=len(components),
+                   passed=len(components)==expected,
+                   modules=' | '.join(' '.join(c) for c in components) if len(components)>1 else '')
+
+
+def separation(mode, groups, clearance):
     """Witness directions for suspected missing connections, using even open islands.
 
     A positive projected distance proves separation. A zero lower bound is
@@ -169,7 +287,7 @@ def separation(mode, groups):
             ('M04', 'Armor_25', 'Cockpit_22_L', (0, 0, 1)),
             ('M08', 'Cockpit_02_C', 'Cockpit_14', (0, 1, 0)),
             ('M08', 'Cockpit_02_D', 'Cockpit_14', (0, 1, 0)),
-            ('M25', 'Armor_01_D', 'Armor_02_A', (0, 0, 1)),
+            ('M25', 'Armor_01_Frame', 'Armor_02_A', (0, 0, 1)),
             ('M30', 'Armor_09', 'Frame_07', (.1053, .6112, -.7845)),
             ('M30', 'Armor_10', 'Frame_08', (-.1053, .6112, -.7845)),
         ],
@@ -182,7 +300,9 @@ def separation(mode, groups):
             high = (z['xyz'] @ normal).max()
         with np.load(audit.CACHE / mode / (b + '.npz')) as z:
             low = (z['xyz'] @ normal).min()
+        gap=next((d for i,j,d in clearance['contacts'] if {i,j}=={a,b}),None)
         yield dict(mode=mode, step=step, a=a, b=b, axis=' '.join(map(str, axis)),
+                   gap_BU='' if gap is None else format(gap,'.10g'), near=gap is not None,
                    max_a_BU=format(high, '.10g'), min_b_BU=format(low, '.10g'),
                    lower_bound_BU=format(max(0, low - high), '.10g'))
 
@@ -193,17 +313,35 @@ def main():
     modes = json.loads((ROOT / 'configs/model.json').read_text(encoding='utf-8-sig'))['modes']
     if set(modes) != {s['mode'] for s in steps}:
         raise ValueError('Unexpected or missing assembly in Steps.csv')
-    pairs, paths, gaps, standalone = [], [], [], {}
+    pairs, paths, gaps, stages, standalone = [], [], [], [], {}
+    witnesses=[]
     for mode in modes:
         doc = audit.audit(mode, standalone)
+        if 'contacts' not in doc:
+            raise ValueError(f'{mode}: run verify.py first to refresh the contact graph')
         groups, contacts = assemble(mode, [s for s in steps if s['mode'] == mode], doc)
+        for name,a,b,gap in required_interfaces(mode, doc['contacts']):
+            step=next(k for k,parts in groups.items() if {a,b}<=parts)
+            witnesses.append(dict(mode=mode,step=step,interface=name,a=a,b=b,
+                                  gap_BU=format(gap,'.10g'),
+                                  nominal_gap_mm=format(gap*doc['mm_per_bu'],'.10g')))
         pairs.extend(contacts)
         paths.extend(sample(mode, groups, doc))
-        gaps.extend(separation(mode, groups))
+        gaps.extend(separation(mode, groups, doc))
+        stages.extend(check_steps(mode,groups,doc))
     write_table('PairsByStep.csv', pairs)
     write_table('Paths.csv', paths)
     write_table('Gaps.csv', gaps)
+    write_table('Groups.csv', stages)
+    write_table('Interfaces.csv', witnesses)
+    print('Direct interfaces', len(witnesses))
+    print('Step mismatches', [s['step'] for s in stages if not s['passed']])
+    print('Separated interfaces', [g['step'] for g in gaps if not g['near']])
+    print('Blocking samples',sum(p['hit_count']>0 for p in paths))
     print(len(steps), 'steps,', len(pairs), 'records,', len(paths), 'samples,', len(gaps), 'gap tests')
+    if (pairs or any(not s['passed'] for s in stages) or any(not g['near'] for g in gaps)
+            or any(p['hit_count'] for p in paths)):
+        raise SystemExit('Assembly checks failed. See references/assembly/*.csv.')
 
 
 if __name__ == '__main__':

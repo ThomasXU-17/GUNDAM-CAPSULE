@@ -19,6 +19,7 @@ const messages = {
   selected: ['所选零件', 'Selected part'],
   clear: ['取消选择', 'Clear selection'],
   isolate: ['单独查看', 'Isolate'],
+  master: ['母件 {id}', 'Master {id}'],
   rejoin: ['返回装配', 'Show assembly'],
   hide: ['隐藏', 'Hide'],
   show: ['显示', 'Show'],

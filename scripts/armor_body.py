@@ -170,6 +170,14 @@ def _shoulder_rails(dz, refined):
         cyl(c,c+v*.242,.137,'gunmetal',32,.018)
         cyl(c+v*.239,c+v*.246,.094,'black',32,.003)
         torus(c+v*.241,v,.114,.012,'steel',28)
+        # The return inside the rail lands on the two shoulder pins in Armor.
+        # In Combined the same rail sits one storey above the rotor sockets.
+        poly([(s*1.158,y,z+dz) for y,z in
+              [(-.69,4.843),(-.517,4.81),(.528,4.997),(.607,5.199),
+               (.484,5.295),(-.29,5.177),(-.68,5.109)]],
+             (s*.084,0,0),'dark',.02)
+        cyl((s*1.014,.501,5.142+dz),(s*1.294,.501,5.142+dz),.157,'gunmetal',36,.012)
+        torus((s*1.024,.501,5.142+dz),(1,0,0),.129,.015,'steel',32)
     _bridges(dz,refined)
 
 
@@ -188,9 +196,10 @@ def _bridges(dz,refined):
     part(31,'Collar_Front_Bridge')
     def front(x,z,depth=0):
         return (x,-2.987+.103*(z-4.59)+depth,z+dz)
-    profile=[(-1.054,4.59),(-.607,4.59),(-.566,4.741),(-.551,4.773),
+    # A16. The bridge slides across the blue front lip before reaching its seats.
+    profile=[(-1.054,4.648),(-.607,4.648),(-.566,4.741),(-.551,4.773),
              (-.532,4.79),(-.501,4.798),(.501,4.798),(.532,4.79),
-             (.551,4.773),(.566,4.741),(.607,4.59),(1.054,4.59),
+             (.551,4.773),(.566,4.741),(.607,4.648),(1.054,4.648),
              (1.03,4.977),(1.013,5.005),(-1.013,5.005),(-1.03,4.977)]
     poly([front(x,z) for x,z in profile],(0,.129,0),'yellow',.017)
     for s in (-1,1):
@@ -198,7 +207,7 @@ def _bridges(dz,refined):
         box((s*.912,-2.731,dz+4.786),(.055,.064,.103),'yellow',.006)
     # Compact block stencils, including the anchor next to E.F.S.F.
     def mark(coords):
-        poly([front(x,z,-.002) for x,z in coords],(0,.0032,0),'dark',.00024)
+        poly([front(x,z,-.002) for x,z in coords],(0,.0032,0),'dark',0)
     paths={
         'E': [(0,0),(5,0),(5,1.8),(2,1.8),(2,4.1),(4.6,4.1),(4.6,5.87),
               (2,5.87),(2,8.22),(5,8.22),(5,10),(0,10)],
@@ -270,7 +279,7 @@ def _grille(dz,refined):
             if refined:
                 for t in (-1,1):
                     box((xx+t*.036,yy,dz+4.841),(.013,.053,.015),'gunmetal',.001)
-                    box((xx,yy+t*.054,dz+4.837),(.046,.009,.012),'steel',.001)
+                    box((xx,yy+t*.054,dz+4.835),(.046,.009,.016),'steel',.001)
         # Receiver under the grille and two captive hinge sleeves at the sides.
         box((s*.771,-1.731,dz+4.562),(.24,.41,.21),'gunmetal')
         cyl((s*.82,-1.781,dz+4.56),(s*.973,-1.781,dz+4.56),.097,'steel')
@@ -290,6 +299,10 @@ def _grille(dz,refined):
                      (-2.433,4.804),(-2.433,4.722)],'silver',.005)
     box((0,-3.134,4.422+dz),(.366,.396,.226),'gunmetal',.027)
     cyl((-.195,-3.242,4.403+dz),(.195,-3.242,4.403+dz),.087,'steel')
+    for s in (-1,1):
+        # The two lower hinge leaves receive Cockpit 17's through pin.
+        box((s*.242,-3.181,4.356+dz),(.186,.198,.292),'gunmetal',.026)
+        cyl((s*.175,-3.182,4.197+dz),(s*.329,-3.182,4.197+dz),.111,'gunmetal',40,.01)
     if refined:
         for s in (-1,1):
             _screw((s*.195,-3.242,4.403+dz),(s,0,0),.067)
@@ -340,7 +353,7 @@ def _shoe(base, refined):
             _screw((s*.504,-.412,base+.12),(0,-1,0),.05)
 
 
-def _spine(base,combined,refined):
+def _spine(base,refined):
     part(11,'Articulated_Spine')
     outline=[(.034,.263),(.298,.169),(.590,.285),(.580,.690),
              (.797,.95),(.738,1.324),(.607,1.692),
@@ -383,13 +396,13 @@ def _spine(base,combined,refined):
     for z in (.617,.745,.877,1.201):
         box((0,.592,z+base),(.583,.151,.066),'steel',.008)
 
+    part(11,'Swing_Ram','Ram')
     # This ram swivels down along the spine in the transport capsule. It
     # plugs into the head when displayed and into Frame 03 when combined.
     a=Vector((0,.396,1.806+base))
     # Keep the physical ram length constant at both hinge positions.
     length2=(.95-.396)**2+(3.48-1.806-.52)**2
-    b=Vector((0,.95,3.48) if combined else
-             (0,.103,a.z+sqrt(length2-(.396-.103)**2)))
+    b=Vector((0,.103,a.z+sqrt(length2-(.396-.103)**2)))
     v=(b-a).normalized()
     def piston(t0,t1,r,m,n=32):
         cyl(a.lerp(b,t0),a.lerp(b,t1),r,m,n,.009)
@@ -421,15 +434,15 @@ def _spine(base,combined,refined):
                 line([pt-.405*guide,pt+.405*guide],.004,'white')
 
 
-def _link_pair(combined,base,refined):
+def _link_pair(base,refined):
     """Two four-window links swing between the two sets of support points."""
     for s,number in ((-1,24),(1,25)):
         part(number,'Pivot_Truss')
         origin=Vector((s*.507,.14,1.67+base))
         # The same rigid link is pivoted forward and up in the bust.
-        span2=(.83+.14)**2+(3.42-2.19)**2
-        tip=Vector((s*.507,-.83,3.42) if combined else
-                   (s*.507,-.48,1.67-sqrt(span2-(.48+.14)**2)))
+        # Station .97 bears on the transverse axle of #23 in the helmet stand.
+        seat=Vector((s*.507,-.711,.178))
+        tip=origin+(seat-origin)/.97
         vec=(tip-origin).normalized()
         across=Vector((0,-vec.z,vec.y))
         out=Vector((s,0,0))
@@ -460,7 +473,9 @@ def _link_pair(combined,base,refined):
         cyl(xy(.97,0,-.19),xy(.97,0,.08),.072,'steel')
         if refined:
             _screw(xy(1.017,0,.124),out,.041)
-        part(8,'Double_Clevis','R' if s<0 else 'L')
+        if s < 0:
+            continue  # 07 and 08 each have two identical, opposed instances.
+        part(8,'Double_Clevis','L')
         cyl(xy(0,0,-.354),xy(0,0,.289),.086,'steel')
         box(xy(0,0,.266),(.143,.24,.163),'gunmetal',.022)
         tangent=Vector((s*.42,0,.9075)).normalized()
@@ -472,15 +487,15 @@ def _link_pair(combined,base,refined):
                 torus(c+tangent*.109,tangent,.073,.009,'steel',24)
                 cyl(c-tangent*.024,c+tangent*.008,.103,'steel',24,.004)
 
-        part(7,'Shoulder_Pin','R' if s<0 else 'L')
-        pos=Vector((s*1.52,0,4.12)) if combined else Vector((s*1.133,.50,1.022))
+        part(7,'Shoulder_Pin','L')
+        pos=Vector((s*1.133,.50,1.022))
         def piece(t0,t1,r,m):
             cyl(pos+t0*out,pos+t1*out,r,m,24,.007)
         piece(-.861,.12,.078,'gunmetal')
         piece(-.395,-.104,.143,'navy')
         piece(-.133,-.091,.143,'gunmetal')
-        piece(-.108,.115,.071,'steel')
-        piece(.113,.119,.052,'dark')
+        piece(-.108,.115,.079,'steel')
+        piece(.113,.122,.052,'dark')
 
 
 def _deck_mount(dz,refined):
@@ -506,7 +521,7 @@ def _deck_mount(dz,refined):
             y=-1.489+j*.038
             cyl((x,y,z-.003),(x,y,z+.003),.03,'dark',16,.001)
         box((s*.394,-.711,z-.226),(.142,.493,.326),'navy',.022)
-        cyl((s*.393,-.711,z-.337),(s*.559,-.711,z-.337),.079,'gunmetal')
+        cyl((s*.308,-.711,z-.337),(s*.448,-.711,z-.337),.121,'gunmetal')
     box((0,-1.314,z+.005),(.438,.176,.056),'dark',.012)
     cyl((-.17,-1.314,z+.058),(.17,-1.314,z+.058),.045,'crimson')
     for i in (-1,1):
@@ -519,13 +534,11 @@ def _deck_mount(dz,refined):
             _screw((.279*s,-.522,z),(0,0,1),.039)
 
 
-def build(combined=False,refined=True):
-    """Generate all 17 independently pickable non-head pieces of Armor."""
-    dz = 0 if combined else -4.12
-    base=.52 if combined else .0
-    _shoe(base,refined)
-    _spine(base,combined,refined)
-    _link_pair(combined,base,refined)
-    _deck_mount(dz,refined)
-    _grille(dz,refined)
-    _shoulder_rails(dz,refined)
+def build(refined=True):
+    # One datum per part. Only placements change when the kit is converted.
+    _shoe(0,refined)
+    _spine(0,refined)
+    _link_pair(0,refined)
+    _deck_mount(-4.12,refined)
+    _grille(-4.12,refined)
+    _shoulder_rails(-4.12,refined)

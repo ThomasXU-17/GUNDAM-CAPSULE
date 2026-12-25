@@ -1,27 +1,15 @@
 """Reopen checkpoints and verify numbered objects, material slots and assembly membership."""
 import bpy, json, math, hashlib, re, struct, sys
 from pathlib import Path
-from mathutils.bvhtree import BVHTree
+
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/'scripts'))
 from dimensions import resolve
 from release_version import RELEASE_TAG
+import placements
+from part_library import mesh_digest, source_key
 spec=resolve()
 cfg=json.loads((ROOT/'configs/model.json').read_text())
-
-def check_contact(objects):
-    active=[o for o in objects.values() if not o.hide_render]
-    trees=[BVHTree.FromPolygons([o.matrix_world@v.co for v in o.data.vertices],
-         [list(p.vertices) for p in o.data.polygons],epsilon=.002) for o in active]
-    groups=[{n} for n in range(len(active))]
-    for n,t in enumerate(trees):
-        for k,r in enumerate(trees[:n]):
-            if k not in groups[n] and t.overlap(r):
-                joined=groups[n]|groups[k]
-                for j in joined:groups[j]=joined
-    if len(groups[0])!=len(active):
-        islands={tuple(sorted(g)) for g in groups}
-        raise AssertionError([[active[i].name for i in g] for g in islands])
 
 def test_assembly(objects):
     text=bpy.data.texts['assembly.py']
@@ -73,6 +61,15 @@ def check_layout():
         print('Release',folder.name,'four plates at',sizes.pop(),flush=True)
 
 check_layout()
+library_path=ROOT/'assets/Parts.blend'
+index=json.loads((ROOT/'manifests/Parts.json').read_text(encoding='utf-8'))
+assert index['sha256']==hashlib.sha256(library_path.read_bytes()).hexdigest()
+assert index['source_sha256']==source_key(),'Rebuild the shared library for these sources'
+assert index['shared_instances']==placements.REPEATS
+assert index['subparts']==placements.SUBPARTS
+masters=index['meshes']
+layouts=placements.layouts({k:v['group'] for k,v in masters.items()})
+seen=set()
 report=[]
 groups={}
 for kit in cfg['modes']:
@@ -91,13 +88,32 @@ for kit in cfg['modes']:
     data=json.loads((ROOT/'manifests'/(filename+'.json')).read_text())
     objects={ob['part_id']:ob for ob in scene.objects if 'part_id' in ob}
     assert {item['id'] for item in data}==set(objects)
-    assert len(objects)==len(data)==len({ob.data.as_pointer() for ob in objects.values()})
+    assert set(objects)==set(layouts[kit]) and len(objects)==len(data)
+    assert scene['PartsLibrarySHA256']==index['sha256']
+    expected_meshes={placements.canonical(k) for k in objects}
+    assert len(expected_meshes)==len({ob.data.as_pointer() for ob in objects.values()})
+    assert len({ob.as_pointer() for ob in objects.values()})==len(data)
     assert len(objects)==sum('part_id' in o for o in scene.objects)
     assert len(objects)==cfg['part_counts'][kit]
     assert all(ob.hide_render==(kit=='Cockpit' and k=='Cockpit_02_F') for k,ob in objects.items())
     assert all(ob['manual_number']==int(k.split('_')[1]) for k,ob in objects.items())
     for record in data:
         ob=objects[record['id']]
+        key=record['id']
+        canonical=placements.canonical(key)
+        assert canonical==record['geometry_id']==ob['geometry_id']==ob.data['geometry_id']==ob.data.name
+        seen.add(canonical)
+        entry=masters[canonical]
+        assert ob.data.library and ob.data.library.filepath.replace(chr(92),'/')=='//../assets/Parts.blend', (key,ob.data.library.filepath if ob.data.library else None)
+        assert Path(bpy.path.abspath(ob.data.library.filepath)).resolve()==library_path.resolve()
+        assert not ob.modifiers and not ob.constraints and not ob.parent and ob.data.shape_keys is None
+        assert all(abs(v-1)<1.e-7 for v in ob.scale),key
+        assert len(ob.data.vertices)==entry['vertices'] and len(ob.data.polygons)==entry['faces']
+        assert mesh_digest(ob.data)==entry['sha256'],(kit,key,'geometry changed')
+        pose=layouts[kit][key]
+        origin=placements.point(pose,entry['pivot'])
+        assert max(abs(a-b) for a,b in zip(origin,ob.location))<1.e-5,(kit,key)
+        assert max(abs(ob.matrix_world[i][j]-pose[i,j]) for i in range(3) for j in range(3))<1.e-5,(kit,key)
         assert record['installed']==(not ob.hide_render)
         assert record['number']==ob['manual_number']
         assert record['capsule']==ob['capsule'] and record['instance']==ob['instance']
@@ -115,12 +131,22 @@ for kit in cfg['modes']:
         expected={a for ids in groups.values() for a in ids if a[:a.rfind('_')] not in omissions and a not in omissions}
         expected.discard('Cockpit_02_E')
         assert expected==set(objects),expected^set(objects)
-    check_contact(objects)
     test_assembly(objects)
     summary={'scene':filename,'pieces':len(objects),'installed':sum(not ob.hide_render for ob in objects.values()),
         'faces':sum(len(ob.data.polygons) for ob in objects.values()),
-        'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+        'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
+        'parts_sha256':index['sha256']}
     print(summary,flush=True)
     report.append(summary)
-(ROOT/'manifests/assets.json').write_text(json.dumps(report,indent=2)+'\n')
+assert seen==set(masters),set(masters)^seen
+# A BVH overlap is not proof of connection. Reopen from disk without the UI,
+# check every triangle and measure distances between solids allowing small gaps.
+import print_scan, python_host
+print_scan.main()
+python_host.run('solid_check.py')
+results=json.loads((print_scan.CACHE/'solids.json').read_text(encoding='utf-8'))
+for row in report:
+    row['geometry']=results[row['scene']]['summary']
+print('Shared geometry library verified',len(seen),'masters')
+(ROOT/'manifests/assets.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
 print('OK - all checkpoint files, meshes and combined IDs verified')

@@ -7,6 +7,7 @@ import unittest
 import print_audit as audit
 import print_build as build
 from dimensions import resolve
+from trial_layouts import read_stl, correspondence, placed_matrix
 
 
 def clean_part():
@@ -20,7 +21,7 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(build.blockers(clean_part()), [])
         for key in build.DEFECTS:
             self.assertIn(key, build.blockers(clean_part() | {key: 1}))
-        for failure in ({'installed': False}, {'separate_groups': 2}, {'solid_volume': 0}):
+        for failure in ({'installed': False}, {'separate_groups': 2}, {'islands': 2}, {'solid_volume': 0}):
             self.assertTrue(build.blockers(clean_part() | failure))
 
     def test_exact_millimetres_and_binary_layout(self):
@@ -35,12 +36,44 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(xyz.min(axis=0).tolist(), [-10, 20, -20])
         self.assertEqual(xyz.max(axis=0).tolist(), [0, 40, 10])
 
+    def test_trial_reassembly_preserves_vertices_and_winding(self):
+        np = audit.np
+        body = audit.Manifold.cube((1, 2, 3), True)
+        mesh = body.to_mesh64()
+        source, faces = mesh.vert_properties, mesh.tri_verts
+        data, _ = build.trial_stl(body, 7.5)
+        _, v, f = read_stl('part', data, len(faces))
+        idx = correspondence('part', source, faces, v, np.roll(f[::-1], 1, axis=1), 7.5)
+        np.testing.assert_array_equal(v[idx], source*7.5)
+        with self.assertRaisesRegex(ValueError, 'triangles'):
+            correspondence('part', source, faces, v, f[:,::-1], 7.5)
+        with self.assertRaisesRegex(ValueError, 'triangles'):
+            correspondence('part', source, faces, v, f, 8.)
+        with self.assertRaisesRegex(ValueError, 'record count'):
+            read_stl('part', data[:-1], len(faces))
+
+    def test_millimetre_pose_does_not_scale_rotated_parts(self):
+        np = audit.np
+        pose = np.array([[0., -1., 0., 7.], [1., 0., 0., 2.],
+                         [0., 0., 1., 3.], [0., 0., 0., 1.]])
+        pivot = (2., 1., 0.)
+        matrix = placed_matrix(pose, pivot, 20.)
+        np.testing.assert_array_equal(matrix @ [20., 0., 0., 1.], [120.,100.,60.,1.])
+        pose[0,1] = 1.
+        with self.assertRaisesRegex(ValueError, 'rigid'):
+            placed_matrix(pose, pivot, 20.)
+
     def test_disconnected_or_collapsed_mesh(self):
         cube = audit.Manifold.cube()
         with self.assertRaisesRegex(ValueError, 'not_one_shell'):
             build.trial_stl(cube + cube.translate((2, 0, 0)), 1)
         with self.assertRaises(ValueError):
             build.trial_stl(cube.translate((1e9, 0, 0)), 1)
+
+    def test_sealed_cavity_is_not_one_surface(self):
+        hollow = audit.Manifold.cube() - audit.Manifold.cube([.1]*3).translate([.45]*3)
+        with self.assertRaisesRegex(ValueError, 'internal shell'):
+            build.trial_stl(hollow, 20.)
 
     def test_partial_geometry_has_no_stl(self):
         with tempfile.TemporaryDirectory() as tmp:

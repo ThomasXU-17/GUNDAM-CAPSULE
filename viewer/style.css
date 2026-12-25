@@ -81,6 +81,8 @@ h1{font:700 clamp(48px,5vw,95px)/1.06 Chakra,sans-serif;letter-spacing:-.055em;m
 #stage.still :is(#axis,#view,#heading,#spin,#spin+i,#capture){display:none}
 #selected,#reveal{position:absolute;background:#fff;box-shadow:0 4px 20px #1d344d1f;border:1px solid #d4dfed}
 #selected{padding:14px 16px 10px;min-width:218px;border-radius:12px;top:clamp(190px,25vh,290px);left:clamp(25px,3.1vw,66px)}
+#master{display:block;font:600 11px/1.4 Chakra,monospace;overflow-wrap:anywhere;color:#4e617b;margin:0 0 5px;max-width:212px}
+#master[hidden]{display:none}
 #partCode{color:var(--blue);font:700 13px Chakra,monospace}
 #partName{font-size:15px;padding:4px 22px 11px 0;max-width:215px}
 #clear{position:absolute;top:4px;right:4px}

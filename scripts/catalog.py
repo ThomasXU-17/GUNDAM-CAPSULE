@@ -51,15 +51,17 @@ def bar(x,y,w,h,color,z=-3.4):
     o.visible_shadow=False
 bar(-1,-40,31,42,paper,-4)
 txt('RX-78-2   /   PARTS INDEX',.82,-1.14,.817,white)
-txt('EXCEED MODEL TRINITY    /    110 PIECES',27.15,-.744,.319,gray,'RIGHT')
-txt('98 INSTALLED     +     12 SET ASIDE',27.15,-1.163,.28,yellow,'RIGHT')
+masters=json.loads((root/'manifests/Parts.json').read_text(encoding='utf-8'))
+total=len(masters['meshes'])+len(masters['shared_instances'])
+txt(f"EXCEED MODEL TRINITY    /    {len(masters['meshes'])} MESHES    /    {total} PIECES",27.15,-.744,.319,gray,'RIGHT')
+txt(f'{len(combined)} INSTALLED     +     {total-len(combined)} SET ASIDE',27.15,-1.163,.28,yellow,'RIGHT')
 bar(.82,-1.54,26.36,.019,rule)
 y=-2.27
 for index,kit in enumerate(('Armor','Frame','Cockpit'),1):
     path=root/'checkpoints'/f'{kit}.blend'
     with bpy.data.libraries.load(str(path),link=False) as (src,dst):
         dst.objects=[n for n in src.objects if n.startswith(kit+'_')]
-    pieces=sorted(dst.objects,key=lambda o:o.name)
+    pieces=sorted(dst.objects,key=lambda o:o['part_id'])
     print(kit,len(pieces))
     group=bpy.data.collections.new(kit)
     scene.collection.children.link(group)
@@ -78,6 +80,15 @@ for index,kit in enumerate(('Armor','Frame','Cockpit'),1):
         q=Vector((.9,-1.4,.75)).to_track_quat('Z','Y').inverted()
         if ob['part_id'].endswith(('_L','_R')) and ob['instance']=='R':
             q=Vector((-.9,-1.4,.75)).to_track_quat('Z','Y').inverted()
+        # The instrument print faces +Y, the hatch artwork faces -Z.
+        # Present the working face without altering the linked master.
+        if ob['part_id'] in ('Cockpit_02_B','Cockpit_09'):
+            q=Vector((-.25,1.6,.32)).to_track_quat('Z','Y').inverted()
+        if ob['part_id'].startswith('Cockpit_17'):
+            q=Vector((.48,-.52,-1.44)).to_track_quat('Z','Y').inverted()
+        if ob['part_id'] in ('Frame_07','Frame_08','Armor_01_L','Armor_01_R'):
+            side=-1 if ob['part_id'] in ('Frame_07','Armor_01_R') else 1
+            q=Vector((1.2*side,-1.28,.75)).to_track_quat('Z','Y').inverted()
         co=np.empty(len(ob.data.vertices)*3,dtype=np.float32)
         ob.data.vertices.foreach_get('co',co)
         co=co.reshape(-1,3)@np.asarray(q.to_matrix()).T

@@ -40,6 +40,8 @@ def blockers(row):
     reasons = [key for key in DEFECTS if row[key]]
     if not row['installed']:
         reasons.append('not_installed')
+    if row['islands'] != 1:
+        reasons.append('multiple_surfaces')
     if row['separate_groups'] != 1:
         reasons.append('separate_groups')
     if not math.isfinite(row['solid_volume']) or row['solid_volume'] <= 0:
@@ -49,7 +51,8 @@ def blockers(row):
 
 def trial_stl(body, mm_per_bu):
     """Serialize one complete union. Recheck actual float32 coordinates after rounding."""
-    from print_audit import np, Mesh64, Manifold, ManifoldError
+    from print_audit import np, ManifoldError
+    from solid_check import check_mesh
     if body is None or len(body.decompose()) != 1:
         raise ValueError('not_one_shell')
     mesh = body.to_mesh64()
@@ -59,9 +62,9 @@ def trial_stl(body, mm_per_bu):
         raise ValueError('invalid_coordinates')
     # STL has no vertex indices. Exact coincidence in the serialized file matters.
     xyz, indices = np.unique(faces.reshape(-1, 3), axis=0, return_inverse=True)
-    tris = indices.reshape(-1, 3).astype(np.uint64)
+    tris = indices.reshape(-1, 3).astype(np.int64)
     try:
-        solid = Manifold(Mesh64(xyz.astype(np.float64), tris))
+        solid = check_mesh('trial STL', xyz.astype(np.float64), tris, round_world=False)
         if (len(solid.decompose()) != 1 or solid.num_tri() != len(faces)
                 or not math.isclose(solid.volume(), body.volume() * mm_per_bu**3, rel_tol=1e-4)):
             raise ValueError('roundtrip_failed')
@@ -132,6 +135,8 @@ def build(args, blender, spec):
         parts = [candidate(rows[key], cache / args.mode, spec, output, args.stl) for key in args.parts]
         interfaces = {}
         for name, config in spec.interfaces.items():
+            if args.mode not in config.get('modes', modes):
+                continue
             pairs = [p for p in config['pairs'] if set(p).intersection(args.parts)]
             if pairs:
                 interfaces[name] = dict(pairs=pairs, parameters_mm=spec.parameters_mm(name))
@@ -141,9 +146,10 @@ def build(args, blender, spec):
             'mode': args.mode, 'size': spec.size, 'process': spec.process, 'anchor': spec.anchor,
             'mm_per_bu': spec.mm_per_bu, 'nominal_height_mm': spec.reference_height_mm,
             'parameters_mm': spec.parameters_mm(), 'interfaces': interfaces,
-            'parts': parts, 'checkpoint_sha256': {m: docs[m]['sha256'] for m in modes},
+            'parts': parts, 'library_sha256': doc.get('parts_sha256'),
+            'checkpoint_sha256': {m: docs[m]['sha256'] for m in modes},
             'source_sha256': inputs, 'blender': doc['blender'], 'python': platform.python_version(),
-            'packages': {name: version(name) for name in ('numpy', 'scipy', 'manifold3d')},
+            'packages': {name: version(name) for name in ('numpy', 'scipy', 'manifold3d', 'libigl')},
         }
         after = sources()
         if after != inputs:

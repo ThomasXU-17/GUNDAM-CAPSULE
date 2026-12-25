@@ -117,7 +117,7 @@ class Pose:
         faces=[(a,a+1,a+w+1,a+w) for i in range(h-1) for j in range(w-1) for a in (i*w+j,)]
         if t:
             n=w*h
-            verts+=[point-Vector(direction)*t for point in verts]
+            verts+=[point-(Vector(direction(point)) if callable(direction) else Vector(direction))*t for point in verts]
             faces+=[tuple(i+n for i in reversed(face)) for face in faces]
             border=list(range(w))+[i*w-1 for i in range(2,h+1)]
             border+=list(range(n-2,n-w-1,-1))+[j*w for j in range(h-2,0,-1)]
@@ -181,7 +181,7 @@ class Pose:
         mesh(v,f,m,k)
 
 
-def base(combined,refined):
+def base(refined):
     p=Pose((0,-.7,0))
     part(1,'Display_Plinth')
     for z,r,h,m in [(.044,2.13,.088,T),(.211,2.25,.34,N),(.386,2.23,.045,D),(.451,2.215,.099,N),(.504,2.12,.025,N)]:
@@ -197,7 +197,7 @@ def base(combined,refined):
                     for k in range(8):
                         z=.097+k*.255/7
                         for t in range(5):
-                            theta=start+.061*(j+t/4)+.111*k/7
+                            theta=start+.061*j+.0606*t/4+.111*k/7
                             v.append(p.p((radius*sin(theta),-radius*cos(theta),z)))
                 faces=[]
                 for off in (0,40):
@@ -229,12 +229,17 @@ def base(combined,refined):
         for yy in (-.647,.647):
             p.cy((s*.77,yy,.527),2,.084,.034,K,32,.005)
             p.cy((s*.77,yy,.545),2,.064,.008,T,28,.002)
-        p.cy((s*1.485,.039,.525),2,.033,.015,G,12,.003)
+        p.cy((s*1.485,.039,.523),2,.033,.020,G,12,.003)
+    # Three locating posts for the pedestal shoe. The unused posts stay
+    # in the base when the flight model is displayed.
+    for x,y in ((-.489,1.431),(.489,1.431),(0,.398)):
+        p.cy((x,y,.552),2,.073,.143,N,40,.008)
     p.b((0,.05,.522),(.021,4.08,.009),D,.002)
     p.b((0,1.17,.53),(.13,.36,.024),T)
-    for s,side in SIDES:
+    for s,side in SIDES[1:]:
         part(13,'Deck_Stop',side)
-        x,y=s*1.34,(-1.18 if combined else 1.18)
+        x,y=s*1.34,1.18
+        p.cy((x,y,.496),2,.121,.186,D,40)
         p.cy((x,y,.608),2,.24,.183,D,36)
         p.cy((x,y,.707),2,.223,.037,G,36)
         p.cy((x,y,.729),2,.185,.014,G,42)
@@ -244,7 +249,7 @@ def base(combined,refined):
         p.b((x,y,.749),(.129,.012,.013),D,.003)
         for i in (-1,1):p.bolt((x+i*.103,y,.736),2,.034)
     part(19,'Stand_Receiver')
-    p=Pose((0,-1.84 if combined else -1.55,.52))
+    p=Pose((0,-1.55,.52))
     p.plate(2,.086,[(-.91,-.16),(-.59,-.46),(.59,-.46),(.91,-.16),(.91,.19),(.62,.42),(-.62,.42),(-.91,.16)],.17,G,.026)
     for s,side in SIDES:
         p.plate(0,s*.391,arc_corners([(-.432,.134),(-.331,.284),(-.166,.319),(.151,.319),
@@ -257,14 +262,16 @@ def base(combined,refined):
             p.cy((s*.445,yy,.438),2,.079,.014,B,20)
             p.cy((s*.445,yy,.446),2,.056,.008,D,16)
         p.b((s*.145,0,.34),(.17,.27,.134),S)
+    for s,_ in SIDES:
+        p.cy((s*.575,.04,-.042),2,.072,.182,G,32)
     p.cy((0,0,.245),0,.126,.65,G)
     p.b((0,0,.353),(.209,.225,.087),G)
 
 def landing():
     part(23,'Landing_Strut')
     p=Pose((0,.48,.52))
-    p.cy((0,0,.135),2,.09,.30,S)
-    p.cy((0,0,.305),0,.082,.49,S)
+    p.cy((0,0,.095),2,.09,.38,S)
+    p.cy((0,0,.305),0,.081,.493,S,48,.003)
     p.c((0,0,.277),(0,.22,.72),.109,P)
     p.c((0,.20,.68),(0,.469,1.208),.125,P)
     for i in range(4):
@@ -277,22 +284,22 @@ def landing():
         p.tube([(s*.079,.267,.736),(s*.05,.078,.823),(s*.053,.213,1.087)],.016,K,.109)
     p.cy((0,-.568,.428),0,.046,.32,P)
     p.cy((0,.2,.7),0,.079,.316,S)
-    for s,side in SIDES:
+    for s,side in SIDES[1:]:
         part(24,'Landing_Wheel',side)
-        p.cy((s*.165,0,.289),0,.282,.125,T,48,.044)
-        torus(p.p((s*.198,0,.289)),(1,0,0),.241,.021,B,40)
-        torus(p.p((s*.127,0,.289)),(1,0,0),.242,.018,B,40)
+        p.cy((s*.177,0,.305),0,.281,.11,T,64,.032)
+        torus(p.p((s*.206,0,.305)),(1,0,0),.241,.021,B,48)
+        torus(p.p((s*.145,0,.305)),(1,0,0),.242,.018,B,48)
         for j in range(8):
             angle=pi*j/4
-            p.cy((s*.254,.119*cos(angle),.29+.119*sin(angle)),0,.017,.019,S,10,.002)
+            p.cy((s*.254,.119*cos(angle),.305+.119*sin(angle)),0,.017,.024,S,10,.002)
         for x,r,m in ((.223,.166,A),(.238,.141,K),(.25,.1,G),(.261,.061,S)):
-            p.cy((s*x,0,.298),0,r,.027,m,32,.005)
-        p.bolt((s*.272,0,.298),0,.052,s)
+            p.cy((s*x,0,.305),0,r,.027,m,40,.004)
+        p.bolt((s*.272,0,.305),0,.052,s)
 
 
-def hatch(combined,refined):
+def hatch(refined):
     # Part 17 doubles as the lower fuselage and the large hinged chest door.
-    p=Pose((0,-2.839,4.425),(-pi/2,0,0)) if combined else Pose((0,-.05,1.979))
+    p=Pose()
     part(17,'Ventral_Hatch')
     p.plate(2,0,[(-.605,.0),(-.70,.12),(-.70,2.53),(-.53,2.759),(.53,2.759),(.70,2.53),(.70,.12),(.605,0)],.353,G,.045)
     p.plate(2,-.177,[(-.47,0),(-.61,.16),(-.61,2.54),(-.51,2.631),(.51,2.631),(.61,2.54),(.61,.16),(.47,0)],.058,D)
@@ -302,8 +309,13 @@ def hatch(combined,refined):
         p.b((side*.57,1.524,.24),(.123,2.152,.148),G,.021)
         for u in (.569,1.159,1.91,2.512):
             p.cy((side*.559,u,.322),2,.063,.031,S,12,.004)
-    p.b((0,.755,-.227),(.718,.886,.06),G)
-    p.b((0,.761,-.26),(.029,.872,.01),T)
+    # Recess in the casting and the strut receiver are milled in seats.py.
+    # Fixed knuckles flank the lugs on two separately mounted doors.
+    for s,_ in SIDES:
+        for y in (.39,.773,1.12):
+            p.b((s*.418,y,-.239),(.132,.087,.082),K,.007)
+            p.cy((s*.365,y,-.267),1,.041,.087,S,24,.004)
+        p.cy((s*.365,.755,-.267),1,.014,.846,S,28,.002)
     p.b((0,1.9,-.214),(1.049,1.104,.05),B,.044)
     p.b((0,1.9,-.247),(.925,.913,.041),S)
     p.b((0,1.9,-.271),(.811,.85,.015),A)
@@ -312,11 +324,17 @@ def hatch(combined,refined):
         for yy in (.18,1.21,2.516):
             p.bolt((s*.523,yy,-.238),2,.044,-1)
         for t in (-1,1):
-            p.b((s*.541,1.9+t*.448,-.246),(.029,.149,.01),Y,.003)
-            p.b((s*.48,1.9+t*.514,-.246),(.155,.029,.01),Y,.003)
+            p.b((s*.541,1.9+t*.448,-.24),(.029,.149,.023),Y,.003)
+            p.b((s*.48,1.9+t*.514,-.24),(.155,.029,.023),Y,.003)
     p.b((0,.16,-.229),(.428,.271,.078),S)
     p.b((0,1.292,-.205),(.58,.155,.095),S)
-    p.cy((0,.048,.025),0,.085,1.218,S)
+    # The upper axle is on the outside of the tongue, below the blue lip.
+    # Leaving the inside of the door flat allows a 90 degree swing.
+    p.cy((0,.054,-.257),0,.069,1.116,S,40,.004)
+    for s,_ in SIDES:
+        p.b((s*.479,.106,-.206),(.133,.184,.178),G,.02)
+        p.cy((s*.479,.054,-.257),0,.092,.125,D,36,.006)
+        p.bolt((s*.544,.054,-.257),0,.064,s)
     if refined:
         for side in (-1,1):
             p.plate(2,-.199,[(side*x,y) for x,y in [(0,.108),(.46,.108),(.649,.265),
@@ -330,10 +348,6 @@ def hatch(combined,refined):
         p.b((0,2.685,-.05),(.716,.133,.278),N,.014)
         # Paired hinge leaves, latch rails and the sunken ID plate on the belly.
         for s in (-1,1):
-            for y in (.503,1.053):
-                p.b((s*.40,y,-.258),(.195,.094,.064),K,.008)
-                p.cy((s*.473,y,-.294),1,.034,.141,S,20,.006)
-                p.cy((s*.473,y,-.294),1,.036,.051,G,20,.004)
             for j in range(4):
                 p.b((s*.55,1.693+j*.135,-.224),(.036,.089,.067),G,.006)
             p.b((s*.26,1.472,-.281),(.143,.047,.019),K,.008)
@@ -344,11 +358,23 @@ def hatch(combined,refined):
         p.txt('CAUTION',(0,2.492,-.249),.07,Y,(pi,0,0))
         for y,w in ((2.578,.48),(2.595,.39)):
             p.b((0,y,-.21),(w,.008,.012),Y,.001)
-        p.txt('E.F.S.F.',(-.182,.77,-.264),.081,P,(pi,0,0))
-        for i in range(4):
-            p.b((-.176,.829+i*.019,-.262),(.226-.021*i,.009,.008),P,.001)
-        p.b((.178,.413,-.262),(.211,.032,.013),T,.003)
-        p.b((.145,.411,-.269),(.094,.011,.008),K,.002)
+    for s,side in SIDES:
+        part(17,'Access_Door','Door_'+side)
+        # Closed pose in hatch space. The belly assembly opens them outwards.
+        p.b((s*.175,.755,-.227),(.344,.872,.06),G,.012)
+        p.b((s*.012,.755,-.258),(.018,.841,.01),T,.002)
+        for y in (.548,.955):
+            p.b((s*.311,y,-.246),(.089,.107,.093),K,.008)
+            p.cy((s*.365,y,-.267),1,.039,.158,G,28,.004)
+        if s<0:
+            p.txt('E.F.S.F.',(-.182,.77,-.264),.081,P,(pi,0,0))
+            for i in range(4):
+                p.b((-.176,.829+i*.019,-.261),(.226-.021*i,.009,.014),P,.001)
+        else:
+            p.b((.178,.413,-.261),(.211,.032,.015),T,.003)
+            p.b((.145,.411,-.269),(.094,.011,.008),K,.002)
+        for y in (.402,1.108):
+            p.bolt((s*.285,y,-.255),2,.021,-1)
 
 
 def pilot(p,refined):
@@ -371,9 +397,10 @@ def pilot(p,refined):
         a=-.499+1.989*j/22
         width=1.221 if a<.419 else 1.533
         shell.append([dome(a,k*width/14,1.018) for k in range(-14,15)])
-    p.grid(shell,W)
-    p.grid([[dome(.414+j*.026,.092*k,1.029) for k in (-1,0,1)] for j in range(45)],R)
-    p.grid([[dome(.462+j*.098,.214*k,1.037) for k in (-1,0,1)] for j in range(2)],R)
+    inward=lambda point:(point-Vector((0,.134,1.447))).normalized()
+    p.grid(shell,W,.044,inward)
+    p.grid([[dome(.414+j*.026,.092*k,1.029) for k in (-1,0,1)] for j in range(45)],R,.011,inward)
+    p.grid([[dome(.462+j*.098,.214*k,1.037) for k in (-1,0,1)] for j in range(2)],R,.011,inward)
     # Helmet-mounted communications housings.
     p.tube([dome(.429+.057*cos(k/10),k*.080,1.019) for k in range(-14,15)],.012,P,0)
     p.b((0,-.214,1.318),(.149,.019,.054),W,.008)
@@ -424,8 +451,8 @@ def pilot(p,refined):
     p.b((0,-.129,.999),(.078,.019,.068),P,.008)
 
 
-def flightdeck(combined,refined):
-    o=(0,-1.57,1.775) if combined else (0,-1.089,2.17)
+def flightdeck(refined):
+    o=(0,-1.089,2.17)
     p=Pose(o)
     part(2,'Pilot_Seat','A')
     p.b((0,0,.122),(.992,2.196,.236),N,.043)
@@ -434,12 +461,15 @@ def flightdeck(combined,refined):
     p.b((0,.579,.884),(.736,.255,1.307),N,.046,(-.241,0,0))
     p.b((0,.697,1.519),(.74,.34,.343),N,.047)
     p.b((0,.604,1.612),(.581,.202,.229),T,.032)
-    p.cy((0,.836,1.816),0,.117,.836,N)
+    p.b((0,.795,1.686),(.671,.138,.204),N,.021)
+    p.cy((0,.843,1.811),0,.111,.772,N,48)
     for s,_ in SIDES:
         p.b((s*.482,-.045,.187),(.104,2.065,.154),K,.027)
         p.cy((s*.474,.658,.491),1,.087,1.147,G)
+        # A pressed side member joins all four ribs to the seat back.
+        p.b((s*.413,.576,.629),(.213,.198,.714),N,.018)
         for i in range(4):
-            p.b((s*.542,.623,.365+.179*i),(.094,.517,.089),N)
+            p.b((s*.484,.623,.365+.179*i),(.146,.517,.089),N)
         p.c((s*.345,.382,.675),(s*.345,.558,1.428),.039,S)
         p.b((s*.384,.043,.59),(.119,.917,.129),N)
     pilot(p,refined)
@@ -451,11 +481,11 @@ def flightdeck(combined,refined):
         p.cy((s*.448,-.853,.574),0,.051,.104,S,12)
     p.b((0,-1.156,1.036),(.516,.268,.109),K,.026)
     part(9,'Instrument_Decal')
-    p.plate(1,-1.064,[(-.348,.521),(-.23,.994),(.23,.994),(.353,.527),(.249,.439),(-.242,.439)],.018,'blue',.004)
+    p.plate(1,-1.055,[(-.348,.521),(-.23,.994),(.23,.994),(.353,.527),(.249,.439),(-.242,.439)],.025,'blue',.004)
     for s,_ in SIDES:
         for x,z in ((.138,.62),(.236,.62),(.19,.523)):
-            p.cy((s*x,-1.049,z),1,.033,.01,'lens' if z>.6 else W,16,.003)
-        p.b((s*.025,-1.051,.574),(.024,.014,.209),'cyan',.002)
+            p.cy((s*x,-1.046,z),1,.033,.017,'lens' if z>.6 else W,16,.003)
+        p.b((s*.025,-1.045,.574),(.024,.019,.209),'cyan',.002)
     p.cy((0,-1.041,.825),1,.095,.019,'cyan')
     p.cy((0,-1.028,.825),1,.061,.012,N)
     for d in range(16):
@@ -467,22 +497,21 @@ def flightdeck(combined,refined):
     for s,_ in SIDES:
         for i in range(5):
             p.b((s*(.128+i*.02),-1.039,.701),(.013,.018,.016),'cyan',.002)
+        # Instrument wings turn toward the pilot on the console's side rails.
+        p.b((s*.329,-.978,.608),(.084,.184,.048),N,.007)
         p.b((s*.377,-.784,.599),(.104,.277,.087),D,.018)
         for i in range(4):
             p.cy((s*.372,-.861+i*.057,.645),2,.018,.019,['amber',B,'lens','cyan'][i],14,.002)
 
     for s,side in SIDES:
         part(2,'Sliding_Wall','D' if s>0 else 'C')
-        if combined:
-            # The side rails are reversed and folded into vertical sliding guides.
-            k=Pose((0,o[1]+.455,o[2]+1.11),(pi/2,0,0))
-        else:k=p
+        k=p
         k.plate(0,s*.594,[(-1.299,.793),(-.571,.029),(.88,.033),(1.195,.349),(1.195,.84),(-1.121,.84)],.16,N,.022)
         k.plate(0,s*.688,[(-.392,.658),(.416,.658),(.51,.504),(.205,.319),(.146,.085),(-.195,.085)],.064,S,.019)
         k.b((s*.621,-.117,.85),(.198,2.23,.081),N,.014)
         k.plate(0,s*.679,[(-.682,.361),(-.523,.155),(-.329,.173),(-.422,.344)],.023,K,.009)
         k.plate(0,s*.698,[(-.634,.336),(-.508,.189),(-.384,.194),(-.442,.318)],.017,T,.007)
-        k.plate(0,s*.717,[(-.477,.585),(-.342,.374),(-.421,.303),(-.624,.522)],.035,N,.009)
+        k.plate(0,s*.709,[(-.477,.585),(-.342,.374),(-.421,.303),(-.624,.522)],.055,N,.009)
         k.plate(0,s*.741,[(-.473,.552),(-.398,.406),(-.427,.389),(-.563,.521)],.018,D,.005)
         k.b((s*.379,.908,1.252),(.285,.341,.833),N,.028)
         k.b((s*.482,.99,1.432),(.122,.24,.207),G,.021)
@@ -491,17 +520,15 @@ def flightdeck(combined,refined):
             k.cy((s*.685,a,b),0,r*1.351,.055,G,8)
             k.cy((s*.722,a,b),0,r,.037,T,16)
             if a>-.4:k.bolt((s*.748,a,b),0,r*.921,s)
-        k.plate(0,s*.507,[(.241,.85),(.725,1.872),(.98,1.884),(1.173,1.409),(1.15,.7)],.16,N,.025)
+        k.plate(0,s*.507,[(.241,.85),(.699,1.754),(.789,1.808),(.86,1.681),(1.047,1.567),(1.173,1.409),(1.15,.7)],.16,N,.025)
         k.b((s*.518,.891,1.162),(.188,.67,.088),K)
         for z in (.912,1.012):
             k.b((s*.54,.953,z),(.139,.43,.056),D)
-        k.cy((s*.569,.83,1.819),0,.13,.274,G)
-    if combined:
-        scope(p)
-    else:
-        canopy(p)
+        k.cy((s*.524,.843,1.811),0,.116,.176,G,48)
+        k.c((s*.579,.843,1.811),(s*.736,.843,1.811),.051,S,36,.002)
+    canopy(p)
     part(14,'Return_Elbow')
-    k=Pose((0,-.85,3.524)) if combined else Pose((0,2.598,2.731))
+    k=Pose((0,2.598,2.731))
     k.tube([(-.545,0,-.132),(-.544,.036,.084),(-.372,.098,.231),(.372,.098,.231),(.544,.036,.084),(.545,0,-.132)],.124,G)
     k.b((0,.096,.207),(.485,.28,.312),D,.03)
     k.b((0,.222,.216),(.393,.093,.253),K,.021)
@@ -534,9 +561,8 @@ def canopy(p):
         w=.449+.115*t-.046*t*t
         crown=.047+.029*sin(t*pi)
         rows.append([(u*w,y,z+crown*(1-u*u)) for u in [j/10 for j in range(-10,11)]])
-    # Aircraft glazing is a single thin sheet. Treating it as a solid lens
-    # would refract the scaled pilot twice in the product preview.
-    p.grid(rows,'glass')
+    # Inner and outer panes, with a closed rim under the seal.
+    p.grid(rows,'glass',.021)
     p.tube(rows[0],.024,S,0)
     p.tube(rows[-1],.028,S,0)
     p.tube(rows[-5],.049,G,0)
@@ -553,7 +579,7 @@ def canopy(p):
             bottom.append((xx,yy,zz))
             pane.append([(x*(1-u)+xx*u+sign*.031*sin(pi*u),y*(1-u)+yy*u,z*(1-u)+zz*u)
                          for u in [j/9 for j in range(10)]])
-        p.grid(pane,'glass')
+        p.grid(pane,'glass',.021,(sign,0,.27))
         p.tube(pane[0],.033,S,0)
         p.tube(pane[-1],.034,S,0)
         p.tube(bottom,.037,S,0)
@@ -564,21 +590,21 @@ def canopy(p):
             dx=abs(c-.908)
             pillar.append([(a,b,c),(a+sign*.058,b+.026,c),(sign*(.686-.048*dx),b+.231,c)])
         p.grid(pillar,S,.037,(sign,0,0))
-        p.plate(0,sign*.619,arc_corners([(.291,.883),(.557,.883),(.99,1.769),(.896,1.937),(.69,1.948)],.042),.069,S,.008)
-        p.cy((sign*.61,.843,1.811),0,.147,.211,S,36)
+        p.plate(0,sign*.636,arc_corners([(.291,.883),(.557,.883),(.99,1.769),(.896,1.937),(.69,1.948)],.042),.047,S,.008)
+        p.cy((sign*.681,.843,1.811),0,.147,.102,S,40)
         p.cy((sign*.72,.843,1.811),0,.109,.028,D,32)
         p.bolt((sign*.741,.843,1.811),0,.077,sign)
-        p.b((sign*.56,.868,1.89),(.144,.217,.097),G,.022)
+        p.b((sign*.611,.868,1.955),(.14,.187,.096),G,.019)
         p.b((sign*.44,.815,1.92),(.233,.207,.131),N,.042)
-    p.b((0,.784,1.92),(.76,.22,.156),N,.044)
+    p.b((0,.784,1.981),(.76,.22,.073),N,.022)
     p.b((0,.81,1.984),(.473,.166,.057),G,.013)
     for i in (-1,1):
         p.cy((i*.273,.726,1.962),0,.066,.107,K,24)
 
 
-def nose(combined,refined):
+def nose(refined):
     """22 splits on the centreline. The gold and steel pistons sit inside its cutouts."""
-    p=Pose((0,-1.873,3.296),(.413,0,0)) if combined else Pose((0,-4.719,2.175))
+    p=Pose((0,-4.719,2.175))
     for s,side in SIDES:
         part(22,'Nose_Lattice',side)
         def half_width(y):return .455+.084*y
@@ -617,6 +643,11 @@ def nose(combined,refined):
                 y=.318+k*.142
                 if k in (5,9):continue
                 p.b((s*(half_width(y)+.057),y,.712),(.006,.029,.106),K,.002,(.23,0,-.084*s))
+        # A24 / A25 attach underneath the split keel. Both side plates
+        # share the same pin station, independently of the pilot's wall.
+        p.plate(0,s*.351,[(1.416,.255),(1.763,.231),(1.704,-.146),
+                           (1.636,-.204),(1.49,-.201),(1.426,-.14)],.14,G,.017)
+        p.cy((s*.351,1.57747,-.11252),0,.118,.143,G,36,.006)
         p.cy((s*(half_width(.872)-.039),.872,.477),0,.123,.162,S,28)
         p.cy((s*(half_width(.872)+.044),.872,.477),0,.089,.023,R,28)
         # Backed sockets read as holes from side views with a bright bevel at the rim.
@@ -625,7 +656,6 @@ def nose(combined,refined):
             p.cy((s*(half_width(y)-.052),y,z),0,r,.011,B)
         for y in (1.269,2.059):
             p.b((s*(half_width(y)-.055),y,.788),(.082,.018,.008),K,.002)
-    if combined:return
     part(18,'Nose_Cowl')
     # Rear edge meets the windscreen exactly, including the shallow transverse crown.
     fan=[]
@@ -657,11 +687,11 @@ def nose(combined,refined):
 
 
 
-def cage(combined,refined):
+def cage(refined):
     """Interlocking etched frames. Ribs and lightening holes share a single skin."""
     for s,side in SIDES:
         part(25 if s<0 else 26,'Trapezoid_Spar')
-        p=Pose((s*.76,-1.538,1.627),(pi/2,0,0)) if combined else Pose((s*.76,-.557,3.024))
+        p=Pose((s*.76,-.557,3.024))
         shape=[(-.034,-.025),(.523,1.082),(2.176,1.082),(3.30,-.025)]
         open_cells=[
             [(.747,.054),(.735,.433),(1.038,.434),(.942,.066)],
@@ -682,7 +712,7 @@ def cage(combined,refined):
             a=.072+.504*z
             b=.676-.048*z
             p.plate(0,s*.060,[(a,z),(b,z),(b-.007,z+.144),(a+.073,z+.144)],.066,F,.012)
-            p.b((s*.098,(a+b)*.5+.019,z+.027),(.009,b-a-.045,.013),H,.003)
+            p.b((s*.096,(a+b)*.5+.019,z+.027),(.014,b-a-.045,.013),H,.003)
         for yy,zz in ((.626,1.007),(.538,.049),(2.126,1.014),(2.254,.474),(2.391,.036)):
             p.bolt((s*.055,yy,zz),0,.024,s)
         for yy in (.757,1.856,2.839):p.cy((-s*.112,yy,.038),0,.067,.256,S)
@@ -700,7 +730,7 @@ def cage(combined,refined):
         p.cy((0,1.032,-.803),0,.113,.187,G)
         p.bolt((s*.084,1.032,-.803),0,.059,s)
         part(7 if s<0 else 8,'Main_Longeron')
-        p=Pose((s*.86,-1.789,4.013),(.172,0,0)) if combined else Pose((s*.737,-.236,2.491))
+        p=Pose((s*.737,-.236,2.491))
         web=[(-.223,.558),(-.131,.706),(.309,.464),(1.138,.465),(1.349,.667),(1.607,.65),(1.795,.472),
              (2.466,.471),(2.56,.553),(2.911,.529),(2.917,-.045),(2.652,-.358),(.669,-.36)]
         cutouts=[
@@ -732,58 +762,48 @@ def cage(combined,refined):
         p.cy((-s*.367,.379,.333),0,.157,.193,S)
         if refined:
             for j in range(5):
-                p.cy((-s*.126,1.04+j*.175,.124),0,.047,.064,S)
+                p.cy((-s*.110,1.04+j*.175,.124),0,.047,.108,S)
                 p.cy((-s*.163,1.04+j*.175,.124),0,.024,.016,B,12)
-    if not combined:
-        part(10,'Aft_Bulkhead')
-        p=Pose((0,2.693,3.011),(2.367,0,0))
-        outer=[(-.762,0),(-.73,1.511),(.73,1.511),(.762,0)]
-        windows=[]
-        for s,_ in SIDES:
-            for l in ([(-.663,.11),(-.663,.482),(-.061,.169),(-.061,.089)],
-                      [(-.068,.274),(-.637,.585),(-.637,.707),(-.061,.707)],
-                      [(-.614,.805),(-.618,1.169),(-.061,1.169),(-.061,.805)],
-                      [(-.605,1.269),(-.599,1.419),(-.069,1.419),(-.069,1.269)]):
-                windows.append(arc_corners([(s*x,y) for x,y in l],.024))
-        p.cut(2,0,arc_corners(outer,.032),windows,.126,G,.009)
-        for s,_ in SIDES:
-            p.bolt((s*.678,.769,.072),2,.036)
-            p.bolt((s*.684,.054,.073),2,.033)
-        p.cy((0,.909,-.098),1,.099,1.052,K)
-        p.cy((0,1.243,-.098),1,.125,.317,G)
-        p.b((0,1.298,-.048),(.32,.135,.118),G,.026)
-        p.b((0,.74,-.133),(.184,.247,.196),G)
-        p.b((0,-.032,-.089),(.714,.237,.245),D,.036)
+    part(10,'Aft_Bulkhead')
+    p=Pose((0,2.693,3.011),(2.367,0,0))
+    outer=[(-.762,0),(-.73,1.511),(.73,1.511),(.762,0)]
+    windows=[]
+    for s,_ in SIDES:
+        for l in ([(-.663,.11),(-.663,.482),(-.061,.169),(-.061,.089)],
+                  [(-.068,.274),(-.637,.585),(-.637,.707),(-.061,.707)],
+                  [(-.614,.805),(-.618,1.169),(-.061,1.169),(-.061,.805)],
+                  [(-.605,1.269),(-.599,1.419),(-.069,1.419),(-.069,1.269)]):
+            windows.append(arc_corners([(s*x,y) for x,y in l],.024))
+    p.cut(2,0,arc_corners(outer,.032),windows,.126,G,.009)
+    for s,_ in SIDES:
+        p.bolt((s*.678,.769,.072),2,.036)
+        p.bolt((s*.684,.054,.073),2,.033)
+    p.cy((0,.909,-.098),1,.099,1.052,K)
+    p.cy((0,1.243,-.098),1,.125,.317,G)
+    p.b((0,1.298,-.048),(.32,.135,.118),G,.026)
+    p.b((0,.74,-.133),(.184,.247,.196),G)
+    p.b((0,-.032,-.089),(.714,.237,.245),D,.036)
 
 
-def pods(combined,refined):
+def pods(refined):
     for s,side in SIDES:
         # Removable top covers are the port and starboard chest armor.
         part(3 if s<0 else 4,'Marked_Cover')
-        if combined:
-            # The cover slopes down and back, exposing the upper corner of the lattice.
-            tilt=Quaternion((1,0,0),.424)@Euler((.214,s*1.247,s*.128)).to_quaternion()
-            p=Pose((s*1.115,-1.64,4.078),tilt.to_euler())
-        else:
-            p=Pose((s*1.635,2.198,3.339))
-
+        p=Pose((s*1.635,2.198,3.339))
         marked_cover(p,s,refined)
         part(11 if s<0 else 12,'Guard_Rail')
-        if combined:
-            q=Pose(p.p((s*.527,-.098,.058)))
-            q.m=p.m
-        else:q=Pose((s*1.776,-.714,.519))
+        q=Pose((s*1.776,-.714,.519))
         q.tube([(0,-.598,0),(0,-.598,.267),(s*.018,-.479,.381),(s*.018,.445,.381),(-s*.058,.555,.31),(-s*.239,.68,.239),(-s*.239,.68,0)],.076,K)
         q.cy((0,-.598,.158),2,.104,.319,G)
         q.cy((-s*.239,.68,.051),2,.102,.121,G)
         part(5 if s<0 else 6,'Neck_Shield')
-        p=Pose((s*.531,-.013,5.419),(0,-s*pi*.5,0)) if combined else Pose((s*1.741,2.334,2.288))
+        p=Pose((s*1.741,2.334,2.288))
         p.plate(2,0,[(s*x,y) for x,y in [(-.596,-.666),(.166,-.683),(.495,-.217),(.428,.354),(.596,.532),(.481,.699),(.092,.605),(.051,.429),(-.237,.437),(-.282,.661),(-.532,.673)]],.124,G,.017)
         p.b((s*.224,.18,-.081),(.281,.276,.064),D)
         p.bolt((s*.184,-.201,-.074),2,.067,-1)
         p.b((s*.318,-.193,.129),(.247,.38,.261),D)
         part(29 if s<0 else 30,'Actuator')
-        p=Pose((s*.923,-.868,2.476),(.832,0,0)) if combined else Pose((s*2.102,1.482,2.796))
+        p=Pose((s*2.102,1.482,2.796))
         for z,r in ((-.119,.079),(.127,.119)):
             p.c((0,.17,z),(0,1.144,z),r*.597,S)
             p.c((0,.193,z),(0,.809,z),r,H)
@@ -794,12 +814,11 @@ def pods(combined,refined):
         p.bolt((s*.159,.185,-.111),0,.069,s)
         p.cy((0,1.148,.034),0,.264,.385,D,32,.026)
         p.cy((s*.204,1.148,.034),0,.235,.05,G)
-        p.cy((s*.244,1.148,.034),0,.157,.029,K)
+        p.cy((s*.241,1.148,.034),0,.157,.036,K)
         p.bolt((s*.272,1.148,.034),0,.071,s)
         for d in range(3):
             a=d*2*pi/3
-            p.cy((s*.237,1.148+.194*cos(a),.034+.194*sin(a)),0,.017,.014,B,10,.002)
-        if combined:continue
+            p.cy((s*.235,1.148+.194*cos(a),.034+.194*sin(a)),0,.017,.021,B,10,.002)
         part(15 if s<0 else 16,'Intake')
 
         p=Pose((s*1.614,.798,2.752))
@@ -834,9 +853,9 @@ def pods(combined,refined):
         p.plate(0,s*.067,arc_corners([(-1.503,.039),(-1.165,.513),(-1.046,.513),(-1.372,.035),(-1.094,-.378),(-1.207,-.38)],.035),.028,K,.008)
         p.b((-s*.487,-.691,.368),(1.121,.25,.221),G)
         p.b((-s*.487,-.657,-.341),(1.157,.25,.208),G)
-        p.b((-s*1.223,.083,-.052),(.259,1.437,.75),D,.054)
+        p.b((-s*1.189,.083,-.052),(.301,1.437,.75),D,.054)
         p.b((-s*.792,.171,-.321),(.947,.209,.212),N)
-        p.b((-s*.602,.579,-.292),(.499,.30,.196),G,.027)
+        p.b((-s*.659,.458,-.292),(.604,.582,.196),G,.027)
         p.b((-s*.937,.65,.126),(.356,.375,.23),G,.03)
         for v in (-.467,.456):
             p.cy((-s*.027,v,.529),2,.062,.259,K)
@@ -845,7 +864,7 @@ def pods(combined,refined):
 def marked_cover(p,s,refined):
     """Raised lettering, stamped perimeter, retaining catch and slotted screws."""
     def outline(loop,h,depth,material,r=.024):
-        p.plate(2,h,[(s*x,y) for x,y in arc_corners(loop,r)],depth,material,.008)
+        p.plate(2,h,[(s*x,y) for x,y in arc_corners(loop,r)],depth,material,min(.008, .22*depth) if depth>.005 else 0)
     edge=[(-.715,-.833),(.698,-.773),(.616,.311),(.715,.815),(.623,.919),
           (.414,.706),(-.506,.727),(-.684,.538)]
     outline(edge,0,.135,G,.052)
@@ -883,19 +902,17 @@ def marked_cover(p,s,refined):
         paint('SPACE FORCE',.012,-.106,.043,P)
         for i in range(3):
             u=.173+i*.112
-            outline([(u,-.432),(u+.087,-.352),(u+.087,-.176),(u,-.245)],.102,.004,P,.002)
-        outline([(-.318,-.459),(.108,-.459),(.176,-.385),(.117,-.321),(.04,-.387),(-.318,-.387)],.102,.004,P,.002)
+            outline([(u,-.432),(u+.087,-.352),(u+.087,-.176),(u,-.245)],.101,.0048,P,.002)
+        outline([(-.318,-.459),(.108,-.459),(.176,-.385),(.117,-.321),(.04,-.387),(-.318,-.387)],.101,.0048,P,.002)
         for v in (-.308,.151):
-            outline([(.239,v),(.31,v+.036),(.31,v-.036)],.102,.004,P,.002)
+            outline([(.239,v),(.31,v+.036),(.31,v-.036)],.101,.0048,P,.002)
 
 
-def build(combined=False, refined=True):
-    """Assemble the Core Fighter or the Capsule 03 contribution to the bust."""
-    flightdeck(combined,refined)
-    nose(combined,refined)
-    cage(combined,refined)
-    hatch(combined,refined)
-    pods(combined,refined)
-    base(combined,refined)
-    if not combined:
-        landing()
+def build(refined=True):
+    flightdeck(refined)
+    nose(refined)
+    cage(refined)
+    hatch(refined)
+    pods(refined)
+    base(refined)
+    landing()
