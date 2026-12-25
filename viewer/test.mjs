@@ -1,12 +1,13 @@
 // Browser smoke tests for the actual distributable, including file:// and no WebGL.
 import { chromium } from 'playwright-core';
 import { strict as assert } from 'node:assert';
-import { mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { root, read, block, verify } from './snapshot.mjs';
 import { site } from './site.mjs';
+import { compareTags, isReleaseTag } from './version.mjs';
 
 const file = process.argv.includes('--release') ? 'release/index.html' : 'exports/index.html';
 const hosted = process.argv.includes('--hosted');
@@ -15,6 +16,12 @@ mkdirSync(work, { recursive: true });
 const html = read(file).toString('utf8');
 const record = block(html, 'record');
 verify(record.version, html);
+for (const tag of ['v1', 'v0.1', '0.1.0', 'v0.01.0', 'v01.0.0', 'v0.1.00', 'v0.1.0-rc', 'v0.1.0/..']) {
+  assert.ok(!isReleaseTag(tag), tag);
+}
+const ordered = ['v0.1.0', 'v0.1.2', 'v0.1.10', 'v0.2.0', 'v0.10.0', 'v1.0.0', 'v10.0.0'];
+assert.deepEqual([...ordered].reverse().sort(compareTags), ordered);
+assert.equal(compareTags('v0.1.0', 'v0.1.0'), 0);
 const browser = await chromium.launch({
   ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' }),
   headless: true, args: ['--enable-unsafe-swiftshader']
@@ -62,11 +69,12 @@ async function checkSite() {
   const version = record.version;
   // A minimal earlier/later test fixture exercises numeric ordering and links.
   // Only the genuine viewer is ever opened as a model.
-  const sample = version === 'v1' ? 'v10' : 'v1';
+  const sample = version === 'v0.1.0' ? 'v0.10.0' : 'v0.1.0';
   const fixture = '<script type="application/json" id="record">{"version":"' + sample +
     '"}</script><script type="application/json" id="published">[]</script>';
-  site(destination, [version, sample, 'not-a-milestone'], tag => tag === version ? html : fixture);
-  const latest = version === 'v1' ? sample : version;
+  site(destination, [version, sample, version, 'v1', 'v0.1', '../'], tag => tag === version ? html : fixture);
+  assert.deepEqual(readdirSync(destination).sort(), ['index.html', version, sample].sort());
+  const [latest, previous] = [version, sample].sort((a, b) => compareTags(b, a));
   const prefix = '/GUNDAM-CAPSULE/';
   const server = createServer((request, response) => {
     const url = request.url;
@@ -86,7 +94,9 @@ async function checkSite() {
     await page.waitForURL(base + latest + '/');
     await page.goto(base + version + '/');
     await ready(page);
+    assert.equal(await page.textContent('#version'), version);
     await page.click('#version');
+    assert.deepEqual(await page.locator('#history a').allTextContents(), [latest, previous]);
     assert.equal(await page.textContent('#history [aria-current]'), version);
     await page.locator('#history a:not([aria-current])').click();
     await page.waitForURL(base + sample + '/');
@@ -152,7 +162,7 @@ async function fullTest() {
   assert.deepEqual(await p.locator('#choices span').allTextContents(), ['Combined', 'Armor', 'Frame', 'Cockpit']);
   await p.screenshot({ path: join(work, 'English.png') });
   await p.click('#version');
-  assert.match(await p.textContent('#infoTitle'), /Milestone/);
+  assert.equal(await p.textContent('#infoTitle'), 'RX-78-2 · Version ' + record.version);
   assert.match(await p.textContent('#checks'), /98 parts/);
   await p.click('#info button');
   await p.click('#still');
@@ -236,6 +246,7 @@ async function fullTest() {
   assert.ok(readFileSync(png).byteLength > 40000);
   const saved = await download(p, '#save', 'Saved.html');
   const savedPage = await open(pathToFileURL(saved).href);
+  assert.equal(await savedPage.textContent('#version'), record.version);
   assert.equal(await savedPage.textContent('#kitName'), 'Frame');
   assert.equal(await savedPage.textContent('#partName'), 'Left Shoulder Rotor');
   await savedPage.click(chinese);

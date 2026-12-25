@@ -1,7 +1,7 @@
 // The distribution always opens in Chinese. A saved view can specify its own language.
 const messages = {
   language: ['界面语言', 'Language'],
-  version: ['查看里程碑信息', 'View milestone details'],
+  version: ['查看版本信息', 'View version details'],
   mode: ['查看方式', 'View mode'],
   live: ['交互模型', '3D model'],
   gallery: ['渲染图集', 'Renders'],
@@ -53,7 +53,7 @@ const messages = {
   search: ['查找编号或名称', 'Search by ID or name'],
   empty: ['没有匹配的零件', 'No matching parts'],
   restore: ['显示全部零件', 'Show all parts'],
-  return: ['返回里程碑模型', 'Back to milestone models'],
+  return: ['返回发布版模型', 'Back to release models'],
   plateTitle: ['Blender Cycles 七视图', 'Blender Cycles renders'],
   plateAlt: ['{kit} · {version} 七视图', '{kit} · {version} · Seven rendered views'],
   plateInfo: ['前方斜视、正面、侧面、背面、俯视、局部特写和后方斜视。拖动可平移，双击可放大或还原。',
@@ -66,7 +66,7 @@ const messages = {
   pick: ['点选零件', 'Click a part'],
   tap: ['点选零件', 'Tap a part'],
   close: ['关闭', 'Close'],
-  milestone: ['里程碑', 'Milestone'],
+  release: ['版本', 'Version'],
   checks: ['四套装配的装入件数和工程 SHA-256 前缀', 'Installed parts and the first 12 characters of each Blender file’s SHA-256 hash.'],
   disclaimer: ['本项目使用相对尺寸，隐藏结构按装配图推定。网页模型用于展示和拆件查看，未验证制造公差或打印可行性。',
     'The models use relative dimensions. Hidden structures are inferred from assembly drawings. You can inspect the parts here, but manufacturing tolerances and 3D printability have not been verified.'],

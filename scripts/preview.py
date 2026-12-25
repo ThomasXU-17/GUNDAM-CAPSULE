@@ -5,7 +5,6 @@ import json
 import math
 import os
 from pathlib import Path
-import re
 import sys
 import bpy
 from mathutils import Quaternion, Vector
@@ -14,6 +13,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 import render
+from release_version import RELEASE_TAG
 
 def read(path):
     return json.loads((ROOT/path).read_text(encoding='utf-8-sig'))
@@ -236,23 +236,23 @@ def plate(mode,directory,out,version,quick):
     footer=f'{n:02} PARTS'
     if n<len(manifest):footer+=f'   +   {len(manifest)-n} SPARE'
     title(footer,83,H-73,32,sans,white,space=1.1)
-    title('MILESTONE   '+version,left-80,H-73,31,mono,gold,'RIGHT',1.1)
+    title('VERSION   '+version,left-80,H-73,31,mono,gold,'RIGHT',1.1,max_width=left-850)
     render.still(scene,out)
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--milestone',help='New milestone directory, e.g. v1')
+    ap.add_argument('--milestone',help='New release tag, e.g. v0.1.0')
     ap.add_argument('--quick',action='store_true',help='Draft in cache only')
     ap.add_argument('--mode',choices=modes,help='Single-mode draft')
     args=ap.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
     if not args.quick and (not args.milestone or args.mode):
-        ap.error('A milestone requires --milestone vN and renders all four modes.')
-    if args.milestone and not re.fullmatch(r'v[1-9][0-9]*',args.milestone):
-        ap.error('Use v followed by a positive integer, e.g. v1.')
+        ap.error('A release requires --milestone vA.B.C and renders all four modes.')
+    if args.milestone is not None and not RELEASE_TAG.fullmatch(args.milestone):
+        ap.error('Use three numbers without leading zeros, e.g. v0.1.0.')
     version=args.milestone or 'DRAFT'
     output=ROOT/'previews'/version
     if not args.quick and output.exists():
-        ap.error('This milestone already exists. Choose a new number.')
+        ap.error('This release already exists. Choose a new version.')
     checks={r['scene']:r['sha256'] for r in read('manifests/assets.json')}
     for mode in modes:
         if args.mode and args.mode!=mode:continue
@@ -272,7 +272,7 @@ def main():
             assert {p.name for p in staging.iterdir()}=={m+'.png' for m in modes}
             output.parent.mkdir(exist_ok=True)
             staging.rename(output)
-            print('Saved complete milestone',output,flush=True)
+            print('Saved release previews',output,flush=True)
 
 if __name__=='__main__':
     main()

@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Run on a GitHub Actions runner after verifying the milestone attachment.
+# Run on a GitHub Actions runner after verifying the release attachment.
 set -euo pipefail
 site="$RUNNER_TEMP/site"
 repo="repos/$GITHUB_REPOSITORY"
+tag_pattern='v(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}'
+site_pattern="^(\.nojekyll|index\.html|$tag_pattern/index\.html)$"
 gh api --paginate "$repo/releases" \
   --jq '.[] | select(.draft == false and .prerelease == false) | select(any(.assets[]; .name == "index.html")) | .tag_name' \
-  | grep -E '^v[1-9][0-9]*$' | sort -Vu > "$RUNNER_TEMP/releases.txt"
+  | grep -E "^$tag_pattern$" | sort -Vu > "$RUNNER_TEMP/releases.txt"
 
 # Recheck historical downloads too, including when rebuilding from main.
 while read -r tag; do
@@ -28,7 +30,7 @@ echo "mode=$mode" >> "$GITHUB_OUTPUT"
 parent=()
 ref=refs/remotes/origin/gh-pages
 if git rev-parse --verify --quiet "$ref" > /dev/null; then
-  if git ls-tree -r --name-only "$ref" | grep -Ev '^(\.nojekyll|index\.html|v[1-9][0-9]*/index\.html)$'; then
+  if git ls-tree -r --name-only "$ref" | grep -Ev "$site_pattern"; then
     echo 'Unexpected files on gh-pages. Refusing to replace them.' >&2
     exit 1
   fi
@@ -38,13 +40,13 @@ export GIT_INDEX_FILE="$RUNNER_TEMP/pages.index"
 git read-tree --empty
 git --work-tree="$site" add --force --all
 tree=$(git write-tree)
-if git ls-tree -r --name-only "$tree" | grep -Ev '^(\.nojekyll|index\.html|v[1-9][0-9]*/index\.html)$'; then
+if git ls-tree -r --name-only "$tree" | grep -Ev "$site_pattern"; then
   echo 'Unexpected files in Pages output.' >&2
   exit 1
 fi
 if [[ ${#parent[@]} == 0 || "$tree" != "$(git rev-parse "$ref^{tree}" 2>/dev/null)" ]]; then
   {
-    echo "Update milestone viewers from verified GitHub Releases"
+    echo "Update viewers from verified GitHub Releases"
     echo
     cat "$RUNNER_TEMP/verified.txt"
     echo

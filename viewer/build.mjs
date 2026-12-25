@@ -10,6 +10,7 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { meshopt } from '@gltf-transform/functions';
 import { MeshoptEncoder } from 'meshoptimizer';
 import { root, modes, json, read, sources, digest, verify, checkHistory, block, git } from './snapshot.mjs';
+import { compareTags } from './version.mjs';
 
 const args = process.argv.slice(2);
 const version = args.find(a => !a.startsWith('--'));
@@ -21,7 +22,7 @@ const output = join(root, directory, 'index.html');
 if (freeze || existsSync(join(root, '.git'))) checkHistory(version);
 if (freeze && existsSync(output)) {
   const old = block(read('release/index.html').toString(), 'record').version;
-  assert.ok(Number(version.slice(1)) > Number(old.slice(1)), 'Use a new milestone after ' + old);
+  assert.ok(compareTags(version, old) > 0, 'Use a new version after ' + old);
   assert.equal(git('status', '--porcelain', '--', 'release/index.html').toString().trim(), '',
     'Keep the current release in Git before replacing it.');
 }

@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import { isReleaseTag } from './version.mjs';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const read = file => readFileSync(join(root, file));
@@ -17,17 +18,17 @@ export const git = (...args) => execFileSync('git', args,
 // A historical plate is valid only with the exact models it was rendered from.
 // A new, uncommitted preview directory will acquire that reference at commit time.
 export function checkHistory(version) {
-  assert.match(version || '', /^v[1-9]\d*$/);
+  assert.ok(isReleaseTag(version), 'Expected a release tag like v0.1.0');
   const folder = 'previews/' + version;
   const commit = git('log', '-1', '--format=%H', '--diff-filter=A', '--', folder + '/Combined.png').toString().trim();
   if (commit) {
     const changed = git('diff', '--name-only', commit, '--', folder, 'checkpoints', 'manifests').toString().trim();
-    assert.ok(!changed, 'Files differ from the original ' + version + ' snapshot. Check out the matching revision or generate a new milestone.\n' + changed);
+    assert.ok(!changed, 'Files differ from the original ' + version + ' snapshot. Check out the matching revision or generate a new version.\n' + changed);
   }
 }
 
 export function sources(version) {
-  assert.match(version || '', /^v[1-9]\d*$/, 'Expected a milestone like v1');
+  assert.ok(isReleaseTag(version), 'Expected a release tag like v0.1.0');
   const assets = json('manifests/assets.json');
   return Object.fromEntries(modes.map(mode => {
     const info = assets.find(a => a.scene === mode);
@@ -66,7 +67,6 @@ export function verify(version, html) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const version = process.argv[2];
-  assert.match(version || '', /^v[1-9]\d*$/);
   checkHistory(version);
   verify(version, read('release/index.html').toString('utf8'));
 }

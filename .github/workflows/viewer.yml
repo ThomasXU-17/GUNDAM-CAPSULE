@@ -1,14 +1,14 @@
-name: Milestone viewer
+name: Release viewer
 
 on:
   push:
-    tags: ['v[0-9]+']
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
   release:
     types: [published]
   workflow_dispatch:
     inputs:
       milestone:
-        description: 'On main, enter the existing tag to publish (e.g. v1). Leave blank to rebuild Pages only.'
+        description: 'On main, enter the existing tag to publish (e.g. v0.1.0). Leave blank to rebuild Pages only.'
         required: false
         type: string
 
@@ -40,12 +40,11 @@ jobs:
       - name: Check the tag against the original model and preview files
         run: |
           set -euo pipefail
-          [[ "$MILESTONE" =~ ^v[1-9][0-9]*$ ]]
+          node viewer/snapshot.mjs "$MILESTONE"
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
             [[ "$MILESTONE" == "$GITHUB_REF_NAME" ]]
           fi
           git diff --exit-code "refs/tags/$MILESTONE" HEAD -- checkpoints manifests "previews/$MILESTONE" release/index.html
-          node viewer/snapshot.mjs "$MILESTONE"
       - name: Test the actual attachment offline in Chrome
         run: |
           npm ci --prefix viewer --ignore-scripts --no-fund --no-audit
@@ -76,6 +75,10 @@ jobs:
               gh release upload "$tag" release/index.html
             fi
           else
+            title="RX-78-2 · $tag"
+            if [[ "$tag" == v0.1.0 ]]; then
+              title="$title · 初始版本 / Initial release"
+            fi
             {
               if url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url' 2>/dev/null); then
                 printf '[在线查看 %s · Open in browser](%s/%s/)\n\n' "$tag" "${url%/}" "$tag"
@@ -87,7 +90,7 @@ jobs:
               echo "SHA-256 · $(sha256sum release/index.html | cut -d' ' -f1)"
             } > "$RUNNER_TEMP/notes.md"
             gh release create "$tag" release/index.html --verify-tag \
-              --title "RX-78-2 · $tag" --notes-file "$RUNNER_TEMP/notes.md"
+              --title "$title" --notes-file "$RUNNER_TEMP/notes.md"
           fi
           gh release download "$tag" --pattern index.html --dir "$RUNNER_TEMP/download"
           cmp release/index.html "$RUNNER_TEMP/download/index.html"

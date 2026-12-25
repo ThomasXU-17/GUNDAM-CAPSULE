@@ -5,6 +5,7 @@ from mathutils.bvhtree import BVHTree
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/'scripts'))
 from dimensions import resolve
+from release_version import RELEASE_TAG
 spec=resolve()
 cfg=json.loads((ROOT/'configs/model.json').read_text())
 
@@ -51,7 +52,7 @@ def check_layout():
     assert modes=={'Armor','Frame','Cockpit','Combined'}
     for directory,suffix in [('checkpoints','blend'),('manifests','json')]:
         obsolete=[p.name for p in (ROOT/directory).glob('*.'+suffix)
-                  if re.match(r'v_?[0-9]+[_-]',p.stem,re.IGNORECASE)]
+                  if re.match(r'v_?[0-9]+(?:\.[0-9]+)*[_-]',p.stem,re.IGNORECASE)]
         assert not obsolete,obsolete
     previews=ROOT/'previews'
     if not previews.exists():
@@ -59,7 +60,7 @@ def check_layout():
     for folder in previews.iterdir():
         if folder.name.startswith('.') or folder.name=='Thumbs.db':
             continue
-        assert folder.is_dir() and re.fullmatch('v[1-9][0-9]*',folder.name),folder
+        assert folder.is_dir() and RELEASE_TAG.fullmatch(folder.name),folder
         files=[p for p in folder.iterdir() if not p.name.startswith('.') and p.name!='Thumbs.db']
         assert {p.name for p in files}=={name+'.png' for name in modes},folder
         sizes=set()
@@ -69,7 +70,7 @@ def check_layout():
                 assert header[:8]==b'\x89PNG\r\n\x1a\n',path
                 sizes.add(struct.unpack('>II',header[16:24]))
         assert len(sizes)==1 and min(next(iter(sizes)))>0,sizes
-        print('Milestone',folder.name,'four plates at',sizes.pop(),flush=True)
+        print('Release',folder.name,'four plates at',sizes.pop(),flush=True)
 
 check_layout()
 report=[]

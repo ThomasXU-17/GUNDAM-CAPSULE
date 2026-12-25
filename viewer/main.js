@@ -3,6 +3,7 @@ import { download, encode, savePage, unpack } from './files.js';
 import { gallery } from './plate.js';
 import { label } from './labels.js';
 import { language, setLanguage, t, ViewerError } from './i18n.js';
+import { isReleaseTag } from './version.mjs';
 
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -414,7 +415,7 @@ $('reveal').onclick = $('restore').onclick = restoreParts;
 $('version').textContent = record.version || '';
 if ($('published') && location.protocol !== 'file:') {
   for (const version of data('published')) {
-    if (!/^v[1-9]\d*$/.test(version)) continue;
+    if (!isReleaseTag(version)) continue;
     const link = document.createElement('a');
     link.textContent = version;
     link.href = '../' + version + '/';
@@ -423,7 +424,7 @@ if ($('published') && location.protocol !== 'file:') {
   }
 }
 $('version').onclick = () => {
-  $('infoTitle').textContent = 'RX-78-2 · ' + t('milestone') + ' ' + record.version;
+  $('infoTitle').textContent = 'RX-78-2 · ' + t('release') + ' ' + record.version;
   $('checks').replaceChildren();
   for (const [key, item] of Object.entries(record.sources)) {
     const row = document.createElement('div');

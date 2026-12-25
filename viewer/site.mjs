@@ -4,10 +4,10 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { block, git } from './snapshot.mjs';
+import { compareTags, isReleaseTag } from './version.mjs';
 
 export function site(directory, releases, getHTML) {
-  const tags = [...new Set(releases)].filter(t => /^v[1-9]\d*$/.test(t))
-    .sort((a, b) => Number(b.slice(1)) - Number(a.slice(1)));
+  const tags = [...new Set(releases)].filter(isReleaseTag).sort((a, b) => compareTags(b, a));
   assert.ok(tags.length, 'No published viewer releases');
   // A fresh directory keeps retired versions and unrelated files out of Pages.
   mkdirSync(directory);

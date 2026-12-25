@@ -1,27 +1,27 @@
 # RX-78-2 GUNDAM · EXCEED MODEL TRINITY
 
-[**在线查看模型 · Open 3D viewer**](https://thomasxu-17.github.io/GUNDAM-CAPSULE/)　·　[v1 固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v1/)　·　[v1 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v1)　·　[离线下载](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v1/index.html)
+[**在线查看模型 · Open 3D viewer**](https://thomasxu-17.github.io/GUNDAM-CAPSULE/)　·　[v0.1.0 固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.1.0/)　·　[v0.1.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.1.0)　·　[离线下载](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.1.0/index.html)
 
-用浏览器即可查看四套装配，无需安装 Blender。默认中文，点页眉的 **English** 切换英文。可旋转、拆解、按编号单独查看零件，也能对照七视图。点「保存网页」即可离线打开。版本与附件信息见[网页与发行版](CONTRIBUTING.md#网页与发行版)。
+用浏览器即可查看四套装配，无需安装 Blender。默认中文，点页眉的 **English** 切换英文。可旋转、拆解、按编号单独查看零件，也能对照七视图。点「保存网页」即可离线打开。**初始版本为 `0.1.0`**。详见[版本号约定](CONTRIBUTING.md#版本号约定)和[网页与发行版](CONTRIBUTING.md#网页与发行版)。
 
 Open the viewer and select **English** in the header. Choose **Save page** for an offline copy. No Blender installation or GitHub account is needed to view the model.
 
 用 Blender 5.3.1 按[四册装配图](Official_Manual/README.md)建立的分件模型。可直接打开[合体工程](checkpoints/Combined.blend)查看和编辑，几何、材质和标记均已保存在文件内。浏览工程无需运行脚本。
 
-[110 件编号图](references/Parts_Index.png) · [说明书对照](references/README.md) · [里程碑预览](previews/) · [工程哈希](manifests/assets.json)
+[110 件编号图](references/Parts_Index.png) · [说明书对照](references/README.md) · [版本预览](previews/) · [工程哈希](manifests/assets.json)
 
 想反馈问题或一起修正模型？请看[模型修正与贡献指南](CONTRIBUTING.md)，从零件编号、说明书依据和同视角对比图开始。
 
 ## 四种装配
 
-| 工程 | 装配内容 | 网格对象 | 分件清单 | 首个里程碑 |
+| 工程 | 装配内容 | 网格对象 | 分件清单 | 初始版本 |
 | --- | --- | ---: | --- | --- |
-| [Armor](checkpoints/Armor.blend) | 头部外甲、领甲和独立支架 | 42 | [清单](manifests/Armor.json) | [七视图](previews/v1/Armor.png) |
-| [Frame](checkpoints/Frame.blend) | 头部内构、传感器和独立支撑 | 30 | [清单](manifests/Frame.json) | [七视图](previews/v1/Frame.png) |
-| [Cockpit](checkpoints/Cockpit.blend) | 核心战机驾驶舱、起落架、底座和备用瞄准镜 | 38 | [清单](manifests/Cockpit.json) | [七视图](previews/v1/Cockpit.png) |
-| [Combined](checkpoints/Combined.blend) | 三套零件按合体说明书装配的胸像 | 98 | [清单](manifests/Combined.json) | [七视图](previews/v1/Combined.png) |
+| [Armor](checkpoints/Armor.blend) | 头部外甲、领甲和独立支架 | 42 | [清单](manifests/Armor.json) | [七视图](previews/v0.1.0/Armor.png) |
+| [Frame](checkpoints/Frame.blend) | 头部内构、传感器和独立支撑 | 30 | [清单](manifests/Frame.json) | [七视图](previews/v0.1.0/Frame.png) |
+| [Cockpit](checkpoints/Cockpit.blend) | 核心战机驾驶舱、起落架、底座和备用瞄准镜 | 38 | [清单](manifests/Cockpit.json) | [七视图](previews/v0.1.0/Cockpit.png) |
+| [Combined](checkpoints/Combined.blend) | 三套零件按合体说明书装配的胸像 | 98 | [清单](manifests/Combined.json) | [七视图](previews/v0.1.0/Combined.png) |
 
-![RX-78-2 合体多视图](previews/v1/Combined.png)
+![RX-78-2 合体多视图](previews/v0.1.0/Combined.png)
 
 每张图为 4200 × 2700 像素，含前方斜视、正面、侧面、背面、俯视、局部特写和后方斜视。正面、侧面和背面使用相同的正交比例。四张图分别放大外甲面罩、内构光学机构、驾驶员和合体头盔。
 
@@ -44,10 +44,10 @@ Z 向上，负 Y 为正面，尺寸使用相对单位。说明书未提供零件
 
 模型适合拆件查看、装配演示和渲染。网格允许零件之间局部重叠。接触检查只能排查悬空件，实体卡合、运动范围、制造公差及 3D 打印可行性均未验证。零件图中的英文名称和细分后缀为本项目添加。
 
-## 目录和里程碑
+## 目录和版本
 
 - `checkpoints/` 与 `manifests/` 始终使用四个装配名。清单记录零件号、名称、装配状态、原点、XYZ 欧拉角（弧度）、尺寸和面数。`assets.json` 记录当前四个工程的 SHA-256。
-- `previews/v1/` 是新目录结构的首个里程碑。版本号只放在里程碑目录上。后续里程碑按 `v2`、`v3` 递增，每个目录都包含 `Armor.png`、`Frame.png`、`Cockpit.png` 和 `Combined.png`。常规建模和试渲不写入这些目录。
+- `previews/v0.1.0/` 存放初始版本的四张七视图。每次发布按[版本号约定](CONTRIBUTING.md#版本号约定)使用独立目录。`a.b.c` 的三位分别表示大版本里程碑、功能变化和模型变化。每个目录都包含 `Armor.png`、`Frame.png`、`Cockpit.png` 和 `Combined.png`。常规建模和试渲不写入这些目录。
 - `scripts/` 包含建模、材质、相机、灯光、预览、装配辅助和验证脚本。`configs/` 设置装配模式、编号范围、头部俯角和渲染参数。
 - `Official_Manual/` 保存原图和 PDF。`references/` 存放说明书对照及当前的零件编号图。`assets/` 和 `textures/` 留给外部素材与贴图。
 - `build/`、`renders/`、`exports/`、`cache/` 分别用于临时工程、单帧渲染、导出和缓存。Git 忽略这些目录的临时内容。
@@ -76,14 +76,14 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 & $blender @flags scripts/preview.py -- --mode Combined --quick
 ```
 
-确定里程碑后，使用一个尚未占用的编号生成四张多视图。脚本先核对四个工程的哈希，全部图像渲染完毕后才会发布新目录。若同名目录已存在，脚本会退出并保留原图。字体优先使用 Windows 中的 Agency FB、Arial 和 Consolas。
+确定发布版本后，使用一个尚未占用的版本号生成四张多视图。以下以首次调整脸型为例，版本从 `0.1.0` 升至 `0.1.1`。脚本先核对四个工程的哈希，全部图像渲染完毕后才会发布新目录。若同名目录已存在，脚本会退出并保留原图。字体优先使用 Windows 中的 Agency FB、Arial 和 Consolas。
 
 ```powershell
-& $blender @flags scripts/preview.py -- --milestone v2
+& $blender @flags scripts/preview.py -- --milestone v0.1.1
 ```
 
-每个里程碑同时保留一份可交互网页。生成七视图后，按[网页构建与发布说明](viewer/README.md)运行 `npm run milestone --prefix viewer -- v2`，把 `release/index.html` 和对应模型一起提交。推送同名标签后，[发布工作流](.github/workflows/viewer.yml)校验版本并将网页附到对应 Release。旧网页由各自的标签和 Release 保留。
+每个版本同时保留一份可交互网页。生成七视图后，按[网页构建与发布说明](viewer/README.md)运行 `npm run milestone --prefix viewer -- v0.1.1`，把 `release/index.html` 和对应模型一起提交。推送同名标签后，[发布工作流](.github/workflows/viewer.yml)校验版本并将网页附到对应 Release。旧网页由各自的标签和 Release 保留。
 
-Git 跟踪源文件、说明书、工程、清单、编号图和里程碑预览。ModelScope 的整目录镜像是独立的备份步骤。备份前检查未跟踪文件、缓存和凭据，确保临时文件清理完毕。
+Git 跟踪源文件、说明书、工程、清单、编号图和版本预览。ModelScope 的整目录镜像是独立的备份步骤。备份前检查未跟踪文件、缓存和凭据，确保临时文件清理完毕。
 
 本项目为个人建模研究。原始说明书、品牌和设计的权利归各自权利人所有。

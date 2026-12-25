@@ -93,15 +93,29 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 试渲图附在 PR 中。`build/`、`cache/`、`renders/`、`exports/` 的临时文件、个人路径、凭据和临时签名链接不入库。工程和分件清单只用装配名。
 
+## 版本号约定
+
+**初始版本为 `0.1.0`。** 项目用 `a.b.c` 标记一次发布，模型和网页共用同一个版本号。
+
+| 位次 | 何时递增 | 示例 |
+| --- | --- | --- |
+| `a` 大版本 | 项目达到重大里程碑时才更新，通常很少变动 | 确认首个大版本里程碑，`0.2.3 → 1.0.0` |
+| `b` 功能 | 修改已有功能或引入新功能 | 网页新增零件对比功能，`0.1.1 → 0.2.0` |
+| `c` 模型 | 修改模型的造型、尺寸或装配关系 | 调整脸型，`0.1.0 → 0.1.1` |
+
+一次发布涉及多类改动时，只将最靠左的相关位加一，右侧各位归零。例如同时修改脸型并新增网页功能，从 `0.1.0` 升至 `0.2.0`。仅修改文档时沿用当前版本。
+
+每一位用非负整数表示，除 `0` 本身外不写前导零。按从左到右的数值比较版本，因此 `0.10.0` 高于 `0.9.9`。Git 标签、网页和发布目录统一加小写 `v` 前缀。初始版对应 `v0.1.0`、`previews/v0.1.0/` 和站点路径 `/v0.1.0/`。
+
 ## 网页与发行版
 
-**发布状态 · 2026-12-26（UTC+8）核对**
+**初始版本 · 0.1.0**
 
-| 入口 | 核对结果 |
+| 入口 | 版本信息 |
 | --- | --- |
-| [本地离线网页](release/index.html) | `v1` 已生成并通过快照校验。可查看 Armor 42 件、Frame 30 件、Cockpit 37 件和 Combined 98 件，以及[四张七视图](previews/v1/)。 |
-| [v1 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v1) · [下载 index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v1/index.html) | 对应标签 [`v1`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v1) 和提交 [`35e0b52`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/commit/35e0b523ff0551637c6f479b960e8f94015dc836)。已重新下载并逐字节比对。SHA-256 为 `18b401c7c8b01a1fbce48de03231f715de8445646318cdda56fe585df90949f7`。下载附件需要仓库访问权限。 |
-| [GitHub Pages](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [v1 固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v1/) | 已验证未登录访问。根路径进入最新版，历史链接保留各自的模型。可直接用「保存网页」下载离线副本。详见[部署说明](viewer/README.md#在线浏览)。 |
+| [本地离线网页](release/index.html) | `v0.1.0` 已通过快照校验。可查看 Armor 42 件、Frame 30 件、Cockpit 37 件和 Combined 98 件，以及[四张七视图](previews/v0.1.0/)。 |
+| [v0.1.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.1.0) · [下载 index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.1.0/index.html) | 对应标签 [`v0.1.0`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.1.0)。附件的 SHA-256 为 `093fed4a5606fa0cf6dc968e6cf7de3d2d83af8f704ba2c40598cfa6f3f80ee5`。 |
+| [GitHub Pages](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [v0.1.0 固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.1.0/) | 根路径进入最新版，固定链接打开对应版本。可直接用「保存网页」下载离线副本。详见[部署说明](viewer/README.md#在线浏览)。 |
 
 用浏览器离线打开 `index.html`，可按 ID 查询零件、单独查看、展开装配或对照七视图。反馈问题时附上左上角显示的版本、工程哈希前缀和视角截图。网页只装入可见件，驾驶舱备用瞄准镜请切到 Combined 查看。网页网格经过压缩，测量与打印请回到建模源码。
 
@@ -109,12 +123,12 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 | 环节 | 维护者的操作与验收 |
 | --- | --- |
-| 准备新版本 | 工程和清单只用装配名。验证四套工程后，在新的 `previews/vN/` 生成四张七视图。按[网页构建说明](viewer/README.md)用 `npm ci --prefix viewer` 安装依赖。 |
-| 试做网页 | 用 `npm run build --prefix viewer -- vN` 写入 `exports/index.html`，用 `npm test --prefix viewer` 检查交互与离线打开。 |
-| 核对附件 | 用 `npm run milestone --prefix viewer -- vN` 生成 `release/index.html`。用 `npm run verify --prefix viewer -- vN` 和 `npm test --prefix viewer -- --release` 检查实际附件。现有 `v1` 可直接验证。 |
-| 发布与回查 | 用同名标签指向包含模型、清单、图版和网页的提交。推送标签将触发[发布工作流](.github/workflows/viewer.yml)。从 Release 下载 `index.html`，离线打开并对照编号、零件数和哈希。更新上表的核对日期和链接。保留旧标签和附件，修订用新里程碑。 |
+| 准备新版本 | 按[版本号约定](#版本号约定)确定标签。下例假设只改脸型，使用 `v0.1.1`。工程和清单只用装配名。验证四套工程后，在新的 `previews/v0.1.1/` 生成四张七视图。按[网页构建说明](viewer/README.md)用 `npm ci --prefix viewer` 安装依赖。 |
+| 试做网页 | 用 `npm run build --prefix viewer -- v0.1.1` 写入 `exports/index.html`，用 `npm test --prefix viewer` 检查交互与离线打开。 |
+| 核对附件 | 用 `npm run milestone --prefix viewer -- v0.1.1` 生成 `release/index.html`。用 `npm run verify --prefix viewer -- v0.1.1` 和 `npm test --prefix viewer -- --release` 检查实际附件。验证初始版时使用 `v0.1.0`。 |
+| 发布与回查 | 用同名标签指向包含模型、清单、图版和网页的提交。推送标签将触发[发布工作流](.github/workflows/viewer.yml)。从 Release 下载 `index.html`，离线打开并对照编号、零件数和哈希。更新上表的核对日期和链接。修订时发布新版本。 |
 
-`vN` 要换成实际的正整数版本。日常模型 PR 不发标签。工作流核验附件后会更新 `gh-pages` 分支。按[在线浏览说明](viewer/README.md#在线浏览)启用 Pages 后，仍需实际打开根路径和版本链接，确认匿名访问可用。**网页发行与打印验证分别记录。** 若日后随 Release 提供制造文件，应另列零件清单、尺寸、工艺、校验值、实测记录和未验证范围。
+日常模型 PR 不发标签。工作流核验附件后会更新 `gh-pages` 分支。按[在线浏览说明](viewer/README.md#在线浏览)启用 Pages 后，仍需实际打开根路径和版本链接，确认匿名访问可用。**网页发行与打印验证分别记录。** 若日后随 Release 提供制造文件，应另列零件清单、尺寸、工艺、校验值、实测记录和未验证范围。
 
 ## PR 说明模板
 
