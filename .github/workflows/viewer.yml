@@ -124,14 +124,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash viewer/archive.sh
+      - name: Show how to deploy the verified site from the permitted branch
+        if: steps.site.outputs.mode == 'workflow' && github.ref != 'refs/heads/main'
+        run: echo '::notice::Run Release viewer from main with the milestone field empty to deploy Pages.'
       - uses: actions/upload-pages-artifact@v3
-        if: steps.site.outputs.mode == 'workflow'
+        if: steps.site.outputs.mode == 'workflow' && github.ref == 'refs/heads/main'
         with:
           path: ${{ runner.temp }}/site
 
   pages:
     needs: archive
-    if: "!cancelled() && needs.archive.outputs.mode == 'workflow' && needs.archive.result == 'success'"
+    if: "!cancelled() && github.ref == 'refs/heads/main' && needs.archive.outputs.mode == 'workflow' && needs.archive.result == 'success'"
     runs-on: ubuntu-latest
     permissions:
       pages: write

@@ -62,6 +62,6 @@ fi
 # A push made with GITHUB_TOKEN does not itself trigger a Pages build.
 case "$mode" in
   branch) gh api --method POST "$repo/pages/builds" --silent ;;
-  workflow) echo 'Deploying via GitHub Actions.' ;;
+  workflow) echo 'Verified Pages archive for deployment from main.' ;;
   *) echo '::notice::Select gh-pages / (root) or GitHub Actions under Settings → Pages.' ;;
 esac

@@ -58,7 +58,9 @@ git push origin v0.1.1
 
 本仓库在 **Settings → Pages** 里选择了 **GitHub Actions**。站点面向所有访客，仓库和 Release 附件的访问权限由仓库单独控制。部署时只上传生成的站点目录。不要把 `main` 分支根目录设为发布源。
 
-在 **Actions → Release viewer** 查看运行结果。若需重试，用 **Run workflow** 选择 `main`，在 `milestone` 栏填写已有的三段式标签，如 `v0.1.0`。工作流会先检查主分支的工程、清单、图版和网页是否仍与该标签完全一致，再从标签发布。留空则只重建已发布的站点。若 `github-pages` 环境仅允许主分支部署，可用后者部署已核验的发行版。工作流也支持 **Deploy from a branch → gh-pages → / (root)**。详见 [GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+**部署已核验的网页。** 本仓库的 `github-pages` 环境限制了标签部署。确认标签的 `publish` 和 `archive` 步骤成功后，在 **Actions → Release viewer → Run workflow** 选择 `main`，将 `milestone` 栏留空并运行。确认 `pages` 成功后，匿名打开首页和版本链接，核对左上角的版本号。
+
+**重试附件发布。** 若需重新核验或补发附件，在同一表单的 `milestone` 栏填写已有的三段式标签，如 `v0.1.0`。工作流会先检查主分支的工程、清单、图版和网页是否仍与该标签完全一致，再从标签发布。工作流也支持 **Deploy from a branch → gh-pages → / (root)**。详见 [GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
 
 工作流从已有 `index.html` 附件的正式发行版中选择符合 `va.b.c` 格式的标签，读取各标签的网页，在临时目录生成静态站点。站点根路径跳转到按三段数字比较后版本号最大的页面。每个版本有独立的固定链接，如初始版本的 `/v0.1.0/`。点左上角的版本号可在已发布的页面之间切换。发布目录只包含网页，不包含整个仓库、Blender 工程或说明书。支持从相应的 Git 标签重新运行工作流。
 
