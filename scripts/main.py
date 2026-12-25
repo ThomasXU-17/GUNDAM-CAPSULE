@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/'scripts'))
 import workspace
+import dimensions
 import geometry as g, camera, lighting, render, armor_body, armor_head, cockpit, frame
 
 def load(file):return json.loads((ROOT/'configs'/file).read_text(encoding='utf-8-sig'))
@@ -16,15 +17,36 @@ def collection(name,parent):
     parent.children.link(c)
     return c
 
-def build(name,quick=False,rear=False):
+def measure(name, spec):
+    """Report the installed envelope in the requested scale without writing a file."""
+    import numpy as np
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'checkpoints'/(name+'.blend')),
+                             load_ui=False, use_scripts=False)
+    bpy.context.view_layer.update()
+    lo, hi = np.full(3, np.inf), np.full(3, -np.inf)
+    for obj in bpy.context.scene.objects:
+        if 'part_id' not in obj or obj.hide_render:
+            continue
+        xyz = np.empty((len(obj.data.vertices),3), np.float32)
+        obj.data.vertices.foreach_get('co', xyz.ravel())
+        matrix = np.asarray(obj.matrix_world)
+        points = xyz @ matrix[:3, :3].T + matrix[:3, 3]
+        lo = np.minimum(lo, points.min(axis=0))
+        hi = np.maximum(hi, points.max(axis=0))
+    if not np.all(np.isfinite(hi-lo)):
+        raise ValueError(f'Cannot measure {name}')
+    print(f'{name} XYZ (mm):', *np.round(spec.mm(hi-lo), 3), flush=True)
+
+
+def build(name,quick=False,rear=False,*,spec=None,output=ROOT):
+    spec = spec or dimensions.resolve()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene
     scene.name=name
     combined=name=='Combined'
-    scene['ScaleNote']='Reference proportions only. No measured dimensions.'
+    spec.configure_scene(scene)
     scene['Product']=cfg['product']
     scene['AssemblyMode']=name
-    scene.unit_settings.system='NONE'
     g.OBJECTS.clear()
     head_groups=[]
     if combined or name=='Armor':
@@ -104,11 +126,12 @@ def build(name,quick=False,rear=False):
             sp.region_3d.view_location=center
             sp.region_3d.view_rotation=scene.camera.rotation_euler.to_quaternion()
             sp.region_3d.view_perspective='ORTHO'
-    for sub in ['checkpoints','renders','cache','manifests','previews','build','exports']:
-        (ROOT/sub).mkdir(exist_ok=True)
     if quick:
+        (ROOT/'cache').mkdir(exist_ok=True)
         render.still(scene,ROOT/'cache'/(name+('_rear' if rear else '')+'.png'))
         return
+    for sub in ['checkpoints','renders','manifests']:
+        (output/sub).mkdir(exist_ok=True,parents=True)
     workspace.prepare()
     scene.render.filepath='//../renders/'+name+'.png'
     info=[]
@@ -117,16 +140,33 @@ def build(name,quick=False,rear=False):
                  instance=o['instance'],installed=not o.hide_render,rotation_xyz=[round(v,6) for v in o.rotation_euler],
                  origin=[round(v,5) for v in o.location],
                  dimensions=[round(v,5) for v in o.dimensions],faces=len(o.data.polygons)))
-    (ROOT/'manifests'/(name+'.json')).write_text(json.dumps(info,indent=2),encoding='utf-8')
+    (output/'manifests'/(name+'.json')).write_text(json.dumps(info,indent=2),encoding='utf-8')
     bpy.context.preferences.filepaths.save_version=0
-    out=ROOT/'checkpoints'/(name+'.blend')
+    out=output/'checkpoints'/(name+'.blend')
     bpy.ops.wm.save_as_mainfile(filepath=str(out),compress=True,relative_remap=False)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--mode',choices=cfg['modes'],help='Build one assembly. Default builds all four.')
-    parser.add_argument('--quick',action='store_true',help='Only render a test image in cache.')
+    action=parser.add_mutually_exclusive_group()
+    action.add_argument('--quick',action='store_true',help='Only render a test image in cache.')
+    action.add_argument('--measure',action='store_true',help='Read existing checkpoints. Only print nominal XYZ in mm.')
+    size=parser.add_mutually_exclusive_group()
+    size.add_argument('--size',help='Named size factor in dimensions.json')
+    size.add_argument('--height-mm',type=float,help='Override nominal Combined height in mm')
+    parser.add_argument('--process',help='Manufacturing profile. Does not change meshes.')
     parser.add_argument('--rear',action='store_true')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
+    try:
+        spec=dimensions.resolve(args.size,args.process,args.height_mm)
+    except (KeyError,ValueError) as error:
+        parser.error(str(error))
+    variant=any(x is not None for x in (args.size,args.process,args.height_mm))
+    output=ROOT/'build'/'sizes'/spec.size/spec.process if variant else ROOT
+    print(f'{spec.size} / {spec.process}: {spec.mm_per_bu:.8f} mm/BU, '
+          f'nominal Combined height {spec.reference_height_mm:.3f} mm',flush=True)
     for mode in [args.mode] if args.mode else cfg['modes']:
-        build(mode,args.quick,args.rear)
+        if args.measure:
+            measure(mode,spec)
+        else:
+            build(mode,args.quick,args.rear,spec=spec,output=output)

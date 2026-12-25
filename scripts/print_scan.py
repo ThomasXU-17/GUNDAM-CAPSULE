@@ -86,7 +86,8 @@ def main():
         surfaces = [(a, b) for a, b in combinations(trees, 2) if trees[a].overlap(trees[b])]
         trees.clear()
         result = dict(mode=mode, sha256=sha, blender=bpy.app.version_string, weld=WELD,
-                      bounds=(hi-lo).tolist(), units=scene.unit_settings.system, parts=rows, surfaces=surfaces)
+                      bounds=(hi-lo).tolist(), units=scene.unit_settings.system,
+                      mm_per_bu=scene.get('MMPerBU'), parts=rows, surfaces=surfaces)
         (folder / 'scan.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
         print(mode, 'parts', len(rows), 'bounds', hi-lo,
               'open', sum(r['open_edges'] > 0 for r in rows), 'welded open',

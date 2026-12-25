@@ -1,0 +1,33 @@
+{
+  "default_process": "design",
+  "processes": {
+    "design": {},
+    "fdm": {},
+    "resin": {},
+    "sls": {},
+    "mjf": {}
+  },
+  "defaults_mm": {
+    "min_wall": null,
+    "min_feature": null,
+    "radial_clearance": null,
+    "axial_clearance": null,
+    "diameter_tolerance": null,
+    "hole_diameter_offset": null,
+    "shaft_diameter_offset": null
+  },
+  "interfaces": {
+    "shoulder": {
+      "pairs": [["Armor_07_L", "Frame_01_L"], ["Armor_07_R", "Frame_01_R"]],
+      "overrides_mm": {}
+    },
+    "canopy_hinge": {
+      "pairs": [["Cockpit_02_C", "Cockpit_02_E"], ["Cockpit_02_D", "Cockpit_02_E"]],
+      "overrides_mm": {}
+    },
+    "landing_axle": {
+      "pairs": [["Cockpit_23", "Cockpit_24_L"], ["Cockpit_23", "Cockpit_24_R"]],
+      "overrides_mm": {}
+    }
+  }
+}

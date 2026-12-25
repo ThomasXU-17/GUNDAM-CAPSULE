@@ -1,0 +1,25 @@
+{
+  "default_size": "original",
+  "sizes": {"compact": 0.75, "original": 1.0, "large": 1.5},
+  "anchor": "combined_height",
+  "references": {
+    "combined_height": {
+      "reference_bu": 9.694975047266038,
+      "physical_mm": 200.0,
+      "basis": "Approximate overall height, original Combined pose at d1b446d",
+      "source": "https://gashapon.jp/products/detail.php?jan_code=4570118196217000"
+    },
+    "plinth_diameter": {
+      "part_id": "Cockpit_01",
+      "reference_bu": 4.5,
+      "physical_mm": null,
+      "basis": "Blue cylindrical body only, excluding stripes, trim rings and edge radii"
+    },
+    "receiver_width": {
+      "part_id": "Cockpit_19",
+      "reference_bu": 1.82,
+      "physical_mm": null,
+      "basis": "Width across the straight X faces of the receiver base plate"
+    }
+  }
+}

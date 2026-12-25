@@ -1,8 +1,11 @@
 """Reopen checkpoints and verify numbered objects, material slots and assembly membership."""
-import bpy, json, math, hashlib, re, struct
+import bpy, json, math, hashlib, re, struct, sys
 from pathlib import Path
 from mathutils.bvhtree import BVHTree
 ROOT=Path(__file__).resolve().parent.parent
+sys.path.insert(0,str(ROOT/'scripts'))
+from dimensions import resolve
+spec=resolve()
 cfg=json.loads((ROOT/'configs/model.json').read_text())
 
 def check_contact(objects):
@@ -77,6 +80,13 @@ for kit in cfg['modes']:
     bpy.ops.wm.open_mainfile(filepath=str(path),load_ui=True)
     scene=bpy.context.scene
     assert scene.camera is not None and scene.name==scene['AssemblyMode']==filename
+    # Existing unitless checkpoints remain readable until the next model rebuild.
+    if 'MMPerBU' in scene or scene.unit_settings.system!='NONE':
+        spec.validate_scene(scene)
+        assert math.isclose(scene['MMPerBU'],spec.mm_per_bu,rel_tol=1e-6)
+        assert scene['SizePreset']==spec.size and scene['ProcessProfile']==spec.process
+        assert scene['ScaleAnchor']==spec.anchor
+        assert json.loads(scene['ProcessParametersMM'])==spec.allowances
     data=json.loads((ROOT/'manifests'/(filename+'.json')).read_text())
     objects={ob['part_id']:ob for ob in scene.objects if 'part_id' in ob}
     assert {item['id'] for item in data}==set(objects)
