@@ -1,0 +1,8 @@
+{
+  "product": "EXCEED MODEL TRINITY RX-78-2",
+  "units": "relative",
+  "head_bottom": {"Armor": 1.85, "Frame": 2.4, "Combined": 6.0},
+  "number_ranges": {"Armor": 34, "Frame": 21, "Cockpit": 30},
+  "combined_omit": {"Armor": [22], "Frame": [2], "Cockpit": [10, 15, 16, 18, 20, 21, 23, 24]},
+  "stages": ["Armor", "Frame", "Cockpit", "Armor", "Frame", "Cockpit", "Combined"]
+}

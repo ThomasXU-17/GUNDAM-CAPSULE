@@ -1,0 +1,39 @@
+"""Paint, anodized alloys, elastomers and transparent optics."""
+import bpy
+COLORS = {
+    "white":  ("E8EBEF",.17,.32), "pearl": ("BEC9D3",.25,.33),
+    "gray":   ("687683",.42,.35), "steel": ("86919A",.77,.29),
+    "silver": ("D3DADE",.83,.22), "gunmetal": ("4B525B",.66,.32),
+    "dark":   ("313641",.48,.37), "black": ("111622",.18,.42),
+    "visor_red": ("BC0D24",.14,.48), "visor_black": ("10121C",.07,.52),
+    "rubber": ("1F2228",.04,.61), "red": ("CE1729",.28,.27),
+    "crimson": ("841224",.33,.29), "yellow": ("FFBD13",.26,.30),
+    "gold": ("E6A44E",.76,.25), "brass": ("B67E45",.79,.28),
+    "blue": ("214790",.34,.29),"navy": ("39536B",.40,.37),
+    "glass": ("B3D5DE",.05,.09), "lens": ("EB1737",.30,.16),
+    "amber": ("FFD32A",.20,.19), "cyan": ("71D5F9",.30,.19)
+}
+def rgb(h):
+    return tuple((int(h[i:i+2],16)/255)**2.2 for i in [0,2,4])
+def get(name):
+    if name in bpy.data.materials: return bpy.data.materials[name]
+    h,met,rough=COLORS[name]
+    mat=bpy.data.materials.new(name)
+    mat.use_nodes=True
+    s=mat.node_tree.nodes.get('Principled BSDF').inputs
+    col=(*rgb(h),1)
+    mat.diffuse_color=col
+    mat.metallic=met
+    mat.roughness=rough
+    s['Base Color'].default_value=col
+    s['Metallic'].default_value=met
+    s['Roughness'].default_value=rough
+    if name in ('lens','cyan','amber'):
+        s['Emission Color'].default_value=col
+        s['Emission Strength'].default_value=.6 if name!='amber' else .85
+    if name=='glass':
+        s['Transmission Weight'].default_value=.94
+        s['IOR'].default_value=1.44
+        s['Alpha'].default_value=.37
+        mat.diffuse_color=(*col[:3],.35)
+    return mat

@@ -1,1 +1,17 @@
 modelscope_upload.md
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+*.blend@
+.env
+.env.*
+/cache/*
+/build/*
+/renders/*
+/exports/*
+!/cache/.gitkeep
+!/build/.gitkeep
+!/renders/.gitkeep
+!/exports/.gitkeep
+Thumbs.db
+.DS_Store

@@ -1,0 +1,51 @@
+[
+  {
+    "scene": "v001_Armor",
+    "pieces": 42,
+    "installed": 42,
+    "faces": 59831,
+    "sha256": "ae696a1b92da6bef462188e339d0c30bf81129fc1c2a7c879c3c53bfebd5f666"
+  },
+  {
+    "scene": "v002_Frame",
+    "pieces": 30,
+    "installed": 30,
+    "faces": 102720,
+    "sha256": "6c0861a891b591fcf17e50b858260a954b240a6737c560d6b8d0f6b4e3270f6a"
+  },
+  {
+    "scene": "v003_Cockpit",
+    "pieces": 38,
+    "installed": 37,
+    "faces": 107829,
+    "sha256": "c500f34eb738e28b60aa0660f7d8de3070c9a3f50758a93fb93804ba32e6e045"
+  },
+  {
+    "scene": "v004_Armor",
+    "pieces": 42,
+    "installed": 42,
+    "faces": 81239,
+    "sha256": "97143885a049b9004dd0f95d63d4dae2bc62956b99df27bc2cf8fb812234967b"
+  },
+  {
+    "scene": "v005_Frame",
+    "pieces": 30,
+    "installed": 30,
+    "faces": 189734,
+    "sha256": "a5b036cd08b8451cd32cd05588114867a0c8d9d93f655e97b1d6f696901a2701"
+  },
+  {
+    "scene": "v006_Cockpit",
+    "pieces": 38,
+    "installed": 37,
+    "faces": 121818,
+    "sha256": "a1a2e3d78c6180f0d0542221df8fd2a8b0fff7c69969abf2c95387e699c8cef6"
+  },
+  {
+    "scene": "v007_Combined",
+    "pieces": 98,
+    "installed": 98,
+    "faces": 367454,
+    "sha256": "ec812f13f87828a902ef91b356b6d394f68611600fb2f04bf925ae0758b479dc"
+  }
+]
