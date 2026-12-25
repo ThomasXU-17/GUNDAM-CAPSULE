@@ -62,12 +62,12 @@ def scan(ob, folder):
     return info, coords.min(axis=0), coords.max(axis=0), tree
 
 
-def main():
+def main(*, checkpoints=ROOT / 'checkpoints', cache=CACHE):
     cfg = json.loads((ROOT / 'configs/model.json').read_text(encoding='utf-8-sig'))
     for mode in cfg['modes']:
-        folder = CACHE / mode
+        folder = cache / mode
         folder.mkdir(parents=True, exist_ok=True)
-        path = ROOT / 'checkpoints' / f'{mode}.blend'
+        path = checkpoints / f'{mode}.blend'
         sha = hashlib.sha256(path.read_bytes()).hexdigest()
         bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
         scene = bpy.context.scene

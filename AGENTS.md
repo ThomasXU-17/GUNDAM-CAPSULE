@@ -10,5 +10,7 @@
 - 坐标系采用 Z 向上、负 Y 向前。说明书没有零件实测尺寸，几何与清单沿用相对单位。区分图中可见结构与推定结构。
 - 四种装配共用 configs/dimensions.json 的固定比例基准，详见 references/Dimensions.md。不要根据各装配的外包尺寸分别缩放。工艺间隙、补偿和公差使用 configs/manufacturing.json 的毫米参数。null 表示未标定，不能当作零。优先复用同号件的几何，活动部位按实际运动关系设计。
 - 修改共享零件时检查独立装配与合体装配。独立场景保持本套形态。用 scripts/verify.py 检查编号、对象、网格、装配复位和接触情况。
+- 打印修复按[零件索引](references/print/Tasks.md)查找 Issue，记录配合双方的 ID、装配步骤和目标。按[打印构建流程](references/print/Build.md)运行 scripts/print_build.py，在 build/print/ 比较修复前后报告。试件和临时报告不入库。
+- 单件几何、切片、试打、接口试装和重复拆装分别验收。按[试验模板](references/print/Trial.md)记录样本、工艺、实测值、失效与复测结果。没有实测依据的阶段标为未测。网页展开、展示模型验收和试件导出均不能证明可制造或可拆装。
 - Git 备份和跟踪小文件。本项目的压缩检查点和预览均已纳入跟踪。里程碑才使用 ModelScope，以整个项目目录为镜像范围。不要在代码、仓库或日志里保存凭据或临时签名链接，完整镜像前检查 Git 忽略的本地文件。
 - 本机与 SLAI-frp-p8-8 互传批量数据时，通过 ModelScope 私有数据集 yiwenhao/myTMP 的独立任务目录中转，按清单下载缺失项并校验哈希。SSH 仅用于控制命令、脚本和小型回执。除非用户另有指定，不使用 SSH、SCP 或 rsync over SSH 传输批量文件。

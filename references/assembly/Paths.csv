@@ -1,0 +1,136 @@
+﻿mode,step,path,offset,unit,moving_count,fixed_count,hit_count,max_pair_BU3,moving_fixed_BU3
+Armor,A17,head +Z,1.5,BU,25,17,0,0,
+Armor,A17,head +Z,1,BU,25,17,0,0,
+Armor,A17,head +Z,0.75,BU,25,17,0,0,
+Armor,A17,head +Z,0.6,BU,25,17,0,0,
+Armor,A17,head +Z,0.5,BU,25,17,0,0,
+Armor,A17,head +Z,0.4,BU,25,17,0,0,
+Armor,A17,head +Z,0.3,BU,25,17,0,0,
+Armor,A17,head +Z,0.25,BU,25,17,0,0,
+Armor,A17,head +Z,0.2,BU,25,17,1,0.0005407638994,Armor_01_D/Armor_11 0.000540763899
+Armor,A17,head +Z,0.15,BU,25,17,1,0.002976272646,Armor_01_D/Armor_11 0.00297627265
+Armor,A17,head +Z,0.1,BU,25,17,1,0.007271881125,Armor_01_D/Armor_11 0.00727188113
+Armor,A17,head +Z,0.05,BU,25,17,1,0.01227165134,Armor_01_D/Armor_11 0.0122716513
+Armor,A17,head +Z,0.02,BU,25,17,1,0.01544928298,Armor_01_D/Armor_11 0.015449283
+Armor,A17,head +Z,0,BU,25,17,1,0.01795618172,Armor_01_D/Armor_11 0.0179561817
+Frame,F12,head +Z,1.5,BU,11,19,0,0,
+Frame,F12,head +Z,1,BU,11,19,0,0,
+Frame,F12,head +Z,0.75,BU,11,19,0,0,
+Frame,F12,head +Z,0.6,BU,11,19,0,0,
+Frame,F12,head +Z,0.5,BU,11,19,0,0,
+Frame,F12,head +Z,0.4,BU,11,19,0,0,
+Frame,F12,head +Z,0.3,BU,11,19,2,5.197376e-05,Frame_07/Frame_15 5.197376e-05 | Frame_08/Frame_15 5.14350417e-05
+Frame,F12,head +Z,0.25,BU,11,19,2,0.000813175907,Frame_07/Frame_15 0.000813175907 | Frame_08/Frame_15 0.000811516827
+Frame,F12,head +Z,0.2,BU,11,19,2,0.002147038131,Frame_07/Frame_15 0.00214703813 | Frame_08/Frame_15 0.00214493387
+Frame,F12,head +Z,0.15,BU,11,19,2,0.003603202511,Frame_07/Frame_15 0.00360320251 | Frame_08/Frame_15 0.00360111023
+Frame,F12,head +Z,0.1,BU,11,19,2,0.004768612802,Frame_07/Frame_15 0.0047686128 | Frame_08/Frame_15 0.00476817154
+Frame,F12,head +Z,0.05,BU,11,19,2,0.004923304164,Frame_07/Frame_15 0.00492330416 | Frame_08/Frame_15 0.00492327685
+Frame,F12,head +Z,0.02,BU,11,19,2,0.004822057093,Frame_07/Frame_15 0.00482205709 | Frame_08/Frame_15 0.0048220446
+Frame,F12,head +Z,0,BU,11,19,3,0.004850066421,Frame_07/Frame_15 0.00485006642 | Frame_08/Frame_15 0.00484998826 | Frame_14/Frame_15 8.68673879e-05
+Cockpit,C12,upright +Z,0.4,BU,3,6,0,0,
+Cockpit,C12,upright +Z,0.2,BU,3,6,0,0,
+Cockpit,C12,upright +Z,0.1,BU,3,6,0,0,
+Cockpit,C12,upright +Z,0.05,BU,3,6,0,0,
+Cockpit,C12,upright +Z,0.02,BU,3,6,1,4.416767139e-05,Cockpit_23/Cockpit_01 4.41676714e-05
+Cockpit,C12,upright +Z,0,BU,3,6,3,0.0002368928269,Cockpit_23/Cockpit_01 0.000236892827 | Cockpit_24_L/Cockpit_01 2.8677333e-05 | Cockpit_24_R/Cockpit_01 2.86773315e-05
+Cockpit,C12,tilt +RX,28.751952,deg,3,6,3,0.0002368928269,Cockpit_23/Cockpit_01 0.000236892827 | Cockpit_24_L/Cockpit_01 2.8677333e-05 | Cockpit_24_R/Cockpit_01 2.86773315e-05
+Cockpit,C12,tilt +RX,25,deg,3,6,3,0.0003419444666,Cockpit_23/Cockpit_01 0.000341944467 | Cockpit_24_L/Cockpit_01 3.01978059e-05 | Cockpit_24_R/Cockpit_01 3.01978049e-05
+Cockpit,C12,tilt +RX,20,deg,3,6,3,0.0005041816884,Cockpit_23/Cockpit_01 0.000504181688 | Cockpit_24_L/Cockpit_01 3.18728609e-05 | Cockpit_24_R/Cockpit_01 3.18728606e-05
+Cockpit,C12,tilt +RX,15,deg,3,6,3,0.0006691021109,Cockpit_23/Cockpit_01 0.000669102111 | Cockpit_24_L/Cockpit_01 3.28000805e-05 | Cockpit_24_R/Cockpit_01 3.28000805e-05
+Cockpit,C12,tilt +RX,10,deg,3,6,3,0.0007724138477,Cockpit_23/Cockpit_01 0.000772413848 | Cockpit_24_L/Cockpit_01 3.28747283e-05 | Cockpit_24_R/Cockpit_01 3.28747283e-05
+Cockpit,C12,tilt +RX,5,deg,3,6,3,0.0008107076819,Cockpit_23/Cockpit_01 0.000810707682 | Cockpit_24_L/Cockpit_01 3.22836498e-05 | Cockpit_24_R/Cockpit_01 3.22836486e-05
+Cockpit,C12,tilt +RX,0,deg,3,6,3,0.0007983553237,Cockpit_23/Cockpit_01 0.000798355324 | Cockpit_24_L/Cockpit_01 3.11458238e-05 | Cockpit_24_R/Cockpit_01 3.11458222e-05
+Cockpit,C13,airframe +Z,1.5,BU,28,9,0,0,
+Cockpit,C13,airframe +Z,1,BU,28,9,0,0,
+Cockpit,C13,airframe +Z,0.75,BU,28,9,0,0,
+Cockpit,C13,airframe +Z,0.6,BU,28,9,0,0,
+Cockpit,C13,airframe +Z,0.5,BU,28,9,0,0,
+Cockpit,C13,airframe +Z,0.4,BU,28,9,0,0,
+Cockpit,C13,airframe +Z,0.3,BU,28,9,0,0,
+Cockpit,C13,airframe +Z,0.25,BU,28,9,0,0,
+Cockpit,C13,airframe +Z,0.2,BU,28,9,1,0.001653781467,Cockpit_17/Cockpit_23 0.00165378147
+Cockpit,C13,airframe +Z,0.15,BU,28,9,1,0.005189626032,Cockpit_17/Cockpit_23 0.00518962603
+Cockpit,C13,airframe +Z,0.1,BU,28,9,1,0.01113307156,Cockpit_17/Cockpit_23 0.0111330716
+Cockpit,C13,airframe +Z,0.05,BU,28,9,1,0.01737084386,Cockpit_17/Cockpit_23 0.0173708439
+Cockpit,C13,airframe +Z,0.02,BU,28,9,1,0.02111697353,Cockpit_17/Cockpit_23 0.0211169735
+Cockpit,C13,airframe +Z,0,BU,28,9,1,0.02361439331,Cockpit_17/Cockpit_23 0.0236143933
+Combined,M36,head +Z,1.5,BU,34,64,0,0,
+Combined,M36,head +Z,1,BU,34,64,0,0,
+Combined,M36,head +Z,0.75,BU,34,64,0,0,
+Combined,M36,head +Z,0.6,BU,34,64,0,0,
+Combined,M36,head +Z,0.5,BU,34,64,0,0,
+Combined,M36,head +Z,0.4,BU,34,64,0,0,
+Combined,M36,head +Z,0.3,BU,34,64,2,6.804473945e-05,Frame_07/Frame_15 6.80447395e-05 | Frame_08/Frame_15 6.71043534e-05
+Combined,M36,head +Z,0.25,BU,34,64,2,0.0008560385449,Frame_07/Frame_15 0.000856038545 | Frame_08/Frame_15 0.000853808864
+Combined,M36,head +Z,0.2,BU,34,64,2,0.00220016594,Frame_07/Frame_15 0.00220016594 | Frame_08/Frame_15 0.00219710488
+Combined,M36,head +Z,0.15,BU,34,64,2,0.003651449074,Frame_07/Frame_15 0.00365144907 | Frame_08/Frame_15 0.00364836803
+Combined,M36,head +Z,0.1,BU,34,64,2,0.004777858187,Frame_07/Frame_15 0.00477785819 | Frame_08/Frame_15 0.00477759537
+Combined,M36,head +Z,0.05,BU,34,64,3,0.005073808118,Frame_07/Frame_15 0.00507380812 | Frame_08/Frame_15 0.0050736586 | Frame_14/Frame_15 0.000569866806
+Combined,M36,head +Z,0.02,BU,34,64,3,0.005796894968,Frame_07/Frame_15 0.00579689497 | Frame_08/Frame_15 0.00579650257 | Frame_14/Frame_15 0.00172115984
+Combined,M36,head +Z,0,BU,34,64,3,0.006430623477,Frame_07/Frame_15 0.00643062348 | Frame_08/Frame_15 0.00643019341 | Frame_14/Frame_15 0.00334324927
+Combined,M08,seat -Y,0,BU,4,3,4,0.01619845852,Cockpit_02_A/Cockpit_14 0.0161984585 | Cockpit_02_A/Cockpit_02_D 0.00363708259 | Cockpit_02_A/Cockpit_02_C 0.0036370702 | Cockpit_02_F/Cockpit_14 0.00116135044
+Combined,M08,seat -Y,0.05,BU,4,3,4,0.01614968148,Cockpit_02_A/Cockpit_14 0.0161496815 | Cockpit_02_A/Cockpit_02_D 0.00476104478 | Cockpit_02_A/Cockpit_02_C 0.00476103128 | Cockpit_02_F/Cockpit_14 0.000167045467
+Combined,M08,seat -Y,0.1,BU,4,3,3,0.01295369213,Cockpit_02_A/Cockpit_14 0.0129536921 | Cockpit_02_A/Cockpit_02_D 0.00589726086 | Cockpit_02_A/Cockpit_02_C 0.00589721511
+Combined,M08,seat -Y,0.15,BU,4,3,3,0.00834728797,Cockpit_02_A/Cockpit_14 0.00834728797 | Cockpit_02_A/Cockpit_02_D 0.00718445577 | Cockpit_02_A/Cockpit_02_C 0.00718434881
+Combined,M08,seat -Y,0.2,BU,4,3,3,0.00861251324,Cockpit_02_A/Cockpit_02_D 0.00861251324 | Cockpit_02_A/Cockpit_02_C 0.00861238664 | Cockpit_02_A/Cockpit_14 0.00383149509
+Combined,M08,seat -Y,0.3,BU,4,3,2,0.01151169542,Cockpit_02_A/Cockpit_02_D 0.0115116954 | Cockpit_02_A/Cockpit_02_C 0.0115115671
+Combined,M08,seat -Y,0.4,BU,4,3,2,0.01441091976,Cockpit_02_A/Cockpit_02_D 0.0144109198 | Cockpit_02_A/Cockpit_02_C 0.0144107884
+Combined,M08,seat -Y,0.5,BU,4,3,2,0.0165027666,Cockpit_02_A/Cockpit_02_D 0.0165027666 | Cockpit_02_A/Cockpit_02_C 0.0165024222
+Combined,M08,seat -Y,0.6,BU,4,3,2,0.01722084437,Cockpit_02_A/Cockpit_02_D 0.0172208444 | Cockpit_02_A/Cockpit_02_C 0.0172205108
+Combined,M14,door -RX,90,deg,1,34,2,0.09632611552,Cockpit_17/Armor_28 0.0963261155 | Cockpit_17/Armor_34 0.0340230318
+Combined,M14,door -RX,85,deg,1,34,2,0.08863254494,Cockpit_17/Armor_28 0.0886325449 | Cockpit_17/Armor_34 0.0233899267
+Combined,M14,door -RX,80,deg,1,34,2,0.07825480082,Cockpit_17/Armor_28 0.0782548008 | Cockpit_17/Armor_34 0.00826439683
+Combined,M14,door -RX,75,deg,1,34,2,0.06760969657,Cockpit_17/Armor_28 0.0676096966 | Cockpit_17/Armor_34 0.00189131741
+Combined,M14,door -RX,70,deg,1,34,2,0.05924975844,Cockpit_17/Armor_28 0.0592497584 | Cockpit_17/Armor_34 0.000258409584
+Combined,M14,door -RX,65,deg,1,34,2,0.05161589462,Cockpit_17/Armor_28 0.0516158946 | Cockpit_17/Armor_34 6.47952086e-06
+Combined,M14,door -RX,60,deg,1,34,1,0.04478242919,Cockpit_17/Armor_28 0.0447824292
+Combined,M14,door -RX,55,deg,1,34,1,0.0383271614,Cockpit_17/Armor_28 0.0383271614
+Combined,M14,door -RX,50,deg,1,34,3,0.03238674363,Cockpit_17/Armor_28 0.0323867436 | Cockpit_17/Cockpit_02_C 0.000143176931 | Cockpit_17/Cockpit_02_D 0.000143174693
+Combined,M14,door -RX,45,deg,1,34,3,0.02719683674,Cockpit_17/Armor_28 0.0271968367 | Cockpit_17/Cockpit_02_C 0.001178091 | Cockpit_17/Cockpit_02_D 0.00117808829
+Combined,M14,door -RX,40,deg,1,34,3,0.02295424016,Cockpit_17/Armor_28 0.0229542402 | Cockpit_17/Cockpit_02_D 0.00364399754 | Cockpit_17/Cockpit_02_C 0.00364398448
+Combined,M14,door -RX,35,deg,1,34,3,0.01974174281,Cockpit_17/Armor_28 0.0197417428 | Cockpit_17/Cockpit_02_D 0.00692387214 | Cockpit_17/Cockpit_02_C 0.00692385429
+Combined,M14,door -RX,30,deg,1,34,3,0.01732495007,Cockpit_17/Armor_28 0.0173249501 | Cockpit_17/Cockpit_02_D 0.011189848 | Cockpit_17/Cockpit_02_C 0.0111898332
+Combined,M14,door -RX,25,deg,1,34,3,0.01648468846,Cockpit_17/Cockpit_02_D 0.0164846885 | Cockpit_17/Cockpit_02_C 0.0164846429 | Cockpit_17/Armor_28 0.0149037594
+Combined,M14,door -RX,20,deg,1,34,3,0.02274021799,Cockpit_17/Cockpit_02_D 0.022740218 | Cockpit_17/Cockpit_02_C 0.0227401572 | Cockpit_17/Armor_28 0.0127540051
+Combined,M14,door -RX,15,deg,1,34,3,0.03048622539,Cockpit_17/Cockpit_02_D 0.0304862254 | Cockpit_17/Cockpit_02_C 0.0304861623 | Cockpit_17/Armor_28 0.0109748767
+Combined,M14,door -RX,10,deg,1,34,4,0.03833581762,Cockpit_17/Cockpit_02_D 0.0383358176 | Cockpit_17/Cockpit_02_C 0.0383357662 | Cockpit_17/Armor_28 0.00933389704 | Cockpit_17/Cockpit_02_B 0.00192565367
+Combined,M14,door -RX,5,deg,1,34,4,0.07938293529,Cockpit_17/Cockpit_02_B 0.0793829353 | Cockpit_17/Cockpit_02_D 0.046386954 | Cockpit_17/Cockpit_02_C 0.0463869137 | Cockpit_17/Armor_28 0.00778815603
+Combined,M14,door -RX,0,deg,1,34,8,0.1949887361,Cockpit_17/Cockpit_02_B 0.194988736 | Cockpit_17/Cockpit_02_D 0.0548615716 | Cockpit_17/Cockpit_02_C 0.0548615421 | Cockpit_17/Cockpit_02_A 0.0307167117 | Cockpit_17/Armor_28 0.00646316065 | Cockpit_17/Cockpit_09 0.000118324003 | Cockpit_17/Cockpit_25 6.33285686e-05 | Cockpit_17/Cockpit_26 6.33285107e-05
+Combined,M23,shoulder L outward,1.5,BU,2,60,0,0,
+Combined,M23,shoulder L outward,1.2,BU,2,60,0,0,
+Combined,M23,shoulder L outward,1,BU,2,60,0,0,
+Combined,M23,shoulder L outward,0.85,BU,2,60,0,0,
+Combined,M23,shoulder L outward,0.7,BU,2,60,0,0,
+Combined,M23,shoulder L outward,0.55,BU,2,60,0,0,
+Combined,M23,shoulder L outward,0.4,BU,2,60,0,0,
+Combined,M23,shoulder L outward,0.3,BU,2,60,0,0,
+Combined,M23,shoulder L outward,0.2,BU,2,60,1,0.0006428088085,Armor_07_L/Cockpit_08 0.000642808808
+Combined,M23,shoulder L outward,0.1,BU,2,60,1,0.001273149894,Armor_07_L/Cockpit_08 0.00127314989
+Combined,M23,shoulder L outward,0.05,BU,2,60,1,0.001273149894,Armor_07_L/Cockpit_08 0.00127314989
+Combined,M23,shoulder L outward,0,BU,2,60,1,0.001273149894,Armor_07_L/Cockpit_08 0.00127314989
+Combined,M23,shoulder R outward,1.5,BU,2,60,0,0,
+Combined,M23,shoulder R outward,1.2,BU,2,60,0,0,
+Combined,M23,shoulder R outward,1,BU,2,60,0,0,
+Combined,M23,shoulder R outward,0.85,BU,2,60,0,0,
+Combined,M23,shoulder R outward,0.7,BU,2,60,0,0,
+Combined,M23,shoulder R outward,0.55,BU,2,60,0,0,
+Combined,M23,shoulder R outward,0.4,BU,2,60,0,0,
+Combined,M23,shoulder R outward,0.3,BU,2,60,0,0,
+Combined,M23,shoulder R outward,0.2,BU,2,60,1,0.0006428083573,Armor_07_R/Cockpit_07 0.000642808357
+Combined,M23,shoulder R outward,0.1,BU,2,60,1,0.00127314928,Armor_07_R/Cockpit_07 0.00127314928
+Combined,M23,shoulder R outward,0.05,BU,2,60,1,0.00127314928,Armor_07_R/Cockpit_07 0.00127314928
+Combined,M23,shoulder R outward,0,BU,2,60,1,0.00127314928,Armor_07_R/Cockpit_07 0.00127314928
+Combined,M35,crest local -Y,1.5,BU,5,29,0,0,
+Combined,M35,crest local -Y,1,BU,5,29,0,0,
+Combined,M35,crest local -Y,0.75,BU,5,29,0,0,
+Combined,M35,crest local -Y,0.6,BU,5,29,0,0,
+Combined,M35,crest local -Y,0.5,BU,5,29,3,0.003709340285,Armor_13/Frame_09 0.00370934028 | Armor_13/Frame_11 0.000790520192 | Armor_13/Frame_10 0.000790519766
+Combined,M35,crest local -Y,0.4,BU,5,29,6,0.01167434388,Armor_13/Frame_09 0.0116743439 | Armor_13/Frame_11 0.00288682318 | Armor_13/Frame_10 0.00288682238 | Armor_12/Frame_09 6.38621891e-05 | Armor_12/Frame_10 8.15421446e-06 | Armor_12/Frame_11 8.15400452e-06
+Combined,M35,crest local -Y,0.3,BU,5,29,6,0.01904360543,Armor_13/Frame_09 0.0190436054 | Armor_13/Frame_11 0.00299946909 | Armor_13/Frame_10 0.00299946773 | Armor_12/Frame_09 0.00161677497 | Armor_12/Frame_10 0.000482257429 | Armor_12/Frame_11 0.000482256658
+Combined,M35,crest local -Y,0.25,BU,5,29,6,0.0221709865,Armor_13/Frame_09 0.0221709865 | Armor_12/Frame_09 0.00395305567 | Armor_13/Frame_11 0.00299946909 | Armor_13/Frame_10 0.00299946773 | Armor_12/Frame_10 0.00066100975 | Armor_12/Frame_11 0.000661009059
+Combined,M35,crest local -Y,0.2,BU,5,29,6,0.0241017509,Armor_13/Frame_09 0.0241017509 | Armor_12/Frame_09 0.00595536961 | Armor_13/Frame_11 0.00299946909 | Armor_13/Frame_10 0.00299946773 | Armor_12/Frame_10 0.000726065649 | Armor_12/Frame_11 0.000726064935
+Combined,M35,crest local -Y,0.15,BU,5,29,8,0.02464609386,Armor_13/Frame_09 0.0246460939 | Armor_12/Frame_09 0.00792400204 | Armor_13/Frame_11 0.00299946909 | Armor_13/Frame_10 0.00299946773 | Armor_12/Frame_10 0.000777886151 | Armor_12/Frame_11 0.000777885443 | Armor_16/Frame_11 0.000143127748 | Armor_15/Frame_10 0.000142983507
+Combined,M35,crest local -Y,0.1,BU,5,29,11,0.02474715388,Armor_13/Frame_09 0.0247471539 | Armor_12/Frame_09 0.00931342361 | Armor_16/Frame_11 0.00309353033 | Armor_15/Frame_10 0.00309241682 | Armor_13/Frame_11 0.00298073842 | Armor_13/Frame_10 0.00298073706 | Armor_12/Frame_10 0.000764575691 | Armor_12/Frame_11 0.00076457506 | Armor_14/Frame_09 0.00026299605 | Armor_14/Frame_11 7.0824249e-06 | Armor_14/Frame_10 7.06999059e-06
+Combined,M35,crest local -Y,0.05,BU,5,29,13,0.02262336067,Armor_13/Frame_09 0.0226233607 | Armor_16/Frame_11 0.0105633125 | Armor_15/Frame_10 0.010561729 | Armor_12/Frame_09 0.0100386263 | Armor_13/Frame_11 0.002554984 | Armor_13/Frame_10 0.00255498265 | Armor_14/Frame_09 0.00188839097 | Armor_12/Frame_10 0.000696110163 | Armor_12/Frame_11 0.000696109591 | Armor_14/Frame_10 0.000575984166 | Armor_14/Frame_11 0.000575830204 | Armor_16/Frame_09 2.29812601e-05 | Armor_15/Frame_09 2.29722385e-05
+Combined,M35,crest local -Y,0.02,BU,5,29,16,0.02071874771,Armor_13/Frame_09 0.0207187477 | Armor_16/Frame_11 0.0141676331 | Armor_15/Frame_10 0.0141666952 | Armor_12/Frame_09 0.0103554243 | Armor_14/Frame_09 0.00375852452 | Armor_13/Frame_11 0.00188720469 | Armor_13/Frame_10 0.00188720323 | Armor_14/Frame_10 0.00138428393 | Armor_14/Frame_11 0.00138411296 | Armor_13/Armor_02_A 0.000763042761 | Armor_12/Frame_10 0.000661261321 | Armor_12/Frame_11 0.000661260759 | Armor_13/Armor_26 0.000172306293 | Armor_13/Armor_02_C 0.000101065965 | Armor_16/Frame_09 8.11775341e-05 | Armor_15/Frame_09 8.11684985e-05
+Combined,M35,crest local -Y,0,BU,5,29,16,0.01919097328,Armor_13/Frame_09 0.0191909733 | Armor_16/Frame_11 0.0152515998 | Armor_15/Frame_10 0.01525102 | Armor_12/Frame_09 0.0105127923 | Armor_14/Frame_09 0.00504881913 | Armor_13/Armor_02_A 0.0024652762 | Armor_14/Frame_10 0.00198375886 | Armor_14/Frame_11 0.00198359291 | Armor_13/Armor_26 0.00190003668 | Armor_13/Frame_11 0.00140869677 | Armor_13/Frame_10 0.00140869519 | Armor_12/Frame_10 0.000639961296 | Armor_12/Frame_11 0.000639960733 | Armor_13/Armor_02_C 0.000231162842 | Armor_15/Frame_09 0.000157352181 | Armor_16/Frame_09 0.000157348258

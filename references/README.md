@@ -1,5 +1,9 @@
 # 装配参考
 
+**[装配顺序与设计检查](Assembly.md)** 收录 78 个装配步骤、按步骤整理的干涉件对、装入路径抽样和漏接检查。修改时可从下列分册的步骤号追到 PDF 原图和工程实例。
+
+[独立外甲](assembly/Armor.md) · [独立内构](assembly/Frame.md) · [独立驾驶舱](assembly/Cockpit.md) · [三套合体](assembly/Combined.md) · [步骤与分件表](assembly/Steps.csv)
+
 [官方资料目录](../Official_Manual/README.md) 保存日文原图、A4 分册和图像哈希。文件名中的 00 对应合体，01、02、03 分别对应 Armor、Frame、Cockpit。
 
 | 对照位置 | PDF | 原图 |

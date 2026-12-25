@@ -12,6 +12,8 @@ Open the viewer and select **English** in the header. Choose **Save page** for a
 
 想反馈问题或一起修正模型？请看[模型修正与贡献指南](CONTRIBUTING.md)，从零件编号、说明书依据和同视角对比图开始。
 
+**参与 3D 打印与拆装验证**　从 [110 件任务索引](references/print/Tasks.md)认领一个零件或一组配合件，按[打印构建流程](references/print/Build.md)修复、试切片和复测。欢迎提交[实测数据与失败记录](references/print/Trial.md)。目前整套模型仍待实物验证。
+
 ## 四种装配
 
 | 工程 | 装配内容 | 网格对象 | 分件清单 | 初始版本 |

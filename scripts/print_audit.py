@@ -112,10 +112,10 @@ def sample_paths(mode, solids):
             for a,b,axis,samples,move in paths for t in samples if a in solids and b in solids]
 
 
-def audit(mode, standalone):
-    folder = CACHE / mode
+def audit(mode, standalone, *, checkpoints=ROOT / 'checkpoints', cache=CACHE):
+    folder = cache / mode
     doc = json.loads((folder / 'scan.json').read_text(encoding='utf-8'))
-    path = ROOT / 'checkpoints' / f'{mode}.blend'
+    path = checkpoints / f'{mode}.blend'
     if hashlib.sha256(path.read_bytes()).hexdigest() != doc['sha256']:
         raise RuntimeError(f'Rerun print_scan.py for {mode}')
     solids, bounds, records = {}, {}, {}
@@ -161,12 +161,12 @@ def audit(mode, standalone):
     doc['manifold'] = version('manifold3d')
     print(mode, len(contacts), 'pairs,', sum(r['interferences'] > 0 for r in records.values()),
           'parts,', sum(r['excluded_islands'] for r in records.values()), 'excluded islands', flush=True)
-    (CACHE / f'{mode}.json').write_text(json.dumps(doc, indent=2), encoding='utf-8')
+    (cache / f'{mode}.json').write_text(json.dumps(doc, indent=2), encoding='utf-8')
     return doc
 
 
-def spreadsheet(name, rows):
-    with (OUT / (name + '.csv')).open('w', encoding='utf-8-sig', newline='') as stream:
+def spreadsheet(name, rows, out=OUT):
+    with (out / (name + '.csv')).open('w', encoding='utf-8-sig', newline='') as stream:
         columns = list(dict.fromkeys(k for row in rows for k in row))
         writer = csv.DictWriter(stream, columns, lineterminator='\n')
         writer.writeheader()
@@ -174,12 +174,12 @@ def spreadsheet(name, rows):
             writer.writerow({k: format(v,'.10g') if isinstance(v, float) else v for k,v in row.items()})
 
 
-def publish(docs):
-    OUT.mkdir(exist_ok=True, parents=True)
+def publish(docs, *, checkpoints=ROOT / 'checkpoints', out=OUT):
+    out.mkdir(exist_ok=True, parents=True)
     parts, pairs, paths = [], [], []
     for doc in docs:
         mode = doc['mode']
-        key = hashlib.sha256((ROOT / 'checkpoints' / (mode + '.blend')).read_bytes()).hexdigest()
+        key = hashlib.sha256((checkpoints / (mode + '.blend')).read_bytes()).hexdigest()
         assert key == doc['sha256'], mode
         for row in doc['parts']:
             parts.append(dict(mode=mode, **row))
@@ -188,14 +188,14 @@ def publish(docs):
         for a,b in doc['surface_only']:
             pairs.append(dict(status='surface_review', mode=mode, a=a, b=b))
         paths.extend(doc['paths'])
-    spreadsheet('Parts', parts)
-    spreadsheet('Pairs', pairs)
-    spreadsheet('Motion', paths)
+    spreadsheet('Parts', parts, out)
+    spreadsheet('Pairs', pairs, out)
+    spreadsheet('Motion', paths, out)
     template = Path(__file__).with_name('print_report.html').read_text(encoding='utf-8-sig')
     assert template.count('%%DATA%%') == 1
     # Escape markup even though our assembly names are normally alphanumeric.
     data = json.dumps(docs, separators=(',', ':'), allow_nan=False).replace('<', r'\u003c')
-    (OUT / 'index.html').write_bytes(template.replace('%%DATA%%',data).encode('utf-8'))
+    (out / 'index.html').write_bytes(template.replace('%%DATA%%',data).encode('utf-8'))
 
 
 def main():
