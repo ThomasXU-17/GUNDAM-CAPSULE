@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RX-78-2 · 打印与装配检查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#1a3046;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+main,header>div{max-width:1340px;margin:auto;padding:26px 4%}header{background:#12283e;color:white;border-top:5px solid #f3c04c}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:10px 0 16px}h2{font-size:18px;margin:0}
+small,.muted{color:#52697a}header small{color:#ffcf6b;font:bold 14px Consolas,monospace;letter-spacing:2px}
+header p{color:#d1dee9;margin:6px 0}header strong{color:white}
+button,input,select{font:inherit;border:1px solid #bdc9d4;border-radius:6px;background:white;color:#233b54;padding:7px 13px;max-width:100%}
+button{cursor:pointer;font-weight:600}button:hover,select:hover{border-color:#164c75}button.active{background:#194e77;color:white;border-color:#194e77}
+nav,.tools,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.fill{flex:1}.tools{padding:16px 0}a,.link{color:#125990}
+#summary{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #d7e0e7;background:white;border-radius:8px;margin:18px 0}
+#summary>div{padding:17px 24px;border-left:1px solid #d7e0e7}#summary>div:first-child{border:0}
+b.num{display:block;font:bold 29px/1.4 Consolas,monospace}p{margin:10px 0}.warn{color:#ad391c}.tag{color:#85520a}
+.scroll{overflow:auto;max-height:69vh;border:1px solid #d7e0e7;background:white;border-radius:8px}
+table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:9px 15px;text-align:right;border-bottom:1px solid #e3e9ee}
+td:first-child,th:first-child{text-align:left}th{background:#dfe9f1;position:sticky;top:0;font-weight:600;z-index:1}
+tr:hover{background:#f2f8fc}td small{display:block;text-align:left;color:#637789;font-size:12px}
+.link{font:600 15px Consolas,monospace;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
+footer{margin:16px 0}details{margin:20px 0 6px;border-top:1px solid #c5d3df;padding-top:12px}
+summary{font-weight:bold;cursor:pointer}code{font-family:Consolas,monospace;overflow-wrap:anywhere}#notes{min-height:24px}
+@media(max-width:780px){#summary{grid-template-columns:repeat(2,1fr)}#summary>div{padding:11px 14px}.fill{display:none}th,td{padding:7px 10px}.tools input{width:100%}body{font-size:14px}}
+</style>
+<header><div><small>RX-78-2 &nbsp; / &nbsp; EXCEED MODEL TRINITY</small>
+<h1>打印与装配检查</h1>
+<p><strong>当前工程未通过实物装配检查。</strong> 点击零件编号查看相关干涉对。所有计算使用 Blender 相对单位 BU，体积用 BU³。</p>
+</div></header>
+<main>
+<nav id="modes" aria-label="装配方式"></nav>
+<section id="summary"></section>
+<nav id="tabs" aria-label="检查内容"></nav>
+<div class="tools"><input type="search" placeholder="搜索零件，如 Frame_11" id="search" aria-label="搜索零件"><select id="filter" aria-label="过滤结果"></select>
+<button id="clear">清除筛选</button><span class="fill"></span><span id="count" aria-live="polite"></span></div>
+<p id="notes" class="muted"></p>
+<div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<footer><span>下载全量表格</span><a href="Parts.csv" download>零件</a> · <a href="Pairs.csv" download>干涉与待复核对</a> · <a href="Motion.csv" download>装拆抽样</a><span class="fill"></span><a href="../Parts_Index.png">零件编号总览</a></footer>
+<details open><summary>检查口径与限制</summary>
+<p>开放边是原网格中只属于一个面的边。试焊使用 10⁻⁶ BU 的顶点合并距离，只处理副本。铭文的重合缝可能消失，也可能出现新的非流形边。试焊后边数为零不能证明可打印。</p>
+<p>网格岛按共享顶点划分。分离组按各岛包围盒间距计算，超过一组表明确有分离几何。单组不保证已连成一个实体。自交候选使用同岛内不共享顶点的三角面相交测试，含可能的接触和数值误差。</p>
+<p>每件先排除开口、疑似自交及无法可靠求体积的岛，再将其余闭壳按实心求并集。件内重叠量为各闭壳体积之和减去并集体积。不同零件之间仅将交集体积大于 10⁻⁶ BU³ 的无序对列为干涉。排除项可能导致漏检。只检测到表面相交的零件对另列为待复核。阈值仅用于数值筛查。</p>
+<p>合体与独立形态的凸包体积相差超过 0.1% 时标记复核。刚体的凸包体积不会因平移或旋转变化。数值接近也不能证明形状相同。装拆抽样只测试指定零件对和姿态，未验证完整装配路径、最小壁厚、材料变形或锁止寿命。</p>
+<p id="source"></p>
+</details>
+</main>
+<script id="source-data" type="application/json">%%DATA%%</script>
+<script>
+const $=id=>document.getElementById(id);
+const docs=JSON.parse($('source-data').textContent);
+let doc=docs.find(d=>d.mode==='Combined')||docs[0],tab=0;
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=n=>n>0?'<strong class="warn">'+n+'</strong>':'0';
+const vol=n=>n>0?n.toPrecision(5):'0';
+const link=k=>'<button class="link" data-key="'+esc(k)+'">'+esc(k)+'</button>';
+const filters=[
+  ['全部零件','原网格有开放边','存在分离组','疑似岛内自交','有件内重叠','凸包变化超过 0.1%','有排除的网格岛'],
+  ['全部零件对','体积干涉','仅表面待复核','重叠超过较小件的 10%','跨分册干涉'],
+  ['全部抽样','检测到干涉','未检出体积干涉']
+];
+function menu(id,items,selected,fn){
+  const el=$(id);el.replaceChildren();
+  items.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.className=i===selected?'active':'';
+    b.setAttribute('aria-pressed',i===selected);b.onclick=()=>fn(i);el.append(b)});
+}
+function setup(key=''){
+  const p=doc.parts;
+  menu('modes',docs.map(d=>d.mode),docs.indexOf(doc),i=>{doc=docs[i];setup()});
+  menu('tabs',['逐件检查','零件间干涉','装拆路径抽样'],tab,i=>{tab=i;setup()});
+  const stats=[['装入 / 对象总数',p.filter(x=>x.installed).length+' / '+p.length],['有开放边的对象',p.filter(x=>x.open_edges).length],
+    ['有分离几何的对象',p.filter(x=>x.separate_groups>1).length],['体积干涉对',doc.pairs.length]];
+  $('summary').innerHTML=stats.map(([k,v],i)=>'<div><small>'+k+'</small><b class="num '+(i===3?'warn':'')+'">'+v+'</b></div>').join('');
+  $('filter').innerHTML=filters[tab].map(s=>'<option>'+s+'</option>').join('');
+  $('search').value=key;
+  $('source').innerHTML='Blender '+esc(doc.blender)+' · Manifold '+esc(doc.manifold)+' · 外包尺寸 XYZ 为 '+doc.bounds.map(x=>x.toFixed(5)).join(' × ')+' BU<br>工程 SHA-256 &nbsp;<code>'+esc(doc.sha256)+'</code>';
+  draw();
+}
+function draw(){
+  const i=$('filter').selectedIndex, term=$('search').value.trim().toLowerCase();
+  const match=(...args)=>args.some(k=>k.toLowerCase().includes(term));
+  const rows=[],limit=doc.threshold;
+  let heads;
+  if(tab===0){
+    heads=['零件编号','开放边','试焊后开放边','网格岛','分离组','自交候选','件内重叠 BU³','排除岛','干涉对','凸包变化'];
+    $('notes').textContent='按干涉对数排序。点击编号可查与之重叠或仍需复核的零件，隐藏件不参与装配干涉计算。';
+    for(const r of [...doc.parts].sort((a,b)=>b.interferences-a.interferences)){
+      const change=r.hull_change_pct;
+      if(!match(r.name,r.id)||![true,r.open_edges,r.separate_groups>1,r.self_hits,r.internal_excess>limit,Math.abs(change)>.1,r.excluded_islands][i])continue;
+      rows.push([link(r.id)+'<small>'+esc(r.name.slice(r.id.length+1))+(r.installed?'':' · 备用隐藏')+'</small>',num(r.open_edges),num(r.welded_open),r.islands,
+        r.separate_groups>1?num(r.separate_groups):1,num(r.self_hits),r.internal_excess>limit?vol(r.internal_excess):'≤ 10⁻⁶',r.excluded_islands,
+        r.installed?num(r.interferences):'—',change===undefined?'—':Math.abs(change)>.1?'<strong class="warn">'+change.toFixed(2)+'%</strong>':'≤ 0.1%']);
+    }
+  }else if(tab===1){
+    heads=['零件 A','零件 B','结果','重叠体积 BU³','占较小件','排除岛 A / B'];
+    $('notes').textContent='确认 '+doc.pairs.length+' 对体积干涉，另有 '+doc.surface_only.length+' 对仅表面待复核。按重叠体积排序，百分比以参与计算的闭壳为分母。';
+    const all=[...doc.pairs,...doc.surface_only.map(([a,b])=>({a,b}))];
+    const excl=Object.fromEntries(doc.parts.map(p=>[p.id,p.excluded_islands]));
+    for(const r of all){
+      const has=r.intersection>limit;
+      if(!match(r.a,r.b)||![true,has,!has,r.pct_smaller>10,has&&r.a.split('_')[0]!==r.b.split('_')[0]][i])continue;
+      rows.push([link(r.a),link(r.b),has?'<strong class="warn">体积干涉</strong>':'<span class="tag">表面待复核</span>',
+          has?vol(r.intersection):'—',has?r.pct_smaller.toFixed(2)+'%':'—',excl[r.a]+' / '+excl[r.b]]);
+    }
+  }else{
+    heads=['固定件','运动件','假设方向','离位量 / 转角','重叠体积 BU³','结果'];
+    $('notes').textContent='零位为保存的装配姿态。+X 和 +Z 表示向外平移，−RX 表示绕舱盖标称轴开启。只在 Cockpit 和 Combined 中抽样。';
+    for(const r of doc.paths){
+      const hit=r.intersection>limit;
+      if(!match(r.fixed,r.moving)||![true,hit,!hit][i])continue;
+      rows.push([esc(r.fixed),esc(r.moving),r.motion,r.offset+(r.motion==='-RX'?'°':' BU'),vol(r.intersection),
+        hit?'<strong class="warn">体积干涉</strong>':'未检出']);
+    }
+  }
+  $('head').innerHTML='<tr>'+heads.map(s=>'<th>'+s+'</th>').join('')+'</tr>';
+  $('rows').innerHTML=rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')||
+    '<tr><td colspan="'+heads.length+'">当前装配与筛选条件下没有对应记录。</td></tr>';
+  $('count').textContent='显示 '+rows.length+' 条';
+  document.querySelector('.scroll').scrollTop=0;
+}
+$('rows').onclick=e=>{if(e.target.dataset.key){tab=1;setup(e.target.dataset.key)}};
+$('filter').onchange=draw;$('search').oninput=draw;$('clear').onclick=()=>setup();
+setup();
+</script>
+</html>
