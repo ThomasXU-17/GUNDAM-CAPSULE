@@ -12,6 +12,7 @@ from pathlib import Path
 import unittest
 
 from assembly_review import assemble, check_steps, routes
+from motion_check import parameters
 from solid_check import MIN_GAP, PROXIMITY, required_interfaces
 from placements import MODEL, REPEATS, canonical
 
@@ -148,11 +149,13 @@ class ReportTests(unittest.TestCase):
         for mode,doc in self.report.items():
             steps = [s for s in self.steps if s['mode']==mode]
             parts,_ = assemble(mode,steps,doc)
-            for step,name,unit,moving,fixed,offsets,_ in routes(mode,parts):
+            for step,name,unit,moving,fixed,offsets,motion in routes(mode,parts):
                 key = (mode,step,name)
                 r = records.pop(key)
                 rows = series[key]
                 self.assertEqual(r['covered'],'True')
+                for field,value in parameters(motion).items():
+                    self.assertEqual(r[field],value)
                 self.assertGreater(int(r['intervals']),0)
                 self.assertEqual(set(r['moving'].split()),moving)
                 self.assertEqual(set(r['fixed'].split()),fixed)

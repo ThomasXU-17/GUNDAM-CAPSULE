@@ -5,8 +5,8 @@ import unittest
 from solid_mesh import ROOT, Manifold, arrays, np
 from solid_check import check_mesh, clearance, required_interfaces
 from solid_build import exterior
-from assembly_review import Hinge, Slide
-from motion_check import certify
+from assembly_review import Hinge, Slide, obstacles
+from motion_check import certify, parameters
 from placements import MODEL, REPEATS, canonical, installed, layouts
 
 
@@ -112,6 +112,25 @@ class TestSolids(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'pre-rotation'):
             certify('tilt',arm,pts,{'box':Manifold.cube([3.]*3,True)},
                     Slide((0,0,1),(rotation,20.)),0.,.25)
+
+    def test_stationary_hatch_is_open_before_the_slide(self):
+        # Closed, the hatch blocks the slider near the middle of its stroke.
+        tray=Manifold.cube([.12]*3, True).translate((0.,1.,0.))
+        hatch=Manifold.cube([.15]*3, True).translate((.5,1.,0.))
+        hinge=Hinge((.5,0.,0.),0,-1)
+        closed=Slide((1,0,0))
+        opened=Slide((1,0,0),stationary=(('leaf',),hinge,90.))
+        get={'leaf':hatch}.__getitem__
+        points=arrays(tray)[0]
+        with self.assertRaisesRegex(ValueError,'unresolved'):
+            certify('tray',tray,points,obstacles({'leaf'},closed,get),closed,0.,1.)
+        fixed=obstacles({'leaf'},opened,get)
+        self.assertGreater(certify('tray',tray,points,fixed,opened,0.,1.)['intervals'],0)
+        self.assertIn('leaf | axis -1 0 0 | pivot BU 0.5 0 0 | deg 90',parameters(opened)['pre_rotation'])
+        with self.assertRaisesRegex(ValueError,'stationary'):
+            obstacles(set(),opened,get)
+        with self.assertRaisesRegex(ValueError,'pre-rotation'):
+            certify('tray',fixed['leaf'],arrays(fixed['leaf'])[0],fixed,opened,0.,1.)
 
     def test_rigid_inventory_and_reuse(self):
         index=json.loads((ROOT/'manifests/Parts.json').read_text(encoding='utf-8'))

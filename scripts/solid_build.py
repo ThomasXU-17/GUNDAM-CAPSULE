@@ -9,7 +9,7 @@ import os
 import tempfile
 import time
 from solid_mesh import ROOT, np, patches, exposed, self_hits, solid, arrays, union, Manifold, OpType
-from placements import canonical, installed, layouts
+from placements import armor, canonical, installed, layouts
 from seats import mill, RELIEF
 
 # Earlier features cut receiving features later in the order. Repeated
@@ -97,6 +97,11 @@ def digest(*values):
 # Travel in the cutter's own coordinates (the lower-priority receiver
 # sees the opposite motion when the cutter stays on the support).
 def sweep(source,target):
+    if source in {'Armor_24','Armor_25'} and target=='Cockpit_02_A':
+        # The whole centre tray slides along world -Y on an assembled torso.
+        # Mill the path of the two angled braces in their own coordinates.
+        r=armor(source,'Support','Combined')[:3,:3]
+        return tuple(r.T @ (0.,.62,0.))
     if source=='Cockpit_02_E' and target=='Cockpit_18':
         # A rising arc at the leading seal travels both up and forward.
         # Bound its first five degrees by a triangular sweep, not just the

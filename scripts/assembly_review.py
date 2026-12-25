@@ -94,6 +94,9 @@ class Slide:
     """A linear stroke, optionally after a fixed rotation (the landing strut)."""
     direction: tuple
     initial: tuple = ()
+    # Some strokes occur after another subassembly has reached its stop.
+    # Store (part IDs, hinge, angle) explicitly to reproduce that state.
+    stationary: tuple = ()
 
     def __call__(self, body, value):
         if self.initial:
@@ -103,6 +106,17 @@ class Slide:
 
     def speed(self, points):
         return math.hypot(*self.direction)
+
+
+def obstacles(fixed, motion, body):
+    targets={k:body(k) for k in sorted(fixed)}
+    if isinstance(motion,Slide) and motion.stationary:
+        keys,hinge,angle=motion.stationary
+        if not keys or not set(keys)<=set(fixed) or not isinstance(hinge,Hinge):
+            raise ValueError('Invalid stationary group in motion setup')
+        for key in keys:
+            targets[key]=hinge(targets[key],angle)
+    return targets
 
 
 def routes(mode, g):
@@ -181,8 +195,13 @@ def routes(mode, g):
             yield 'C12',f'wheel {side} rotation','deg',wheel,g['C12']-wheel,range(0,361,2),(
                 Hinge((0,1.362,.825)))
         canopy={'Cockpit_02_E'}
-        yield 'C09','canopy -RX','deg',canopy,g['C09']-canopy,angles,(
-            Hinge((0,-.246,3.981),sign=-1))
+        hinge=Hinge((0,-.246,3.981),sign=-1)
+        yield 'C09','canopy -RX','deg',canopy,g['C09']-canopy,angles,hinge
+        yield 'C13','installed canopy -RX','deg',canopy,g['C13']-canopy,angles,hinge
+        for side in ('L','R'):
+            wheel={f'Cockpit_24_{side}'}
+            yield 'C13',f'installed wheel {side} rotation','deg',wheel,g['C13']-wheel,(
+                range(0,361,2)),Hinge((0,1.362,.825))
     if mode != 'Combined':
         return
     yield 'M08', 'seat -Y', 'BU', g['M07'], g['M08'] - g['M07'], samples(.6), Slide((0, -1, 0))
@@ -190,14 +209,22 @@ def routes(mode, g):
     # Side covers are still open. Omit them and keep only the center front panel.
     door=Hinge((0, -2.925 - .257, 4.251 - .054),sign=-1)
     center = g['M12'] | {'Armor_28', 'Armor_34'}
-    yield 'M14', 'door -RX', 'deg', {'Cockpit_17','Cockpit_17_Door_L','Cockpit_17_Door_R'}, center, angles[::-1], door
+    leaves={'Cockpit_17','Cockpit_17_Door_L','Cockpit_17_Door_R'}
+    yield 'M14', 'door -RX', 'deg', leaves, center, angles[::-1], door
+    # Recheck in the finished machine with side panels, braces and head
+    # present. Open the door first. The reverse sequence uses the same arcs.
+    yield 'M36','installed door -RX','deg',leaves,g['M36']-leaves,angles,door
+    yield 'M36','installed seat -Y door open','BU',g['M07'],g['M36']-g['M07'],(
+        samples(.6)),Slide((0,-1,0),stationary=(tuple(sorted(leaves)),door,90.))
     for side, sign in [('L', 1), ('R', -1)]:
         pair = {f'Armor_07_{side}', f'Frame_01_{side}'}
         yield 'M23', f'shoulder {side} outward','BU',pair,g['M21'],vertical,Slide((sign,0,0))
         rotor={f'Frame_01_{side}'}
         yield 'M22',f'rotor {side} outward','BU',rotor,pair-rotor,vertical,Slide((sign,0,0))
-        yield 'M23',f'rotor {side} rotation','deg',rotor,g['M23']-rotor,range(0,361,2),(
-            Hinge((0,0,4.12)))
+        spindle=Hinge((0,0,4.12))
+        yield 'M23',f'rotor {side} rotation','deg',rotor,g['M23']-rotor,range(0,361,2),spindle
+        yield 'M36',f'installed rotor {side} rotation','deg',rotor,g['M36']-rotor,(
+            range(0,361,2)),spindle
     settings = json.loads((ROOT / 'configs/model.json').read_text(encoding='utf-8-sig'))
     pitch = math.radians(settings['head_pitch_deg'][mode])
     yield 'M35', 'crest local -Y', 'BU', g['M34'], g['M33'], vertical, (
@@ -222,7 +249,8 @@ def sample(mode, groups, doc):
     for step, name, unit, moving, fixed, offsets, transform in routes(mode, groups):
         if not moving or not fixed or moving & fixed or not (moving | fixed) <= groups[step]:
             raise ValueError((mode, step, name))
-        bounds = {b: body(b).bounding_box() for b in sorted(fixed)}
+        targets = obstacles(fixed,transform,body)
+        bounds = {b: obj.bounding_box() for b,obj in targets.items()}
         for offset in offsets:
             hits = []
             for a in sorted(moving):
@@ -234,9 +262,9 @@ def sample(mode, groups, doc):
                     # Containment can be a volume hit even with separated surfaces.
                     inside = (all(box[d]>=target[d] and box[d+3]<=target[d+3] for d in range(3))
                               or all(box[d]<=target[d] and box[d+3]>=target[d+3] for d in range(3)))
-                    if not inside and moved.min_gap(body(b),.0001) > .00001:
+                    if not inside and moved.min_gap(targets[b],.0001) > .00001:
                         continue
-                    volume = audit.collision(moved, body(b))
+                    volume = audit.collision(moved, targets[b])
                     if volume > 1.e-10:
                         hits.append((volume, a, b))
             hits.sort(reverse=True)

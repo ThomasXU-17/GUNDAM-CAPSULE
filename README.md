@@ -46,7 +46,7 @@ Open the viewer and select **English** in the header. Choose **Save page** for a
 
 Z 向上，负 Y 为正面，尺寸使用相对单位。说明书未提供零件尺寸、截面或公差。外轮廓和装配关系以图示为准，隐藏面、卡榫、内壁和部分铰接结构按比例推定。装配时仅改变零件的刚体位姿和取舍。分离活动件、开孔和避让都在同一套母件中完成。
 
-四个工程中的每件均为单一闭合实体。已检查 8,104 对装入件，未检出自交、穿面或体积干涉。另核对了 [78 步装配关系](references/Assembly.md)和 [53 段指定运动](references/assembly/Travel.csv)。可按[打印构建流程](references/print/Build.md)导出毫米制 STL 试件。最小壁厚、打印补偿、保持力和实物反复装拆仍待验证。零件图中的英文名称和细分后缀为本项目添加。
+四个工程中的每件均为单一闭合实体。已检查 8,104 对装入件，未检出自交、穿面或体积干涉。另核对了 [78 步装配关系](references/Assembly.md)和 [60 段指定运动](references/assembly/Travel.csv)。可按[打印构建流程](references/print/Build.md)导出毫米制 STL 试件。最小壁厚、打印补偿、保持力和实物反复装拆仍待验证。零件图中的英文名称和细分后缀为本项目添加。
 
 ## 目录和版本
 
