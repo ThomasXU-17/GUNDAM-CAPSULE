@@ -46,13 +46,15 @@ git tag -a v2 -m "RX-78-2 v2"
 git push origin v2
 ```
 
-[发布工作流](../.github/workflows/viewer.yml)按标签检出快照，检查版本、四个工程、清单、图版及内嵌数据，随后在离线 Chrome 中测试。通过后用 [GitHub CLI](https://cli.github.com/manual/gh_release_create) 新建 Release 或给已有 Release 补上 `index.html`。已存在的同名附件必须逐字节一致，工作流不会覆盖它。此后继续更新主分支时，历史网页仍在对应标签和 Release 中。
+[发布工作流](../.github/workflows/viewer.yml)按标签检查版本、四个工程、清单、图版及内嵌数据。GitHub 托管环境用 `npm test --prefix viewer -- --release --hosted` 在离线 Chrome 中验证实际 3D 加载、触屏语言切换、四张图版、无 WebGL 降级和版本链接。拖动过程截图、选件、保存与重开等完整交互按第 3 步在本机验收，避免在无显卡的机器上反复渲染运动中的场景。通过后用 [GitHub CLI](https://cli.github.com/manual/gh_release_create) 新建 Release 或给已有 Release 补上标签中的 `index.html`。已存在的同名附件必须逐字节一致，工作流不会覆盖它。此后继续更新主分支时，历史网页仍在对应标签和 Release 中。
 
 ## 在线浏览
 
 发布工作流会重新下载正式版附件并和标签中的文件逐字节比对。通过后，工作流将静态网页更新到独立的 `gh-pages` 分支，提交信息保留下载文件的 SHA-256 和运行记录。这个分支没有建模工程的提交历史。
 
-在仓库 **Settings → Pages** 里选择 **Deploy from a branch → gh-pages → / (root)** 后保存，以后的发布会请求 Pages 重新构建。也支持选择 **GitHub Actions**，此时请允许里程碑标签部署到 `github-pages` 环境。切换部署来源后，可在 **Actions → Milestone viewer → Run workflow** 选择 `main`，仅重建已发布的版本。详见 [GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+本仓库在 **Settings → Pages** 里选择了 **GitHub Actions**。站点面向所有访客，仓库和 Release 附件的访问权限由仓库单独控制。部署时只上传生成的站点目录。不要把 `main` 分支根目录设为发布源。
+
+在 **Actions → Milestone viewer** 查看运行结果。若需重试，用 **Run workflow** 选择 `main`，在 `milestone` 栏填写已有的 `vN` 标签。工作流会先检查主分支的工程、清单、图版和网页是否仍与该标签完全一致，再从标签发布。留空则只重建已发布的站点。若 `github-pages` 环境仅允许主分支部署，可用后者部署已核验的发行版。工作流也支持 **Deploy from a branch → gh-pages → / (root)**。详见 [GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
 
 工作流从已有 `index.html` 附件的正式发行版中选择 `vN` 标签，读取各标签的网页，在临时目录生成静态站点。站点根路径跳转到编号最大的版本，`/v1/`、`/v2/` 等相对路径始终指向各自模型。点左上角的版本号可在已发布的页面之间切换。发布目录只包含网页，不包含整个仓库、Blender 工程或说明书。支持从相应的 Git 标签重新运行工作流。
 

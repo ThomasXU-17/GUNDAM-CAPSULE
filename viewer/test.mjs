@@ -9,6 +9,7 @@ import { root, read, block, verify } from './snapshot.mjs';
 import { site } from './site.mjs';
 
 const file = process.argv.includes('--release') ? 'release/index.html' : 'exports/index.html';
+const hosted = process.argv.includes('--hosted');
 const work = join(root, 'cache/viewer/tests');
 mkdirSync(work, { recursive: true });
 const html = read(file).toString('utf8');
@@ -26,20 +27,22 @@ const english = '[data-lang="en"]';
 
 async function open(url = start, options = {}, noGL = false) {
   const page = await browser.newPage({ offline: true, viewport: { width: 1440, height: 900 }, ...options });
-  page.setDefaultTimeout(process.env.CI ? 30000 : 10000);
+  page.setDefaultTimeout(hosted ? 120000 : 30000);
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => {
     if (/^https?:/i.test(request.url())) external.push(request.url());
   });
-  if (noGL) await page.addInitScript(() => {
-    const context = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function(type, ...args) {
-      return type === 'webgl2' ? null : context.call(this, type, ...args);
-    };
-  });
+  if (noGL) await page.addInitScript(disableWebGL);
   await page.goto(url);
   await ready(page);
   return page;
+}
+
+function disableWebGL() {
+  const context = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+    return type === 'webgl2' ? null : context.call(this, type, ...args);
+  };
 }
 
 async function ready(page) {
@@ -78,6 +81,7 @@ async function checkSite() {
   const base = 'http://127.0.0.1:' + server.address().port + prefix;
   const page = await browser.newPage();
   try {
+    if (hosted) await page.addInitScript(disableWebGL);
     await page.goto(base);
     await page.waitForURL(base + latest + '/');
     await page.goto(base + version + '/');
@@ -108,7 +112,31 @@ function triangle() {
     json, header(bin.length, 0x004e4942), bin]);
 }
 
-try {
+// Hosted runners rasterize WebGL on the CPU. Exercise a real, stationary scene
+// without repeatedly taking screenshots while orbit damping is still active.
+async function hostedTest() {
+  const p = await open(start, { viewport: { width: 390, height: 700 }, hasTouch: true });
+  assert.equal(await p.getAttribute('#live', 'aria-pressed'), 'true');
+  assert.equal(await p.getAttribute('html', 'lang'), 'zh-CN');
+  assert.equal(await p.textContent('#count'), record.sources.Combined.installed + ' 个零件');
+  await p.tap(english);
+  assert.equal(await p.textContent('#count'), record.sources.Combined.installed + ' parts');
+  assert.equal(await p.getAttribute('html', 'lang'), 'en');
+  await p.close();
+  console.log('PASS offline WebGL scene and bilingual touch controls');
+  const gallery = await open(start, {}, true);
+  for (const [i, kit] of ['Combined', 'Armor', 'Frame', 'Cockpit'].entries()) {
+    await gallery.click('#choices button:nth-child(' + (i + 1) + ')');
+    await ready(gallery);
+    assert.equal(await gallery.textContent('#count'), record.sources[kit].installed + ' 个零件');
+    await gallery.locator('#plate').evaluate(img => img.decode());
+    assert.deepEqual(await gallery.locator('#plate').evaluate(img => [img.naturalWidth, img.naturalHeight]), [4200, 2700]);
+  }
+  await gallery.close();
+  console.log('PASS all four offline render sheets');
+}
+
+async function fullTest() {
   const p = await open();
   const pressed = id => p.getAttribute(id, 'aria-pressed');
   assert.equal(await pressed('#live'), 'true');
@@ -134,6 +162,7 @@ try {
   assert.equal(await p.locator('#plate').evaluate(el => el.style.width), scale);
   assert.equal(await pressed('#still'), 'true');
   await p.click('#live');
+  console.log('PASS initial 3D scene, language switching and render gallery');
   await p.mouse.move(535, 395);
   await p.mouse.down();
   await p.mouse.move(695, 435, { steps: 6 });
@@ -180,6 +209,7 @@ try {
   await p.screenshot({ path: join(work, 'Exploded.png') });
   await p.click('#home');
   assert.equal(await p.inputValue('#amount'), '0');
+  console.log('PASS rotation, selection, part search, hiding and reset');
   for (const [index, kit] of ['Combined', 'Armor', 'Cockpit', 'Frame'].entries()) {
     const slot = [1, 2, 4, 3][index];
     await p.click('#choices button:nth-child(' + slot + ')');
@@ -192,6 +222,7 @@ try {
     await p.click('#more');
     await p.click('#home');
     await p.click('#live');
+    console.log('PASS ' + kit + ' model and plate');
   }
   await p.click('[data-angle=back]');
   await p.click('button[data-light=warm]');
@@ -214,6 +245,7 @@ try {
   assert.equal(await savedPage.textContent('#partCode'), 'Frame_01_L');
   assert.equal(await savedPage.getAttribute('[data-angle=back]', 'aria-pressed'), 'true');
   await savedPage.close();
+  console.log('PASS PNG capture and saved offline viewer state');
   await p.setInputFiles('#file', { name: 'Broken.glb', mimeType: 'model/gltf-binary', buffer: Buffer.alloc(4) });
   await p.getByText('Choose a valid GLB 2.0 model.').waitFor();
   await p.click(chinese);
@@ -262,6 +294,11 @@ try {
   await phone.tap('#rows>div:first-child button:first-child');
   assert.equal(await phone.textContent('#partCode'), 'Armor_01_C');
   await phone.close();
+}
+
+try {
+  if (hosted) await hostedTest();
+  else await fullTest();
   const fallback = await open(start, {}, true);
   assert.equal(await fallback.getAttribute('#still', 'aria-pressed'), 'true');
   assert.ok(await fallback.isDisabled('#live'));

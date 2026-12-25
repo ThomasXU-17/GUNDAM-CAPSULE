@@ -2,22 +2,33 @@ name: Milestone viewer
 
 on:
   push:
-    tags: ['v[1-9]*']
+    tags: ['v[0-9]+']
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      milestone:
+        description: 'On main, enter the existing tag to publish (e.g. v1). Leave blank to rebuild Pages only.'
+        required: false
+        type: string
+
+env:
+  MILESTONE: ${{ inputs.milestone || github.ref_name }}
 
 permissions:
   contents: read
 
 concurrency:
-  group: viewer-${{ github.ref }}
+  group: viewer-${{ inputs.milestone || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   verify:
-    if: startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
+    if: >-
+      (startsWith(github.ref, 'refs/tags/v') && !github.event.deleted) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.milestone != '')
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
         with:
@@ -27,11 +38,18 @@ jobs:
         with:
           node-version: 24
       - name: Check the tag against the original model and preview files
-        run: node viewer/snapshot.mjs "$GITHUB_REF_NAME"
+        run: |
+          set -euo pipefail
+          [[ "$MILESTONE" =~ ^v[1-9][0-9]*$ ]]
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            [[ "$MILESTONE" == "$GITHUB_REF_NAME" ]]
+          fi
+          git diff --exit-code "refs/tags/$MILESTONE" HEAD -- checkpoints manifests "previews/$MILESTONE" release/index.html
+          node viewer/snapshot.mjs "$MILESTONE"
       - name: Test the actual attachment offline in Chrome
         run: |
           npm ci --prefix viewer --ignore-scripts --no-fund --no-audit
-          npm test --prefix viewer -- --release
+          npm test --prefix viewer -- --release --hosted
 
   publish:
     needs: verify
@@ -44,6 +62,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: refs/tags/${{ env.MILESTONE }}
           persist-credentials: false
       - name: Publish and verify the standalone attachment
         id: asset
@@ -51,7 +70,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag="$GITHUB_REF_NAME"
+          tag="$MILESTONE"
           if gh release view "$tag" --json tagName >/dev/null 2>&1; then
             if ! gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fx 'index.html'; then
               gh release upload "$tag" release/index.html
@@ -80,7 +99,7 @@ jobs:
     if: >-
       !cancelled() &&
       (needs.publish.outputs.published == 'true' ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.milestone == ''))
     runs-on: ubuntu-latest
     permissions:
       contents: write
