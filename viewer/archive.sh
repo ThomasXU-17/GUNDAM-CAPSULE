@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Run on a GitHub Actions runner after verifying the milestone attachment.
+set -euo pipefail
+site="$RUNNER_TEMP/site"
+repo="repos/$GITHUB_REPOSITORY"
+gh api --paginate "$repo/releases" \
+  --jq '.[] | select(.draft == false and .prerelease == false) | select(any(.assets[]; .name == "index.html")) | .tag_name' \
+  | grep -E '^v[1-9][0-9]*$' | sort -Vu > "$RUNNER_TEMP/releases.txt"
+
+# Recheck historical downloads too, including when rebuilding from main.
+while read -r tag; do
+  gh release download "$tag" --pattern index.html --dir "$RUNNER_TEMP/$tag"
+  git show "refs/tags/$tag:release/index.html" | cmp - "$RUNNER_TEMP/$tag/index.html"
+  printf '%s  %s/index.html\n' "$(sha256sum "$RUNNER_TEMP/$tag/index.html" | cut -d' ' -f1)" "$tag"
+done < "$RUNNER_TEMP/releases.txt" > "$RUNNER_TEMP/verified.txt"
+
+node viewer/site.mjs "$site" "$RUNNER_TEMP/releases.txt"
+touch "$site/.nojekyll"
+mode=unconfigured
+if gh api "$repo/pages" > "$RUNNER_TEMP/pages.json" 2>/dev/null; then
+  mode=$(jq -r 'if .build_type == "workflow" then "workflow"
+    elif .source.branch == "gh-pages" and .source.path == "/" then "branch"
+    else "other" end' "$RUNNER_TEMP/pages.json")
+fi
+echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+# The site has its own history, with no parent from the Blender source branch.
+parent=()
+ref=refs/remotes/origin/gh-pages
+if git rev-parse --verify --quiet "$ref" > /dev/null; then
+  if git ls-tree -r --name-only "$ref" | grep -Ev '^(\.nojekyll|index\.html|v[1-9][0-9]*/index\.html)$'; then
+    echo 'Unexpected files on gh-pages. Refusing to replace them.' >&2
+    exit 1
+  fi
+  parent=(-p "$ref")
+fi
+export GIT_INDEX_FILE="$RUNNER_TEMP/pages.index"
+git read-tree --empty
+git --work-tree="$site" add --force --all
+tree=$(git write-tree)
+if git ls-tree -r --name-only "$tree" | grep -Ev '^(\.nojekyll|index\.html|v[1-9][0-9]*/index\.html)$'; then
+  echo 'Unexpected files in Pages output.' >&2
+  exit 1
+fi
+if [[ ${#parent[@]} == 0 || "$tree" != "$(git rev-parse "$ref^{tree}" 2>/dev/null)" ]]; then
+  {
+    echo "Update milestone viewers from verified GitHub Releases"
+    echo
+    cat "$RUNNER_TEMP/verified.txt"
+    echo
+    echo "Pages source: $mode"
+    echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+  } > "$RUNNER_TEMP/message.txt"
+  commit=$(git -c user.name='github-actions[bot]' \
+    -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+    commit-tree "$tree" "${parent[@]}" -F "$RUNNER_TEMP/message.txt")
+  git push origin "$commit:refs/heads/gh-pages"
+fi
+
+# A push made with GITHUB_TOKEN does not itself trigger a Pages build.
+case "$mode" in
+  branch) gh api --method POST "$repo/pages/builds" --silent ;;
+  workflow) echo 'Deploying via GitHub Actions.' ;;
+  *) echo '::notice::Select gh-pages / (root) or GitHub Actions under Settings → Pages.' ;;
+esac

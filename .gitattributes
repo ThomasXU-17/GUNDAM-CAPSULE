@@ -6,3 +6,10 @@
 *.jpg binary
 *.webp binary
 *.pdf binary
+/release/index.html binary
+/viewer/*.js text eol=lf
+/viewer/*.mjs text eol=lf
+/viewer/*.css text eol=lf
+/viewer/*.html text eol=lf
+/viewer/*.sh text eol=lf
+/.github/workflows/*.yml text eol=lf

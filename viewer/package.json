@@ -1,0 +1,26 @@
+{
+  "name": "gundam-capsule-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "milestone": "node build.mjs --milestone",
+    "verify": "node snapshot.mjs",
+    "test": "node test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "5.2.8",
+    "@fontsource/chakra-petch": "5.2.7",
+    "@gltf-transform/core": "4.3.0",
+    "@gltf-transform/extensions": "4.3.0",
+    "@gltf-transform/functions": "4.3.0",
+    "esbuild": "0.25.12",
+    "meshoptimizer": "0.24.0",
+    "playwright-core": "1.55.0",
+    "sharp": "0.34.5",
+    "three": "0.184.0"
+  },
+  "overrides": {
+    "ndarray-pixels": "5.0.1"
+  }
+}
