@@ -4,6 +4,8 @@
 
 [110 件编号图](references/Parts_Index.png) · [说明书对照](references/README.md) · [里程碑预览](previews/) · [工程哈希](manifests/assets.json)
 
+想反馈问题或一起修正模型？请看[模型修正与贡献指南](CONTRIBUTING.md)，从零件编号、说明书依据和同视角对比图开始。
+
 ## 四种装配
 
 | 工程 | 装配内容 | 网格对象 | 分件清单 | 首个里程碑 |

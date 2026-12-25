@@ -1,0 +1,110 @@
+# RX-78-2 模型修正与贡献指南
+
+**一次修正一个可独立验收的问题，用 `part_id` 标明范围。** 同一处接口涉及的零件可以一起改。其他造型调整、脚本重构和渲染风格变更请分开提交。
+
+## 先定位零件
+
+1. 在[零件编号图](references/Parts_Index.png)找到零件，再到[分件清单](manifests/)查 `id` 和对象名。编号图的缩略图各自缩放，比较比例时请看装配图。
+2. 用完整的 `part_id` 搜索已有 Issue 和拉取请求（PR）。有人在改同一零件时，先在原讨论里分工。新任务在 Issue 或草稿 PR 里写明零件、装配、参考图和预期变化，从最新的 `main` 开分支。
+3. 用[分册清单和装配步骤](references/README.md)核对编号、朝向和连接关系，合体取舍以[第 4 册](Official_Manual/04_合体方法.pdf)为准。区分图中可见的结构和按比例推定的细节。资料有冲突时，列出两处出处和判断理由，保留原图。
+
+**只想反馈或擅长手工建模？** 可以直接提 Issue，附上标出问题的截图、说明书页码或原图步骤，以及希望怎样改。手工试改请把工程另存到 `build/`，附同视角前后图和关键参数，方便其他作者用脚本复现。
+
+> **示例 · 核对天线根部**
+>
+> [外甲原图第 6 步](Official_Manual/原图/01_外甲/01_img_04.webp)展示了 15、16 号天线怎样插入 14 号红色基座。在 [armor_head.py](scripts/armor_head.py) 的 `crest()` 中搜索 `V_Fin`，两片天线共用一个循环。若调整共用截面，PR 应列出 `Armor_15` 和 `Armor_16`。在 Armor 和 Combined 中分别从正面看两侧张角，从背面看根部与 `Armor_14` 的衔接。
+
+## 建模约定
+
+以 `scripts/` 和 `configs/` 中可重建的内容为准。直接保存在 `checkpoints/` 里的手工修改会被下一次构建覆盖。
+
+| 装配 | 建模入口 | 说明书编号 | 网格对象 / 装入数 |
+| --- | --- | --- | ---: |
+| Armor 外甲 | [头部](scripts/armor_head.py) · [领甲和支撑](scripts/armor_body.py) | 01–34 | 42 / 42 |
+| Frame 内构 | [头部和支撑机构](scripts/frame.py) | 01–21 | 30 / 30 |
+| Cockpit 驾驶舱 | [舱体、底座和起落架](scripts/cockpit.py) | 01–30 | 38 / 37 |
+| Combined 合体 | [装配入口](scripts/main.py)调用以上模块的合体分支 | 沿用三套编号 | 98 / 98 |
+
+- **编号与命名**　用 [geometry.py](scripts/geometry.py) 的 `part(number, name, suffix='')` 定义零件。工程、对象和预览使用英文名。`part_id` 由分册名 `capsule`、两位编号 `manual_number` 和可选后缀 `instance` 组成。例如 `Armor_15_V_Fin` 的 ID 是 `Armor_15`，`Frame_17_Front_L_Ball_Rod` 的 ID 是 `Frame_17_Front_L`。合体沿用原 ID，保留现有左右、前后和子件后缀。
+- **分件与材质**　每个实例独占一个对象和一份网格数据，装入后能单独选中、展开和复位。同一件的螺钉、铭文等可用多个网格岛。复用 [materials.py](scripts/materials.py) 中的材质，改共享色值时要检查所有使用该材质的零件。
+- **坐标与复位**　Z 向上，负 Y 向前，使用相对单位。头部高度和俯角由 [model.json](configs/model.json) 与 `main.py` 统一处理，避免在零件里重复旋转。完成装配变换后由 `main.py` 记录 `assembly_xyz`、`assembly_rot`（XYZ 欧拉角，弧度）和 `assembly_scale`。
+- **装配差异**　独立版保留本套形态。只在合体时改变的支撑、活塞或舱体姿态写入 `combined` 分支。独立驾驶舱装入舱盖 `Cockpit_02_E`，隐藏备用瞄准镜 `Cockpit_02_F`。合体移除舱盖并装入瞄准镜。整号排除项见 `combined_omit`，其中 24 号包括左右两件。
+
+改动编号、拆分或合并零件、改变合体取舍时，先在 Issue 列出依据、新旧 ID 对照和四套数量变化。按需同步更新配置、[验证规则](scripts/verify.py)、[编号图脚本](scripts/catalog.py)里的统计文字及相关文档。不要为消除报错而放宽检查。
+
+## 重建与验收
+
+使用 Blender 5.3.1，在仓库根目录的同一个 PowerShell 会话中运行。先按本机安装位置调整路径。**正式构建会覆盖同名工程和清单**，请先另存手工改动。
+
+### 1. 从源码试渲
+
+以天线为例，修改前后各跑一次。结果写到 `cache/Armor.png` 和 `cache/Combined.png`，第二次运行前请另存对照图。
+
+```powershell
+$blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+$flags = @('--background','--factory-startup','--python-exit-code','1','--python')
+foreach ($mode in 'Armor','Combined') {
+    & $blender @flags scripts/main.py -- --mode $mode --quick
+    if ($LASTEXITCODE) { throw "Quick render failed for $mode" }
+}
+```
+
+### 2. 重建受影响的装配
+
+- **局部修正**　重建所属独立装配。合体共用的零件还要重建 Combined。下例适用于两片天线，修改内构或驾驶舱的共用件时，将两段循环中的 `Armor` 换成 `Frame` 或 `Cockpit`。
+- **跨模块变更**　修改公共几何、共享材质、全局装配配置或嵌入工程的 `assembly.py` 时，按 [README 的全量命令](README.md#使用-powershell-重建)重建四套。影响范围不确定时也用全量命令。
+- **只改文档**　核对内容和链接即可，无需重存工程。
+
+```powershell
+foreach ($mode in 'Armor','Combined') {
+    & $blender @flags scripts/main.py -- --mode $mode
+    if ($LASTEXITCODE) { throw "Build failed for $mode" }
+}
+& $blender @flags scripts/verify.py
+if ($LASTEXITCODE) { throw 'Verification failed' }
+& $blender @flags scripts/catalog.py
+if ($LASTEXITCODE) { throw 'Catalog failed' }
+```
+
+`verify.py` 会打开四个工程，检查编号、独立网格、材质、清单、合体取舍、复位和接触。通过后写入 `manifests/assets.json` 并输出 `OK - all checkpoint files, meshes and combined IDs verified`，随后由 `catalog.py` 更新编号图。**验证不会重建模型**，旧工程和旧清单也可能一起通过。若检查失败，按报错定位装配和对象，修正源码后重建并重新验证。
+
+### 3. 人工复核
+
+- [ ] 用 `git diff main -- manifests/` 对照本地最新的主分支，核对变化的 ID、装入状态、原点、角度、尺寸和面数。重建相同模型也可能改变工程的 SHA-256，不能单凭哈希判断造型是否改变。
+- [ ] 在独立版与合体版对比同视角的修改前后图。检查轮廓、左右对应、接口缝隙、遮挡和明显穿插。接触检查能发现悬空件，不能保证接到正确的邻件，也不能证明实物卡合或可打印。
+- [ ] 涉及装配位置时，按 [README](README.md#找到零件与复位) 试用 `Spread parts`、`Fit selected` 和 `Fit all`，确认零件回到预期位置。
+
+想查看七视图，可在重建后运行下列命令。它读取**已保存的工程**，输出到 `cache/plates/Armor.png`。只改了脚本就运行这条命令，看到的仍是旧模型。
+
+```powershell
+& $blender @flags scripts/preview.py -- --mode Armor --quick
+```
+
+## 提交与合并
+
+**模型 PR 先提交源码，生成物单独放在最后一次提交中，两者随同一个 PR 合入。** 可以先提交源码开草稿。准备合并时，默认由作者基于最新 `main` 和本次修正统一生成文件。若由维护者接手，请在 PR 中注明，避免重复生成。
+
+| 提交 | 包含的内容 |
+| --- | --- |
+| 1 · 修正源码 | 相关脚本、配置、必要素材和说明。请阅读仓库 [LICENSE](LICENSE)。新增素材放入 `assets/` 或 `textures/`，使用相对路径，注明来源与许可，仅提交有权公开分享的内容。 |
+| 2 · 更新生成物 | 受影响的 `checkpoints/<装配名>.blend` 和 `manifests/<装配名>.json`、验证生成的 `manifests/assets.json`、更新后的 `references/Parts_Index.png`。只提交有变化的文件。 |
+
+**遇到生成物冲突时**，例如两份 PR 都改到 `Combined.blend`，先合入其中一份。后一份从更新后的 `main` 新建分支，只移植源码提交，逐处解决脚本冲突。重新构建和验证，确认两份修正都保留后再提交生成物。不要直接选用任一方的旧 `.blend`、手拼清单或改写哈希。
+
+试渲图附在 PR 中。`build/`、`cache/`、`renders/`、`exports/` 的临时文件、个人路径、凭据和临时签名链接不入库。工程和分件清单只用装配名。版本号只用于里程碑目录，发布时按 [README](README.md#使用-powershell-重建) 用 `scripts/preview.py` 在新的 `previews/vN/` 下生成四张七视图，保留历史目录。
+
+### PR 说明模板
+
+```markdown
+## 修正内容
+- 关联 Issue（如有）及零件 ID
+- 受影响的装配与相邻件
+- 原问题和修正效果
+- 说明书分册、页码或原图步骤
+- 图中可见的依据与仍需推定的部分
+
+## 验收记录
+- Blender 版本、重建范围和 verify.py 结果
+- 同视角前后图及相邻件检查结果
+- 预期的清单变化、未验证项和已知限制
+```
