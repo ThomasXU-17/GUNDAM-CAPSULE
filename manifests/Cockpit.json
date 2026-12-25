@@ -4,911 +4,999 @@
     "name": "Cockpit_01_Display_Plinth",
     "capsule": "Cockpit",
     "number": 1,
+    "geometry_id": "Cockpit_01",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
       0.0,
-      -0.71931,
-      0.45455
+      0.182,
+      0.31625
     ],
     "dimensions": [
       4.508,
       4.504,
       0.6325
     ],
-    "faces": 38230
+    "faces": 53874
   },
   {
     "id": "Cockpit_02_A",
     "name": "Cockpit_02_A_Pilot_Seat",
     "capsule": "Cockpit",
     "number": 2,
+    "geometry_id": "Cockpit_02_A",
     "instance": "A",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
       -0.0,
-      -1.23327,
-      3.12671
+      -1.02225,
+      3.133
     ],
     "dimensions": [
-      1.178,
-      2.3755,
-      1.929
+      1.122,
+      2.3295,
+      1.918
     ],
-    "faces": 18164
+    "faces": 24134
   },
   {
     "id": "Cockpit_02_B",
     "name": "Cockpit_02_B_Console",
     "capsule": "Cockpit",
     "number": 2,
+    "geometry_id": "Cockpit_02_B",
     "instance": "B",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      7e-05,
-      -2.12753,
-      2.7578
+      0.0,
+      -2.10075,
+      2.761
     ],
     "dimensions": [
       1.0,
       0.6555,
       0.999
     ],
-    "faces": 628
+    "faces": 1336
   },
   {
     "id": "Cockpit_02_C",
     "name": "Cockpit_02_C_Sliding_Wall",
     "capsule": "Cockpit",
     "number": 2,
+    "geometry_id": "Cockpit_02_C",
     "instance": "C",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -0.67969,
-      -0.70888,
-      2.82235
+      -0.50625,
+      -1.12075,
+      3.14803
     ],
     "dimensions": [
       0.5395,
       2.5155,
-      1.91994
+      1.89794
     ],
-    "faces": 4016
+    "faces": 9484
   },
   {
     "id": "Cockpit_02_D",
     "name": "Cockpit_02_D_Sliding_Wall",
     "capsule": "Cockpit",
     "number": 2,
+    "geometry_id": "Cockpit_02_D",
     "instance": "D",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      0.67969,
-      -0.70887,
-      2.82235
+      0.50625,
+      -1.12075,
+      3.14803
     ],
     "dimensions": [
       0.5395,
       2.5155,
-      1.91994
+      1.89794
     ],
-    "faces": 4016
+    "faces": 9522
   },
   {
     "id": "Cockpit_02_E",
     "name": "Cockpit_02_E_Canopy",
     "capsule": "Cockpit",
     "number": 2,
+    "geometry_id": "Cockpit_02_E",
     "instance": "E",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
       0.0,
-      -1.13066,
-      3.62464
+      -1.35427,
+      3.61503
     ],
     "dimensions": [
-      1.538,
+      1.529,
       2.51053,
       1.17406
     ],
-    "faces": 9382
+    "faces": 20462
   },
   {
     "id": "Cockpit_02_F",
     "name": "Cockpit_02_F_Gunsight",
     "capsule": "Cockpit",
     "number": 2,
+    "geometry_id": "Cockpit_02_F",
     "instance": "F",
     "installed": false,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
       3.68,
-      0.58557,
-      0.14714
+      0.5825,
+      0.12925
     ],
     "dimensions": [
       0.502,
       1.247,
       0.2365
     ],
-    "faces": 636
+    "faces": 1164
   },
   {
     "id": "Cockpit_03",
     "name": "Cockpit_03_Marked_Cover",
     "capsule": "Cockpit",
     "number": 3,
+    "geometry_id": "Cockpit_03",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -1.62411,
-      2.22179,
-      3.42523
+      -1.62901,
+      2.23843,
+      3.37075
     ],
     "dimensions": [
       1.43402,
       1.74215,
       0.3315
     ],
-    "faces": 6286
+    "faces": 11654
   },
   {
     "id": "Cockpit_04",
     "name": "Cockpit_04_Marked_Cover",
     "capsule": "Cockpit",
     "number": 4,
+    "geometry_id": "Cockpit_04",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      1.62411,
-      2.2219,
-      3.42523
+      1.62901,
+      2.23843,
+      3.37075
     ],
     "dimensions": [
       1.43402,
       1.74215,
       0.3315
     ],
-    "faces": 6286
+    "faces": 11670
   },
   {
     "id": "Cockpit_05",
     "name": "Cockpit_05_Neck_Shield",
     "capsule": "Cockpit",
     "number": 5,
+    "geometry_id": "Cockpit_05",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -1.90388,
-      2.3385,
-      2.25989
+      -1.73826,
+      2.34037,
+      2.36125
     ],
     "dimensions": [
       1.18489,
       1.37798,
       0.3725
     ],
-    "faces": 744
+    "faces": 2538
   },
   {
     "id": "Cockpit_06",
     "name": "Cockpit_06_Neck_Shield",
     "capsule": "Cockpit",
     "number": 6,
+    "geometry_id": "Cockpit_06",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      1.90388,
-      2.3385,
-      2.25989
+      1.73826,
+      2.34037,
+      2.36125
     ],
     "dimensions": [
       1.18489,
       1.37798,
       0.3725
     ],
-    "faces": 744
+    "faces": 2550
   },
   {
     "id": "Cockpit_07",
     "name": "Cockpit_07_Main_Longeron",
     "capsule": "Cockpit",
     "number": 7,
+    "geometry_id": "Cockpit_07",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -0.68113,
-      1.20994,
-      2.72544
+      -0.51175,
+      1.16275,
+      2.66475
     ],
     "dimensions": [
       0.7305,
       3.2995,
       1.1025
     ],
-    "faces": 6392
+    "faces": 15882
   },
   {
     "id": "Cockpit_08",
     "name": "Cockpit_08_Main_Longeron",
     "capsule": "Cockpit",
     "number": 8,
+    "geometry_id": "Cockpit_08",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      0.68113,
-      1.20994,
-      2.72544
+      0.51175,
+      1.16275,
+      2.66475
     ],
     "dimensions": [
       0.7305,
       3.2995,
       1.1025
     ],
-    "faces": 6392
+    "faces": 15920
   },
   {
     "id": "Cockpit_09",
     "name": "Cockpit_09_Instrument_Decal",
     "capsule": "Cockpit",
     "number": 9,
+    "geometry_id": "Cockpit_09",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      4e-05,
-      -2.07806,
-      2.90118
+      0.0,
+      -1.94675,
+      2.8865
     ],
     "dimensions": [
       0.858,
-      0.4275,
+      0.4245,
       0.555
     ],
-    "faces": 4094
+    "faces": 6952
   },
   {
     "id": "Cockpit_10",
     "name": "Cockpit_10_Aft_Bulkhead",
     "capsule": "Cockpit",
     "number": 10,
+    "geometry_id": "Cockpit_10",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -0.0,
-      2.21909,
-      3.45291
+      0.0,
+      2.25104,
+      3.53326
     ],
     "dimensions": [
       1.52262,
       1.36281,
-      1.25431
+      1.23777
     ],
-    "faces": 3206
+    "faces": 5562
   },
   {
     "id": "Cockpit_11",
     "name": "Cockpit_11_Guard_Rail",
     "capsule": "Cockpit",
     "number": 11,
+    "geometry_id": "Cockpit_11",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -1.70545,
-      -0.61877,
-      0.7588
+      -1.66271,
+      0.19473,
+      0.74644
     ],
     "dimensions": [
-      0.445,
-      1.484,
-      0.46589
+      0.43459,
+      1.45746,
+      0.45789
     ],
-    "faces": 982
+    "faces": 1710
   },
   {
     "id": "Cockpit_12",
     "name": "Cockpit_12_Guard_Rail",
     "capsule": "Cockpit",
     "number": 12,
+    "geometry_id": "Cockpit_12",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      1.70545,
-      -0.61877,
-      0.7588
+      1.66271,
+      0.19465,
+      0.74669
     ],
     "dimensions": [
-      0.445,
-      1.484,
-      0.46639
+      0.43459,
+      1.4573,
+      0.4584
     ],
-    "faces": 982
+    "faces": 1708
   },
   {
     "id": "Cockpit_13_L",
     "name": "Cockpit_13_L_Deck_Stop",
     "capsule": "Cockpit",
     "number": 13,
+    "geometry_id": "Cockpit_13_L",
     "instance": "L",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
       1.34,
-      0.48,
-      0.72214
+      1.362,
+      0.5835
     ],
     "dimensions": [
       0.48,
       0.48,
-      0.2475
+      0.361
     ],
-    "faces": 1662
+    "faces": 3204
   },
   {
     "id": "Cockpit_13_R",
     "name": "Cockpit_13_R_Deck_Stop",
     "capsule": "Cockpit",
     "number": 13,
+    "geometry_id": "Cockpit_13_L",
     "instance": "R",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
       -1.34,
-      0.48,
-      0.72214
+      1.362,
+      0.5835
     ],
     "dimensions": [
       0.48,
       0.48,
-      0.2475
+      0.361
     ],
-    "faces": 1662
+    "faces": 3204
   },
   {
     "id": "Cockpit_14",
     "name": "Cockpit_14_Return_Elbow",
     "capsule": "Cockpit",
     "number": 14,
+    "geometry_id": "Cockpit_14",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
       0.0,
-      2.7403,
-      2.85073
+      2.6715,
+      2.797
     ],
     "dimensions": [
       1.396,
       0.453,
       0.594
     ],
-    "faces": 1598
+    "faces": 3072
   },
   {
     "id": "Cockpit_15",
     "name": "Cockpit_15_Intake",
     "capsule": "Cockpit",
     "number": 15,
+    "geometry_id": "Cockpit_15",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -1.60114,
-      0.78952,
-      2.79309
+      -1.472,
+      0.92868,
+      2.78846
     ],
     "dimensions": [
       1.735,
       1.06427,
       1.18907
     ],
-    "faces": 8838
+    "faces": 23848
   },
   {
     "id": "Cockpit_16",
     "name": "Cockpit_16_Intake",
     "capsule": "Cockpit",
     "number": 16,
+    "geometry_id": "Cockpit_16",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      1.60114,
-      0.78952,
-      2.79309
+      1.472,
+      0.92868,
+      2.78846
     ],
     "dimensions": [
       1.735,
       1.06427,
       1.18907
     ],
-    "faces": 8838
+    "faces": 23844
+  },
+  {
+    "id": "Cockpit_17_Door_L",
+    "name": "Cockpit_17_Door_L_Access_Door",
+    "capsule": "Cockpit",
+    "number": 17,
+    "geometry_id": "Cockpit_17_Door_L",
+    "instance": "Door_L",
+    "installed": true,
+    "rotation_xyz": [
+      3.141593,
+      -1.570796,
+      0.0
+    ],
+    "origin": [
+      -0.3495,
+      1.875,
+      1.5505
+    ],
+    "dimensions": [
+      0.401,
+      0.872,
+      0.109
+    ],
+    "faces": 2716
+  },
+  {
+    "id": "Cockpit_17_Door_R",
+    "name": "Cockpit_17_Door_R_Access_Door",
+    "capsule": "Cockpit",
+    "number": 17,
+    "geometry_id": "Cockpit_17_Door_R",
+    "instance": "Door_R",
+    "installed": true,
+    "rotation_xyz": [
+      -3.141593,
+      1.570796,
+      0.0
+    ],
+    "origin": [
+      0.3495,
+      1.875,
+      1.5505
+    ],
+    "dimensions": [
+      0.401,
+      0.872,
+      0.109
+    ],
+    "faces": 3340
   },
   {
     "id": "Cockpit_17",
     "name": "Cockpit_17_Ventral_Hatch",
     "capsule": "Cockpit",
     "number": 17,
+    "geometry_id": "Cockpit_17",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
-      0.0
+      -0.0,
+      3.141593
     ],
     "origin": [
-      -0.00978,
-      1.33898,
-      1.77854
+      0.0,
+      1.2695,
+      1.97325
     ],
     "dimensions": [
       1.4,
-      2.796,
-      0.6675
+      2.797,
+      0.6865
     ],
-    "faces": 9865
+    "faces": 19738
   },
   {
     "id": "Cockpit_18",
     "name": "Cockpit_18_Nose_Cowl",
     "capsule": "Cockpit",
     "number": 18,
+    "geometry_id": "Cockpit_18",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
       -0.0,
-      -2.8137,
-      3.18669
+      -3.00146,
+      3.21434
     ],
     "dimensions": [
-      1.42947,
-      1.65047,
-      0.54195
+      1.351,
+      1.56909,
+      0.52662
     ],
-    "faces": 2272
+    "faces": 4124
   },
   {
     "id": "Cockpit_19",
     "name": "Cockpit_19_Stand_Receiver",
     "capsule": "Cockpit",
     "number": 19,
+    "geometry_id": "Cockpit_19",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
       0.0,
-      -1.55948,
-      0.8462
+      -0.688,
+      0.6785
     ],
     "dimensions": [
       1.82,
       0.88,
-      0.449
+      0.583
     ],
-    "faces": 2918
+    "faces": 5090
   },
   {
     "id": "Cockpit_20",
     "name": "Cockpit_20_Duct_Yoke",
     "capsule": "Cockpit",
     "number": 20,
+    "geometry_id": "Cockpit_20",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -2.00893,
-      1.6722,
-      2.8016
+      -1.668,
+      1.60681,
+      2.77832
     ],
     "dimensions": [
-      1.444,
+      1.431,
       2.45337,
       1.22837
     ],
-    "faces": 1376
+    "faces": 3830
   },
   {
     "id": "Cockpit_21",
     "name": "Cockpit_21_Duct_Yoke",
     "capsule": "Cockpit",
     "number": 21,
+    "geometry_id": "Cockpit_21",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      2.00893,
-      1.6722,
-      2.8016
+      1.668,
+      1.60681,
+      2.77832
     ],
     "dimensions": [
-      1.444,
+      1.431,
       2.45337,
       1.22837
     ],
-    "faces": 1376
+    "faces": 3816
   },
   {
     "id": "Cockpit_22_L",
     "name": "Cockpit_22_L_Nose_Lattice",
     "capsule": "Cockpit",
     "number": 22,
+    "geometry_id": "Cockpit_22_L",
     "instance": "L",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      0.47275,
-      -3.32309,
-      2.65964
+      0.38017,
+      -3.13926,
+      2.45574
     ],
     "dimensions": [
-      0.77465,
-      3.12288,
-      0.79336
+      0.76534,
+      3.12076,
+      1.02252
     ],
-    "faces": 5464
+    "faces": 14672
   },
   {
     "id": "Cockpit_22_R",
     "name": "Cockpit_22_R_Nose_Lattice",
     "capsule": "Cockpit",
     "number": 22,
+    "geometry_id": "Cockpit_22_R",
     "instance": "R",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -0.47275,
-      -3.32309,
-      2.65964
+      -0.38163,
+      -3.13926,
+      2.45574
     ],
     "dimensions": [
-      0.77465,
-      3.12288,
-      0.79336
+      0.76243,
+      3.12077,
+      1.02252
     ],
-    "faces": 5464
+    "faces": 14820
   },
   {
     "id": "Cockpit_23",
     "name": "Cockpit_23_Landing_Strut",
     "capsule": "Cockpit",
     "number": 23,
+    "geometry_id": "Cockpit_23",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
       -0.0,
-      0.54706,
-      1.23416
+      1.4105,
+      1.189
     ],
     "dimensions": [
-      0.49,
+      0.493,
       1.325,
-      1.448
+      1.528
     ],
-    "faces": 2596
+    "faces": 6556
   },
   {
     "id": "Cockpit_24_L",
     "name": "Cockpit_24_L_Landing_Wheel",
     "capsule": "Cockpit",
     "number": 24,
+    "geometry_id": "Cockpit_24_L",
     "instance": "L",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      0.22235,
-      0.48,
-      0.81221
+      0.211,
+      1.362,
+      0.825
     ],
     "dimensions": [
-      0.1975,
-      0.564,
-      0.564
+      0.178,
+      0.562,
+      0.562
     ],
-    "faces": 3124
+    "faces": 4332
   },
   {
     "id": "Cockpit_24_R",
     "name": "Cockpit_24_R_Landing_Wheel",
     "capsule": "Cockpit",
     "number": 24,
+    "geometry_id": "Cockpit_24_L",
     "instance": "R",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
-      0.0
+      -0.0,
+      3.141593
     ],
     "origin": [
-      -0.22235,
-      0.48,
-      0.81221
+      -0.211,
+      1.362,
+      0.825
     ],
     "dimensions": [
-      0.1975,
-      0.564,
-      0.564
+      0.178,
+      0.562,
+      0.562
     ],
-    "faces": 3124
+    "faces": 4332
   },
   {
     "id": "Cockpit_25",
     "name": "Cockpit_25_Trapezoid_Spar",
     "capsule": "Cockpit",
     "number": 25,
+    "geometry_id": "Cockpit_25",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -0.78485,
-      0.91193,
-      3.4874
+      -0.8835,
+      0.88431,
+      3.55425
     ],
     "dimensions": [
-      0.3425,
-      3.2987,
-      1.1185
+      0.261,
+      2.92939,
+      1.11851
     ],
-    "faces": 4236
+    "faces": 8416
   },
   {
     "id": "Cockpit_26",
     "name": "Cockpit_26_Trapezoid_Spar",
     "capsule": "Cockpit",
     "number": 26,
+    "geometry_id": "Cockpit_26",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      0.78486,
-      0.91193,
-      3.4874
+      0.8835,
+      0.88431,
+      3.55425
     ],
     "dimensions": [
-      0.3425,
-      3.2987,
+      0.261,
+      2.92939,
       1.1185
     ],
-    "faces": 4236
+    "faces": 8432
   },
   {
     "id": "Cockpit_27",
     "name": "Cockpit_27_Vane_Extension",
     "capsule": "Cockpit",
     "number": 27,
+    "geometry_id": "Cockpit_27",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -0.84961,
-      0.19491,
-      2.50652
+      -0.93025,
+      0.10871,
+      2.5695
     ],
     "dimensions": [
       0.2255,
       1.31059,
       0.923
     ],
-    "faces": 1692
+    "faces": 3404
   },
   {
     "id": "Cockpit_28",
     "name": "Cockpit_28_Vane_Extension",
     "capsule": "Cockpit",
     "number": 28,
+    "geometry_id": "Cockpit_28",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      0.84961,
-      0.19491,
-      2.50652
+      0.93025,
+      0.10871,
+      2.5695
     ],
     "dimensions": [
       0.2255,
       1.31059,
       0.923
     ],
-    "faces": 1692
+    "faces": 3406
   },
   {
     "id": "Cockpit_29",
     "name": "Cockpit_29_Actuator",
     "capsule": "Cockpit",
     "number": 29,
+    "geometry_id": "Cockpit_29",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -2.19678,
-      2.1885,
-      2.81134
+      -2.15575,
+      2.09736,
+      2.81375
     ],
     "dimensions": [
       0.4925,
       1.59328,
       0.62034
     ],
-    "faces": 3322
+    "faces": 6574
   },
   {
     "id": "Cockpit_30",
     "name": "Cockpit_30_Actuator",
     "capsule": "Cockpit",
     "number": 30,
+    "geometry_id": "Cockpit_30",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      2.19678,
-      2.1885,
-      2.81134
+      2.15575,
+      2.09736,
+      2.81375
     ],
     "dimensions": [
       0.4925,
       1.59328,
       0.62034
     ],
-    "faces": 3322
+    "faces": 6584
   }
 ]

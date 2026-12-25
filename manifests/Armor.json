@@ -4,6 +4,7 @@
     "name": "Armor_01_C_Rear_Coronet",
     "capsule": "Armor",
     "number": 1,
+    "geometry_id": "Armor_01_C",
     "instance": "C",
     "installed": true,
     "rotation_xyz": [
@@ -12,22 +13,23 @@
       0.0
     ],
     "origin": [
-      -0.00129,
-      0.63885,
-      3.89198
+      -0.0,
+      0.59575,
+      3.86533
     ],
     "dimensions": [
-      3.22653,
-      1.75519,
-      0.64154
+      3.22696,
+      1.75581,
+      0.64153
     ],
-    "faces": 5222
+    "faces": 9032
   },
   {
     "id": "Armor_01_D",
     "name": "Armor_01_D_Rear_Hatch",
     "capsule": "Armor",
     "number": 1,
+    "geometry_id": "Armor_01_D",
     "instance": "D",
     "installed": true,
     "rotation_xyz": [
@@ -36,22 +38,48 @@
       0.0
     ],
     "origin": [
-      0.00072,
-      1.47837,
-      2.9789
+      -0.0,
+      1.40301,
+      2.91411
     ],
     "dimensions": [
       1.904,
-      1.88257,
-      1.6155
+      0.50457,
+      1.54857
     ],
-    "faces": 20672
+    "faces": 18650
+  },
+  {
+    "id": "Armor_01_Frame",
+    "name": "Armor_01_Frame_Rear_Carrier",
+    "capsule": "Armor",
+    "number": 1,
+    "geometry_id": "Armor_01_Frame",
+    "instance": "Frame",
+    "installed": true,
+    "rotation_xyz": [
+      0.1309,
+      -0.0,
+      0.0
+    ],
+    "origin": [
+      -0.0,
+      0.65359,
+      2.98862
+    ],
+    "dimensions": [
+      1.14101,
+      1.608,
+      1.93796
+    ],
+    "faces": 5972
   },
   {
     "id": "Armor_01_L",
     "name": "Armor_01_L_Side_Armor",
     "capsule": "Armor",
     "number": 1,
+    "geometry_id": "Armor_01_L",
     "instance": "L",
     "installed": true,
     "rotation_xyz": [
@@ -60,22 +88,23 @@
       0.0
     ],
     "origin": [
-      1.42861,
-      -0.40633,
-      2.81926
+      1.15839,
+      -0.18198,
+      2.90822
     ],
     "dimensions": [
-      1.07066,
-      2.99195,
+      1.06764,
+      2.98676,
       2.02076
     ],
-    "faces": 19852
+    "faces": 26974
   },
   {
     "id": "Armor_01_R",
     "name": "Armor_01_R_Side_Armor",
     "capsule": "Armor",
     "number": 1,
+    "geometry_id": "Armor_01_R",
     "instance": "R",
     "installed": true,
     "rotation_xyz": [
@@ -84,22 +113,48 @@
       0.0
     ],
     "origin": [
-      -1.42861,
-      -0.40633,
-      2.81926
+      -1.15847,
+      -0.18198,
+      2.90823
     ],
     "dimensions": [
-      1.0706,
-      2.99196,
+      1.06782,
+      2.98677,
       2.02065
     ],
-    "faces": 19852
+    "faces": 27002
+  },
+  {
+    "id": "Armor_02_A_R",
+    "name": "Armor_02_A_R_Sensor_Chassis",
+    "capsule": "Armor",
+    "number": 2,
+    "geometry_id": "Armor_02_A_R",
+    "instance": "A_R",
+    "installed": true,
+    "rotation_xyz": [
+      0.1309,
+      -0.0,
+      0.0
+    ],
+    "origin": [
+      -0.20745,
+      -0.26777,
+      4.55377
+    ],
+    "dimensions": [
+      0.4141,
+      3.02036,
+      1.57
+    ],
+    "faces": 3720
   },
   {
     "id": "Armor_02_A",
     "name": "Armor_02_A_Sensor_Chassis",
     "capsule": "Armor",
     "number": 2,
+    "geometry_id": "Armor_02_A",
     "instance": "A",
     "installed": true,
     "rotation_xyz": [
@@ -108,22 +163,23 @@
       0.0
     ],
     "origin": [
-      -0.0,
-      -0.29916,
-      4.81422
+      0.20745,
+      -0.26777,
+      4.55377
     ],
     "dimensions": [
-      0.829,
-      3.06583,
-      1.64
+      0.4141,
+      3.02036,
+      1.57
     ],
-    "faces": 1183
+    "faces": 3724
   },
   {
     "id": "Armor_02_B",
     "name": "Armor_02_B_Crown_Shell",
     "capsule": "Armor",
     "number": 2,
+    "geometry_id": "Armor_02_B",
     "instance": "B",
     "installed": true,
     "rotation_xyz": [
@@ -132,22 +188,23 @@
       0.0
     ],
     "origin": [
-      -0.00013,
-      -0.14333,
-      5.31211
+      0.0,
+      -0.06707,
+      4.86985
     ],
     "dimensions": [
       0.722,
-      3.11299,
+      2.94937,
       1.39437
     ],
-    "faces": 7169
+    "faces": 10200
   },
   {
     "id": "Armor_02_C",
     "name": "Armor_02_C_Forehead_Camera",
     "capsule": "Armor",
     "number": 2,
+    "geometry_id": "Armor_02_C",
     "instance": "C",
     "installed": true,
     "rotation_xyz": [
@@ -156,22 +213,23 @@
       0.0
     ],
     "origin": [
-      -0.00597,
-      -1.81263,
-      4.95665
+      0.0,
+      -1.8054,
+      4.70049
     ],
     "dimensions": [
-      0.735,
-      0.65517,
-      0.86422
+      0.729,
+      0.796,
+      0.99836
     ],
-    "faces": 1139
+    "faces": 3046
   },
   {
     "id": "Armor_03",
     "name": "Armor_03_Vulcan_Cowling",
     "capsule": "Armor",
     "number": 3,
+    "geometry_id": "Armor_03",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -180,22 +238,23 @@
       0.0
     ],
     "origin": [
-      -0.97994,
-      -0.30613,
-      4.46277
+      -0.91749,
+      -0.45967,
+      4.47712
     ],
     "dimensions": [
-      1.32695,
-      3.51006,
+      1.32499,
+      3.49289,
       1.38788
     ],
-    "faces": 14770
+    "faces": 20816
   },
   {
     "id": "Armor_04",
     "name": "Armor_04_Vulcan_Cowling",
     "capsule": "Armor",
     "number": 4,
+    "geometry_id": "Armor_04",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -204,46 +263,48 @@
       0.0
     ],
     "origin": [
-      0.97994,
-      -0.30613,
-      4.46277
+      0.91749,
+      -0.45967,
+      4.47712
     ],
     "dimensions": [
-      1.327,
-      3.51,
+      1.32499,
+      3.49288,
       1.38788
     ],
-    "faces": 14770
+    "faces": 20826
   },
   {
     "id": "Armor_05",
     "name": "Armor_05_Pedestal_Foot",
     "capsule": "Armor",
     "number": 5,
+    "geometry_id": "Armor_05",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      0.0,
-      0.31854,
-      0.19784
+      -0.0,
+      0.36525,
+      0.2085
     ],
     "dimensions": [
       1.526,
       1.5815,
       0.417
     ],
-    "faces": 2622
+    "faces": 4896
   },
   {
     "id": "Armor_06_L",
     "name": "Armor_06_L_Reflector_Foil",
     "capsule": "Armor",
     "number": 6,
+    "geometry_id": "Armor_06_L",
     "instance": "L",
     "installed": true,
     "rotation_xyz": [
@@ -252,22 +313,23 @@
       0.0
     ],
     "origin": [
-      0.49826,
-      -1.83606,
-      3.38522
+      0.4935,
+      -1.67444,
+      3.40678
     ],
     "dimensions": [
       0.68281,
-      0.42986,
+      0.43186,
       0.23086
     ],
-    "faces": 59
+    "faces": 120
   },
   {
     "id": "Armor_06_R",
     "name": "Armor_06_R_Reflector_Foil",
     "capsule": "Armor",
     "number": 6,
+    "geometry_id": "Armor_06_R",
     "instance": "R",
     "installed": true,
     "rotation_xyz": [
@@ -276,118 +338,123 @@
       0.0
     ],
     "origin": [
-      -0.49826,
-      -1.83606,
-      3.38522
+      -0.4935,
+      -1.67444,
+      3.40678
     ],
     "dimensions": [
       0.68281,
-      0.42987,
+      0.43187,
       0.23086
     ],
-    "faces": 59
+    "faces": 120
   },
   {
     "id": "Armor_07_L",
     "name": "Armor_07_L_Shoulder_Pin",
     "capsule": "Armor",
     "number": 7,
+    "geometry_id": "Armor_07_L",
     "instance": "L",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      1.0105,
+      0.7635,
       0.5,
       1.022
     ],
     "dimensions": [
-      0.981,
+      0.983,
       0.286,
       0.286
     ],
-    "faces": 610
+    "faces": 956
   },
   {
     "id": "Armor_07_R",
     "name": "Armor_07_R_Shoulder_Pin",
     "capsule": "Armor",
     "number": 7,
+    "geometry_id": "Armor_07_L",
     "instance": "R",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
-      0.0
+      -0.0,
+      3.141593
     ],
     "origin": [
-      -1.0105,
+      -0.7635,
       0.5,
       1.022
     ],
     "dimensions": [
-      0.981,
+      0.983,
       0.286,
       0.286
     ],
-    "faces": 610
+    "faces": 956
   },
   {
     "id": "Armor_08_L",
     "name": "Armor_08_L_Double_Clevis",
     "capsule": "Armor",
     "number": 8,
+    "geometry_id": "Armor_08_L",
     "instance": "L",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      0.79293,
+      0.54841,
       0.14,
-      1.71517
+      1.67849
     ],
     "dimensions": [
-      0.79007,
+      0.79082,
       0.394,
-      0.2593
+      0.26005
     ],
-    "faces": 1512
+    "faces": 2980
   },
   {
     "id": "Armor_08_R",
     "name": "Armor_08_R_Double_Clevis",
     "capsule": "Armor",
     "number": 8,
+    "geometry_id": "Armor_08_L",
     "instance": "R",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
-      0.0
+      -0.0,
+      3.141593
     ],
     "origin": [
-      -0.79293,
+      -0.54841,
       0.14,
-      1.71517
+      1.67849
     ],
     "dimensions": [
-      0.79007,
+      0.79082,
       0.394,
-      0.2593
+      0.26005
     ],
-    "faces": 1512
+    "faces": 2980
   },
   {
     "id": "Armor_09",
     "name": "Armor_09_Vulcan_Barrel",
     "capsule": "Armor",
     "number": 9,
+    "geometry_id": "Armor_09",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -396,22 +463,23 @@
       0.0
     ],
     "origin": [
-      -0.91098,
-      -1.60696,
-      4.14071
+      -0.78525,
+      -1.45144,
+      4.16091
     ],
     "dimensions": [
-      0.6925,
-      0.675,
+      0.5345,
+      0.702,
       0.231
     ],
-    "faces": 1974
+    "faces": 2796
   },
   {
     "id": "Armor_10",
     "name": "Armor_10_Vulcan_Barrel",
     "capsule": "Armor",
     "number": 10,
+    "geometry_id": "Armor_10",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -420,46 +488,73 @@
       0.0
     ],
     "origin": [
-      0.91098,
-      -1.60695,
-      4.14071
+      0.78525,
+      -1.45144,
+      4.16091
     ],
     "dimensions": [
-      0.6925,
-      0.675,
+      0.5345,
+      0.702,
       0.231
     ],
-    "faces": 1974
+    "faces": 2796
   },
   {
     "id": "Armor_11",
     "name": "Armor_11_Articulated_Spine",
     "capsule": "Armor",
     "number": 11,
+    "geometry_id": "Armor_11",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
+      -0.0,
+      0.0
+    ],
+    "origin": [
       0.0,
+      0.27442,
+      1.10606
+    ],
+    "dimensions": [
+      1.11451,
+      1.03683,
+      1.85787
+    ],
+    "faces": 21068
+  },
+  {
+    "id": "Armor_11_Ram",
+    "name": "Armor_11_Ram_Swing_Ram",
+    "capsule": "Armor",
+    "number": 11,
+    "geometry_id": "Armor_11_Ram",
+    "instance": "Ram",
+    "installed": true,
+    "rotation_xyz": [
+      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
       -0.0,
-      0.28756,
-      1.48979
+      0.28489,
+      2.4135
     ],
     "dimensions": [
-      1.23186,
-      1.03683,
-      2.95739
+      0.592,
+      0.69046,
+      1.443
     ],
-    "faces": 11423
+    "faces": 6936
   },
   {
     "id": "Armor_12",
     "name": "Armor_12_Antenna_Key",
     "capsule": "Armor",
     "number": 12,
+    "geometry_id": "Armor_12",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -468,22 +563,23 @@
       0.0
     ],
     "origin": [
-      0.0,
-      -2.0901,
-      3.89426
+      -0.0,
+      -1.86913,
+      3.82476
     ],
     "dimensions": [
-      0.498,
-      0.623,
-      0.172
+      0.486,
+      0.324,
+      0.1855
     ],
-    "faces": 294
+    "faces": 620
   },
   {
     "id": "Armor_13",
     "name": "Armor_13_Visor_Brim",
     "capsule": "Armor",
     "number": 13,
+    "geometry_id": "Armor_13",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -493,21 +589,22 @@
     ],
     "origin": [
       -0.0,
-      -1.9744,
-      3.73545
+      -1.9284,
+      3.66516
     ],
     "dimensions": [
-      2.22391,
-      1.12236,
-      0.99697
+      2.17949,
+      1.06666,
+      0.61159
     ],
-    "faces": 3448
+    "faces": 7386
   },
   {
     "id": "Armor_14",
     "name": "Armor_14_Crest_Keystone",
     "capsule": "Armor",
     "number": 14,
+    "geometry_id": "Armor_14",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -516,22 +613,23 @@
       0.0
     ],
     "origin": [
-      0.00096,
-      -2.58104,
-      3.88034
+      -0.0,
+      -2.38481,
+      3.91765
     ],
     "dimensions": [
       0.68219,
       0.58637,
       0.74268
     ],
-    "faces": 1176
+    "faces": 3000
   },
   {
     "id": "Armor_15",
     "name": "Armor_15_V_Fin",
     "capsule": "Armor",
     "number": 15,
+    "geometry_id": "Armor_15",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -540,22 +638,23 @@
       0.0
     ],
     "origin": [
-      -0.78537,
-      -2.35621,
-      4.4098
+      -1.18885,
+      -2.4026,
+      4.69944
     ],
     "dimensions": [
-      2.16002,
-      0.28703,
-      1.79131
+      2.16064,
+      0.28541,
+      1.79199
     ],
-    "faces": 230
+    "faces": 2426
   },
   {
     "id": "Armor_16",
     "name": "Armor_16_V_Fin",
     "capsule": "Armor",
     "number": 16,
+    "geometry_id": "Armor_16",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -564,22 +663,23 @@
       0.0
     ],
     "origin": [
-      0.78537,
-      -2.35621,
-      4.4098
+      1.18885,
+      -2.40259,
+      4.69944
     ],
     "dimensions": [
-      2.16002,
-      0.28701,
-      1.79131
+      2.16064,
+      0.28543,
+      1.79199
     ],
-    "faces": 230
+    "faces": 2440
   },
   {
     "id": "Armor_17",
     "name": "Armor_17_Optical_Visor",
     "capsule": "Armor",
     "number": 17,
+    "geometry_id": "Armor_17",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -589,21 +689,22 @@
     ],
     "origin": [
       0.0,
-      -1.79334,
-      3.26693
+      -1.74103,
+      3.34009
     ],
     "dimensions": [
       2.12,
       0.83324,
       0.90001
     ],
-    "faces": 812
+    "faces": 1888
   },
   {
     "id": "Armor_18",
     "name": "Armor_18_Respirator",
     "capsule": "Armor",
     "number": 18,
+    "geometry_id": "Armor_18",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -612,22 +713,23 @@
       0.0
     ],
     "origin": [
-      -0.0,
-      -1.84508,
-      2.43098
+      0.0,
+      -1.79283,
+      2.3206
     ],
     "dimensions": [
       1.50375,
-      0.90923,
+      0.87272,
       1.382
     ],
-    "faces": 8125
+    "faces": 13236
   },
   {
     "id": "Armor_19",
     "name": "Armor_19_Cheek_Plate",
     "capsule": "Armor",
     "number": 19,
+    "geometry_id": "Armor_19",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -636,22 +738,23 @@
       0.0
     ],
     "origin": [
-      -0.79649,
-      -1.28992,
-      2.42894
+      -0.62463,
+      -1.21954,
+      2.44045
     ],
     "dimensions": [
-      0.7064,
-      0.85829,
-      1.17173
+      0.70822,
+      0.85339,
+      1.17177
     ],
-    "faces": 2080
+    "faces": 4634
   },
   {
     "id": "Armor_20",
     "name": "Armor_20_Cheek_Plate",
     "capsule": "Armor",
     "number": 20,
+    "geometry_id": "Armor_20",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -660,22 +763,23 @@
       0.0
     ],
     "origin": [
-      0.79649,
-      -1.28992,
-      2.42894
+      0.62463,
+      -1.21954,
+      2.44045
     ],
     "dimensions": [
-      0.7064,
-      0.85832,
-      1.17173
+      0.70822,
+      0.85339,
+      1.17177
     ],
-    "faces": 2080
+    "faces": 4636
   },
   {
     "id": "Armor_21",
     "name": "Armor_21_Mandible_Yoke",
     "capsule": "Armor",
     "number": 21,
+    "geometry_id": "Armor_21",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -684,22 +788,23 @@
       0.0
     ],
     "origin": [
-      -0.0,
-      -1.02219,
-      2.60057
+      0.0,
+      -1.00664,
+      2.4621
     ],
     "dimensions": [
       1.488,
-      0.47429,
-      0.32339
+      0.64513,
+      0.57866
     ],
-    "faces": 432
+    "faces": 1144
   },
   {
     "id": "Armor_22",
     "name": "Armor_22_Brow_Bridge",
     "capsule": "Armor",
     "number": 22,
+    "geometry_id": "Armor_22",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -709,93 +814,97 @@
     ],
     "origin": [
       0.0,
-      -1.38336,
-      3.95266
+      -1.50367,
+      3.81643
     ],
     "dimensions": [
-      2.31576,
-      1.00622,
-      0.94845
+      2.472,
+      0.9735,
+      0.95743
     ],
-    "faces": 638
+    "faces": 5060
   },
   {
     "id": "Armor_23",
     "name": "Armor_23_Chest_Cradle",
     "capsule": "Armor",
     "number": 23,
+    "geometry_id": "Armor_23",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      0.00012,
-      -1.06732,
-      0.50672
+      -0.0,
+      -0.84946,
+      0.341
     ],
     "dimensions": [
       1.50718,
-      1.7645,
-      0.526
+      1.64708,
+      0.568
     ],
-    "faces": 4530
+    "faces": 9268
   },
   {
     "id": "Armor_24",
     "name": "Armor_24_Pivot_Truss",
     "capsule": "Armor",
     "number": 24,
+    "geometry_id": "Armor_24",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -0.5997,
-      -0.2294,
-      0.81495
+      -0.502,
+      -0.2789,
+      0.9287
     ],
     "dimensions": [
       0.37,
-      1.01733,
-      1.79367
+      1.26426,
+      1.90905
     ],
-    "faces": 2311
+    "faces": 4702
   },
   {
     "id": "Armor_25",
     "name": "Armor_25_Pivot_Truss",
     "capsule": "Armor",
     "number": 25,
+    "geometry_id": "Armor_25",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      0.5997,
-      -0.2294,
-      0.81495
+      0.502,
+      -0.2789,
+      0.9287
     ],
     "dimensions": [
       0.37,
-      1.01733,
-      1.79367
+      1.26426,
+      1.90905
     ],
-    "faces": 2311
+    "faces": 4696
   },
   {
     "id": "Armor_26",
     "name": "Armor_26_Mask_Spine",
     "capsule": "Armor",
     "number": 26,
+    "geometry_id": "Armor_26",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
@@ -804,207 +913,215 @@
       0.0
     ],
     "origin": [
-      -0.0,
-      -1.49122,
-      3.2057
+      0.0,
+      -1.46002,
+      3.20713
     ],
     "dimensions": [
       0.42,
       0.328,
       2.397
     ],
-    "faces": 1070
+    "faces": 3036
   },
   {
     "id": "Armor_27",
     "name": "Armor_27_Collar_Back_Bridge",
     "capsule": "Armor",
     "number": 27,
+    "geometry_id": "Armor_27",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      0.0,
-      0.967,
-      1.02045
+      -0.0,
+      0.95855,
+      1.0755
     ],
     "dimensions": [
-      2.87442,
-      0.3704,
+      2.87538,
+      0.37203,
       0.641
     ],
-    "faces": 634
+    "faces": 1252
   },
   {
     "id": "Armor_28",
     "name": "Armor_28_Chest_Louvre",
     "capsule": "Armor",
     "number": 28,
+    "geometry_id": "Armor_28",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      0.0,
-      -2.27706,
-      0.58156
+      -0.0,
+      -2.29,
+      0.34725
     ],
     "dimensions": [
       1.992,
       2.084,
-      0.5395
+      0.7625
     ],
-    "faces": 7136
+    "faces": 15410
   },
   {
     "id": "Armor_29",
     "name": "Armor_29_Collar_Rail",
     "capsule": "Armor",
     "number": 29,
+    "geometry_id": "Armor_29",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -1.47767,
-      0.15449,
-      1.21856
+      -1.39779,
+      0.08775,
+      0.96485
     ],
     "dimensions": [
-      0.33616,
-      2.15833,
-      1.02592
+      0.33653,
+      2.16007,
+      1.02629
     ],
-    "faces": 13253
+    "faces": 12014
   },
   {
     "id": "Armor_30",
     "name": "Armor_30_Collar_Rail",
     "capsule": "Armor",
     "number": 30,
+    "geometry_id": "Armor_30",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      1.47767,
-      0.15271,
-      1.21856
+      1.39779,
+      0.08775,
+      0.96485
     ],
     "dimensions": [
-      0.33616,
-      2.15833,
-      1.02592
+      0.33653,
+      2.16007,
+      1.02629
     ],
-    "faces": 13253
+    "faces": 11986
   },
   {
     "id": "Armor_31",
     "name": "Armor_31_Collar_Front_Bridge",
     "capsule": "Armor",
     "number": 31,
+    "geometry_id": "Armor_31",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      0.00773,
-      -2.93336,
-      0.73227
+      0.0,
+      -2.82648,
+      0.7065
     ],
     "dimensions": [
-      2.1059,
-      0.31226,
-      0.415
+      2.10648,
+      0.30695,
+      0.357
     ],
-    "faces": 2682
+    "faces": 1414
   },
   {
     "id": "Armor_32",
     "name": "Armor_32_Collar_Insert",
     "capsule": "Armor",
     "number": 32,
+    "geometry_id": "Armor_32",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      -1.23274,
-      -1.31223,
-      0.9005
+      -1.20853,
+      -1.1345,
+      0.92086
     ],
     "dimensions": [
-      0.66501,
-      2.60908,
+      0.65974,
+      3.585,
       0.89186
     ],
-    "faces": 3274
+    "faces": 6426
   },
   {
     "id": "Armor_33",
     "name": "Armor_33_Collar_Insert",
     "capsule": "Armor",
     "number": 33,
+    "geometry_id": "Armor_33",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
-      1.23274,
-      -1.31223,
-      0.9005
+      1.20853,
+      -1.1345,
+      0.92086
     ],
     "dimensions": [
-      0.66501,
-      2.60908,
+      0.65974,
+      3.585,
       0.89186
     ],
-    "faces": 3274
+    "faces": 6398
   },
   {
     "id": "Armor_34",
     "name": "Armor_34_Chest_Blue_Spoiler",
     "capsule": "Armor",
     "number": 34,
+    "geometry_id": "Armor_34",
     "instance": "",
     "installed": true,
     "rotation_xyz": [
       0.0,
-      0.0,
+      -0.0,
       0.0
     ],
     "origin": [
       0.0,
-      -3.3971,
-      0.40384
+      -3.291,
+      0.427
     ],
     "dimensions": [
       1.918,
       0.422,
       0.188
     ],
-    "faces": 1816
+    "faces": 3096
   }
 ]

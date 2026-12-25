@@ -1,30 +1,94 @@
 [
   {
     "scene": "Armor",
-    "pieces": 42,
-    "installed": 42,
-    "faces": 202073,
-    "sha256": "1717f31b4ffdfd4b9cd0d45470e822551f0275bb6b87958d2d1424877a63515b"
+    "pieces": 45,
+    "installed": 45,
+    "faces": 322734,
+    "sha256": "2993029f6d8baa202183f30031d2199604c85ff885c6a2cb98da40cdffd4d85d",
+    "parts_sha256": "05137f7821747587c3da46b422c66cc341a8ce8eafc920d536a3ff6931ccd837",
+    "geometry": {
+      "pairs_checked": 990,
+      "near_boxes": 146,
+      "contact_pairs": 91,
+      "min_gap_bu": 0.0006199722842728691,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "required_interfaces": 13,
+      "closed_single_solids": 45,
+      "self_intersections": 0,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonmanifold_vertices": 0
+    }
   },
   {
     "scene": "Frame",
-    "pieces": 30,
-    "installed": 30,
-    "faces": 199210,
-    "sha256": "26f8dd84b8e735ab07ec8c105599e4792b5cf3191c93ef720dc267f85a62654c"
+    "pieces": 35,
+    "installed": 35,
+    "faces": 440990,
+    "sha256": "8240ba2d6650747624a7cd04b4b3df1850854007e1d6c06390efb9ea309b4386",
+    "parts_sha256": "05137f7821747587c3da46b422c66cc341a8ce8eafc920d536a3ff6931ccd837",
+    "geometry": {
+      "pairs_checked": 595,
+      "near_boxes": 99,
+      "contact_pairs": 52,
+      "min_gap_bu": 0.0006327592208932726,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "required_interfaces": 19,
+      "closed_single_solids": 35,
+      "self_intersections": 0,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonmanifold_vertices": 0
+    }
   },
   {
     "scene": "Cockpit",
-    "pieces": 38,
-    "installed": 37,
-    "faces": 189857,
-    "sha256": "89f787444ad4da47bacd45d197f3d38cd3c3526c1574879a02741b1b20f674a6"
+    "pieces": 40,
+    "installed": 39,
+    "faces": 377476,
+    "sha256": "430bd76c879962534359e3facc5f925326bb71b467e5d9e9c631c3af31570419",
+    "parts_sha256": "05137f7821747587c3da46b422c66cc341a8ce8eafc920d536a3ff6931ccd837",
+    "geometry": {
+      "pairs_checked": 741,
+      "near_boxes": 98,
+      "contact_pairs": 68,
+      "min_gap_bu": 0.000608378729544707,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "required_interfaces": 8,
+      "closed_single_solids": 40,
+      "self_intersections": 0,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonmanifold_vertices": 0
+    }
   },
   {
     "scene": "Combined",
-    "pieces": 98,
-    "installed": 98,
-    "faces": 538782,
-    "sha256": "7402110d17a71427258ef0f8745b942548f86a3d9cbe8eeab5c010a7b7473026"
+    "pieces": 108,
+    "installed": 108,
+    "faces": 1025322,
+    "sha256": "5ceb96abfe0f9b144ce784c49e8889dfb9eb580bc697c9512b620f6e3680cbbf",
+    "parts_sha256": "05137f7821747587c3da46b422c66cc341a8ce8eafc920d536a3ff6931ccd837",
+    "geometry": {
+      "pairs_checked": 5778,
+      "near_boxes": 471,
+      "contact_pairs": 261,
+      "min_gap_bu": 0.0006043162993442408,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "required_interfaces": 39,
+      "closed_single_solids": 108,
+      "self_intersections": 0,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonmanifold_vertices": 0
+    }
   }
 ]
