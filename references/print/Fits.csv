@@ -16,7 +16,7 @@ Armor,A13,1,1,pin,Armor_34,Armor_28,Armor_34.trial.stl,Armor_28.trial.stl,0.0128
 Armor,A14,1,1,pin,Armor_07_L,Armor_11,Armor_07_L.trial.stl,Armor_11.trial.stl,0.01957325282,0.2243,,,5,pin L outward,#align/A14/1/1,#slice/A14/1/1,untested
 Armor,A14,2,1,pin,Armor_07_R,Armor_11,Armor_07_L.trial.stl,Armor_11.trial.stl,0.01957269538,0.2243,,,8,pin R outward,#align/A14/2/1,#slice/A14/2/1,untested
 Armor,A15,1,1,pin,Armor_33,Armor_30,Armor_33.trial.stl,Armor_30.trial.stl,0.01278871381,0.1508,,,12,rail seam L,#align/A15/1/1,#slice/A15/1/1,untested
-Armor,A15,2,1,pin,Armor_32,Armor_29,Armor_32.trial.stl,Armor_29.trial.stl,0.01259308427,0.1508,,,14,rail seam R,#align/A15/2/1,#slice/A15/2/1,untested
+Armor,A15,2,1,pin,Armor_32,Armor_29,Armor_32.trial.stl,Armor_29.trial.stl,0.01259308436,0.1508,,,14,rail seam R,#align/A15/2/1,#slice/A15/2/1,untested
 Armor,A16,3,1,pin,Armor_07_R,Armor_32,Armor_07_L.trial.stl,Armor_32.trial.stl,0.01340869724,0.1884,,,9,seat right frame,#align/A16/3/1,#slice/A16/3/1,untested
 Armor,A16,4,1,pin,Armor_07_L,Armor_33,Armor_07_L.trial.stl,Armor_33.trial.stl,0.01340869724,0.1884,,,6,seat left collar,#align/A16/4/1,#slice/A16/4/1,untested
 Armor,A16,5,1,pin,Armor_31,Armor_32,Armor_31.trial.stl,Armor_32.trial.stl,0.01329741856,0.1543,,,16,front bridge -Y,#align/A16/5/1,#slice/A16/5/1,untested
@@ -77,7 +77,7 @@ Combined,M17,3,1,cup,Frame_15,Frame_17_Front_R,Frame_15.trial.stl,Frame_17_Front
 Combined,M17,4,1,cup,Frame_15,Frame_17_Rear_R,Frame_15.trial.stl,Frame_17_Front_L.trial.stl,0.02630083584,0.1831,,,90,ball coupling Frame_17_Rear_R,#align/M17/4/1,#slice/M17/4/1,untested
 Combined,M18,1,1,cup,Frame_15,Frame_03_Neck,Frame_15.trial.stl,Frame_03_Neck.trial.stl,0.02327953865,0.2783,,,91,seat saddle,#align/M18/1/1,#slice/M18/1/1,untested
 Combined,M20,1,1,pin,Armor_33,Armor_30,Armor_33.trial.stl,Armor_30.trial.stl,0.01278872803,0.1508,,,84,rail seam L,#align/M20/1/1,#slice/M20/1/1,untested
-Combined,M20,2,1,pin,Armor_32,Armor_29,Armor_32.trial.stl,Armor_29.trial.stl,0.01259310298,0.1508,,,86,rail seam R,#align/M20/2/1,#slice/M20/2/1,untested
+Combined,M20,2,1,pin,Armor_32,Armor_29,Armor_32.trial.stl,Armor_29.trial.stl,0.01259310307,0.1508,,,86,rail seam R,#align/M20/2/1,#slice/M20/2/1,untested
 Combined,M21,2,1,pin,Cockpit_07,Armor_32,Cockpit_07.trial.stl,Armor_32.trial.stl,0.01340855929,0.1884,,,78,seat right frame,#align/M21/2/1,#slice/M21/2/1,untested
 Combined,M21,3,1,pin,Cockpit_08,Armor_33,Cockpit_08.trial.stl,Armor_33.trial.stl,0.01340847027,0.1884,,,72,close left frame,#align/M21/3/1,#slice/M21/3/1,untested
 Combined,M22,1,1,pin,Armor_07_L,Frame_01_L,Armor_07_L.trial.stl,Frame_01_L.trial.stl,0.01316038274,0.1884,,,73,rotor L outward,#align/M22/1/1,#slice/M22/1/1,untested

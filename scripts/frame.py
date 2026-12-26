@@ -851,13 +851,13 @@ def shaft_blank(shaft, length):
         sidebolt(a.x+.062*s,a.y,a.z,.077,s,T)
 
 
-def barrel_blank(casing,length,s,refined):
+def barrel_blank(casing,length,s,refined,fixture=False):
     # Cylinder ends have their own origins. The mounting distance is never
     # used to set a mesh dimension. See placements.actuators for the stroke.
     index='L' if s>0 else 'R'
     a,b=Vector((0,0,-length/.7)),Vector()
     part(casing, {18:'Rear_Actuator',19:'Jaw_Actuator',20:'Jaw_Actuator',
-                  21:'Pivot_Actuator'}[casing],index if casing in (18,21) else '')
+                  21:'Pivot_Actuator'}[casing],index if casing in (18,21) else 'Gauge' if fixture else '')
     # Return lip and piston bore around the telescopic chrome rod.
     turn(a,b,[(.309,.113),(.309,.143),(.311,.152),(.316,.16),(.329,.16),
               (.332,.156),(.339,.156),(.342,.16),(.356,.16),(.362,.153),
@@ -886,6 +886,11 @@ def barrel_blank(casing,length,s,refined):
         for t in (.435,.749):
             p=a.lerp(b,t)
             cyl(p+.136*q,p+.187*q,.023,R,12,.002)
+        # The hard line is outboard, but the scale is read from the front
+        # after mounting. Do not mirror the rear and pivot actuators.
+        if casing in (19,20) and not fixture:
+            normal=Vector((.45*s,1,0)).normalized()
+            w=v.cross(normal)
         # Calibration ticks printed onto the curved surface.
         for j in range(4):
             t=.429+.01*j if casing in (19,20) else .734+.01*j

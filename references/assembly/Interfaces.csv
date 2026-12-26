@@ -44,7 +44,7 @@ Armor,A12,angled_arms,Armor_24,Armor_11,0.0006500094949,0.01340920408
 Armor,A12,angled_arms,Armor_25,Armor_11,0.00064999761,0.01340895891
 Armor,A13,louvres,Armor_28,Armor_34,0.0006223809193,0.01283924747
 Armor,A13,louvres,Armor_23,Armor_28,0.00064121373,0.01322775411
-Armor,A15,collar_rails,Armor_29,Armor_32,0.0006104481888,0.01259308427
+Armor,A15,collar_rails,Armor_29,Armor_32,0.0006104481931,0.01259308436
 Armor,A15,collar_rails,Armor_30,Armor_33,0.0006199313062,0.01278871381
 Armor,A15,collar_rails,Armor_27,Armor_29,0.000640769507,0.01321859012
 Armor,A15,collar_rails,Armor_27,Armor_30,0.000638764727,0.01317723303
@@ -64,8 +64,8 @@ Frame,F04,ball_rods,Frame_15,Frame_17_Front_L,0.001289231452,0.02659586943
 Frame,F04,ball_rods,Frame_15,Frame_17_Front_R,0.001289231452,0.02659586943
 Frame,F04,ball_rods,Frame_15,Frame_17_Rear_L,0.001278424244,0.02637292489
 Frame,F04,ball_rods,Frame_15,Frame_17_Rear_R,0.001278425545,0.02637295173
-Frame,F05,front_actuators,Frame_17_Front_L,Frame_19,0.000665361817,0.01372591087
-Frame,F05,front_actuators,Frame_17_Front_R,Frame_20,0.0006654015812,0.01372673118
+Frame,F05,front_actuators,Frame_17_Front_L,Frame_19,0.0006653686774,0.0137260524
+Frame,F05,front_actuators,Frame_17_Front_R,Frame_20,0.0006603733923,0.01362300344
 Frame,F03,stand_actuators,Frame_16_L,Frame_18_L,0.0006509866921,0.01342936292
 Frame,F03,stand_actuators,Frame_16_R,Frame_18_R,0.0006508780649,0.01342712202
 Frame,F05,stand_actuators,Frame_17_Rear_L,Frame_21_L,0.0007561788844,0.01559939826
@@ -99,7 +99,7 @@ Frame,F03,crank_ends,Frame_03_C,Frame_18_L,0.0006499843293,0.01340868493
 Frame,F03,crank_ends,Frame_03_Neck,Frame_16_L,0.001548066736,0.0319354455
 Frame,F03,crank_ends,Frame_03_Neck,Frame_16_R,0.001548057489,0.03193525473
 Frame,F06,crank_ends,Frame_03_B,Frame_20,0.001473429822,0.03039574243
-Frame,F06,crank_ends,Frame_03_C,Frame_19,0.001473419051,0.03039552023
+Frame,F06,crank_ends,Frame_03_C,Frame_19,0.001473446173,0.03039607973
 Cockpit,C01,canopy_hinge,Cockpit_02_C,Cockpit_02_E,0.0006458773684,0.01332396144
 Cockpit,C01,canopy_hinge,Cockpit_02_D,Cockpit_02_E,0.0006355998087,0.01311194316
 Cockpit,C11,landing_axle,Cockpit_23,Cockpit_24_L,0.0006499961019,0.01340892779
@@ -180,8 +180,8 @@ Combined,M17,ball_rods,Frame_15,Frame_17_Front_L,0.001298522827,0.02678754347
 Combined,M17,ball_rods,Frame_15,Frame_17_Front_R,0.001298522827,0.02678754347
 Combined,M17,ball_rods,Frame_15,Frame_17_Rear_L,0.001274967173,0.02630160814
 Combined,M17,ball_rods,Frame_15,Frame_17_Rear_R,0.001274929736,0.02630083584
-Combined,M19,front_actuators,Frame_17_Front_L,Frame_19,0.0006653776356,0.0137262372
-Combined,M19,front_actuators,Frame_17_Front_R,Frame_20,0.0006653898954,0.01372649011
+Combined,M19,front_actuators,Frame_17_Front_L,Frame_19,0.0006653815739,0.01372631844
+Combined,M19,front_actuators,Frame_17_Front_R,Frame_20,0.0006603388574,0.01362229101
 Combined,M16,chest_actuators,Frame_16_L,Frame_21_L,0.0006991246786,0.01442241316
 Combined,M16,chest_actuators,Frame_16_R,Frame_21_R,0.0006992069093,0.01442410952
 Combined,M19,chest_actuators,Frame_17_Rear_L,Frame_18_L,0.0006513930904,0.01343774661
@@ -227,7 +227,7 @@ Combined,M04,angled_arms,Armor_24,Armor_11,0.0006500094949,0.01340920408
 Combined,M04,angled_arms,Armor_25,Armor_11,0.00064999761,0.01340895891
 Combined,M13,louvres,Armor_28,Armor_34,0.0006223808113,0.01283924524
 Combined,M14,louvres,Armor_23,Armor_28,0.0006409157068,0.01322160611
-Combined,M20,collar_rails,Armor_29,Armor_32,0.000610449096,0.01259310298
+Combined,M20,collar_rails,Armor_29,Armor_32,0.0006104491004,0.01259310307
 Combined,M20,collar_rails,Armor_30,Armor_33,0.0006199319958,0.01278872803
 Combined,M20,collar_rails,Armor_27,Armor_29,0.0006407694305,0.01321858854
 Combined,M20,collar_rails,Armor_27,Armor_30,0.000638764634,0.01317723111
@@ -284,7 +284,7 @@ Combined,M16,lower_bearings,Armor_08_L,Frame_16_L,0.001600010518,0.03300700641
 Combined,M16,lower_bearings,Armor_08_R,Frame_16_R,0.001600058703,0.03300800043
 Combined,M19,upper_bearings,Frame_18_L,Frame_03_C,0.001476758299,0.0304644064
 Combined,M19,upper_bearings,Frame_18_R,Frame_03_B,0.001476713293,0.03046347795
-Combined,M19,upper_bearings,Frame_19,Cockpit_08,0.001472408551,0.03037467438
+Combined,M19,upper_bearings,Frame_19,Cockpit_08,0.001472401306,0.03037452493
 Combined,M19,upper_bearings,Frame_20,Cockpit_07,0.001472403723,0.03037457479
 Combined,M21,collar_lock,Armor_32,Cockpit_07,0.0006499782387,0.01340855929
 Combined,M21,collar_lock,Armor_33,Cockpit_08,0.0006499739234,0.01340847027

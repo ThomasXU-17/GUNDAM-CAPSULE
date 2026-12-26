@@ -64,7 +64,7 @@ def _slotted(center, normal, radius, angle, cap='silver'):
           [(-1,-1),(1,-1),(1,1),(-1,1)]],n*.024*r,'black',.0005)
 
 
-def _shoulder_rails(dz, refined):
+def _shoulder_rails(dz, refined, fixture=False):
     """Separate rear and forward mouldings with black inboard pivot inserts."""
     # The mating edge leans forward, as seen in 00_img_23. Both front
     # and rear mouldings swell outward slightly at the lower edge.
@@ -76,7 +76,8 @@ def _shoulder_rails(dz, refined):
             return back(y,z,depth-.236*(y-seam))
         def panel(points,depth,width,paint,bev=.01,face=back):
             poly([face(y,z,depth) for y,z in points],(-s*width,0,0),paint,bev)
-        part(number, 'Collar_Rail')
+        suffix='Gauge' if fixture else ''
+        part(number, 'Collar_Rail',suffix)
         # The lower corner sits clear of the shoulder rotor on Frame 01.
         tab=([(-.038,4.739),(-.139,4.722),(-.227,4.693),(-.322,4.639),
               (-.428,4.576),(-.481,4.57),(-.615,4.819)] if refined else
@@ -120,13 +121,13 @@ def _shoulder_rails(dz, refined):
                           (.502,5.466,.117),(.525,5.442,.077)]:
                 ink(y,z,w,.011)
             ink(.484,4.975,.292,.056)
-            marking('SERVICE',.63,5.005,.044,'yellow')
+            marking('SERVICE' if fixture else 'CAUTION',.63,5.005,.044,'yellow')
             ink(.451,4.949,.341,.01)
             ink(.547,4.925,.245,.011)
             ink(.529,5.341,.073,.064)
             ink(.539,5.351,.053,.044,'yellow')
 
-        part(number+3,'Collar_Insert')
+        part(number+3,'Collar_Insert',suffix)
         # Pierced yellow forward rail with a genuinely recessed inspection
         # window. Both apertures expose the dark backing and slotted studs.
         outside=[(-2.927,4.594),(-2.927,5.003),(-1.012,5.489),(-.839,4.81)]
@@ -152,10 +153,19 @@ def _shoulder_rails(dz, refined):
         if refined:
             for yy,zz,r in [(-1.383,5.189,.063),(-1.292,5.07,.071)]:
                 _slotted(front(yy,zz,.083),(s,-.236,.045),r,-.83*s,'gold')
-            for delta in (0,.101):
-                route=[(-1.703,4.94+delta),(-1.536,5.003+delta),
-                       (-1.508,5.031+delta),(-1.50,5.163+delta)]
-                line([front(y,z,.072) for y,z in route],.017,'silver')
+            if fixture:
+                for delta in (0,.101):
+                    route=[(-1.703,4.94+delta),(-1.536,5.003+delta),
+                           (-1.508,5.031+delta),(-1.50,5.163+delta)]
+                    line([front(y,z,.072) for y,z in route],.017,'silver')
+            else:
+                # Sweep two stepped pipes into the backing. Staggering the
+                # elbows in both axes keeps the upper lengths separate.
+                first=[(-1.641,.749),(-1.633,.907),(-1.629,.918),(-1.619,.925),
+                       (-1.584,.943),(-1.573,.951),(-1.570,.962),(-1.564,1.110)]
+                second=[(-1.571,.761)]+[(y+.070,z-.049) for y,z in first[1:-1]]+[(-1.494,1.117)]
+                for route in (first,second):
+                    line([front(y,z+4.12,.080) for y,z in route],.017,'silver')
             panel([(-2.86,4.703),(-2.861,4.803),(-2.401,4.86),
                    (-2.387,4.754)],.087,.015,'gold',.005,front)
         # Recessed tongue locks the forward insert to the rear shoulder.
@@ -178,7 +188,8 @@ def _shoulder_rails(dz, refined):
              (s*.084,0,0),'dark',.02)
         cyl((s*1.014,.501,5.142+dz),(s*1.294,.501,5.142+dz),.157,'gunmetal',36,.012)
         torus((s*1.024,.501,5.142+dz),(1,0,0),.129,.015,'steel',32)
-    _bridges(dz,refined)
+    if not fixture:
+        _bridges(dz,refined)
 
 
 def _bridges(dz,refined):

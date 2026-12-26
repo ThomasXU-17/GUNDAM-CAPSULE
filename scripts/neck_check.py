@@ -180,7 +180,14 @@ def engagement(rig,link,bodies,scale):
     hinge=bodies[host]
     x,z,p,q=map(np.array,(link.pin,link.axis,link.top,link.foot))
     y=np.cross(z,x)
-    tip=chords(bodies[link.rod],p+.021*x,z)[-1][1]
+    # F17 has a recessed end. Probe the flat annulus outside its .041
+    # mouth, independently of the sleeve-bottom probe. Using the central
+    # chord would overstate the remaining stroke by the pocket depth.
+    ring=[chords(bodies[link.rod],p+.051*(np.cos(a)*x+np.sin(a)*y),z)[-1][1]
+          for a in np.arange(16)*np.pi/8+.087]
+    if np.ptp(ring)>.00001:
+        raise ValueError((rig.mode,link.rod,'non-planar shaft tip',ring))
+    tip=max(ring)
     bottom=chords(sleeve,q+.021*x,z)[0][0]
     directions=[np.cos(a)*z+np.sin(a)*y for a in np.arange(32)*np.pi/16+.083]
     mouth=max(chords(sleeve,q+.08*(np.cos(a)*x+np.sin(a)*y),z)[0][0]

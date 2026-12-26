@@ -55,16 +55,29 @@ def collect(folder, sections=None):
 
 
     if not sections or 'Frame' in sections:
-        # Model the old cutting gauge outside the list of real components.
-        fixtures=folder/'fixtures'
-        fixtures.mkdir(exist_ok=True)
-        g.begin('Frame',bpy.context.scene.collection)
-        frame.cradle(2.40,True,fixture=True)
-        g.finish()
-        gauge=g.OBJECTS.pop()
-        assert gauge['part_id']=='Frame_03_Gauge'
+        def gauges():
+            frame.cradle(2.40,True,fixture=True)
+            for casing,s in ((19,1),(20,-1)):
+                frame.barrel_blank(casing,1.479,s,True,fixture=True)
+        collect_gauges(folder,'Frame',gauges,3)
+    if not sections or 'Armor' in sections or 'Support' in sections:
+        collect_gauges(folder,'Armor',lambda: armor_body._shoulder_rails(-4.12,True,fixture=True),4)
+
+
+def collect_gauges(folder,capsule,draw,count):
+    """Keep tooling out of the parts inventory and out of all four scenes."""
+    fixtures=folder/'fixtures'
+    fixtures.mkdir(exist_ok=True)
+    g.begin(capsule,bpy.context.scene.collection)
+    start=len(g.OBJECTS)
+    draw()
+    g.finish()
+    assert len(g.OBJECTS)-start==count
+    for gauge in g.OBJECTS[start:]:
+        assert gauge['part_id'].endswith('_Gauge')
         read_mesh(gauge,'Fixture',fixtures)
         bpy.data.objects.remove(gauge,do_unlink=True)
+    del g.OBJECTS[start:]
 
 
 if __name__ == '__main__':

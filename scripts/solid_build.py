@@ -500,6 +500,7 @@ def bridge_loops(v,f,t,pivot):
 def fit(groups,blanks,dest,raw=None,drawings=None):
     mates=contacts(groups,blanks)
     prepared={}
+    redrawn={}
     records={}
     tools={}
     dest.mkdir(parents=True,exist_ok=True)
@@ -570,13 +571,14 @@ def fit(groups,blanks,dest,raw=None,drawings=None):
         v,f,t,pivot,ch2,vo2,filled=finish(key,b)
         prepared[key]=solid(v,f)
         # Cutter geometry for subsequent parts stays fixed. Use the same
-        # physical axle and fork cutters on the updated radiator itself.
+        # physical cutters for each revised drawing and its original.
         if drawings and key in drawings:
             body=drawings[key]
             begin=body.volume()
             fitted=Manifold.batch_boolean([body,*cutters],OpType.Subtract) if cutters else body
             b,chip,void=main_shell(key,fitted,'mates')
             v,f,t,pivot,ch2,vo2,filled=finish(key,b)
+            redrawn[key]=solid(v,f)
         loss=100*(1-solid(v,f).volume()/begin)
         # Offcuts are a consequence of milling positive stock. A large
         # offcut, a sealed pocket, or a missing structural section needs review.
@@ -615,7 +617,13 @@ def fit(groups,blanks,dest,raw=None,drawings=None):
     from neck_mill import finish_milling
     poses=layouts(groups)
     for key,part in prepared.items():
-        arc=finish_milling(key,prepared,poses)
+        # Cut into the actual revised part while referencing the original
+        # gauges for all neighbours during the pitch sweep.
+        stock=prepared
+        if key in redrawn:
+            part=redrawn[key]
+            stock={**prepared,key:part}
+        arc=finish_milling(key,stock,poses)
         if arc is None:
             continue
         body,ch,vo=main_shell(key,arc,'neck sweep')
@@ -706,9 +714,11 @@ def compile_solids(folder, dest, exterior=True):
     print(f'Checked and united {len(groups)} blanks in {time.time()-start:.1f}s',flush=True)
     fixtures=folder/'fixtures'
     drawings={}
-    gauge=fixtures/'Frame_03_Gauge.npz'
-    if gauge.is_file():
-        key='Frame_03_A'
+    for key in ('Frame_03_A','Frame_19','Frame_20','Armor_29','Armor_30','Armor_32','Armor_33'):
+        prefix='Frame_03' if key=='Frame_03_A' else key
+        gauge=fixtures/(prefix+'_Gauge.npz')
+        if not gauge.is_file():
+            continue
         drawings[key]=blanks[key]
         body,chip,void=main_shell(key,mill(key,blank(key,gauge)),'fixture')
         if chip>.001 or void>.001:

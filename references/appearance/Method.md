@@ -38,7 +38,7 @@ Armor_31 的圆角在前缘，两个开槽弹销的长直段位于后方。第�
 python -B scripts/solid_build.py cache/appearance/blanks cache/appearance/stock --stock-only
 ```
 
-从 v0.3.3 开始，在当前工作副本用 Blender 另生成 `forms`。F03 中座采用四道肋的新草图。旧形定位工装仅用于在邻件上重现已验过的配合面，不装入场景。只有配置中指定 `drawing_sha256` 的母件使用新草图，各自核验加工前指纹。`accepted` 和 `progress.json` 只用作本次试验的中间结果，完整重放应从空进度开始。
+从 v0.3.3 开始，在当前工作副本用 Blender 另生成 `forms`。F03 中座采用四道肋的新草图。旧形定位工装仅用于在邻件上重现已验过的配合面，不装入场景。v0.3.5 沿用同一方式处理两只前缸和四条领轨。颈部扫掠在新版零件自身加工，邻件刀具保留原形。只有配置中指定 `drawing_sha256` 的母件使用新草图，各自核验加工前指纹。`accepted` 和 `progress.json` 只用作本次试验的中间结果，完整重放应从空进度开始。
 
 ```powershell
 blender -b --factory-startup --python-exit-code 1 --python-expr "import sys,pathlib; sys.path.insert(0,str(pathlib.Path('scripts').resolve())); import part_blanks; part_blanks.collect(pathlib.Path('cache/appearance/forms').resolve())"
