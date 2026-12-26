@@ -23,6 +23,20 @@ def pocket(center, size):
 
 
 def seats(key):
+    if key == 'Armor_26':
+        # F12 keys into the carrier while the side frames remain free
+        # to come off again when the two barrels are installed at M30.
+        yield pocket((0,-1.489,1.937),(.167,.362,.087))
+        yield pin((0,-1.67,.792),(0,-1.3115,.792),.06755,1)
+    if key == 'Armor_08_L':
+        # A08 is common to the two orientations. Mill a round bearing
+        # in the datum of the deployed horizontal pin, clear its shoulder.
+        from placements import frame,armor
+        for side in ('L','R'):
+            upper=frame('Combined')['Frame_16_'+side]
+            target=np.linalg.inv(armor('Armor_08_'+side,'Support','Combined')) @ upper
+            yield pin((-.3476,0,0),(.097,0,0),.09465,0).transform(target[:3])
+        yield Manifold.sphere(.11595,56).transform(target[:3])
     if key == 'Frame_01_L':
         # #07 short end seats from below. The opposite counterbore accepts
         # the foot of #21 in the rear of the frame pedestal.
@@ -38,6 +52,11 @@ def seats(key):
     if key == 'Frame_14':
         # Lead-in for the front edge of the saddle during vertical head travel.
         yield pocket((0,-.731,.147),(.503,.359,.139))
+        # A18 sweeps under the chin. A19/20 clear the flanks of the
+        # optical carrier without cutting the front heat exchangers.
+        yield pocket((0,-1.398,.066),(.450,.248,.246))
+        for s in (-1,1):
+            yield pocket((s*.934,-.784,1.078),(.246,.405,.576))
     if key == 'Cockpit_24_L':
         yield pin((.054,.48,.825), (.2475,.48,.825), .081+RELIEF, 0)
     if key == 'Cockpit_17':
@@ -54,7 +73,11 @@ def seats(key):
             yield pocket((s*.532,.434,.303),(.261,.18,.151))
     if key.startswith('Cockpit_17_Door_'):
         x = .365 if key.endswith('_L') else -.365
-        yield pin((x,.307,-.267), (x,1.207,-.267), .014+RELIEF, 1)
+        yield pin((x,.307,-.267), (x,1.207,-.267), .020+RELIEF, 1)
+        # Relieve the three fixed knuckles throughout the additional
+        # rotation needed to align the flat above the normal opening.
+        for y in (.39,.773,1.12):
+            yield pin((x,y-.0455,-.267),(x,y+.0455,-.267),.043,1)
     if key == 'Armor_28':
         yield pin((-.351,-3.182,.077), (.351,-3.182,.077), .069+RELIEF, 0)
     if key in ('Frame_07','Frame_08'):
@@ -76,11 +99,77 @@ def seats(key):
         for s in (-1,1):
             yield pin((s*.675-.111,-.246,3.981), (s*.675+.111,-.246,3.981), .051+RELIEF, 0)
     if key == 'Armor_05':
-        for x,y in ((-.489,.731),(.489,.731),(0,-.302)):
+        for x,y in ((-.489,.731),(.489,.731)):
             yield pin((x,y,-.025), (x,y,.106), .073+RELIEF)
+
+
+def register_fork(key, blank):
+    """F02 / M12. Locate the fork with a round dowel and a relieved dowel.
+
+    Each dowel seats in a round hole. Flats along the pitch direction leave
+    the second one free to accommodate pitch variation while resisting yaw.
+    The fork lifts vertically out of its slot before the saddle is fitted.
+    """
+    from retainers import DESIGN, FIT, profile, stock
+    q=DESIGN['fork_register']
+    r,z,top,h=(q[k] for k in ('radius','tip','root','lead'))
+    y=q['centre_y']
+    if not (0<h<r and 0<q['relieved_half_width']<r<q['half_pitch'] and top>z+h):
+        raise ValueError('Invalid fork registers')
+    for sign in (-1,1):
+        x=sign*q['half_pitch']
+        if key=='Frame_06':
+            peg=profile([(z,r-h),(z+h,r),(top,r)])
+            if sign>0:
+                peg=peg ^ pocket((0,0,(z+top)*.5),(2*q['relieved_half_width'],3*r,top-z+.04))
+            blank=blank+stock(peg.translate((x,y,0)))
+        else:
+            bore=pin((x,y,z-q['floor']),(x,y,top+.01),r+FIT['bearing'])
+            blank=blank-stock(bore)
+    return blank
+
+
+def lock_hatch(key,blank):
+    """C06 / C09. Cross pins on the removable air inlets capture plate 17.
+
+    Work in the aircraft frame. Only two blind pockets remain in the plate
+    when it is moved to the chest at M13. No inlet is used in that mode.
+    """
+    from retainers import DESIGN, FIT, profile, stock, pose
+    q=DESIGN['belly_lock']
+    y,z,r,tip,mouth,root,h=(q[k] for k in ('y','z','radius','tip_x','mouth_x','boss_x','lead'))
+    if not (0<h<r<tip<mouth<root and q['retract']>mouth-tip):
+        raise ValueError('Invalid transverse pin on inlet')
+    local=np.linalg.inv(pose('Cockpit',key))
+    for sign,part in ((1,'Cockpit_16'),(-1,'Cockpit_15')):
+        to_local=local @ translate(y=y,z=z) @ turn(1,sign*pi/2)
+        if key=='Cockpit_17':
+            d=r+FIT['bearing']
+            bore=profile([(tip-.012,d),(mouth-h,d),(mouth+.003,d+h),(mouth+.044,d+h)])
+            blank-=stock(bore.transform(to_local[:3]))
+        if key==part:
+            # The rounded ear grows into the inner wall behind the last vane.
+            # Its root is wider than the pin. A conical lead locates the tip.
+            lug=profile([(root-.018,.102),(root-.006,.117),(root+.099,.117),(root+.112,.103)])
+            web=pocket((sign*(root+.047),y,z+.267),(.105,.255,.118))
+            hull=Manifold.batch_hull([lug.transform(to_local[:3]),web.transform(local[:3])])
+            peg=profile([(tip,r-h),(tip+h,r),(root-.047,r),(root-.026,r+.015),(root+.03,r+.015)])
+            blank+=stock(hull+peg.transform(to_local[:3]))
+    return blank
 
 
 def mill(key, blank):
     for tool in seats(key):
         blank = blank - solid(*arrays(tool)[:2])
-    return blank
+    if key in ('Frame_06','Frame_03_Neck'):
+        blank=register_fork(key,blank)
+    if key in ('Cockpit_15','Cockpit_16','Cockpit_17'):
+        blank=lock_hatch(key,blank)
+    if key.startswith('Armor_01_'):
+        import helmet_links
+        blank=helmet_links.cut(key,blank)
+    from retainers import cut
+    from carriage import CARRIAGE
+    from lift_off import cut as keyed
+    from saddle import cut as ball_seats
+    return ball_seats(key,keyed(key,CARRIAGE.cut(key,cut(key,blank))))

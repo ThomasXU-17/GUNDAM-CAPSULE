@@ -9,24 +9,27 @@ import os
 import tempfile
 import time
 from solid_mesh import ROOT, np, patches, exposed, self_hits, solid, arrays, union, Manifold, OpType
-from placements import armor, canonical, installed, layouts
+from placements import armor, canonical, head, installed, layouts
 from seats import mill, RELIEF
+from retainers import DESIGN
+
+NOSE_CLEARANCE = DESIGN['nose']['drop']+DESIGN['nose']['roll_lift']
 
 # Earlier features cut receiving features later in the order. Repeated
 # components use one tool path reconciled over *all* of their placements.
 ORDER = """
 A06_L A06_R A07_L A09 A10 F16_L F17_Front_L
-C09 C02_F C13_L C24_L C17_Door_L C17_Door_R
+C09 C02_G C02_F C13_L C24_L C17_Door_L C17_Door_R
 A08_L A11_Ram A24 A25 A05 A11
 F01_L F18_L F19 F20 F21_L F21_Foot_L F03_Link_L F03_Link_R
 F15 F06 F03_Neck F03_A F03_B F03_C
 A12 F10 F11 F09 A15 A16 A14 A21 A26 A02_A A02_A_R A02_C A17 A18 A19 A20
-A13 A22 A02_B A03 A04 A01_C A01_D A01_Frame A01_L A01_R
+A13 A22 A02_B A03 A04 A01_C A01_D A01_Frame A01_Arm_L A01_Arm_R A01_L A01_R
 F12 F13 F14 F04 F05 F02 F07 F08
 C02_E C02_B C02_A C14 C23 C02_C C02_D C07 C08 C17
 A34 A28 A23 A31 A27 A32 A33 A29 A30
-C03 C04 C11 C12 C05 C06 C18 C29 C30 C27 C28 C25 C26 C22_L C22_R
-C20 C21 C15 C16 C10 C19 C01
+C03 C04 C11 C12 C05 C06 C18 C29 C30 C10 C25 C26 C27 C28 C22_L C22_R
+C20 C21 C15 C16 C19 C01
 """.split()
 
 
@@ -54,6 +57,157 @@ def main_shell(key,b,op):
     return shells[0], 100*spare/shells[0].volume(), -100*cavities/shells[0].volume()
 
 
+def guides(mode):
+    """Relative travel in world coordinates for documented slide-in joints."""
+    paths={}
+    def stroke(first,second,xyz):
+        i,j=key_of(first),key_of(second)
+        d=np.asarray(xyz,dtype=float)
+        if d.shape!=(3,) or not np.isfinite(d).all() or np.linalg.norm(d)<1.e-8:
+            raise ValueError(f'Invalid stroke {first}, {second}')
+        paths.setdefault((i,j),[]).append(d)
+        paths.setdefault((j,i),[]).append(-d)
+
+    if mode in ('Frame','Combined'):
+        r=head(mode)[:3,:3]
+        forward=-r[:,1]
+        stroke('F06','F03_Neck',(0.,0.,1.12))
+        stroke('F03_Neck','F03_A',(0.,0.,1.12))
+        for s,side,arm,tip in ((1,'L','F03_C','F19'),(-1,'R','F03_B','F20')):
+            lat=(s*.67,0.,0.)
+            link='F03_Link_'+side
+            cheek='F08' if s>0 else 'F07'
+            for core in ('F13','F14'):
+                stroke(cheek,core,(s*1.4,0.,0.))
+            if mode=='Combined':
+                for core in ('A01_Frame','A06_'+side,'A17','A21',
+                             'A20' if s>0 else 'A19','F12'):
+                    stroke(cheek,core,(s*1.4,0.,0.))
+            stroke(link,arm,(-s*.52,0.,0.))
+            stroke(link,'F03_Neck',(s*.54,0.,0.))
+            stroke('F18_'+side,arm,lat)
+            if mode=='Frame':
+                stroke('F16_'+side,'F03_Neck',lat)
+                stroke(tip,arm,lat)
+            if mode=='Combined':
+                stroke(arm,'A11_Ram',lat)
+                nose='C22_'+side
+                beam='C08' if s>0 else 'C07'
+                shield='C06' if s>0 else 'C05'
+                stroke(link,nose,(s*.55,0.,0.))
+                stroke(nose,'F03_Neck',(s*.85,0.,0.))
+                stroke(beam,arm,(s*.85,0.,0.))
+                stroke(beam,nose,(s*.85,0.,0.))
+                for base in (beam,nose,'F03_Neck'):
+                    stroke(shield,base,(s*.83,0.,0.))
+                for part in ('F15','F17_Rear_'+side):
+                    stroke(part,shield,(0.,0.,.98))
+        for ref in ('F07','F08'):
+            stroke('F12',ref,forward*.92)
+        if mode=='Frame':
+            for ref in ('F04','F05','F07','F08'):
+                stroke('F02',ref,-forward*.88)
+            for ref in ('F09','F10','F11','F14'):
+                stroke('F12',ref,forward*.92)
+        else:
+            for ref in ('A17','A26','F09','F10','F11','A02_A','A02_A_R','A02_C','F13'):
+                stroke('F12',ref,forward*1.25)
+            for ref in ('F04','F05'):
+                stroke(ref,'A01_Frame',-forward*.83)
+            for ref in ('A13','A14','A12'):
+                stroke(ref,'F12',forward*.65)
+    if mode in ('Armor','Combined'):
+        front=-head(mode)[:3,1]
+        for base in ('A02_A','A02_A_R'):
+            stroke('A02_C',base,front*.7)
+        stroke('A21','A26',-front*.62)
+        for s,rail in ((1,'A30'),(-1,'A29')):
+            stroke(rail,'A27',(s*.76,0.,0.))
+            # Close the collar from the front at A16 or slide onto the
+            # cross slots on the two separate rails at M20 and M21.
+            stroke('A31','A33' if s>0 else 'A32',
+                   (0.,-.8,0.) if mode=='Armor' else (-s*.72,0.,0.))
+            stroke('A08_L' if s>0 else 'A08_R','A25' if s>0 else 'A24',(s*.84,0.,0.))
+            if mode=='Combined':
+                stroke('A31','A28',(s*.264,0.,0.))
+                stroke('A27','F18_R' if s>0 else 'F18_L',(s*.264,0.,0.))
+        for s,cap,gun,sidepane,inner in ((1,'A04','A10','A02_A','F11'),
+                                         (-1,'A03','A09','A02_A_R','F10')):
+            for base in ('A01_C',gun,sidepane,'A02_B','A02_C',inner if mode=='Combined' else 'A22'):
+                stroke(cap,base,(s*1.17,0.,0.))
+        if mode=='Combined':
+            for base in ('A26','A21'):
+                stroke('F14',base,front*1.57)
+    if mode=='Armor':
+        stroke('A22','A17',-head(mode)[:3,1]*1.5)
+        stroke('A23','A11',(0.,-.84,.1092))
+        stroke('A28','A23',(0.,0.,.52))
+        for x,bar in ((1,'A25'),(-1,'A24')):
+            stroke(bar,'A23',(x*.82,0.,0.))
+    if mode in ('Cockpit','Combined'):
+        stroke('C09','C02_G',(0.,-.47,0.))
+        stroke('C09','C02_B',(0.,.5,0.))
+        stroke('C02_G','C02_B',(0.,.52,0.))
+        stroke('C02_G','C02_A',(0.,-1.32,0.))
+    if mode=='Cockpit':
+        stroke('C10','C14',(0.,.76,.76))
+        for s,deck,nose,beam,cage,leg,intake,link,post in (
+                (1,'C02_D','C22_L','C08','C26','C28','C16','C21','C30'),
+                (-1,'C02_C','C22_R','C07','C25','C27','C15','C20','C29')):
+            for trim in (deck,'C02_B','C02_A'):
+                for top in (nose,'C18'):
+                    stroke(trim,top,(0.,0.,NOSE_CLEARANCE))
+            stroke('C10',cage,(-s*1.1,0.,0.))
+            stroke(leg,cage,(0.,0.,-1.4))
+            stroke(deck,'C02_A',(s*.85,0.,0.))
+            stroke('C18',nose,(0.,0.,.81))
+            for other in ('C02_A',deck,'C14'):
+                stroke(beam,other,(s*1.1,0.,0.))
+            stroke(leg,deck,(s*1.1,0.,0.))
+            # The inner heel sits behind the vanes. Both ends of the
+            # bracket must pass through the side opening before removal.
+            stroke(link,intake,(s*DESIGN['intake']['withdrawal'],0.,0.))
+            stroke(post,link,(0.,1.28,0.))
+        for x,wall,rail,outer,front,disk in (
+                (1,'C08','C26','C16','C04','C21'),(-1,'C07','C25','C15','C03','C20')):
+            stroke('C17',wall,(0.,0.,-1.02))
+            for q in (front,disk,outer):
+                stroke(q,rail,(x*1.02,0.,0.))
+            stroke(outer,wall,(x*1.02,0.,0.))
+            stroke(outer,'C17',(x*1.02,0.,0.))
+            stroke(front,wall,(x*1.02,0.,0.))
+    if mode=='Combined':
+        stroke('C02_F','C02_A',(0.,0.,.47))
+        for s,side,wall,beam,cage,leg,plate,rail in (
+                (1,'L','C02_D','C08','C26','C28','C04','C12'),
+                (-1,'R','C02_C','C07','C25','C27','C03','C11')):
+            stroke('C14',wall,(0.,.75,0.))
+            stroke(leg,cage,(0.,1.4,0.))
+            stroke(beam,wall,(s*.84,0.,0.))
+            stroke('A28',beam,(0.,0.,1.38))
+            stroke('C30' if s>0 else 'C29',leg,(s*1.,0.,0.))
+            from placements import cockpit
+            stroke(rail,plate,tuple(cockpit('Combined')[key_of(plate)][:3,2]*.78))
+            from placements import frame
+            stroke('F16_'+side,'A08_'+side,tuple(.62*frame(mode)['Frame_16_'+side][:3,0]))
+            stroke('C14','C22_'+side,(0.,-1.15,-.5704))
+            stroke(wall,'C22_'+side,(0.,-1.15,-.5704))
+        # M03. The red trunnion enters the middle spine while both arms
+        # are temporarily spread, along the axis of the deployed ram.
+        stroke('A11_Ram','F03_A',(0.,-.693,-1.443))
+        for x,bar,arm,wall,spine,panel,leg in (
+                (1,'A25','F03_C','C02_D','C08','C26','C28'),
+                (-1,'A24','F03_B','C02_C','C07','C25','C27')):
+            stroke(bar,arm,(x*.82,0.,0.))
+            stroke('F19' if x>0 else 'F20',spine,(x*.61,0.,0.))
+            for q in (panel,leg):
+                stroke(q,wall,(x*1.02,0.,0.))
+            stroke(panel,spine,(x*1.02,0.,0.))
+        for ref in ('C07','C08','C22_L','C22_R','C25','C26','F03_Neck'):
+            stroke('A23',ref,(0.,-2.35,.3525))
+    return paths
+
+
 def contacts(groups, blanks, clearance=.002):
     pose=layouts(groups)
     order={key_of(c): i for i,c in enumerate(ORDER)}
@@ -61,18 +215,74 @@ def contacts(groups, blanks, clearance=.002):
         raise RuntimeError('Tool order differs from parts '+str(set(groups)^set(order)))
     mates=defaultdict(dict)
     for mode,out in pose.items():
+        paths=guides(mode)
         keys=sorted((i for i in out if installed(i,mode)), key=lambda k:(order[canonical(k)],k))
         bounds={i: blanks[canonical(i)].transform(out[i][:3]).bounding_box() for i in keys}
         for i,j in combinations(keys,2):
             a,b=bounds[i],bounds[j]
-            if any(a[k+3]+clearance < b[k] or b[k+3]+clearance < a[k] for k in range(3)):
+            required=(i,j) in paths
+            if not required and any(a[k+3]+clearance < b[k] or b[k+3]+clearance < a[k] for k in range(3)):
                 continue
             source,target=canonical(i),canonical(j)
             if target==source:
                 continue
             rel=np.linalg.inv(out[j]) @ out[i]
             rel[np.abs(rel)<1e-12]=0.
-            mates[target][(source,tuple(rel.ravel().round(8)))]=rel
+            # Two different manual operations may share an identical
+            # installed transform. Keep each independent stroke, without
+            # filling in material between their directions of travel.
+            pair=(source,tuple(rel.ravel().round(8)))
+            _,strokes=mates[target].setdefault(pair,(rel,[]))
+            for direction in paths.get((i,j),()):
+                vector=(out[i][:3,:3].T @ direction).round(12)
+                move=tuple(np.where(vector==0.,0.,vector).tolist())
+                if move not in strokes:
+                    strokes.append(move)
+    # C03: only translate forward after lifting the two L-shaped toes.
+    # A separate pass retains the undercut at the foot of the recess.
+    from placements import translate
+    for deck,side in (('Cockpit_02_D','L'),('Cockpit_02_C','R'),('Cockpit_02_B',None),('Cockpit_02_A',None)):
+        rel=translate(z=NOSE_CLEARANCE)
+        for nose in (['Cockpit_22_'+side] if side else ['Cockpit_22_L','Cockpit_22_R'])+['Cockpit_18']:
+            mates[nose][deck,tuple(rel.ravel().round(8))]=(rel,[(0.,1.38,0.)])
+            # C03: allow a small roll to seat the starboard toe first.
+            # Expand only across the deck and upwards. The undercut on Y
+            # must still prevent releasing either toe without lifting.
+            lo,hi=(-.072,.015) if nose=='Cockpit_18' else (-.029,.077)
+            drift=tuple((x,0.,dz) for x in (lo,hi) for dz in (-.017,NOSE_CLEARANCE+.022))
+            mates[nose][deck,tuple(np.eye(4).ravel())][1].append(drift)
+    # The right hand rail enters first. Relieve the bridge at the
+    # offset above the grille as well as along the seating direction.
+    for s in (-1,1):
+        rel=translate(x=s*.257)
+        mates['Armor_31']['Armor_28',tuple(rel.ravel().round(8))]=(rel,[(0.,0.,-.24)])
+    # M26: the mask is installed through the opened face. In the datum
+    # of F14, the three raised hinges move toward +Y during withdrawal.
+    from placements import at,turn
+    from hinges import JAW,CHEEK,HINGE_ANGLES
+    for name,p,axis,angle in [('Armor_18',JAW,0,HINGE_ANGLES['jaw'])]+[
+            ('Armor_'+k,(s*CHEEK[0],*CHEEK[1:]),2,s*HINGE_ANGLES['cheek'])
+            for s,k in ((1,'20'),(-1,'19'))]:
+        rel=at(p,p,turn(axis,np.radians(angle)))
+        travel=tuple(np.round(rel[:3,:3].T @ (0.,1.57,0.),12))
+        mates['Frame_14'][name,tuple(rel.ravel().round(8))]=(rel,[travel])
+    # The band slides straight back. The hatch lip approaches the band
+    # once more at the start of its swing. Cut both limiting attitudes.
+    from hinges import NAPE
+    pairs=mates['Armor_01_D']
+    pairs['Armor_01_C',tuple(np.eye(4).ravel())]=(np.eye(4),[(0.,1.3,0.)])
+    rel=at(NAPE,NAPE,turn(0,np.radians(1.82)))
+    pairs['Armor_01_C',tuple(rel.ravel())]=(rel,[(0.,0.,0.)])
+    # M01: the two links are tucked in while the shoulders are
+    # pulled out. Clear a second lateral path before swinging at M03.
+    from actuators import LINK_ANGLE
+    combined=pose['Combined']
+    for s,side in ((1,'L'),(-1,'R')):
+        link,nose='Frame_03_Link_'+side,'Cockpit_22_'+side
+        p=(s*.56,-1.019,.549)
+        rest=combined[link] @ at(p,p,turn(0,np.radians(-LINK_ANGLE)))
+        rel=np.linalg.inv(combined[nose]) @ rest
+        mates[nose][link,tuple(rel.ravel().round(8))]=(rel,[(s*.55,0.,0.)])
     return mates
 
 
@@ -97,6 +307,10 @@ def digest(*values):
 # Travel in the cutter's own coordinates (the lower-priority receiver
 # sees the opposite motion when the cutter stays on the support).
 def sweep(source,target):
+    if source in {'Armor_15','Armor_16'} and target=='Armor_14':
+        return (0.,.50,0.)
+    if source in {'Frame_10','Frame_11'} and target=='Frame_09':
+        return (0.,-.50,0.)
     if source in {'Armor_24','Armor_25'} and target=='Cockpit_02_A':
         # The whole centre tray slides along world -Y on an assembled torso.
         # Mill the path of the two angled braces in their own coordinates.
@@ -106,7 +320,7 @@ def sweep(source,target):
         # A rising arc at the leading seal travels both up and forward.
         # Bound its first five degrees by a triangular sweep, not just the
         # two extreme poses of the canopy.
-        return ((0.,-.104,.184),(0.,0.,.21))
+        return ((0.,-.112,.268),(0.,0.,.283))
     if source=='Armor_11_Ram' and target=='Armor_01_Frame':
         return (0.,0.,-.46)  # A17, lift helmet vertically from the pedestal
     inner={'Frame_09','Frame_10','Frame_11'}
@@ -116,6 +330,9 @@ def sweep(source,target):
         return (0.,.79,0.)  # A05: slide the bridge above the visor
     if target in {'Armor_01_L','Armor_01_R'} and source in {
             'Armor_01_C','Armor_01_D','Armor_17','Armor_19','Armor_20','Armor_22'}:
+        s=1 if target.endswith('_L') else -1
+        if source=='Armor_22':return ((-s*.18,0.,0.),(-s*.18,-.021,0.))
+        if source=='Armor_01_C':return ((-s*.17,0.,0.),(-s*.17,-.079,0.))
         # Relieve the inside of the removable panels at their front and rear tabs.
         return (-.4 if target.endswith('_L') else .4,0.,0.)
     if (source, target) in {('Armor_01_L','Frame_08'), ('Armor_01_R','Frame_07')}:
@@ -216,6 +433,70 @@ def finish(key,b):
     raise ValueError(f'{key} remains invalid after float32 quantization')
 
 
+def bridge_loops(v,f,t,pivot):
+    """Keep the slot shoulders fixed as the two long A31 pin ends flex.
+
+    The fitted barrel is straight. A triangulator can join its lip directly
+    to a vertex *behind* the end of the root drill. Subdivide those faces at
+    constant pin depths. Interpolate on the existing edges, once per edge, so
+    both sides meet exactly and the unloaded shaft retains the original size.
+    """
+    from retainers import PINS
+    pts=list(v)
+    tris=[]
+    tags=[]
+    taken=set()
+    for key in ('bridge_L','bridge_R'):
+        pin=PINS[key]
+        xyz=(v-pin.root) @ pin.frame[:3,:3]
+        mask=np.linalg.norm(xyz[:,:2],axis=1)<pin.radius+pin.lip+.003
+        depths=np.linspace(pin.flex_start,pin.ramp_start-.005,6)
+        z=xyz[:,2]
+        spans=z[f]
+        edges={}
+        def edge(a,b,d):
+            if a>b:
+                a,b=b,a
+            k=a,b,d
+            if k not in edges:
+                edges[k]=len(pts)
+                pts.append(v[a]+(d-z[a])/(z[b]-z[a])*(v[b]-v[a]))
+            return edges[k]
+
+        # Each unbroken triangle between the shoulder and the bead has
+        # exactly one vertex at one end of the strip and two at the other.
+        strip=(spans.min(axis=1)<depths[-1]) & (spans.max(axis=1)>depths[0])
+        for i in np.flatnonzero(strip & mask[f].any(axis=1)):
+            if (i in taken or not mask[f[i]].all() or
+                    np.any((spans[i]>=depths[0]) & (spans[i]<=depths[-1]))):
+                raise ValueError('Review pin band triangulation at '+key)
+            taken.add(i)
+            low=spans[i]<depths[0]
+            at=int(np.flatnonzero(low if low.sum()==1 else ~low)[0])
+            a,b,c=np.roll(f[i],-at)
+            last=other=a
+            for d in depths if low[at] else depths[::-1]:
+                left,right=edge(a,b,d),edge(a,c,d)
+                if last!=other:
+                    tris.append((last,left,other))
+                    tags.append(t[i])
+                tris.append((other,left,right))
+                tags.append(t[i])
+                last,other=left,right
+            tris.extend(((last,b,other),(other,b,c)))
+            tags.extend((t[i],t[i]))
+        if not edges:
+            raise ValueError('Missing straight pin surface for '+key)
+    keep=np.ones(len(f),dtype=bool)
+    keep[list(taken)]=False
+    local=(np.array(pts)-pivot).astype(np.float32).astype(float)
+    faces=np.vstack([f[keep],tris])
+    paint=np.concatenate([t[keep],tags])
+    if not triangles_ok(local,faces):
+        raise ValueError('Invalid pin strips after float32 storage')
+    return local+pivot,faces,paint
+
+
 def fit(groups,blanks,dest):
     mates=contacts(groups,blanks)
     prepared={}
@@ -228,17 +509,57 @@ def fit(groups,blanks,dest):
         b=blanks[key]
         begin=b.volume()
         samples=[]
-        cutters=[]
-        for (src,_),rel in mates[key].items():
+        from actuators import collar_tools, link_tools
+        cutters=[*collar_tools(key),*link_tools(key)]
+        for (src,_),(rel,forced) in mates[key].items():
             u=prepared[src].transform(rel[:3])
-            if b.min_gap(u,.0017)>.00128:
+            if not forced and b.min_gap(u,.0017)>.00128:
                 continue
-            travel=sweep(src,key)
-            tool=src,travel
-            if tool not in tools:
-                tools[tool]=cutter(prepared[src],travel)
-            cutters.append(tools[tool].transform(rel[:3]))
-            samples.append(code(src))
+            for travel in forced or [sweep(src,key)]:
+                # C03. The two sprung studs travel only in their round bores
+                # after the L hooks roll into place. Keep the fingers out
+                # of the broad roll cutter or it will remove the undercut.
+                stud=src in ('Cockpit_02_C','Cockpit_02_D') and key.startswith('Cockpit_22_')
+                duct=src in ('Cockpit_07','Cockpit_08') and key in ('Cockpit_15','Cockpit_16')
+                tool=src,travel,stud,duct
+                if tool not in tools:
+                    shape=prepared[src]
+                    if src in ('Frame_16_L','Armor_08_L','Armor_34','Armor_31','Armor_32','Armor_33'):
+                        # Dedicated grooves receive the locking beads. Turn
+                        # just the bead off the tool used for the broad sweep.
+                        from retainers import PINS,stock,ring
+                        for p in PINS.values():
+                            if p.master==src:
+                                lo,hi=p.ramp_start-.001,p.shoulder-.001
+                                tool_ring=ring(lo,hi,p.radius+p.lip+.001)-ring(lo-.001,hi+.001,p.radius+.00004)
+                                shape-=stock(tool_ring.transform(p.frame[:3]))
+                                if src=='Frame_16_L':
+                                    # A horizontal stroke sweeps a canted axle.
+                                    # Never leave a web in its moving slot.
+                                    stem=ring(.013,p.end-.014,p.radius)
+                                    shape+=stock(stem.transform(p.frame[:3]))
+                    if duct:
+                        # C09. The sleeve is machined first. Keep the full
+                        # bead in the moving intake, not just the insertion OD.
+                        from retainers import PINS,stock,ring
+                        plug=PINS['duct_'+('L' if key=='Cockpit_16' else 'R')]
+                        pilot=ring(.003,plug.end+.018,plug.radius+plug.lip+.003)
+                        shape-=stock(pilot.transform(plug.frame[:3]))
+                    if stud:
+                        from retainers import PINS,stock,ring
+                        plug=PINS['hook_'+('L' if src.endswith('_D') else 'R')]
+                        shape-=stock(ring(.001,plug.end+.01,plug.radius+.009).transform(plug.frame[:3]))
+                    if (src,key)==('Cockpit_02_E','Cockpit_18'):
+                        from retainers import squeezed, CATCHES
+                        shape=squeezed(shape,next(j for j in CATCHES if j.pin=='canopy_lock'))
+                    if (src,key)==('Armor_11_Ram','Armor_01_Frame'):
+                        # Only the squeezed head post traverses the guide.
+                        # Sweeping its full lip would erase the retaining step.
+                        from retainers import squeezed, CATCHES
+                        shape=squeezed(shape,next(j for j in CATCHES if j.step=='A17'))
+                    tools[tool]=cutter(shape,travel)
+                cutters.append(tools[tool].transform(rel[:3]))
+                samples.append(code(src))
         if cutters:
             b=Manifold.batch_boolean([b,*cutters],OpType.Subtract)
         b,chip,void=main_shell(key,b,'mates')
@@ -252,6 +573,10 @@ def fit(groups,blanks,dest):
                              f'offcut {chip+ch2:.4f}%, void {void+vo2:.4f}%')
         records[key]=dict(removed_pct=loss, offcut_pct=chip+ch2, void_pct=void+vo2,
                           filled_pocket_pct=filled, mating_tools=samples)
+        # Use the original cylinder as machining stock. The following
+        # subdivisions support bending without changing its swept envelope.
+        if key=='Armor_31':
+            v,f,t=bridge_loops(v,f,t,pivot)
         save(dest/(key+'.npz'),v=v,f=f,t=t,pivot=pivot)
         print(c,len(f),f'{100*(1-prepared[key].volume()/begin):.3f} {chip+ch2:.4f} {void+vo2:.4f}',
               f'{time.time()-start:.2f}s',' '.join(samples),flush=True)

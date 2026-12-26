@@ -2,25 +2,28 @@
 
 [离线交互报告](index.html) · [逐件记录](Parts.csv) · [干涉对](Pairs.csv) · [静态净距](Contacts.csv) · [两件抽样](Motion.csv) · [按步骤查运动](../assembly/Travel.csv) · [零件编号图](../Parts_Index.png)
 
+[先试 11 件小样](Samples.md) · [按机构查配合面](Fits.md) · [打印文件与接口对照表](Fits.csv)
+
 **参与修复**　从[逐件任务索引](Tasks.md)定位零件和装配步骤。下表记录已归档工程的检查结果。要验证新改的源码，请按[独立打印构建流程](Build.md)生成新报告和可选的试切片文件，再用[试验记录](Trial.md)提交实测结论。
 
-## v0.2.0 几何验收
+## v0.3.0 几何验收
 
 **四种装配的零件都已闭合，已装入件之间没有检出重叠。** 保存后的四个 Blender 工程重新加载同一份母件库。原网格开放边、非流形边和顶点、反向共边、悬空几何、自交、件内重叠、件间穿面与体积干涉均为零。本次没有排除任何网格岛。按打印工艺验证壁厚、补偿与重复装拆仍需实物试验。
 
 | 工程 | 装入 / 对象 | 静态件对 | 近邻件对 | 最小净距 BU | 体积干涉 | 穿面 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Armor | 45 / 45 | 990 | 91 | 0.0006200 | 0 | 0 |
-| Frame | 35 / 35 | 595 | 52 | 0.0006328 | 0 | 0 |
-| Cockpit | 39 / 40 | 741 | 68 | 0.0006084 | 0 | 0 |
-| Combined | 108 / 108 | 5,778 | 261 | 0.0006043 | 0 | 0 |
+| Armor | 47 / 47 | 1,081 | 94 | 0.0006104 | 0 | 0 |
+| Frame | 35 / 35 | 595 | 55 | 0.0006307 | 0 | 0 |
+| Cockpit | 40 / 41 | 780 | 77 | 0.0006073 | 0 | 0 |
+| Combined | 111 / 111 | 6,105 | 250 | 0.0006059 | 0 | 0 |
 
 [工程哈希与实体检查](../../manifests/assets.json) · [母件与实例](../../manifests/Parts.json) · [装配顺序](../Assembly.md) · [验收方法](../Solids.md)
 
 - [逐件表](Parts.csv)记录每个对象和对应的 `geometry_id`。点击[离线报告](index.html)中的编号可查看近邻，同款件可按母件编号搜索。`Cockpit_02_F` 在独立模式隐藏，在合体模式装入。
-- [净距表](Contacts.csv)列出 472 对间距不大于 0.002 BU 的零件。[指定接口表](../assembly/Interfaces.csv)将其中 79 处映射到首次合并的装配步骤。近邻关系不能判定装好后的保持力。
+- [净距表](Contacts.csv)列出 476 对间距不大于 0.002 BU 的零件。[指定接口表](../assembly/Interfaces.csv)将其中 289 处映射到首次合并的装配步骤。近邻关系不能判定装好后的保持力。
 - [两件配合抽样](Motion.csv)保留 39 个抽样位置，另有[分步路径](../assembly/Paths.csv)和[区间复核](../assembly/Travel.csv)。后者列出分组、移向和范围，不能推广到未列出的零件组合。
-- 数值避让约 0.00065 BU，对应默认尺寸约 0.0134 mm。此数值仅为几何运算留量。请按[试件说明](Build.md)另做工艺标定。
+- [运动、止挡与拆卸](../Mechanisms.md)记录 410 条行程、卡销、球窝、扁轴和双钩的检查方法，以及网页和 Blender 中的操作。
+- 常用数值避让为 0.00065 BU，约合 0.0134 mm。已装件最小净距约 0.000606 BU，按默认比例约为 0.0125 mm。此数值仅为几何运算留量。请按[试件说明](Build.md)另做工艺标定。
 
 <details>
 <summary>修复前的打印审计 · 初始模型</summary>
@@ -67,14 +70,23 @@ Combined 复用三册的编号，不能把四行相加当作独立零件数。�
 $blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
 python -m pip install --target cache/print_audit/lib --only-binary=:all: numpy==2.4.4 scipy==1.17.1 manifold3d==4.0.0 libigl==2.6.3
 if ($LASTEXITCODE) { throw 'Install failed' }
+$env:PYTHONPATH = (Resolve-Path -LiteralPath 'cache/print_audit/lib').Path
+$env:PYTHONUTF8 = '1'
 & $blender -b --factory-startup --python-exit-code 1 -P scripts/verify.py
 if ($LASTEXITCODE) { throw 'Scan failed' }
 python scripts/print_audit.py
 if ($LASTEXITCODE) { throw 'Audit failed' }
 python scripts/assembly_review.py
 if ($LASTEXITCODE) { throw 'Step or motion sample failed' }
+# 多核机器也可用 python scripts/motion_check.py --jobs 3
 python scripts/motion_check.py
 if ($LASTEXITCODE) { throw 'Travel check failed' }
+foreach ($test in @('mechanism_check','flex_check','support_check','restraint_check','installation','handoffs','changeover','guide_check','sections','mates','prepare_kit','fit_sheet','fit_samples')) {
+    python "scripts/$test.py"
+    if ($LASTEXITCODE) { throw "$test failed" }
+}
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/verify_guide_blender.py
+if ($LASTEXITCODE) { throw 'Native guide failed' }
 python scripts/print_tasks.py
 if ($LASTEXITCODE) { throw 'Task list failed' }
 python -m unittest discover -s scripts -p 'test_*.py'

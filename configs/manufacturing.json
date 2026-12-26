@@ -224,6 +224,517 @@
         ["Cockpit_01", "Cockpit_23"]
       ],
       "overrides_mm": {}
+    },
+    "crown_bearings": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_02_A", "Armor_02_B"],
+        ["Armor_02_A_R", "Armor_02_B"]
+      ],
+      "overrides_mm": {}
+    },
+    "crown_cover": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_02_A", "Armor_02_C"],
+        ["Armor_02_A_R", "Armor_02_C"]
+      ],
+      "overrides_mm": {}
+    },
+    "crown_spine": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_26", "Armor_02_A"],
+        ["Armor_26", "Armor_02_A_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "rear_band": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_01_C", "Armor_01_Frame"]
+      ],
+      "overrides_mm": {}
+    },
+    "mandible": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_18", "Armor_26"],
+        ["Armor_19", "Armor_21"],
+        ["Armor_20", "Armor_21"],
+        ["Armor_21", "Armor_26"]
+      ],
+      "overrides_mm": {}
+    },
+    "visor_lock": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_17", "Armor_26"]
+      ],
+      "overrides_mm": {}
+    },
+    "eye_inserts": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_17", "Armor_06_L"],
+        ["Armor_17", "Armor_06_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "helmet_pivot": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_01_Frame", "Armor_01_Arm_L"],
+        ["Armor_01_Frame", "Armor_01_Arm_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "helmet_stud": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_01_Arm_L", "Armor_01_L"],
+        ["Armor_01_Arm_R", "Armor_01_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "shell_lugs": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_01_L", "Armor_01_C"],
+        ["Armor_01_R", "Armor_01_C"]
+      ],
+      "overrides_mm": {}
+    },
+    "shrouds": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_03", "Armor_09"],
+        ["Armor_04", "Armor_10"]
+      ],
+      "overrides_mm": {}
+    },
+    "aerial": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_14", "Armor_15"],
+        ["Armor_14", "Armor_16"],
+        ["Armor_14", "Armor_13"]
+      ],
+      "overrides_mm": {}
+    },
+    "spine_lock": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_05", "Armor_11"]
+      ],
+      "overrides_mm": {}
+    },
+    "angled_arms": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_08_L", "Armor_25"],
+        ["Armor_08_R", "Armor_24"],
+        ["Armor_24", "Armor_11"],
+        ["Armor_25", "Armor_11"]
+      ],
+      "overrides_mm": {}
+    },
+    "louvres": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_28", "Armor_34"],
+        ["Armor_23", "Armor_28"]
+      ],
+      "overrides_mm": {}
+    },
+    "collar_rails": {
+      "modes": ["Armor", "Combined"],
+      "pairs": [
+        ["Armor_29", "Armor_32"],
+        ["Armor_30", "Armor_33"],
+        ["Armor_27", "Armor_29"],
+        ["Armor_27", "Armor_30"],
+        ["Armor_31", "Armor_32"],
+        ["Armor_31", "Armor_33"]
+      ],
+      "overrides_mm": {}
+    },
+    "outer_brow": {
+      "modes": ["Armor"],
+      "pairs": [
+        ["Armor_22", "Armor_26"],
+        ["Armor_12", "Armor_22"]
+      ],
+      "overrides_mm": {}
+    },
+    "stand_deck": {
+      "modes": ["Armor"],
+      "pairs": [
+        ["Armor_11", "Armor_23"]
+      ],
+      "overrides_mm": {}
+    },
+    "centre_arm": {
+      "modes": ["Frame", "Combined"],
+      "pairs": [
+        ["Frame_03_B", "Frame_03_A"],
+        ["Frame_03_C", "Frame_03_A"]
+      ],
+      "overrides_mm": {}
+    },
+    "arm_links": {
+      "modes": ["Frame", "Combined"],
+      "pairs": [
+        ["Frame_03_B", "Frame_03_Link_R"],
+        ["Frame_03_C", "Frame_03_Link_L"]
+      ],
+      "overrides_mm": {}
+    },
+    "neck_housing": {
+      "modes": ["Frame", "Combined"],
+      "pairs": [
+        ["Frame_03_A", "Frame_03_Neck"],
+        ["Frame_03_Neck", "Frame_06"]
+      ],
+      "overrides_mm": {}
+    },
+    "inner_aerial": {
+      "modes": ["Frame", "Combined"],
+      "pairs": [
+        ["Frame_09", "Frame_10"],
+        ["Frame_09", "Frame_11"]
+      ],
+      "overrides_mm": {}
+    },
+    "face_frame": {
+      "modes": ["Frame", "Combined"],
+      "pairs": [
+        ["Frame_07", "Frame_13"],
+        ["Frame_08", "Frame_13"],
+        ["Frame_07", "Frame_14"],
+        ["Frame_08", "Frame_14"]
+      ],
+      "overrides_mm": {}
+    },
+    "rear_frame": {
+      "modes": ["Frame", "Combined"],
+      "pairs": [
+        ["Frame_04", "Frame_08"],
+        ["Frame_05", "Frame_07"]
+      ],
+      "overrides_mm": {}
+    },
+    "inner_brow": {
+      "modes": ["Frame"],
+      "pairs": [
+        ["Frame_07", "Frame_12"],
+        ["Frame_08", "Frame_12"]
+      ],
+      "overrides_mm": {}
+    },
+    "inner_key": {
+      "modes": ["Frame"],
+      "pairs": [
+        ["Frame_07", "Frame_09"],
+        ["Frame_08", "Frame_09"]
+      ],
+      "overrides_mm": {}
+    },
+    "rear_cap": {
+      "modes": ["Frame"],
+      "pairs": [
+        ["Frame_02", "Frame_04"],
+        ["Frame_02", "Frame_05"]
+      ],
+      "overrides_mm": {}
+    },
+    "crank_ends": {
+      "modes": ["Frame"],
+      "pairs": [
+        ["Frame_03_B", "Frame_18_R"],
+        ["Frame_03_C", "Frame_18_L"],
+        ["Frame_03_Neck", "Frame_16_L"],
+        ["Frame_03_Neck", "Frame_16_R"],
+        ["Frame_03_B", "Frame_20"],
+        ["Frame_03_C", "Frame_19"]
+      ],
+      "overrides_mm": {}
+    },
+    "cockpit_walls": {
+      "modes": ["Cockpit", "Combined"],
+      "pairs": [
+        ["Cockpit_02_A", "Cockpit_02_C"],
+        ["Cockpit_02_A", "Cockpit_02_D"]
+      ],
+      "overrides_mm": {}
+    },
+    "instruments": {
+      "modes": ["Cockpit", "Combined"],
+      "pairs": [
+        ["Cockpit_02_A", "Cockpit_02_B"],
+        ["Cockpit_02_B", "Cockpit_02_G"],
+        ["Cockpit_02_G", "Cockpit_09"]
+      ],
+      "overrides_mm": {}
+    },
+    "prow_clamp": {
+      "modes": ["Cockpit", "Combined"],
+      "pairs": [
+        ["Cockpit_22_L", "Cockpit_22_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "spars": {
+      "modes": ["Cockpit", "Combined"],
+      "pairs": [
+        ["Cockpit_26", "Cockpit_28"],
+        ["Cockpit_25", "Cockpit_27"]
+      ],
+      "overrides_mm": {}
+    },
+    "pipe_bearings": {
+      "modes": ["Cockpit", "Combined"],
+      "pairs": [
+        ["Cockpit_02_D", "Cockpit_08"],
+        ["Cockpit_02_C", "Cockpit_07"]
+      ],
+      "overrides_mm": {}
+    },
+    "plinth": {
+      "modes": ["Cockpit", "Combined"],
+      "pairs": [
+        ["Cockpit_01", "Cockpit_13_L"],
+        ["Cockpit_01", "Cockpit_13_R"],
+        ["Cockpit_01", "Cockpit_19"]
+      ],
+      "overrides_mm": {}
+    },
+    "canopy_lock": {
+      "modes": ["Cockpit"],
+      "pairs": [
+        ["Cockpit_02_E", "Cockpit_18"]
+      ],
+      "overrides_mm": {}
+    },
+    "nose_hooks": {
+      "modes": ["Cockpit"],
+      "pairs": [
+        ["Cockpit_02_C", "Cockpit_22_R"],
+        ["Cockpit_02_D", "Cockpit_22_L"]
+      ],
+      "overrides_mm": {}
+    },
+    "cowl": {
+      "modes": ["Cockpit"],
+      "pairs": [
+        ["Cockpit_18", "Cockpit_22_R"],
+        ["Cockpit_18", "Cockpit_22_L"]
+      ],
+      "overrides_mm": {}
+    },
+    "flight_lattice": {
+      "modes": ["Cockpit"],
+      "pairs": [
+        ["Cockpit_08", "Cockpit_26"],
+        ["Cockpit_07", "Cockpit_25"],
+        ["Cockpit_08", "Cockpit_28"],
+        ["Cockpit_07", "Cockpit_27"]
+      ],
+      "overrides_mm": {}
+    },
+    "aft_frame": {
+      "modes": ["Cockpit"],
+      "pairs": [
+        ["Cockpit_10", "Cockpit_26"],
+        ["Cockpit_10", "Cockpit_25"],
+        ["Cockpit_14", "Cockpit_08"],
+        ["Cockpit_14", "Cockpit_07"]
+      ],
+      "overrides_mm": {}
+    },
+    "belly": {
+      "modes": ["Cockpit"],
+      "pairs": [
+        ["Cockpit_17", "Cockpit_07"],
+        ["Cockpit_17", "Cockpit_08"]
+      ],
+      "overrides_mm": {}
+    },
+    "pod_link": {
+      "modes": ["Cockpit"],
+      "pairs": [
+        ["Cockpit_15", "Cockpit_20"],
+        ["Cockpit_16", "Cockpit_21"],
+        ["Cockpit_15", "Cockpit_03"],
+        ["Cockpit_16", "Cockpit_04"],
+        ["Cockpit_20", "Cockpit_29"],
+        ["Cockpit_21", "Cockpit_30"],
+        ["Cockpit_05", "Cockpit_20"],
+        ["Cockpit_06", "Cockpit_21"]
+      ],
+      "overrides_mm": {}
+    },
+    "belly_lock": {
+      "modes": ["Cockpit"],
+      "pairs": [
+        ["Cockpit_17", "Cockpit_15"],
+        ["Cockpit_17", "Cockpit_16"]
+      ],
+      "overrides_mm": {}
+    },
+    "intakes": {
+      "modes": ["Cockpit"],
+      "pairs": [
+        ["Cockpit_07", "Cockpit_15"],
+        ["Cockpit_08", "Cockpit_16"]
+      ],
+      "overrides_mm": {}
+    },
+    "plinth_rails": {
+      "modes": ["Cockpit"],
+      "pairs": [
+        ["Cockpit_01", "Cockpit_11"],
+        ["Cockpit_01", "Cockpit_12"]
+      ],
+      "overrides_mm": {}
+    },
+    "slant_frame": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Frame_03_Neck", "Cockpit_22_L"],
+        ["Frame_03_Neck", "Cockpit_22_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "ram_trunnions": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_11_Ram", "Frame_03_B"],
+        ["Armor_11_Ram", "Frame_03_C"]
+      ],
+      "overrides_mm": {}
+    },
+    "plinth_lock": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_05", "Cockpit_01"]
+      ],
+      "overrides_mm": {}
+    },
+    "gunsight": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Cockpit_02_F", "Cockpit_02_A"]
+      ],
+      "overrides_mm": {}
+    },
+    "cabin_lock": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Cockpit_22_L", "Cockpit_08"],
+        ["Cockpit_22_R", "Cockpit_07"]
+      ],
+      "overrides_mm": {}
+    },
+    "lattice_actuators": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Cockpit_27", "Cockpit_29"],
+        ["Cockpit_28", "Cockpit_30"],
+        ["Cockpit_02_C", "Cockpit_27"],
+        ["Cockpit_02_D", "Cockpit_28"]
+      ],
+      "overrides_mm": {}
+    },
+    "deck_arms": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_23", "Cockpit_07"],
+        ["Armor_23", "Cockpit_08"]
+      ],
+      "overrides_mm": {}
+    },
+    "chest_covers": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_28", "Cockpit_03"],
+        ["Armor_28", "Cockpit_04"],
+        ["Cockpit_03", "Cockpit_11"],
+        ["Cockpit_04", "Cockpit_12"]
+      ],
+      "overrides_mm": {}
+    },
+    "neck_shields": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Cockpit_05", "Cockpit_07"],
+        ["Cockpit_06", "Cockpit_08"]
+      ],
+      "overrides_mm": {}
+    },
+    "lower_bearings": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_08_L", "Frame_16_L"],
+        ["Armor_08_R", "Frame_16_R"]
+      ],
+      "overrides_mm": {}
+    },
+    "upper_bearings": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Frame_18_L", "Frame_03_C"],
+        ["Frame_18_R", "Frame_03_B"],
+        ["Frame_19", "Cockpit_08"],
+        ["Frame_20", "Cockpit_07"]
+      ],
+      "overrides_mm": {}
+    },
+    "collar_lock": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_32", "Cockpit_07"],
+        ["Armor_33", "Cockpit_08"]
+      ],
+      "overrides_mm": {}
+    },
+    "top_sensor": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_02_A", "Frame_13"],
+        ["Armor_02_A_R", "Frame_13"]
+      ],
+      "overrides_mm": {}
+    },
+    "mask_pin": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_26", "Frame_14"]
+      ],
+      "overrides_mm": {}
+    },
+    "visor_key": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_26", "Frame_12"]
+      ],
+      "overrides_mm": {}
+    },
+    "inner_chassis": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Frame_07", "Armor_01_Frame"],
+        ["Frame_08", "Armor_01_Frame"]
+      ],
+      "overrides_mm": {}
+    },
+    "stacked_crest": {
+      "modes": ["Combined"],
+      "pairs": [
+        ["Armor_12", "Frame_09"],
+        ["Armor_12", "Frame_12"]
+      ],
+      "overrides_mm": {}
     }
   }
 }

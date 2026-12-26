@@ -51,8 +51,7 @@ function partsOf(object, ids) {
   if (parts.size !== ids.length || ids.some(id => !parts.has(id))) {
     throw new ViewerError('mismatch');
   }
-  // Blended positions match scripts/assembly.py. Meshopt may offset the node
-  // origin during quantization, so use the original assembly_xyz for the delta.
+  // Use the assembly origin for the same explosion vector as scripts/assembly.py.
   center.divideScalar(parts.size);
   for (const part of parts.values()) {
     const delta = part.origin.sub(center);
@@ -82,12 +81,14 @@ export class Viewer {
     this.canvas = canvas;
     this.axis = axis;
     this.parts = new Map();
+    this.extras = new Map();
     this.hidden = new Set();
     this.originals = new Map();
     this.scene = new T.Scene();
     this.camera = new T.OrthographicCamera(-1, 1, 1, -1, .01, 60);
     this.camera.position.set(0, 0, 15);
-    this.renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    this.renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, stencil: true, powerPreference: 'high-performance' });
+    this.stencil = !!this.renderer.getContext().getContextAttributes()?.stencil;
     this.renderer.toneMapping = T.NeutralToneMapping;
     this.renderer.setPixelRatio(clamp(devicePixelRatio || 1, 1.35, 2));
     this.illuminate = studio(this.scene, this.renderer);
@@ -110,14 +111,15 @@ export class Viewer {
       if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) click = false;
     });
     canvas.addEventListener('pointerup', e => {
-      if (!click || !this.parts.size || this.isolated) return;
+      if (!click || !this.parts.size || (this.isolated && !this.guide)) return;
       click = false;
       const r = canvas.getBoundingClientRect();
       const ray = new T.Raycaster();
       ray.setFromCamera({ x: (e.clientX - r.left) * 2 / r.width - 1,
         y: 1 - (e.clientY - r.top) * 2 / r.height }, this.camera);
-      const visible = [...this.parts.values()].filter(p => p.node.visible).map(p => p.node);
-      let hit = ray.intersectObjects(visible, true)[0]?.object;
+      const visible = [...this.parts.values(), ...this.extras.values()].filter(p => p.node.visible).map(p => p.node);
+      const cut = this.guide?.cutaway;
+      let hit = (cut ? cut.pick(ray, visible) : ray.intersectObjects(visible, true)[0])?.object;
       while (hit && !hit.userData.part_id) hit = hit.parent;
       onPick(hit?.userData.part_id || null);
     });
@@ -125,11 +127,25 @@ export class Viewer {
     document.addEventListener('visibilitychange', () => this.redraw());
   }
 
-  async load(buffer, ids, direction, isCombined) {
-    validate(buffer);
-    const gltf = await loader.parseAsync(buffer, '');
-    const object = gltf.scene;
+  async load(buffer, ids, direction, mode, extra) {
+    let object;
+    if (ids) {
+      if (!this.library) {
+        validate(buffer);
+        const gltf = await loader.parseAsync(buffer, '');
+        this.library = new Map(gltf.scenes.map(s => [s.name, s]));
+      }
+      // Clone transforms and visibility only. All modes use the same vertex buffers.
+      object = this.library.get(mode)?.clone(true);
+    } else {
+      validate(buffer);
+      object = (await loader.parseAsync(buffer, '')).scene;
+    }
     if (!object) throw new ViewerError('noScene');
+    const temporary = extra && object.children.find(n =>
+      n.userData.part_id === extra.id && n.userData.guide_only);
+    if (extra && !temporary) throw new ViewerError('mismatch');
+    if (temporary) object.remove(temporary);
     const box = new T.Box3().setFromObject(object, true);
     const size = box.getSize(new V()), extent = Math.max(...size.toArray());
     if (!Number.isFinite(extent) || extent <= 0) {
@@ -137,6 +153,12 @@ export class Viewer {
       throw new ViewerError('noMesh');
     }
     const parts = partsOf(object, ids);
+    let extras = new Map();
+    if (temporary) {
+      extras = partsOf(temporary, [extra.id]);
+      for (const item of extras.values()) item.node.visible = false;
+      object.add(temporary);
+    }
     const group = new T.Group();
     // Preserve one world scale across all four kits. Only the camera fits each kit.
     this.scale = ids ? .25 : 2.4 / extent;
@@ -153,19 +175,27 @@ export class Viewer {
         o.material.depthWrite = false;
       }
     });
+    this.guide?.dispose(true);
     this.highlight(null);
-    dispose(this.group);
+    if (this.shared) this.group.removeFromParent();
+    else dispose(this.group);
+    this.shared = !!ids;
+    if (!this.shared && this.library) {
+      for (const scene of this.library.values()) dispose(scene);
+      this.library = null;
+    }
     dispose(this.shadow);
     this.group = group;
     this.scene.add(group);
     this.parts = parts;
+    this.extras = extras;
     this.direction = direction || [.8, -1.65, .48];
     this.hidden.clear();
     this.amount = 0;
     this.isolated = null;
     this.shadow = null;
     try {
-      const base = isCombined && parts.get('Cockpit_01')?.node;
+      const base = mode === 'Combined' && parts.get('Cockpit_01')?.node;
       this.shadow = contact(this.scene, this.renderer, -size.y * this.scale / 2, base);
       this.scene.add(this.shadow);
     } catch (e) { console.warn('Shadow unavailable', e); }
@@ -246,6 +276,7 @@ export class Viewer {
 
   resize() {
     if (!this.group) return;
+    if (this.guide) return this.guide.resize();
     this.frameBounds();
     this.redraw();
   }
@@ -320,11 +351,12 @@ export class Viewer {
   render() {
     if (this.shadow) {
       const elevation = (this.camera.position.y - this.orbit.target.y) / 15;
-      this.shadow.visible = !this.isolated && !this.hidden.size && this.amount < .15;
+      this.shadow.visible = !this.guide && !this.isolated && !this.hidden.size && this.amount < .15;
       this.shadow.material.opacity = clamp(elevation * 7, 0, 1) * (1 - this.amount / .15);
     }
     this.renderer.render(this.scene, this.camera);
     drawAxes(this.axis, this.camera);
+    this.guide?.arrows();
   }
 
   redraw() {

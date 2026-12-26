@@ -44,6 +44,8 @@ python scripts/print_build.py --mode Cockpit --parts Cockpit_23 Cockpit_24_L --s
 
 ### 按母件导出整套试件
 
+打印件与手册的起点有一处区别。手册会先拆已经装好的组件。分件试打时可按[散件预装](../Mechanisms.md#从散件装到开包状态)还原开包状态，再从原册开始。若测试目标只是一个接口，可在网页的预装清点表直接跳到该动作。
+
 先按[静态检查流程](README.md#重跑)用 Blender 执行 `scripts/verify.py`。它会从四个场景回读母件和局部坐标。系统会检查工程、母件库及缓存哈希，再按 `geometry_id` 导出，每种形状只生成一个文件。
 
 ```powershell
@@ -52,7 +54,9 @@ python scripts/trial_set.py --size compact --check-only
 python scripts/trial_set.py --size large --check-only
 ```
 
-默认输出在 `build/print/original/design/Parts/`，包含 108 个 `*.trial.stl`、`Inventory.csv`、`Assembly.json` 和 `Report.json`。按用量表的 `quantity` 和 `instances` 备料，三册合计 120 个实物实例，含备用瞄准镜和合体留出的零件。`Armor`、`Frame`、`Cockpit`、`Combined` 四列分别是该形态的装入数量。只做合体时，选 `Combined` 大于零的 97 个文件，按该列数量合计 108 件。每列都是同一套母件换装后的用量。试件采用局部轴和毫米坐标，尚未设定摆放方向、支撑或工艺补偿。每个文件写出后重新还原顶点索引，检查单一闭合、方向、自交及体积。`--check-only` 检查后不保留 STL。若已保留的同名试件不同，脚本会停止以便先另存旧试件。
+默认输出在 `build/print/original/design/Parts/`，包含 111 个 `*.trial.stl`、`Inventory.csv`、`Assembly.json` 和 `Report.json`。按用量表的 `quantity` 和 `instances` 备料，三册合计 123 个实物实例，含备用瞄准镜和合体留出的零件。`Armor`、`Frame`、`Cockpit`、`Combined` 四列分别是该形态的装入数量。只做合体时，选 `Combined` 大于零的 100 个文件，按该列数量合计 111 件。每列都是同一套母件换装后的用量。试件采用局部轴和毫米坐标，尚未设定摆放方向、支撑或工艺补偿。每个文件写出后重新还原顶点索引，检查单一闭合、方向、自交及体积。`--check-only` 检查后不保留 STL。若已保留的同名试件不同，脚本会停止以便先另存旧试件。
+
+按[完整验收流程](README.md#重跑)更新运动和接口证据后，运行 `python scripts/bundle.py --trials` 会将已检查的文件打到 `exports/TrialParts.zip`，并另打一个 `FitSamples.zip`。[小样包](Samples.md)从中选出 10 份原样 STL，按数量共 11 个试件。它自带用量、顺序、正反提示、对位链接和空白试验表。先试插接、扁轴、球窝和换装，再用[接口表](Fits.md)取其余配合件。不要把小样用量叠加到整套用量。
 
 [STL 复装检查](../../scripts/trial_layouts.py)会把写出的文件重新读入，重建实际三角面及顶点索引，逐面核对绕向和毫米换算。随后对同一批文件复原四种形态，重新检查全部装入件对、表面穿越、近邻连通和指定接口。`Report.json` 中的 `assemblies` 给出各形态的最小净距和相对 Blender 的最大顶点位置误差。
 
@@ -97,7 +101,7 @@ def world_mm(v):
 | `separate_groups`、`multiple_surfaces`、`not_one_shell` | 查找脱离主体的细节和封闭内壳，核对设计意图与连通性。 |
 | `roundtrip_failed`、`nonmanifold_stl`、`zero_area_triangle` | 检查毫米坐标写入 STL 后是否出现重合顶点、极薄面或退化三角形。修正几何后重新导出。 |
 
-**用轮轴和舱盖核对结果。** 旧版轮轴与左轮交叠约 0.003364 BU³，舱盖有 316 条开放边。v0.2.0 中，`Cockpit_23`、`Cockpit_24_L` 和 `Cockpit_02_E` 均为单层闭合网格，可以导出试件。轮轴与左轮就位无重叠。左右轮的 360° 转动与舱盖的 90° 开合见[运动记录](../assembly/Travel.csv)。实物旋转阻力、保持力和销轴取出仍待实测。
+**用轮轴和舱盖核对结果。** 旧版轮轴与左轮交叠约 0.003364 BU³，舱盖有 316 条开放边。v0.3.0 中，`Cockpit_23`、`Cockpit_24_L` 和 `Cockpit_02_E` 均为单层闭合网格，可以导出试件。轮轴与左轮就位无重叠。左右轮的 360° 转动与舱盖的 90° 开合见[运动记录](../assembly/Travel.csv)。实物旋转阻力、保持力和销轴取出仍待实测。
 
 ```powershell
 python scripts/print_build.py --mode Cockpit --parts Cockpit_02_E --size original --process fdm --stl

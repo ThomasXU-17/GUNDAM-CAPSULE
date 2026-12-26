@@ -26,10 +26,12 @@ REPEATS = {
 # Extra physical components within the numbered sets. IDs of the original
 # parts are retained, so assembly annotations remain valid.
 SUBPARTS = {
+    'Armor_01_Arm_L':'Armor_01_L', 'Armor_01_Arm_R':'Armor_01_R',
     'Armor_01_Frame': 'Armor_01_D', 'Armor_02_A_R': 'Armor_02_A',
     'Armor_11_Ram': 'Armor_11', 'Frame_03_Neck': 'Frame_03_A',
     'Frame_03_Link_R': 'Frame_03_B', 'Frame_03_Link_L': 'Frame_03_C',
     'Frame_21_Foot_L': 'Frame_21_L', 'Frame_21_Foot_R': 'Frame_21_R',
+    'Cockpit_02_G': 'Cockpit_02_B',
     'Cockpit_17_Door_L': 'Cockpit_17', 'Cockpit_17_Door_R': 'Cockpit_17'
 }
 
@@ -111,16 +113,28 @@ def actuators(poses, s, side, combined, arm):
         poses['Frame_'+shaft+'_'+side] = translate(*a) @ r
         poses['Frame_'+casing] = translate(*b) @ r
         if casing.startswith('21'):
-            poses['Frame_21_Foot_'+side] = translate(*b) @ turn(2, pi if s<0 else 0.)
+            # Clock the hydraulic body independently about the round rod.
+            # The trunnion stays horizontal even on a diagonally braced leg.
+            axle=np.array([z[1],-z[0],0.])
+            axle*=np.sign(axle[0]*s)/np.linalg.norm(axle)
+            clocked=translate(*b)
+            clocked[:3,:3]=np.column_stack([axle,np.cross(z,axle),z])
+            poses['Frame_'+casing]=clocked
+            if combined:
+                # Keep both end axles parallel as the foot travels vertically
+                # into its round plinth socket. The actuator telescopes between.
+                poses['Frame_16_'+side]=clocked.copy()
+                poses['Frame_16_'+side][:3,3]=a
+            poses['Frame_21_Foot_'+side]=translate(*b) @ turn(2,atan2(axle[1],axle[0]))
 
     z = MODEL['head_bottom']['Combined' if combined else 'Frame']
     nose = point(arm, (s*.828,-1.339,.207))
     rear = point(arm, (s*.831,-.776,.423))
     stand = (s*1.02,1.263,.603)
     pair('17_Front', '19' if s>0 else '20', (s*.664,-.546,z-.206),
-         (s*1.116,-.865,3.752) if combined else nose, 1)
+         (s*1.108,-.743,3.88) if combined else nose, 1)
     pair('17_Rear', ('18_' if combined else '21_')+side, (s*.664,.424,z-.206),
-         rear if combined else stand, s)
+         (s*1.096,1.314,4.052) if combined else stand, s)
     pair('16', ('21_' if combined else '18_')+side,
          (s*1.026,.14,2.19) if combined else (s*.735,.02,z-.435),
          (s*1.635,-1.25,.777) if combined else rear, s)
@@ -146,6 +160,10 @@ def frame(mode):
         if n in (9,10,11) and combined:
             # Tip the internal spars back into the white V without reshaping them.
             m = m @ at((0,-1.45,1.93),(0,-1.878,2.376),turn(0,.061))
+        if n==12 and combined:
+            # M29: the inner brow sits above the red optical visor, just
+            # below the raised internal V, instead of behind the lenses.
+            m = m @ translate(0,-.12,.598)
         poses[f'Frame_{n:02}'] = m
     return poses
 
@@ -174,9 +192,9 @@ def cockpit(mode):
                 poses[f'Cockpit_{first+int(s>0):02}'] = translate(x=s*.151)
         set_pair(7,(s*.737,-.236,2.491),(s*.912,-1.789,4.013),turn(0,.172))
         set_pair(5,(s*1.741,2.334,2.288),(s*.531,-.013,5.419),turn(1,-s*pi/2))
-        set_pair(29,(s*2.102,1.482,2.796),(s*.923,-.868,2.476),turn(0,.832))
-        p = (s*1.115,-1.64,4.078)
-        r = turn(0,.424) @ turn(2,s*.128) @ turn(1,s*1.247) @ turn(0,.214)
+        set_pair(29,(s*2.102,1.482,2.796),(s*1.009,-.868,2.476),turn(0,.832))
+        p = (s*1.264,-1.64,3.940)
+        r = turn(0,.266) @ turn(2,s*.087) @ turn(1,s*1.39) @ turn(0,.134)
         set_pair(3,(s*1.635,2.198,3.339),p,r)
         set_pair(11,(s*1.776,-.714,.519),p + r[:3,:3] @ (s*.527,-.098,.058),r)
         if not combined:
@@ -185,7 +203,7 @@ def cockpit(mode):
                                      if combined else np.eye(4))
     if combined:
         p, q = (0,-1.089,2.17), (0,-1.24,1.775)
-        for key in ('02_A','02_B','09'):
+        for key in ('02_A','02_B','02_G','09'):
             poses['Cockpit_'+key] = at(p,q)
         for key in ('02_C','02_D'):
             poses['Cockpit_'+key] = at(p, (.04775 if key.endswith('D') else -.04775,q[1]+.455,q[2]+1.11), turn(0,pi/2))

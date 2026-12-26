@@ -1,4 +1,8 @@
 import { Viewer } from './scene.js';
+import { Changeover, removing } from './changeover.js';
+import { Guide } from './guide.js';
+import { showPartActions } from './part-actions.js';
+import { destination } from './guide-link.js';
 import { download, encode, savePage, unpack } from './files.js';
 import { gallery } from './plate.js';
 import { label } from './labels.js';
@@ -11,6 +15,13 @@ const data = id => JSON.parse($(id).textContent);
 const pressed = (node, active) => node.setAttribute('aria-pressed', String(active));
 const icon = (node, name) => node.querySelector('use').setAttribute('href', '#' + name);
 const models = data('models'), record = data('record'), start = data('start');
+const guide = new Guide();
+guide.routes=new Changeover(guide,models,async({mode:target,cursor})=>{
+  if (busy) return;
+  if (target!==mode) return load(target,null,{walk:true,light,cursor:{...cursor,ghost:guide.ghost,hands:guide.hands}});
+  guide.useOrder(cursor.taking,cursor.change);
+  guide.select(cursor.step,cursor);
+});
 const plate = gallery($('sheet'), $('plate'));
 const coarse = matchMedia('(pointer: coarse)');
 const standalone = !!models.Local;
@@ -35,7 +46,7 @@ function note(key, time = 3400, kit) {
 
 function setBusy(value) {
   busy = value;
-  for (const b of [...buttons.values(), $('save'), $('open'), $('return'), $('still'), $('live')]) {
+  for (const b of [...buttons.values(), $('save'), $('open'), $('return'), $('still'), $('live'), $('walk')]) {
     b.disabled = busy || (b === $('live') && noGL);
   }
 }
@@ -45,7 +56,11 @@ for (const key of Object.keys(record.sources || {})) {
   const b = document.createElement('button');
   b.innerHTML = '<small aria-hidden="true">0' + (buttons.size + 1) + '</small><img alt=""><span></span><svg><use href="#check"/></svg>';
   b.querySelector('img').src = 'data:image/webp;base64,' + models[key].thumb;
-  b.onclick = () => { if (key !== mode) load(key, null, { still, light }); };
+  b.onclick = () => {
+    const change=guide.open && guide.change;
+    const cursor=change?{change,step:0,taking:removing(change,key),ghost:guide.ghost,hands:guide.hands}:undefined;
+    if (key !== mode) load(key,null,{still,light,walk:guide.open,cursor});
+  };
   buttons.set(key, b);
   $('choices').append(b);
 }
@@ -73,6 +88,7 @@ function changeLanguage(lang) {
   $('spin').querySelector('span').textContent = t(viewer?.orbit.autoRotate ? 'stop' : 'spin');
   updateText();
   updateNote();
+  guide.translate();
   fullState();
   reflectParts();
 }
@@ -98,8 +114,10 @@ function showCatalog(show) {
   }
 }
 
-function renderMode(usePlate) {
-  still = !!usePlate && !local;
+function renderMode(usePlate, walk = false, cursor) {
+  walk = !!walk && !local;
+  if (guide.open && !walk) guide.end();
+  still = !!usePlate && !local && !walk;
   if (viewer) viewer.paused = still;
   if (still) {
     spin(false);
@@ -107,10 +125,16 @@ function renderMode(usePlate) {
     showCatalog(false);
   }
   $('sheet').hidden = !still;
-  $('controls').hidden = still;
+  $('controls').hidden = still || walk;
   $('plateInfo').hidden = !still;
   $('stage').classList.toggle('still', still);
-  pressed($('live'), !still);
+  pressed($('walk'), walk);
+  pressed($('live'), !still && !walk);
+  if (walk && !guide.open) {
+    spin(false);
+    showCatalog(false);
+    guide.start(noGL ? null : viewer, mode, current(), cursor);
+  }
   pressed($('still'), still);
   updateText();
   if (still) plate.reset();
@@ -156,7 +180,7 @@ function split(value) {
 
 function reflectParts() {
   const part = viewer?.parts.get(viewer.selected);
-  $('selected').hidden = still || !part;
+  $('selected').hidden = still || guide.open || !part;
   $('amount').disabled = !!viewer?.isolated;
   if (part) {
     $('partCode').textContent = part.id;
@@ -169,15 +193,17 @@ function reflectParts() {
     $('master').title = peers.map(p => p.id).join(' · ');
     $('isolate').querySelector('span').textContent = t(viewer.isolated ? 'rejoin' : 'isolate');
     $('hidePart').hidden = !!viewer.isolated;
+    $('partGuide').hidden = local || !current().guide;
   }
   const count = viewer?.hidden.size;
-  $('reveal').hidden = still || !count || !!viewer?.isolated;
+  $('reveal').hidden = still || guide.open || !count || !!viewer?.isolated;
   $('reveal').textContent = t('reveal', { n: count || 0 });
   if (!$('catalog').hidden) listParts();
 }
 
 function select(id) {
   if (!viewer) return;
+  if (guide.open) return guide.pick(id);
   spin(false);
   if (viewer.isolated) {
     viewer.isolate(null);
@@ -248,6 +274,7 @@ function restoreParts() {
 }
 
 function reset() {
+  if (guide.open) return guide.stage?.fit();
   if (still) return plate.reset();
   if (!viewer?.group) return;
   restoreParts();
@@ -259,12 +286,13 @@ async function load(key, custom = null, state = {}) {
   if (busy) return;
   const item = custom || models[key];
   setBusy(true);
+  guide.pause();
   note('loading', 0, custom ? 'localModel' : key);
   spin(false);
   try {
     if (!viewer && !noGL) {
       try {
-        viewer = new Viewer($('view'), $('axis'), () => { spin(false); markAngle(null); }, select);
+        viewer = new Viewer($('view'), $('axis'), () => { if (guide.open) return guide.pause(); spin(false); markAngle(null); }, select);
       } catch (e) {
         console.warn('WebGL 2 unavailable', e);
         noGL = true;
@@ -274,9 +302,10 @@ async function load(key, custom = null, state = {}) {
     }
     if (noGL && custom) throw new ViewerError('needWebGL');
     if (!noGL) {
-      const buffer = await unpack(item.glb, !custom);
-      await viewer.load(buffer, item.ids, record.views?.[key], key === 'Combined');
+      const buffer = custom ? await unpack(item.glb, false) : viewer.library ? null : await unpack(data('library'));
+      await viewer.load(buffer, item.ids, record.views?.[key], key, item.extra);
     }
+    guide.end(true);
     local = custom;
     mode = key;
     updateKit();
@@ -292,9 +321,9 @@ async function load(key, custom = null, state = {}) {
       if (state.pose) viewer.restore(state.pose);
       markAngle(state.manualView ? null : state.pose?.angle || 'hero');
     }
-    renderMode(state.still || noGL);
-    if (state.spin && !still) spin(true);
-    note(noGL ? 'fallback' : '', 6000);
+    renderMode(state.still || noGL, state.walk, state.cursor);
+    if (state.spin && !still && !guide.open) spin(true);
+    note(noGL && !guide.open ? 'fallback' : '', 6000);
   } catch (error) {
     console.error(error);
     if (!mode && item.plate) {
@@ -306,6 +335,7 @@ async function load(key, custom = null, state = {}) {
     note(error instanceof ViewerError ? error.message : 'loadError', mode ? 6000 : 0);
   } finally {
     setBusy(false);
+    if (queued!==undefined) queueMicrotask(()=>navigate());
   }
 }
 
@@ -322,8 +352,11 @@ $('file').onchange = async () => {
 $('return').onclick = () => load('Combined');
 $('save').onclick = () => {
   if (!mode) return;
-  const state = { mode, language, light, still, pose: viewer?.pose(), amount: Number($('amount').value),
-    hidden: [...(viewer?.hidden || [])], selected: viewer?.selected, isolated: !!viewer?.isolated,
+  const live = guide.stage?.live;
+  const state = { mode, language, light, still, walk:!!guide.open,
+    cursor:guide.open ? guide.snapshot() : undefined,
+    pose: live?.pose || viewer?.pose(), amount: Number($('amount').value),
+    hidden: [...(viewer?.hidden || [])], selected: live?.selected || viewer?.selected, isolated: !!viewer?.isolated,
     spin: viewer?.orbit.autoRotate, manualView: !document.querySelector('#presets [aria-pressed=true]') };
   savePage(state, filename(), local);
   note('saved');
@@ -390,7 +423,7 @@ $('view').onkeydown = e => {
   }
 };
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape' || $('info').open) return;
+  if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
   if ($('stage').classList.contains('enlarged')) {
     $('stage').classList.remove('enlarged');
     fullState();
@@ -398,6 +431,7 @@ document.addEventListener('keydown', e => {
   else select(null);
 });
 $('live').onclick = () => renderMode(false);
+$('walk').onclick = () => renderMode(false,true);
 $('still').onclick = () => renderMode(true);
 $('spin').onclick = () => { if (viewer) spin(!viewer.orbit.autoRotate); };
 $('more').onclick = () => zoom(1.25);
@@ -416,6 +450,24 @@ $('isolate').onclick = () => {
   reflectParts();
 };
 $('hidePart').onclick = () => togglePart(viewer.selected);
+$('partGuide').onclick = $('gSelection').onclick = () => {
+  const id=guide.open ? guide.stage?.selected : viewer?.selected;
+  if (!id || !current().guide || local || busy) return;
+  const part=guide.open ? guide.stage.parts.get(id).nodePart : viewer.parts.get(id);
+  guide.pause();
+  showPartActions(models,mode,id,label(part),async (target,cursor)=>{
+    if (target!==mode) {
+      await load(target,null,{walk:true,selected:id,cursor});
+    } else if (guide.open) {
+      guide.useOrder(cursor.taking);
+      guide.select(cursor.step,cursor);
+    } else {
+      renderMode(false,true,cursor);
+    }
+    if (mode===target && guide.open && !Number.isInteger(cursor.pair) && guide.stage?.selected!==id)
+      guide.pick(id);
+  });
+};
 $('reveal').onclick = $('restore').onclick = restoreParts;
 $('version').textContent = record.version || '';
 if ($('published') && location.protocol !== 'file:') {
@@ -429,6 +481,7 @@ if ($('published') && location.protocol !== 'file:') {
   }
 }
 $('version').onclick = () => {
+  guide.pause();
   $('infoTitle').textContent = 'RX-78-2 · ' + t('release') + ' ' + record.version;
   $('checks').replaceChildren();
   for (const [key, item] of Object.entries(record.sources)) {
@@ -444,4 +497,28 @@ $('version').onclick = () => {
 };
 for (const button of all('[data-lang]')) button.onclick = () => changeLanguage(button.dataset.lang);
 changeLanguage(start.language);
-load(start.mode || 'Combined', models.Local, start);
+
+// Use the current embedded assets for file: and static hosting alike. The
+// same file can be opened again with another fragment while a kit is loading.
+let queued;
+async function navigate(initial=false) {
+  const here=location.hash;
+  const address=destination(here,models);
+  if (!address && !initial) return;
+  if (busy) { queued=location.hash; return; }
+  queued=undefined;
+  const state=address || start;
+  if (address) {
+    for (const d of document.querySelectorAll('dialog[open]')) d.close();
+    if (initial && start.cursor?.checked) address.cursor.checked=start.cursor.checked;
+    if (mode===address.mode && guide.open) {
+      guide.useOrder(address.cursor.taking,address.cursor.change);
+      guide.select(address.cursor.step,address.cursor);
+    } else await load(address.mode,null,address);
+  } else await load(state.mode || 'Combined',models.Local,state);
+  if (here!==location.hash) return;
+  if (guide.open && state.panel==='manual') guide.manual();
+  if (guide.open && state.panel==='cut') guide.sections.open();
+}
+window.addEventListener('hashchange',()=>navigate());
+navigate(true);

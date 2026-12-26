@@ -22,10 +22,10 @@
 
 | 装配 | 建模入口 | 说明书编号 | 网格对象 / 装入数 |
 | --- | --- | --- | ---: |
-| Armor 外甲 | [头部](scripts/armor_head.py) · [领甲和支撑](scripts/armor_body.py) | 01–34 | 45 / 45 |
+| Armor 外甲 | [头部](scripts/armor_head.py) · [领甲和支撑](scripts/armor_body.py) | 01–34 | 47 / 47 |
 | Frame 内构 | [头部和支撑机构](scripts/frame.py) | 01–21 | 35 / 35 |
-| Cockpit 驾驶舱 | [舱体、底座和起落架](scripts/cockpit.py) | 01–30 | 40 / 39 |
-| Combined 合体 | [装配入口](scripts/main.py)依[刚体位姿](scripts/placements.py)放置同一套母件 | 沿用三套编号 | 108 / 108 |
+| Cockpit 驾驶舱 | [舱体、底座和起落架](scripts/cockpit.py) | 01–30 | 41 / 40 |
+| Combined 合体 | [装配入口](scripts/main.py)依[刚体位姿](scripts/placements.py)放置同一套母件 | 沿用三套编号 | 111 / 111 |
 
 - **编号与命名**　用 [geometry.py](scripts/geometry.py) 的 `part(number, name, suffix='')` 定义零件。工程、对象和预览使用英文名。`part_id` 由分册名 `capsule`、两位编号 `manual_number` 和可选后缀 `instance` 组成。例如 `Armor_15_V_Fin` 的 ID 是 `Armor_15`，`Frame_17_Front_L_Ball_Rod` 的 ID 是 `Frame_17_Front_L`。合体沿用原 ID，保留现有左右、前后和子件后缀。
 - **分件与材质**　每个实例独占一个对象，装入后能单独选中、展开和复位。同一件在不同模式下以 `geometry_id` 链接 [Parts.blend](assets/Parts.blend) 中唯一的网格。固定螺钉和铭文与本体连为单一闭合实体。各模式共用同一套[母件规则](references/Solids.md)。复用 [materials.py](scripts/materials.py) 中的材质，改共享色值时要检查所有使用该材质的零件。
@@ -34,11 +34,19 @@
 
 改动编号、拆分或合并零件、改变合体取舍时，先在 Issue 列出依据、新旧 ID 对照和四套数量变化。按需同步更新配置、[验证规则](scripts/verify.py)、[编号图脚本](scripts/catalog.py)里的统计文字及相关文档。不要为消除报错而放宽检查。
 
+## 活动件与安装说明
+
+先从[机构与拆装](references/Mechanisms.md)和[双向动作表](references/assembly/Actions.csv)确认配合对象。在 [mechanisms.json](configs/mechanisms.json) 维护几何参数。按母件局部坐标放置插销或槽口，核对所有复用实例的轴、插入方向和让位。更新分步运动、反向提示及网页玩法时保留原说明书的页码。补充测试说明哪个错误动作会被挡住，按什么顺序可以通过。
+
+改动装配、接口或共享网格后，按[完整验收命令](references/print/README.md#重跑)刷新各报告并核对浏览器和 Blender 回放。网页中的拆卸顺序保留步骤号，跳过的试玩动作必须在结束时回到原位。新增文字同时提供中文和英文。换位必须保持整个组件的相对姿态，离开前核对已经脱开，取件过程另行说明。
+
+说明书开包时已装好的组件，另用[预装程序](scripts/prepare_kit.py)从散件建立，不占用原册步骤号。检查首帧所有件都能分开，整个过程只沿声明的运动换位，末帧能按原件号和位姿交回说明书。改动装入方向时，同时复核[进出空间](references/assembly/Access.csv)。
+
 ## 打印构建与实物验收
 
 **当前模型可以拆件查看，整套实物的打印、拼装和无损拆卸仍待验证。** 可以只认领一个零件、一个配合面或一次复测。没有打印机也可以提交几何修正，注明下一步需要谁验证。
 
-1. **认领。** 在 [120 件任务索引](references/print/Tasks.md)点编号查看现有 Issue。用[打印任务模板](.github/ISSUE_TEMPLATE/print-part.md)写出完整 ID、装配模式、说明书步骤和计划做到的阶段。接口任务把两侧 ID 都写进标题，两位作者分别改两侧时，共用一份尺寸约定和验收记录。
+1. **认领。** 在 [123 件任务索引](references/print/Tasks.md)点编号查看现有 Issue。用[打印任务模板](.github/ISSUE_TEMPLATE/print-part.md)写出完整 ID、装配模式、说明书步骤和计划做到的阶段。接口任务把两侧 ID 都写进标题，两位作者分别改两侧时，共用一份尺寸约定和验收记录。
 2. **复现和修复。** 按[打印构建指南](references/print/Build.md)安装审计依赖，记录修改前的结果。修改建模源码，再用相同命令复测。下例检查起落架和左轮，导出毫米坐标的试切片 STL。只做检查时去掉 `--stl`。
 
    ```powershell
@@ -138,7 +146,7 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 | 入口 | 版本信息 |
 | --- | --- |
-| [本地离线网页](release/index.html) | 本地 `v0.2.0` 对应 Armor 45 件、Frame 35 件、Cockpit 39 件和 Combined 108 件，以及[四张七视图](previews/v0.2.0/)。下列 GitHub 记录保留初始版核对结果。 |
+| [本地离线网页](release/index.html) | 本地 `v0.3.0` 对应 Armor 47 件、Frame 35 件、Cockpit 40 件和 Combined 111 件，以及[四张七视图](previews/v0.3.0/)。[装拆与换装](references/Mechanisms.md#一套零件换装)在同一离线页面。下列 GitHub 记录保留初始版核对结果。 |
 | [v0.1.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.1.0) · [下载 index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.1.0/index.html) | 标签 [`v0.1.0`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.1.0) 指向提交 [`6664f77`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/commit/6664f7746678a49257cc2f6250d7042c9cf20777)。下载的附件与标签内的网页逐字节一致，SHA-256 为 `093fed4a5606fa0cf6dc968e6cf7de3d2d83af8f704ba2c40598cfa6f3f80ee5`。 |
 | [GitHub Pages](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [v0.1.0 固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.1.0/) | 已验证匿名访问。根路径进入最新版，固定链接打开对应版本。可直接用「保存网页」下载离线副本。详见[部署说明](viewer/README.md#在线浏览)。 |
 
@@ -148,9 +156,9 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 | 环节 | 维护者的操作与验收 |
 | --- | --- |
-| 准备新版本 | 按[版本号约定](#版本号约定)确定标签。下例假设在 `v0.2.0` 后只改脸型，使用 `v0.2.1`。工程和清单只用装配名。验证四套工程后，在新的 `previews/v0.2.1/` 生成四张七视图。按[网页构建说明](viewer/README.md)用 `npm ci --prefix viewer` 安装依赖。 |
-| 试做网页 | 用 `npm run build --prefix viewer -- v0.2.1` 写入 `exports/index.html`，用 `npm test --prefix viewer` 检查交互与离线打开。 |
-| 核对附件 | 用 `npm run milestone --prefix viewer -- v0.2.1` 生成 `release/index.html`。用 `npm run verify --prefix viewer -- v0.2.1` 和 `npm test --prefix viewer -- --release` 检查实际附件。验证初始版时使用 `v0.1.0`。 |
+| 准备新版本 | 按[版本号约定](#版本号约定)确定标签。下例假设在 `v0.3.0` 后只改脸型，使用 `v0.3.1`。工程和清单只用装配名。验证四套工程后，在新的 `previews/v0.3.1/` 生成四张七视图。按[网页构建说明](viewer/README.md)用 `npm ci --prefix viewer` 安装依赖。 |
+| 试做网页 | 用 `npm run build --prefix viewer -- v0.3.1` 写入 `exports/index.html`，用 `npm test --prefix viewer` 检查交互与离线打开。 |
+| 核对附件 | 用 `npm run milestone --prefix viewer -- v0.3.1` 生成 `release/index.html`。用 `npm run verify --prefix viewer -- v0.3.1` 和 `npm test --prefix viewer -- --release` 检查实际附件。验证初始版时使用 `v0.1.0`。 |
 | 发布与回查 | 用同名标签指向包含模型、清单、图版和网页的提交。推送标签将触发[发布工作流](.github/workflows/viewer.yml)。从 Release 下载 `index.html`，离线打开并对照编号、零件数和哈希。更新上表的核对日期和链接。修订时发布新版本。 |
 
 日常模型 PR 不发标签。工作流核验附件后会更新 `gh-pages` 分支。本仓库的 Pages 环境限制了标签部署。按[在线浏览说明](viewer/README.md#在线浏览)从 `main` 部署，再实际打开根路径和版本链接，确认匿名访问可用。

@@ -14,8 +14,10 @@ import math
 import time
 import csv
 
-from assembly_review import OUT, ROOT, Hinge, Slide, assemble, obstacles, routes, write_table
+from assembly_review import OUT, ROOT, Compression, Hinge, Joint, Slide, prepared, assemble, obstacles, operands, routes, write_table, verify_route
 from print_audit import CACHE
+from actuators import BraceTravel
+from assembly_review import releases
 from solid_mesh import np, solid
 from placements import MODEL
 
@@ -52,8 +54,11 @@ def gap_box(a, b):
 
 def certify(key, moving, points, fixed, motion, low, high):
     """Check a moving closed body against all the fixed bodies in this step."""
-    if not isinstance(motion, (Hinge, Slide)) or not (low == 0 and high > low):
+    if not isinstance(motion, (Hinge, Joint, Slide, Compression, BraceTravel)) or not (low == 0 and high > low):
         raise ValueError('Unexpected motion law')
+    if isinstance(motion,Joint) and (motion.setup or motion.release):
+        # Rotation speed must be evaluated with the prepared pivot radius.
+        points = moving.to_mesh64().vert_properties[:,:3].copy()
     velocity = motion.speed(points)
     if not 0 < velocity < math.inf:
         raise ValueError('Invalid point speed')
@@ -61,7 +66,8 @@ def certify(key, moving, points, fixed, motion, low, high):
     counters = Counter()
     # At zero, the upright insertion may already have a fixed rotation.
     # Check containment explicitly so a positive surface distance is sufficient.
-    if isinstance(motion, Slide) and (motion.initial or motion.stationary):
+    if (isinstance(motion,Slide) and (motion.initial or motion.stationary or motion.release or motion.fixtures or motion.setup)
+            or isinstance(motion,Joint) and (motion.stationary or motion.fixtures or motion.setup or motion.release)):
         start = motion(moving, 0.)
         for k,box in targets.items():
             if gap_box(start.bounding_box(), box) <= 0. and not (start ^ fixed[k]).is_empty():
@@ -102,13 +108,21 @@ def parameters(motion):
     def vec(items):
         return ' '.join(format(x,'.12g') for x in items)
     def axis(hinge):
+        if isinstance(hinge,Joint):
+            return vec(hinge.direction)
         return vec(hinge.sign if i==hinge.axis else 0 for i in range(3))
     start=''
+    if isinstance(motion,BraceTravel):
+        return dict(direction=axis(motion.joint),pivot_BU=vec(motion.joint.center),pre_rotation='',squeeze='')
     if isinstance(motion,Hinge):
-        return dict(direction=axis(motion),pivot_BU=vec(motion.center),pre_rotation=start)
-    if motion.initial and motion.stationary:
+        return dict(direction=axis(motion),pivot_BU=vec(motion.center),pre_rotation=start,squeeze='')
+    if isinstance(motion,Compression):
+        j=motion.catch
+        return dict(direction=vec(j.world[:3,1]),pivot_BU=vec(j.world[:3,3]),
+                    pre_rotation='',squeeze=j.male+' '+j.pin+' ramp')
+    if isinstance(motion,Slide) and motion.initial and motion.stationary:
         raise ValueError('Use a separate step for simultaneous pre-rotations')
-    if motion.initial:
+    if isinstance(motion,Slide) and motion.initial:
         hinge,angle=motion.initial
         start='moving'
     if motion.stationary:
@@ -116,10 +130,30 @@ def parameters(motion):
         start=' '.join(sorted(keys))
     if start:
         start+=f' | axis {axis(hinge)} | pivot BU {vec(hinge.center)} | deg {angle:.12g}'
-    return dict(direction=vec(motion.direction),pivot_BU='',pre_rotation=start)
+    if isinstance(motion,Joint):
+        return dict(direction=axis(motion),pivot_BU=vec(motion.center),pre_rotation=start,
+                    squeeze=' | '.join(j.male+' '+j.pin+' held' for j in releases(motion)))
+    return dict(direction=vec(motion.direction),pivot_BU='',pre_rotation=start,
+                squeeze=' | '.join(j.male+' '+j.pin+' held' for j in releases(motion)))
 
 
-def check_mode(mode, steps):
+def brace_spec(motion):
+    if not isinstance(motion,BraceTravel):
+        return ''
+    return json.dumps(dict(span=motion.span,drop=motion.drop,mobile=motion.mobile),separators=(',',':'))
+
+
+def fixture_spec(motion):
+    setup=getattr(motion,'setup',())
+    if not isinstance(motion,(Slide,Joint)) or not (motion.fixtures or setup):
+        return ''
+    record=[dict(on=stage,parts=sorted(keys),value=value,**parameters(op))
+            for stage,group in (('fixed',motion.fixtures),('moving',setup))
+            for keys,op,value in group]
+    return json.dumps(record,separators=(',',':'))
+
+
+def check_mode(mode, steps, selected=None):
     groups,_ = assemble(mode, steps, checked_scan(mode))
 
     @lru_cache(maxsize=None)
@@ -129,29 +163,68 @@ def check_mode(mode, steps):
             return solid(xyz, data['triangles']), xyz
 
     for step, path, unit, moving, fixed, offsets, motion in routes(mode, groups):
-        if not moving or not fixed or moving & fixed or not (moving | fixed) <= groups[step]:
+        if selected is not None and path not in selected:
+            continue
+        if not moving or not fixed or moving & fixed or not (moving | fixed) <= operands(mode,step,groups):
             raise ValueError((mode,step,path))
         then = time.monotonic()
+        verify_route(moving,fixed,motion)
         targets = obstacles(fixed,motion,lambda k:mesh(k)[0])
         counts = Counter()
         low, high = min(offsets), max(offsets)
         for key in sorted(moving):
             body, xyz = mesh(key)
-            counts.update(certify(key, body, xyz, targets, motion, low, high))
+            counts.update(certify(key, prepared(key,motion,body), xyz, targets, motion, low, high))
         print(mode, step, path, counts, f'{time.monotonic()-then:.2f}s', flush=True)
         yield dict(mode=mode, step=step, path=path, unit=unit, minimum=low,
                    maximum=format(high, '.12g'), moving_count=len(moving), fixed_count=len(fixed),
                    pairs=len(moving)*len(fixed), intervals=counts['intervals'], queries=counts['queries'],
                    reserve_BU=RESERVE, covered=True,
-                   moving=' '.join(sorted(moving)), fixed=' '.join(sorted(fixed)), **parameters(motion))
+                   moving=' '.join(sorted(moving)), fixed=' '.join(sorted(fixed)),fixtures=fixture_spec(motion),
+                   brace=brace_spec(motion),**parameters(motion))
     mesh.cache_clear()
 
 
+def batch(task):
+    # Each process builds its own cache of meshes. Only small rows and
+    # the selected names cross process boundaries, never a Manifold.
+    return list(check_mode(*task))
+
+
+def inspect_all(steps, jobs=1):
+    books={m:[s for s in steps if s['mode']==m] for m in MODEL['modes']}
+    if jobs==1:
+        return [row for mode,book in books.items() for row in check_mode(mode,book)]
+    if jobs<1:
+        raise ValueError('jobs must be positive')
+    from concurrent.futures import ProcessPoolExecutor
+    order=[]
+    tasks=[]
+    for mode,book in books.items():
+        groups,_=assemble(mode,book,checked_scan(mode))
+        names=[entry[1] for entry in routes(mode,groups)]
+        order.extend((mode,name) for name in names)
+        # Interleave expensive full rotations with short insertion strokes.
+        chunks=min(len(names),jobs*2)
+        tasks.extend((mode,book,set(names[i::chunks])) for i in range(chunks))
+    if len(set(order))!=len(order):
+        raise ValueError('Duplicate motion')
+    with ProcessPoolExecutor(max_workers=jobs) as pool:
+        rows=[row for group in pool.map(batch,reversed(tasks)) for row in group]
+    indexed={(r['mode'],r['path']):r for r in rows}
+    if len(rows)!=len(order) or set(indexed)!=set(order):
+        raise ValueError('Parallel motion coverage differs from the route list')
+    return [indexed[key] for key in order]
+
+
 def main():
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('-j','--jobs',type=int,default=1,help='Parallel motion checks (default 1)')
+    args=parser.parse_args()
     with (OUT / 'Steps.csv').open(encoding='utf-8-sig', newline='') as stream:
         steps = list(csv.DictReader(stream))
-    summary = [r for m in MODEL['modes']
-               for r in check_mode(m, [s for s in steps if s['mode']==m])]
+    summary=inspect_all(steps,args.jobs)
     write_table('Travel.csv',summary)
     print('Checked',len(summary),'motion ranges in',sum(row['intervals'] for row in summary),'intervals')
 

@@ -258,6 +258,9 @@ def _grille(dz,refined):
         poly([(x,y,z+dz) for x,y in points],(0,0,-depth),mat,bev)
     deck([(-.956,-1.337),(-.755,-2.732),(.755,-2.732),(.956,-1.337)],
          'dark',4.712,.154,.028)
+    # Vertical studs remain the same on the bare stand and in the chest.
+    for s in (-1,1):
+        cyl((s*.158,-1.496,dz+4.474),(s*.158,-1.496,dz+4.616),.050,'dark',40,.006)
     # Separate panel edges provide the fine join lines visible from above.
     for pts in [
         [(-.94,-1.248),(-.86,-1.782),(.86,-1.782),(.94,-1.248),
@@ -335,6 +338,11 @@ def _shoe(base, refined):
         outline=[(.275,-.299),(.640,-.299),(.640,-.05),(.763,.047),(.763,.295),
                  (.682,.358),(.682,.945),(.622,1.156),(.277,1.156)]
         poly([(s*x,y,base) for x,y in outline],(0,0,.243),'gunmetal',.021)
+        # Two low runners level the free-standing support on the same
+        # plane as the bottom of the forward grille hinge. At M06 the
+        # very same runners enter shallow pockets in the deck.
+        for center,length in ((.153,.612),(.969,.191)):
+            box((s*.511,center,base-.008),(.201,length,.052),'dark',.009)
         box((s*.483,.833,base+.256),(.389,.460,.054),'dark',.011)
         _screw((s*.495,.978,base+.283),(0,0,1),.071)
         cyl((s*.41,.093,.22+base),(s*.41,.093,.417+base),.112,'dark',8,.009)
@@ -355,12 +363,18 @@ def _shoe(base, refined):
 
 def _spine(base,refined):
     part(11,'Articulated_Spine')
+    for s in (-1,1):
+        cyl((s*.204,.396,1.806+base),(s*.317,.396,1.806+base),.14,'gunmetal',52,.007)
+        box((s*.264,.368,1.656+base),(.106,.213,.299),'dark',.027)
     outline=[(.034,.263),(.298,.169),(.590,.285),(.580,.690),
              (.797,.95),(.738,1.324),(.607,1.692),
              (.263,1.948),(-.197,1.728),(-.211,1.391),
              (.105,1.224),(.258,.991),(.305,.658),(.166,.511),(.034,.501)]
     poly([(-.258,y,z+base) for y,z in outline],(.516,0,0),'dark',.036)
     box((0,.369,.402+base),(.634,.443,.282),'gunmetal',.056)
+    # This pair of pegs slopes up toward the open front of A23.
+    for s in (-1,1):
+        cyl((s*.151,.053,.375+base),(s*.151,-.230,.41179+base),.047,'gunmetal',40,.006)
     # Three axle centres are shared by the outer arms or the pedestal.
     for i,(y,z,r,w) in enumerate(((.10,.387,.16,.524),(.501,1.002,.237,.387),
                                   (.14,1.67,.19,.58),(.397,1.805,.15,.28))):
@@ -396,6 +410,10 @@ def _spine(base,refined):
     for z in (.617,.745,.877,1.201):
         box((0,.592,z+base),(.583,.151,.066),'steel',.008)
 
+    # A10 / M02. The central tongue seats in the rear bridge of #05.
+    box((0,.480,.334),(.320,.224,.134),'gunmetal',.024)
+    cyl((0,.510,.262),(0,.510,.363),.106,'steel',40,.007)
+
     part(11,'Swing_Ram','Ram')
     # This ram swivels down along the spine in the transport capsule. It
     # plugs into the head when displayed and into Frame 03 when combined.
@@ -414,11 +432,14 @@ def _spine(base,refined):
     piston(.763,.91,.197,'red')
     piston(.861,.879,.203,'crimson')
     piston(.962,1.052,.086,'red')
-    for t in (.0,.925):
-        c=a.lerp(b,t)
-        cyl(c-Vector((.296,0,0)),c+Vector((.296,0,0)),.083,'crimson')
-        for s in (-1,1):
-            cyl(c+Vector((s*.216,0,0)),c+Vector((s*.277,0,0)),.114,'red')
+    cyl(a-Vector((.329,0,0)),a+Vector((.329,0,0)),.083,'crimson',56,.004)
+    # Spread the arms at M03 to pass both ends, then engage their bores.
+    c=a.lerp(b,.925)
+    cyl(c-Vector((.296,0,0)),c+Vector((.296,0,0)),.083,'crimson')
+    for s in (-1,1):
+        cyl(c+Vector((s*.216,0,0)),c+Vector((s*.277,0,0)),.114,'red')
+        cyl(c+Vector((s*.258,0,0)),c+Vector((s*.531,0,0)),.071,'red',48,.007)
+        cyl(c+Vector((s*.526,0,0)),c+Vector((s*.548,0,0)),.069,'red',48,.002,.055)
     guide=Vector((0,v.z,-v.y))*.189
     cyl(a.lerp(b,.116)+guide,a.lerp(b,.837)+guide,.045,'silver')
     for f in (.127,.814):
@@ -478,6 +499,13 @@ def _link_pair(base,refined):
         part(8,'Double_Clevis','L')
         cyl(xy(0,0,-.354),xy(0,0,.289),.086,'steel')
         box(xy(0,0,.266),(.143,.24,.163),'gunmetal',.022)
+        # Raised trunnion on the back of 08. Its bore aligns with the
+        # horizontal pin of 16 when deployed in the torso.
+        pivot=origin+Vector((.519,0,0))
+        for d in (-1,1):
+            shaft=Vector((1.390,d*.609,0.)).normalized()
+            cyl(pivot-shaft*.386,pivot-shaft*.138,.132,'gunmetal',40,.01)
+            cyl(pivot-shaft*.179,pivot-shaft*.126,.123,'steel',40,.005)
         tangent=Vector((s*.42,0,.9075)).normalized()
         for sign in (-1,1):
             c=xy(0,0,.306)+Vector((0,.094*sign,0))
@@ -509,6 +537,8 @@ def _deck_mount(dz,refined):
           (.48,-.442),(.415,-.285)]
     poly([(x,y,z) for x,y in path],(0,0,-.16),'navy',.023)
     box((0,-.173,z-.13),(.711,.529,.194),'navy',.044)
+    for s in (-1,1):
+        cyl((s*.158,-1.496,z-.202),(s*.158,-1.496,z-.124),.093,'navy',40,.007)
     box((0,-.88,z+.016),(.315,.382,.077),'dark',.012)
     box((0,-.88,z+.061),(.192,.306,.041),'steel',.012)
     for s in (-1,1):

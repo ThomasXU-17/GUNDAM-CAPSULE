@@ -1,4 +1,4 @@
-"""Read-only consistency checks for the checked-in P0 evidence.
+"""Read-only consistency checks for the checked-in geometry and assembly evidence.
 
 Run after the print, step and interval audits. No Blender or cached scans
 are needed. Ordinary geometry tests remain independent of publication files.
@@ -12,7 +12,7 @@ from pathlib import Path
 import unittest
 
 from assembly_review import assemble, check_steps, routes
-from motion_check import parameters
+from motion_check import parameters, fixture_spec, brace_spec, RESERVE
 from solid_check import MIN_GAP, PROXIMITY, required_interfaces
 from placements import MODEL, REPEATS, canonical
 
@@ -154,6 +154,9 @@ class ReportTests(unittest.TestCase):
                 r = records.pop(key)
                 rows = series[key]
                 self.assertEqual(r['covered'],'True')
+                self.assertEqual(r['fixtures'],fixture_spec(motion))
+                self.assertEqual(r['brace'],brace_spec(motion))
+                self.assertEqual(float(r['reserve_BU']),RESERVE)
                 for field,value in parameters(motion).items():
                     self.assertEqual(r[field],value)
                 self.assertGreater(int(r['intervals']),0)
@@ -167,6 +170,199 @@ class ReportTests(unittest.TestCase):
                 for group in ('unit','moving_count','fixed_count'):
                     self.assertEqual({p[group] for p in rows},{r[group]})
         self.assertFalse(records)
+
+    def test_rigid_probe_paths_and_balance(self):
+        from support_check import STROKE, MIN_WITNESS, supports
+        rows=table('assembly/Supports')
+        balances=table('assembly/Balance')
+        self.assertCountEqual([r['mode'] for r in balances],self.assets.keys())
+        for rec in balances:
+            mode=rec['mode']
+            self.assertEqual(rec['sha256'],self.assets[mode]['sha256'])
+            self.assertGreater(float(rec['polygon_mm2']),0.)
+            self.assertGreater(float(rec['margin_mm']),0.)
+            ids={p['id'] for p in read('manifests/'+mode+'.json') if p['installed']}
+            self.assertEqual(len(ids),int(rec['installed']))
+            parts={r['part']:r for r in rows if r['mode']==mode}
+            self.assertEqual(set(parts),ids)
+            feet={k for k,r in parts.items() if r['ground']=='True'}
+            self.assertEqual(feet,set(rec['ground'].split()))
+            paths=supports({k:r['minus_z'].split() for k,r in parts.items()},feet)
+            self.assertEqual(set(paths),ids)
+            self.assertEqual(max(map(len,paths.values()))-1,int(rec['max_links']))
+            for k,r in parts.items():
+                self.assertEqual(tuple(r['down_to_base'].split()),paths[k])
+                if k not in feet:
+                    self.assertGreater(float(r['down_block_BU3']),MIN_WITNESS)
+                self.assertEqual(float(r['stroke_BU']),STROKE)
+                free=[]
+                for axis in 'xyz':
+                    for sign,prefix,inverse in [('+','plus_','minus_'),('-','minus_','plus_')]:
+                        targets=r[prefix+axis].split()
+                        self.assertNotIn(k,targets)
+                        if not targets:
+                            free.append(sign+axis.upper())
+                        for other in targets:
+                            self.assertIn(k,parts[other][inverse+axis].split())
+                self.assertEqual(r['open_probes'].split(),free)
+        self.assertEqual(len(rows),sum(r['installed'] for r in self.assets.values()))
+
+    def test_action_labels_and_units(self):
+        from installation import action_table
+        guide=read('references/assembly/Guide.json')
+        actual=table('assembly/Actions')
+        self.assertEqual(actual,[{k:str(v) for k,v in row.items()} for row in action_table(guide)])
+        self.assertEqual(len(actual),len(table('assembly/GuideCheck')))
+        self.assertTrue(all(r['forward'] and r['reverse'] and r['parts'] for r in actual))
+
+    def test_workbench_transfers(self):
+        import numpy as np
+        from handoffs import EYE, relocation, snapshot, unpack
+        proof=table('assembly/Transfers')
+        self.assertEqual(len(proof),75)
+        book=read('references/assembly/Guide.json')
+        digest=table('assembly/GuideCheck')[0]['guide_sha256']
+        visits=iter(proof)
+        for m,chapter in book['modes'].items():
+            seen={}
+            for s in chapter['steps']:
+                ends=[(i,snapshot(a,'start'),snapshot(a,'stop')) for i,a in enumerate(s['actions'],1)]
+                done={k:unpack(s['pose'][k]) if k in s['pose'] else EYE for k in s['done']}
+                for i,start,end in ends+[(0,done,done)]:
+                    change=relocation(seen,start,set())
+                    seen.update(end)
+                    if change is None:
+                        continue
+                    moved,delta,error=change
+                    row=next(visits)
+                    self.assertEqual((row['mode'],row['step'],int(row['shot'])),(m,s['id'],i))
+                    self.assertEqual(row['guide_sha256'],digest)
+                    self.assertEqual(sorted(row['parts'].replace('|',' ').split()),moved)
+                    self.assertEqual(int(row['moved']),len(moved))
+                    self.assertEqual(int(row['crossing']),0)
+                    self.assertLessEqual(float(row['rigid_error']),2.e-8)
+                    self.assertTrue(np.allclose(np.fromstring(row['transform'],sep=' '),
+                                                delta[:3].ravel(),rtol=0,atol=1.e-9))
+        self.assertIsNone(next(visits,None))
+
+    def test_section_links_and_fit_samples(self):
+        from fit_sheet import OUT, files, sheet, qualified
+        import fit_samples
+        for name,expected in files().items():
+            self.assertEqual((OUT/name).read_bytes(),expected,name)
+        cuts=qualified('Sections.json')['modes']
+        mates=qualified('Mates.json')['modes']
+        self.assertEqual(set(cuts),set(self.assets))
+        records=sheet()
+        self.assertEqual(len(records),sum(map(len,cuts.values())))
+        self.assertEqual(len({r['fragment'] for r in records}),len(records))
+        for row in records:
+            self.assertEqual(row['live_fragment'],row['fragment'].replace('#align/','#slice/'))
+        table_ids=[int(i) for r in records for i in r['retention_records'].split()]
+        self.assertEqual(sorted(table_ids),list(range(1,len(table('assembly/Retention'))+1)))
+        for r in records:
+            pair=mates[r['mode']][r['step']][r['action']-1][r['pair']-1]
+            self.assertEqual({r['part_a'],r['part_b']},{pair['a'],pair['b']})
+            match=[c for c in cuts[r['mode']] if c['keys']==[r['part_a'],r['part_b']]
+                   and r['path'] in c['paths'] and c['family']==r['family']]
+            self.assertEqual(len(match),1)
+            cut=match[0]
+            self.assertEqual(len(cut['frames']),41)
+            self.assertEqual(len(cut['values']),41)
+            self.assertTrue(cut['contours'][cut['blocked']['pose'][2]])
+            self.assertTrue(all(len(frame)==2 for frame in cut['frames']))
+            self.assertGreater(float(r['static_min_gap_mm']),0.)
+            self.assertEqual(r['physical_verification'],'untested')
+            for f in ('file_a','file_b'):
+                self.assertIn(r[f].removesuffix('.trial.stl'),self.index['meshes'])
+        records=fit_samples.exercises()
+        self.assertEqual((OUT/'Samples.md').read_bytes(),fit_samples.links(records))
+        self.assertEqual(len(records),12)
+        self.assertEqual(len({r['test'] for r in records}),7)
+        groups=defaultdict(list)
+        for m in ('Frame','Cockpit','Armor'):
+            for r in read('manifests/'+m+'.json'):
+                groups[r['geometry_id']].append(r['id'])
+        inventory=[dict(geometry_id=k,quantity=len(ids),instances=' '.join(ids),
+                        file=k+'.trial.stl',x_mm='',y_mm='',z_mm='',volume_mm3='',sha256='')
+                   for k,ids in groups.items()]
+        s=fit_samples.subset(inventory,records)
+        self.assertEqual(len(s),10)
+        self.assertEqual(sum(r['quantity'] for r in s),11)
+        self.assertEqual([r['geometry_id'] for r in s if r['quantity']==2],['Cockpit_24_L'])
+        rod=next(r for r in s if r['geometry_id']=='Frame_17_Front_L')
+        self.assertEqual(rod['instances'],'Frame_17_Rear_L')
+        self.assertEqual(rod['tests'],'3 5')
+        wheel=next(r for r in inventory if r['geometry_id']=='Cockpit_24_L')
+        wheel['quantity']=1
+        with self.assertRaises(ValueError):
+            fit_samples.subset(inventory,records)
+
+    def test_retention_and_flexure_evidence(self):
+        from assembly_review import Compression, releases
+        from mechanism_check import MIN_BLOCK
+        from retainers import CATCHES
+        data=table('assembly/Travel')
+        travel={(r['mode'],r['step'],r['path']):r for r in data}
+        self.assertEqual({(r['mode'],r['step']) for r in self.steps},{k[:2] for k in travel})
+        tests=table('assembly/Retention')
+        identifiers={(r['mode'],r['step'],r['mechanism'],r['moving'],r['fixed'],
+                      r['omitted'],r['travel']) for r in tests}
+        self.assertEqual(len(tests),len(identifiers))
+        pins={(r['mode'],r['step'],r['mechanism'],frozenset((r['moving'],r['fixed'])))
+              for r in tests if r['kind']=='split_pin'}
+        self.assertEqual(pins,{(j.mode,j.step,j.pin,frozenset((j.male,j.female))) for j in CATCHES})
+        kinds={r['kind'] for r in tests}
+        self.assertEqual(kinds,{'split_pin','flat_key','cross_pin','ball_socket',
+                                'rail_detent','stop','L_hook','transverse_pin'})
+        for r in tests:
+            rec=travel[r['mode'],r['step'],r['travel']]
+            gap=float(r['gap_after_release_BU_capped'])
+            self.assertTrue(RESERVE<gap<=.003000001)
+            self.assertGreater(float(r['overlap_if_forced_BU3']),MIN_BLOCK)
+            a,b=rec['moving'].split(),rec['fixed'].split()
+            self.assertTrue((r['moving'] in a and r['fixed'] in b) or
+                            (r['moving'] in b and r['fixed'] in a))
+            self.assertTrue(0.<float(r['rotation_deg'] or r['offset_BU'])<=float(rec['maximum']))
+        proofs=table('assembly/FlexTravel')
+        by_case={(r['mode'],r['step'],r['path'],r['part']):r for r in proofs}
+        self.assertEqual(len(by_case),len(proofs))
+        for r in proofs:
+            self.assertEqual(r['covered'],'True')
+            self.assertGreater(int(r['moving_faces']),0)
+            boxes=sum(int(r[k]) for k in ('disjoint','corner','edge'))
+            self.assertEqual(int(r['swept_pairs']),boxes)
+            self.assertGreaterEqual(int(r['intervals']),boxes+int(r['moving_faces']))
+        poses=defaultdict(list)
+        for r in table('assembly/Flexures'):
+            k=r['mode'],r['step'],r['path'],r['part']
+            poses[k].append(r)
+            self.assertEqual(r['components'],'1')
+            self.assertEqual(r['self_intersections'],'0')
+            self.assertGreater(float(r['volume_BU3']),0.)
+            self.assertGreater(float(r['minimum_gap_BU_capped']),RESERVE)
+            active=float(r['fraction'])>0.
+            self.assertEqual(float(r['max_shift_BU'])>0.,active)
+            self.assertEqual(int(r['moved_vertices'])>0,active)
+        for mode,doc in self.report.items():
+            steps=[s for s in self.steps if s['mode']==mode]
+            parts,_=assemble(mode,steps,doc)
+            for step,name,unit,a,b,offsets,op in routes(mode,parts):
+                if isinstance(op,Compression):
+                    springs=(op.catch,)
+                elif len(releases(op))>1:
+                    springs=releases(op)
+                else:
+                    continue
+                for part in {j.male for j in springs}:
+                    case=mode,step,name,part
+                    self.assertEqual(int(by_case.pop(case)['locks']),sum(j.male==part for j in springs))
+                    rows=poses.pop(case)
+                    self.assertEqual([float(r['fraction']) for r in rows],[i/16 for i in range(17)])
+                    self.assertLessEqual(float(rows[-1]['max_shift_BU']),
+                                         max(j.shape.press for j in springs if j.male==part)+1.e-9)
+        self.assertFalse(poses)
+        self.assertFalse(by_case)
 
 
 if __name__ == '__main__':

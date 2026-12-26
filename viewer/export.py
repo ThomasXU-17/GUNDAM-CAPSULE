@@ -16,6 +16,20 @@ def read(path):
     return json.loads((ROOT / path).read_text(encoding='utf-8-sig'))
 
 
+def geometry(path, parts):
+    bpy.ops.object.select_all(action='DESELECT')
+    for part in parts:
+        part.select_set(True)
+    result = bpy.ops.export_scene.gltf(
+        filepath=str(path), export_format='GLB',
+        use_selection=True, export_yup=True, export_extras=True,
+        export_cameras=False, export_lights=False, export_animations=False,
+        export_skins=False, export_morph=False,
+    )
+    if 'FINISHED' not in result:
+        raise RuntimeError(f'{path.name}: glTF export failed')
+
+
 def export(kit, dest, direction):
     mode = kit['scene']
     path = ROOT / 'checkpoints' / f'{mode}.blend'
@@ -39,17 +53,7 @@ def export(kit, dest, direction):
         if any(not o.data.library or o['geometry_id'] != ids[o['part_id']] or
                o.data.name != o['geometry_id'] for o in parts):
             raise ValueError(f'{mode}: master mesh differs from manifest')
-    bpy.ops.object.select_all(action='DESELECT')
-    for part in parts:
-        part.select_set(True)
-    result = bpy.ops.export_scene.gltf(
-        filepath=str(dest / f'{mode}.glb'), export_format='GLB',
-        use_selection=True, export_yup=True, export_extras=True,
-        export_cameras=False, export_lights=False, export_animations=False,
-        export_skins=False, export_morph=False,
-    )
-    if 'FINISHED' not in result:
-        raise RuntimeError(f'{mode}: glTF export failed')
+    geometry(dest / f'{mode}.glb', parts)
 
     # A transparent Cycles thumbnail using the checkpoint's original studio.
     bpy.data.objects['StudioFloor'].hide_render = True
@@ -58,6 +62,23 @@ def export(kit, dest, direction):
     scene.render.film_transparent = True
     camera.frame(scene, parts, direction, 1.025)
     render.still(scene, dest / f'{mode}.png')
+
+    # Two temporary parts are needed in the guide before they leave the
+    # assembly. Keep them out of the installed model, bounds and part count.
+    if mode == 'Cockpit':
+        for suffix in ('E', 'F'):
+            key = 'Cockpit_02_' + suffix
+            source = next(obj for obj in scene.objects if obj.get('part_id') == key)
+            if source.data.name != key or not source.data.library:
+                raise ValueError('Invalid transfer mesh ' + key)
+            part = source.copy()
+            scene.collection.objects.link(part)
+            part.matrix_world = source.matrix_world
+            part.hide_viewport = part.hide_render = part.hide_select = False
+            bpy.context.view_layer.update()
+            part.hide_set(False)
+            geometry(dest / f'{key}.glb', [part])
+            bpy.data.objects.remove(part, do_unlink=True)
 
 
 if __name__ == '__main__':

@@ -497,6 +497,8 @@ def conform_mask():
 
 def face(refined):
     part(14,'Face_Optics')
+    # M26: single round pin enters the lowest front bore on A26.
+    cyl((0,-1.61,.792),(0,-1.313,.792),.066,G,40,.007)
     yz(-.313,[(-1.315,.17),(-1.41,.45),(-1.412,1.022),(-1.251,1.36),(-.72,1.4),
               (-.23,.81),(-.68,.22)],.626,B,.055)
     for s in (-1,1):
@@ -622,6 +624,9 @@ def face(refined):
 
 def brow():
     part(12,'Frontal_Visor')
+    # Centre key for the mask spine. In the open frame the same tab
+    # is concealed between the two halves of the visor.
+    box((0,-1.347,1.339),(.164,.317,.084),G,.010)
     # The leading edge is one continuous band with offset inner and outer
     # rails.  Station spacing controls the transitions at the flared corners.
     stations=spline([(0,-1.552,1.51,1.226),(.206,-1.53,1.516,1.246),
@@ -636,12 +641,14 @@ def brow():
     for s in (-1,1):
         pts=[(x*s,y+.061,z+.009) for x,y,z,b in stations]
         pipe(pts,.014,PEWTER)
-        xz(-1.353,[(0,1.522),(.616*s,1.577),(.718*s,1.763),(0,1.769)],.42,B)
-        inner=spline([(.039*s,-1.446,1.727),(.253*s,-1.424,1.731),
+        # Forked backing clears the sliding face spine below the inner V.
+        xz(-1.355,[(.17*s,1.472),(.602*s,1.516),(.724*s,1.698),
+                   (.578*s,1.755),(.17*s,1.732)],.244,B)
+        inner=spline([(.175*s,-1.446,1.727),(.253*s,-1.424,1.731),
                       (.537*s,-1.369,1.738),(.873*s,-1.117,1.817)],5)
         rail(inner,.044,.047,D)
         for j in range(3):
-            x=s*(.115+.131*j)
+            x=s*(.225+.123*j)
             y=-1.453+.027*j
             box((x,y,1.654),(.096,.032,.062),BLUED,.008,(0,0,s*.21))
             box((x,y-.02,1.65),(.062,.012,.013),T,.003,(0,0,s*.21))
@@ -651,7 +658,7 @@ def brow():
             n=Vector((s*.61,-1,0)).normalized()
             cyl(p-.017*n,p+.006*n,.022,D,16,.002)
             cyl(p+.005*n,p+.011*n,.013,T,12,.001)
-        rod((.096*s,-1.354,1.714),(.263*s,-1.257,1.931),.143,D,.023)
+        rod((.255*s,-1.354,1.688),(.359*s,-1.262,1.787),.077,D,.012)
 
 
 def crest(refined):
@@ -740,7 +747,7 @@ def neck_socket(z):
     for sign in (-1,1):
         cyl((sign*.422,0,z+.357),(sign*.589,0,z+.357),.142,G,24)
         torus((sign*.458,0,z+.357),(1,0,0),.144,.015,K)
-    torus((0,0,z-.148),(0,0,1),.237,.076,D)
+    torus((0,0,z-.149),(0,0,1),.329,.035,D)
     for s in (-1,1):
         for y,y1 in [(.242,.424),(-.431,-.546)]:
             # Offset the ball sockets outboard of the removable neck shields.
@@ -818,14 +825,19 @@ def shaft_blank(shaft, length):
     s=1
     a,b=Vector(),Vector((0,0,length/.647))
     part(shaft,'Hinged_Rod' if shaft==16 else 'Ball_Rod','L' if shaft==16 else 'Front_L')
-    sleeve(a,b,.03,.647,.069,S,40)
-    turn(a,b,[(.028,.066),(.036,.083),(.053,.083),(.062,.089),(.071,.089),
-              (.078,.082),(.08,.067),(.079,.059),(.028,.059)],G,36)
-    sleeve(a,b,.065,.075,.096,T,36,.003)
     if shaft==17:
-        ball(a,.094,T)
-        sleeve(a,b,.054,.087,.078,D)
+        # Relieve the stem below the ball so it can face either pair of sleeves.
+        # A fine spherical surface is fitted to the neck by saddle.py.
+        cyl(a,(0,0,.178),.048,T,48,.004)
+        cyl((0,0,.16),(0,0,.198),.048,G,48,.003,.074)
+        cyl((0,0,.19),(0,0,.235),.085,D,48,.006)
+        cyl((0,0,.204),(0,0,.218),.091,T,40,.003)
+        cyl((0,0,.217),(0,0,length),.069,S,48,.006)
     else:
+        sleeve(a,b,.03,.647,.069,S,40)
+        turn(a,b,[(.028,.066),(.036,.083),(.053,.083),(.062,.089),(.071,.089),
+                  (.078,.082),(.08,.067),(.079,.059),(.028,.059)],G,36)
+        sleeve(a,b,.065,.075,.096,T,36,.003)
         ball(a,.114,G)
         cyl(a-Vector((.346*s,0,0)),a+Vector((.056*s,0,0)),.093,G,20)
         sidebolt(a.x+.062*s,a.y,a.z,.077,s,T)
@@ -876,8 +888,8 @@ def barrel_blank(casing,length,s,refined):
     sleeve(a,b,.905,.993,.092,R)
     if casing==21:
         # The toe rotates relative to the common cylinder body.
-        ball(b,.107,G)
-        cyl(b-Vector((.096,0,0)),b+Vector((.096,0,0)),.052,T,24,.003)
+        ball(b,.093,G)
+        cyl(b-Vector((.154,0,0)),b+Vector((.154,0,0)),.052,T,40,.003)
         part(21,'Pivot_Foot','Foot_L')
         cyl((-.149,0,0),(.149,0,0),.139,G,32,.009)
         sidebolt(.148,0,0,.114,1,T)
@@ -914,7 +926,7 @@ def actuator_carrier(s,refined):
     plate(-.189,outline,.38,D,.045)
     plate(.161,[(-1.493,-.418),(-1.264,-.299),(-.808,-.294),(-.61,-.161),
                 (-.29,-.11),(-.198,-.403),(-.237,-.462),(-1.548,-.486)],.116,G,.018)
-    plate(-.192,[(-1.632,-.416),(-1.625,-.504),(-.125,-.515),(-.201,-.343),
+    plate(-.192,[(-1.632,-.416),(-1.625,-.515),(-.125,-.515),(-.201,-.343),
                  (-.811,-.329),(-.939,-.412)],.365,G,.013)
     cyl(p(-.204,-1.637,-.308),p(.215,-1.637,-.308),.178,G)
     cyl(p(.206,-1.637,-.308),p(.227,-1.637,-.308),.105,B)
@@ -926,6 +938,9 @@ def actuator_carrier(s,refined):
     for y,h,r in [(.024,.044,.151),(.172,.224,.089),(.12,-.216,.113),(-.216,.138,.075)]:
         cap(.286,y,h,r,'gold')
     cap(.303,.277,-.03,.081,G)
+    # The upper, rear attachment on the deployed shoulder (M19).
+    cyl((s*.785,.298,.248),(s*.964,.3126,.285),.132,G,40,.009)
+    cyl((s*.906,.308,.273),(s*.965,.3126,.285),.114,T,40,.006)
     if refined:
         a=p(.226,-.251,-.086)
         b=p(.226,-.702,-.086)
@@ -950,17 +965,21 @@ def actuator_carrier(s,refined):
     a=p(.0,-1.317,.034)
     b=p(.0,-.065,.664)
     cyl(a-Vector((.053,0,0)),a+Vector((.053,0,0)),.086,G)
+    cyl(a+Vector((s*.031,0,0)),a+Vector((s*.175,0,0)),.055,T,44,.005)
     sleeve(a,b,0,1,.071,T)
     for j in (.088,.189,.272,.43,.535,.604,.79):
         sleeve(a,b,j,j+.057,.093,G)
-    cyl(Vector(b)-Vector((s*.24,0,0)),Vector(b)+Vector((s*.098,0,0)),.129,G)
+    # The narrow end retracts from a different bore in the blue
+    # housing when the side plate is pulled out for M03.
+    cyl(b-Vector((s*.228,0,0)),b+Vector((s*.014,0,0)),.055,T,40,.006)
+    cyl(b-Vector((s*.062,0,0)),b+Vector((s*.098,0,0)),.129,G,40,.005)
     sidebolt(b[0]+s*.091,b[1],b[2],.127,s,T)
 
 
 def cradle(z,refined):
     part(3,'Articulated_Cradle','A')
     y,h=.298,.515
-    cyl((-.625,y,h),(.625,y,h),.119,'steel',40,.009)
+    cyl((-.704,y,h),(.704,y,h),.119,'steel',40,.009)
     cyl((-.339,y,h),(.339,y,h),.336,D)
     for i in range(-2,3):
         x=i*.114
@@ -977,7 +996,15 @@ def cradle(z,refined):
                     (-.537,.652)],s*.138,G,.016)
         cyl((.18*s,-.511,.519),(.33*s,-.511,.519),.161,T,36,.006)
         cyl((.326*s,-.511,.519),(.348*s,-.511,.519),.141,D,32,.006)
+    # Bearing land behind the centre drum. The deployed and the
+    # upright sockets are both cut into the same ribbed casting.
+    box((0,.719,.569),(.462,.269,.382),D,.032)
     part(3,'Swivel_Housing','Neck')
+    box((0,.545,1.061),(.391,.628,.186),N,.031)
+    for s in (-1,1):
+        box((s*.163,.581,1.147),(.059,.439,.124),N,.018)
+        cyl((s*.118,.757,.857),(s*.118,.757,1.016),.084,N,40,.008)
+        cyl((s*.118,.757,.617),(s*.118,.757,.895),.055,T,40,.006)
     # Blue swivel housing below the head. The head clips onto #15 over this ball.
     yz(-.34,[(-.418,z-.511),(-.331,z-1.373),(.213,z-1.437),(.514,z-1.213),
               (.432,z-.611),(.25,z-.509),(.16,z-.231)],.68,N,.045)
@@ -987,9 +1014,14 @@ def cradle(z,refined):
         for y0,z0 in [(.176,-1.01),(-.24,-.761)]:
             cyl((.297*s,y0,z+z0),(.414*s,y0,z+z0),.155,N)
             cyl((.408*s,y0,z+z0),(.425*s,y0,z+z0),.094,B,16)
+        # Upper link has two distinct settings. A common head casting
+        # carries both bearing pads, milled from the actual pivot centres.
+        for y0,z0 in [(.233,1.179),(.35133,.99875)]:
+            cyl((.201*s,y0,z0),(.458*s,y0,z0),.113,N,40,.008)
+            cyl((.426*s,y0,z0),(.477*s,y0,z0),.094,T,40,.005)
     cyl((-.536,.02,z-.44),(.536,.02,z-.44),.225,N,8,.024)
     box((0,.086,z-.349),(.524,.589,.293),N,.063)
-    ball((0,0,z-.222),.212,N)
+    # The positive ball and its undercut stem are turned with the socket.
     for s in (-1,1):
         actuator_carrier(s,refined)
 

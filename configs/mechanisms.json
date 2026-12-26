@@ -1,0 +1,398 @@
+{
+  "units": "BU",
+  "fit": {
+    "bearing": 0.00155,
+    "recess": 0.0019,
+    "rotation": 0.0016,
+    "rail": 0.0017,
+    "lead": 0.01
+  },
+  "helmet_link": {
+    "axis": [0.968, 1.365, 1.44],
+    "open_deg": 68,
+    "axle": 0.040,
+    "flat": 0.025,
+    "clearance": 0.0015,
+    "shoulder": 0.367,
+    "stud_origin": 0.452,
+    "stud": {"radius": 0.061, "crest": 0.164, "end": 0.222, "lip": 0.007,
+             "half_slot": 0.025, "press": 0.0095}
+  },
+  "nose": {"drop": 0.116, "roll_lift": 0.112},
+  "intake": {"withdrawal": 1.5},
+  "fork_register": {
+    "half_pitch": 0.095, "centre_y": -0.263, "radius": 0.051,
+    "relieved_half_width": 0.038, "tip": 1.386, "root": 1.714,
+    "lead": 0.012, "floor": 0.007
+  },
+  "belly_lock": {
+    "y": 1.19, "z": 2.008, "radius": 0.076,
+    "tip_x": 0.538, "mouth_x": 0.700, "boss_x": 0.894,
+    "lead": 0.018, "retract": 0.276
+  },
+  "split_pins": {
+    "side_rod": {
+      "master": "Frame_16_L", "root": [-0.12, 0, 0],
+      "axis": [-1, 0, 0], "bend": [0, 1, 0],
+      "radius": 0.085, "crest": 0.165, "end": 0.226,
+      "lip": 0.007, "half_slot": 0.026, "press": 0.0108
+    },
+    "duct_L": {
+      "master": "Cockpit_16", "root": [0.881, 1.292, 2.56],
+      "axis": [-1, 0, 0], "bend": [0, 0, 1],
+      "radius": 0.098, "crest": 0.185, "end": 0.271,
+      "lip": 0.008, "half_slot": 0.028, "press": 0.012
+    },
+    "duct_R": {
+      "master": "Cockpit_15", "root": [-0.881, 1.292, 2.56],
+      "axis": [1, 0, 0], "bend": [0, 0, 1],
+      "radius": 0.098, "crest": 0.185, "end": 0.271,
+      "lip": 0.008, "half_slot": 0.028, "press": 0.012
+    },
+    "clevis": {
+      "master": "Armor_08_L", "root": [0.612, 0.14, 1.67],
+      "axis": [-1, 0, 0], "bend": [0, 0, 1],
+      "radius": 0.0852, "crest": 0.173, "end": 0.455, "bead_end": 0.233,
+      "lip": 0.007, "half_slot": 0.026, "press": 0.010
+    },
+    "spoiler": {
+      "master": "Armor_34", "root": [0, -3.246, 0.47],
+      "axis": [0, 1, 0], "bend": [1, 0, 0],
+      "radius": 0.033, "crest": 0.129, "end": 0.19,
+      "lip": 0.004, "half_slot": 0.012, "press": 0.0058
+    },
+    "liner_L": {
+      "master": "Armor_33", "root": [1.27, -0.566, 0.849],
+      "axis": [1, 0, 0], "bend": [0, 0, 1],
+      "radius": 0.047, "crest": 0.148, "end": 0.201,
+      "lip": 0.0058, "half_slot": 0.0185, "press": 0.0084
+    },
+    "liner_R": {
+      "master": "Armor_32", "root": [-1.27, -0.566, 0.849],
+      "axis": [-1, 0, 0], "bend": [0, 0, 1],
+      "radius": 0.047, "crest": 0.148, "end": 0.201,
+      "lip": 0.0058, "half_slot": 0.0185, "press": 0.0084
+    },
+    "bridge_L": {
+      "master": "Armor_31", "root": [0.941, -2.831, 0.675],
+      "axis": [0, 1, 0], "bend": [0, 0, 1],
+      "radius": 0.05, "crest": 0.164, "end": 0.227,
+      "lip": 0.006, "half_slot": 0.019, "press": 0.0086
+    },
+    "bridge_R": {
+      "master": "Armor_31", "root": [-0.941, -2.831, 0.675],
+      "axis": [0, 1, 0], "bend": [0, 0, 1],
+      "radius": 0.05, "crest": 0.164, "end": 0.227,
+      "lip": 0.006, "half_slot": 0.019, "press": 0.0086
+    },
+    "hook_L": {
+      "rigid_bead": true, "master": "Cockpit_02_D", "root": [0.572, -2.259, 2.733],
+      "axis": [0, 0, -1], "bend": [0, 1, 0],
+      "radius": 0.038, "crest": 0.087, "end": 0.118,
+      "lip": 0.0045, "half_slot": 0.015, "press": 0.0065
+    },
+    "hook_R": {
+      "rigid_bead": true, "master": "Cockpit_02_C", "root": [-0.572, -2.259, 2.733],
+      "axis": [0, 0, -1], "bend": [0, 1, 0],
+      "radius": 0.038, "crest": 0.087, "end": 0.118,
+      "lip": 0.0045, "half_slot": 0.015, "press": 0.0065
+    },
+    "shield_L": {
+      "master": "Cockpit_06", "root": [1.858, 2.68, 2.35],
+      "axis": [0, 0, 1], "bend": [0, 1, 0],
+      "radius": 0.046, "crest": 0.126, "end": 0.168,
+      "lip": 0.006, "half_slot": 0.019, "press": 0.0085
+    },
+    "shield_R": {
+      "master": "Cockpit_05", "root": [-1.858, 2.68, 2.35],
+      "axis": [0, 0, 1], "bend": [0, 1, 0],
+      "radius": 0.046, "crest": 0.126, "end": 0.168,
+      "lip": 0.006, "half_slot": 0.019, "press": 0.0085
+    },
+    "canopy_lock": {
+      "master": "Cockpit_02_E",
+      "root": [0, -2.577, 3.408],
+      "axis": [0, 0, -1],
+      "bend": [1, 0, 0],
+      "radius": 0.049,
+      "crest": 0.142,
+      "end": 0.191,
+      "lip": 0.006,
+      "half_slot": 0.020,
+      "press": 0.0085
+    },
+    "visor": {
+      "master": "Armor_17",
+      "root": [0, -1.687, 1.554],
+      "axis": [0, 1, 0],
+      "bend": [1, 0, 0],
+      "radius": 0.069,
+      "crest": 0.299,
+      "end": 0.352,
+      "lip": 0.008,
+      "half_slot": 0.029,
+      "press": 0.011
+    },
+    "head_post": {
+      "master": "Armor_11_Ram",
+      "root": [0, 0.100, 3.068],
+      "axis": [0, 0, 1],
+      "bend": [1, 0, 0],
+      "radius": 0.082,
+      "crest": 0.121,
+      "end": 0.164,
+      "lip": 0.007,
+      "half_slot": 0.032,
+      "press": 0.0095
+    },
+    "saddle_L": {
+      "master": "Frame_15",
+      "root": [0.669, 0, 2.894],
+      "axis": [0, 0, 1],
+      "bend": [1, 0, 0],
+      "radius": 0.067,
+      "crest": 0.161,
+      "end": 0.212,
+      "lip": 0.008,
+      "half_slot": 0.027,
+      "press": 0.0105
+    },
+    "saddle_R": {
+      "master": "Frame_15",
+      "root": [-0.669, 0, 2.894],
+      "axis": [0, 0, 1],
+      "bend": [1, 0, 0],
+      "radius": 0.067,
+      "crest": 0.161,
+      "end": 0.212,
+      "lip": 0.008,
+      "half_slot": 0.027,
+      "press": 0.0105
+    },
+    "shoulder_tip": {
+      "master": "Armor_07_L",
+      "root": [
+        1.05,
+        0.5,
+        1.022
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "bend": [
+        0,
+        0,
+        1
+      ],
+      "radius": 0.0778,
+      "crest": 0.154,
+      "end": 0.204,
+      "lip": 0.008,
+      "half_slot": 0.035,
+      "press": 0.0105
+    },
+    "shoulder_root": {
+      "master": "Armor_07_L",
+      "root": [
+        0.59,
+        0.5,
+        1.022
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "bend": [
+        0,
+        0,
+        1
+      ],
+      "radius": 0.077,
+      "crest": 0.248,
+      "end": 0.318,
+      "lip": 0.009,
+      "half_slot": 0.032,
+      "press": 0.0125
+    },
+    "support_foot": {
+      "master": "Frame_21_Foot_L",
+      "root": [
+        0,
+        0,
+        -0.234
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "bend": [
+        0,
+        1,
+        0
+      ],
+      "radius": 0.0712,
+      "crest": 0.109,
+      "end": 0.148,
+      "lip": 0.0064,
+      "half_slot": 0.035,
+      "press": 0.0088
+    },
+    "axle_left": {
+      "master": "Cockpit_23",
+      "root": [
+        0.101,
+        0.48,
+        0.825
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "bend": [
+        0,
+        0,
+        1
+      ],
+      "radius": 0.0797,
+      "crest": 0.109,
+      "end": 0.145,
+      "lip": 0.0066,
+      "half_slot": 0.036,
+      "press": 0.009
+    },
+    "axle_right": {
+      "master": "Cockpit_23",
+      "root": [
+        -0.101,
+        0.48,
+        0.825
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "bend": [
+        0,
+        0,
+        1
+      ],
+      "radius": 0.0797,
+      "crest": 0.109,
+      "end": 0.145,
+      "lip": 0.0066,
+      "half_slot": 0.036,
+      "press": 0.009
+    },
+    "sole": {
+      "master": "Cockpit_01",
+      "root": [
+        0,
+        -0.302,
+        0.524
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "bend": [
+        1,
+        0,
+        0
+      ],
+      "radius": 0.072,
+      "crest": 0.11,
+      "end": 0.155,
+      "lip": 0.0068,
+      "half_slot": 0.031,
+      "press": 0.009
+    },
+    "pedestal": {
+      "master": "Armor_11",
+      "root": [
+        0,
+        0.51,
+        0.27
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "bend": [
+        1,
+        0,
+        0
+      ],
+      "radius": 0.068,
+      "crest": 0.122,
+      "end": 0.18,
+      "lip": 0.0065,
+      "half_slot": 0.031,
+      "press": 0.009
+    }
+  },
+  "carriage": {
+    "front": -1.6,
+    "back": -1.434,
+    "height": 1.926,
+    "rib_half_height": 0.044,
+    "reach": 0.438,
+    "stroke": 0.6,
+    "press": 0.031,
+    "beam_wall": 0.056,
+    "barb": 0.018
+  },
+  "lift_off": {
+    "canopy": {
+      "radius": 0.051,
+      "half_flat": 0.032,
+      "clearance": 0.00145
+    },
+    "chest": {
+      "radius": 0.069,
+      "half_flat": 0.044,
+      "clearance": 0.00165
+    },
+    "flap": {
+      "radius": 0.059,
+      "half_flat": 0.036,
+      "clearance": 0.0016
+    },
+    "foot": {
+      "radius": 0.052,
+      "half_flat": 0.033,
+      "clearance": 0.0016
+    },
+    "leaf": {
+      "release_deg": 110,
+      "radius": 0.02,
+      "half_flat": 0.0128,
+      "clearance": 0.0012
+    }
+  },
+  "saddle": {
+    "small": {
+      "radius": 0.108,
+      "outer": 0.151,
+      "press": 0.0125,
+      "undercut": 0.0068,
+      "slit": 0.018,
+      "depth": 0.073
+    },
+    "central": {
+      "radius": 0.176,
+      "outer": 0.247,
+      "press": 0.019,
+      "undercut": 0.01,
+      "slit": 0.026,
+      "depth": 0.113
+    }
+  }
+}

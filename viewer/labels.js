@@ -4,7 +4,7 @@ import { language } from './i18n.js';
 const labels = {
   Rear_Carrier: '后脑承架', Swing_Ram: '支柱伸缩杆', Swivel_Housing: '颈部转座',
   Swing_Link: '摆臂连杆', Pivot_Foot: '枢轴底脚', Access_Door: '机腹舱门',
-  Rear_Coronet: '头部后箍', Rear_Hatch: '头部后盖', Side_Armor: '侧面装甲',
+  Rear_Coronet: '头部后箍', Rear_Hatch: '头部后盖', Side_Armor: '侧面装甲', Swivel_Link: '侧甲活动臂',
   Sensor_Chassis: '传感器骨架', Crown_Shell: '头顶外壳', Forehead_Camera: '前额摄像头',
   Vulcan_Cowling: '火神炮护罩', Pedestal_Foot: '支架底脚', Reflector_Foil: '反光贴',
   Shoulder_Pin: '肩部销轴', Double_Clevis: '双叉支架', Vulcan_Barrel: '火神炮炮管',
@@ -26,7 +26,7 @@ const labels = {
   Face_Optics: '面部光学组件', Neck_Saddle: '颈部支座', Hinged_Rod: '铰接杆',
   Ball_Rod: '球头杆', Rear_Actuator: '后部作动器', Jaw_Actuator: '下颌作动器',
   Pivot_Actuator: '枢轴作动器', Brow_Bridge: '眉部横梁', Rear_Access_Hatch: '后检修盖',
-  Canopy: '驾驶舱盖', Aft_Bulkhead: '后舱壁', Intake: '进气口', Nose_Cowl: '机首外罩',
+  Instrument_Lens: '仪表透明片', Canopy: '驾驶舱盖', Aft_Bulkhead: '后舱壁', Intake: '进气口', Nose_Cowl: '机首外罩',
   Duct_Yoke: '风道支架', Landing_Strut: '起落架支柱', Landing_Wheel: '起落架机轮'
 };
 

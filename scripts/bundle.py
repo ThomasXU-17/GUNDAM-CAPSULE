@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -37,7 +38,66 @@ def pack(output, folder, files, instructions):
     print(output.name, output.stat().st_size, digest(output))
 
 
-def build(include_trials=False):
+def check_guide():
+    """Package the player only when its checked motion data still match."""
+    path='references/assembly/Guide.json'
+    data=read(ROOT/path)
+    def normalized(name):
+        return hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+    required={'manifests/assets.json','configs/mechanisms.json','references/assembly/Travel.csv',
+              'references/assembly/Retention.csv','references/assembly/Flexures.csv',
+             'references/assembly/FlexTravel.csv','scripts/flex_check.py',
+              'references/assembly/Supports.csv','references/assembly/Balance.csv','scripts/guide_table.py','scripts/handoffs.py',
+              'references/assembly/Restraints.csv','references/assembly/Withdrawals.csv','references/assembly/Airframe.csv','scripts/restraint_check.py'}
+    if not required<=set(data['inputs']) or any(normalized(k)!=v for k,v in data['inputs'].items()):
+        raise ValueError('Recompile the installation guide and check its replay')
+    packet=read(ROOT/'references/assembly/Preparation.json')
+    if (packet['draft'] or packet['inputs'].get(path)!=normalized(path)
+            or not {'references/assembly/Access.csv','references/assembly/Preparation.csv'}<=set(packet['inputs'])
+            or any(normalized(k)!=v for k,v in packet['inputs'].items())):
+        raise ValueError('Rebuild the loose-piece preparations')
+    change=read(ROOT/'references/assembly/Changeover.json')
+    if (change['draft'] or not {path,'configs/guide_notes.json','references/assembly/Changeover.csv',
+            'scripts/changeover.py','scripts/handoffs.py','manifests/assets.json'}<=set(change['inputs'])
+            or any(normalized(k)!=v for k,v in change['inputs'].items())):
+        raise ValueError('Rebuild the kit conversion routes')
+    with (ROOT/'references/assembly/GuideCheck.csv').open(encoding='utf-8-sig',newline='') as stream:
+        checks=list(csv.DictReader(stream))
+    expected=[(m,s['id'],i+1) for m,book in data['modes'].items()
+              for s in book['steps'] for i in range(len(s['actions']))]
+    with (ROOT/'references/assembly/Transfers.csv').open(encoding='utf-8-sig',newline='') as stream:
+        handoffs=list(csv.DictReader(stream))
+    if ({r['mode'] for r in handoffs}!=set(data['modes']) or
+            {r['guide_sha256'] for r in handoffs}!={normalized(path)}
+            or any(int(r['crossing']) or not 0.<=float(r['rigid_error'])<=2.e-8 for r in handoffs)):
+        raise ValueError('Check workbench transfers before packaging')
+    from guide_table import action_table
+    with (ROOT/'references/assembly/Actions.csv').open(encoding='utf-8-sig',newline='') as stream:
+        if list(csv.DictReader(stream))!=[{k:str(v) for k,v in r.items()} for r in action_table(data)]:
+            raise ValueError('Rebuild the bilingual action table')
+    if ([(r['mode'],r['step'],int(r['shot'])) for r in checks]!=expected
+            or {r['guide_sha256'] for r in checks}!={normalized(path)}
+            or any(int(r['unresolved']) or int(r['poses'])<17 for r in checks)):
+        raise ValueError('Guide replay records are missing or stale')
+
+
+def offline_guide():
+    """Check the real release, including its guide, without accepting a draft."""
+    html=(ROOT/'release/index.html').read_text(encoding='utf8')
+    record=html.split('<script type="application/json" id="record">',1)
+    if len(record)!=2:
+        raise ValueError('Missing viewer snapshot')
+    version=json.loads(record[1].split('</script>',1)[0])['version']
+    subprocess.run(['node','viewer/snapshot.mjs',version],cwd=ROOT,check=True)
+    return version
+
+
+def build(include_trials=False,include_viewer=False):
+    check_guide()
+    import fit_sheet
+    for name,body in fit_sheet.files().items():
+        if (ROOT/'references/print'/name).read_bytes().replace(b'\r\n',b'\n')!=body:
+            raise ValueError('Rebuild scripts/fit_sheet.py before packaging')
     library = ROOT/'assets/Parts.blend'
     lib = digest(library)
     masters = read(ROOT/'manifests/Parts.json')
@@ -45,7 +105,18 @@ def build(include_trials=False):
     if lib != masters['sha256'] or {r['scene'] for r in entries} != {'Armor','Frame','Cockpit','Combined'}:
         raise ValueError('Unverified masters or scenes')
     names = ['assets/Parts.blend','manifests/assets.json','manifests/Parts.json',
-             'references/Parts_Index.png','LICENSE']
+             'references/Parts_Index.png','LICENSE','scripts/guide_blender.py',
+             'configs/dimensions.json','configs/manufacturing.json','configs/mechanisms.json',
+             'references/assembly/Guide.json','references/assembly/GuideCheck.csv',
+             'references/assembly/Preparation.json','references/assembly/Preparation.csv',
+             'references/assembly/Access.csv','configs/guide_notes.json',
+             'references/assembly/Changeover.csv','references/assembly/Changeover.json',
+             'references/assembly/Steps.csv','references/assembly/Interfaces.csv','references/assembly/Transfers.csv',
+             'references/assembly/Actions.csv','references/assembly/Balance.csv','references/assembly/Supports.csv',
+             'references/assembly/Restraints.csv','references/assembly/Withdrawals.csv','references/assembly/Airframe.csv',
+             'references/assembly/Travel.csv','references/assembly/Flexures.csv','references/assembly/FlexTravel.csv',
+             'references/assembly/Retention.csv','references/assembly/Mates.json','references/assembly/Sections.json',
+             'references/print/Fits.csv','references/Mechanisms.md']
     for row in entries:
         mode = row['scene']
         checkpoint = f'checkpoints/{mode}.blend'
@@ -55,19 +126,55 @@ def build(include_trials=False):
                 or len(read(ROOT/manifest)) != row['pieces']):
             raise ValueError(f'{mode}: run verify.py before packaging')
         names.extend([checkpoint, manifest])
+    note=''
+    if include_viewer:
+        version=offline_guide()
+        names.extend(('release/index.html','references/Showcase.md'))
+        names.extend(f'previews/{version}/{mode}.png' for mode in ('Armor','Frame','Cockpit','Combined'))
+        note=(f'{version}  ·  打开 release/index.html，点「安装说明」逐步装拆，或直接查看下列工程。\n'
+              'Open release/index.html for the offline assembly guide. Select English in the header.\n'
+              '双语演示指南与图集 / Demo guide and plates   references/Showcase.md   previews/'+version+'/\n\n')
     pack(ROOT/'exports/Blender.zip', 'GUNDAM-CAPSULE', {name: ROOT/name for name in names},
-         """RX-78-2  |  EXCEED MODEL TRINITY  |  Blender 5.3.1
+         f"""RX-78-2  |  EXCEED MODEL TRINITY  |  Blender 5.3.1
 
-请先完整解压，打开 checkpoints/Combined.blend 查看合体。
+{note}请先完整解压，打开 checkpoints/Combined.blend 查看合体。
 独立形态分别为 Armor、Frame、Cockpit。不要单独移动场景文件。
 四个场景通过相对路径使用同一份 assets/Parts.blend 母件库。
 按编号搜索对象。part_id 标识实例，geometry_id 标识共用的网格。
 查看图版请打开 references/Parts_Index.png。
-查看工程无需执行脚本。若要展开与复位，可核对内置的 assembly.py 后在 Scripting 中运行。
+查看静态工程无需执行脚本。若要展开与复位，可核对内置的 assembly.py 后在 Scripting 中运行。
+
+若要操作真实铰链、卡销和滑轨，可在解压目录另启 Blender 空白会话运行下列命令。
+先检查 scripts/guide_blender.py。请将 blender 换成本机可执行文件的路径。
+blender --factory-startup --disable-autoexec -P scripts/guide_blender.py -- --step M36 --shot 2
+按 N 打开侧栏，选择 RX-78-2。可切换装配和步骤，拖动行程条，反向检查拆卸。
+若零件尚未连接，先点「散件预装」。也可直接检查侧甲装到活动臂上的过程。
+blender --factory-startup --disable-autoexec -P scripts/guide_blender.py -- --step M25 --prepare --shot 4 --pair 1 --cut
+试试 M32 的头盔侧甲，C03 的舱盖锁销，以及 M36 的胸门与驾驶舱滑轨。
+「动作局部」和「全貌」改变取景。左右三角切换配合组，点「只看两件」隔离。
+要剖开看头颈双卡销，运行下列命令，点「最大让位」或「对合端」，也可拖动行程观察。
+blender --factory-startup --disable-autoexec -P scripts/guide_blender.py -- --step M36 --shot 1 --pair 2 --cut
+要看先移近、再推入的完整路径，运行下列命令，依次查看「移近」和「接口动作」。
+blender --factory-startup --disable-autoexec -P scripts/guide_blender.py -- --step M26 --shot 3 --approach
+用「拆卸顺序」从每册末尾开始。「三套 → 合体」和「合体 → 三套」分别保留可整组转用的零件。
+blender --factory-startup --disable-autoexec -P scripts/guide_blender.py -- --merge --step A16 --shot 1 --pair 1 --cut
+blender --factory-startup --disable-autoexec -P scripts/guide_blender.py -- --split --step C06
+「查看另一侧」翻转剖面。「动作局部」恢复原状。检查用剖面只在临时视图中出现。
+这只会在内存中新建演示场景。无需保存或覆盖 checkpoints 下的工程。
+供查阅的几何检查和限制见 references/Mechanisms.md。
 此包供浏览和检查装配，工艺公差、薄壁、保持力与实物反复拆装待验证。
 
 Extract the entire folder before opening a scene. Keep assets and checkpoints together.
 Local mesh coordinates use Blender units. The scene displays millimetres.
+For the optional player, inspect the script and run the command above from the unpacked folder.
+In the 3D viewport press N, open RX-78-2 and choose English. The inspection scene is temporary.
+For loose parts, start with Preassemble or run the M25 command with --prepare above.
+Choose Disassemble or add --take to start at the last step of the selected booklet.
+Choose To bust or To kits to keep the transferable assemblies together. The same routes are
+available with --merge and --split. Select Booklet to return to the corresponding stroke.
+Add --approach to M26 shot 3 to inspect the lift before sliding the cheek yoke into the slot.
+Use Detail or Full view to frame the shot, Pair to isolate a joint, and Cut to section the two parts.
+Use Peak flex and Contact to compare the two positions. Flip side reveals the opposite face.
 """)
     if not include_trials:
         return
@@ -105,12 +212,21 @@ Local mesh coordinates use Blender units. The scene displays millimetres.
             raise ValueError('Invalid trial file '+name)
         files[name]=folder/name
     files['Parts_Index.png']=ROOT/'references/Parts_Index.png'
+    files['Fits.csv']=ROOT/'references/print/Fits.csv'
+    files['Retention.csv']=ROOT/'references/assembly/Retention.csv'
+    if any(r[key] not in files for r in fit_sheet.rows(files['Fits.csv']) for key in ('file_a','file_b')):
+        raise ValueError('Unresolved STL name in the fit table')
     files['LICENSE']=ROOT/'LICENSE'
     pack(ROOT/'exports/TrialParts.zip', 'TrialParts', files,
          """RX-78-2  |  Trial slicing only  |  Millimetres
 
 仅用于几何检查和试切片。请按毫米导入，各件使用局部轴，未设成形方向或支撑。
 整套用量见 Inventory.csv 的 quantity 列。只做一种形态时按对应列数量取件。
+Fits.csv 将卡销、铰链、导轨、球窝、机首挂钩及横销映射到相应的 STL 和操作步骤。
+fragment 和 live_fragment 两列可接在同版网页路径末尾，分别直达对位检查和动态剖切。
+retention_records 从 1 开始计数，跳过 Retention.csv 表头。
+static_min_gap_mm 取装好后整对零件的最小间距，不能据此直接设置打印补偿。
+另有 FitSamples.zip 可先取 11 件试装。
 装配模式是同一套散件的不同摆法。instances 列为对应的实物编号。
 Assembly.json 记录四套形态中已装零件的编号、文件名和刚体位姿。
 将毫米坐标列向量 [x,y,z,1] 左乘各自的 matrix_mm 即可还原该形态。
@@ -118,9 +234,13 @@ Assembly.json 记录四套形态中已装零件的编号、文件名和刚体位
 这些位姿供复核装配使用。实际切片时请把零件分开放置，另选打印朝向。
 工艺和间隙未标定，未做实物试打或装拆验证。STL 不带材质。
 """)
+    import fit_samples
+    fit_samples.archive(pack,rows,folder)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--trials', action='store_true', help='Also pack the nominal STL set')
-    build(parser.parse_args().trials)
+    parser.add_argument('--trials', action='store_true', help='Also pack the nominal STL set and the reusable fit samples')
+    parser.add_argument('--viewer', action='store_true', help='Include the checked offline release in Blender.zip')
+    args=parser.parse_args()
+    build(args.trials,args.viewer)

@@ -50,6 +50,7 @@ export function savePage(state, name, local) {
   const page = [
     '<!doctype html><html lang="' + document.documentElement.lang + '">', head, '<body>', controls,
     local ? json('record', {}) : byId('record').outerHTML, json('start', state),
+    local ? json('library', null) : byId('library').outerHTML,
     local ? json('models', { Local: local }) : byId('models').outerHTML,
     byId('runtime').outerHTML, byId('licenses').outerHTML, '</body></html>'
   ];

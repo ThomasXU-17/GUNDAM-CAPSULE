@@ -1,21 +1,21 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
-import { gzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
 import { build } from 'esbuild';
 import sharp from 'sharp';
-import { NodeIO } from '@gltf-transform/core';
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { meshopt } from '@gltf-transform/functions';
-import { MeshoptEncoder } from 'meshoptimizer';
-import { root, modes, json, read, sources, digest, verify, checkHistory, block, git } from './snapshot.mjs';
+import { library } from './library.mjs';
+import { root, modes, json, read, sources, instructions, digest, verify, checkHistory, block, git } from './snapshot.mjs';
+import { spare, inventory } from './guide-data.mjs';
 import { compareTags } from './version.mjs';
 
 const args = process.argv.slice(2);
 const version = args.find(a => !a.startsWith('--'));
 const freeze = args.includes('--milestone');
-const inputs = sources(version);
+const draft = args.includes('--draft-guide');
+assert.ok(!(draft && freeze), 'A draft cannot replace the release');
+const data = instructions(draft);
+const inputs = sources(version, data);
 const cache = join(root, 'cache/viewer');
 const directory = freeze ? 'release' : 'exports';
 const output = join(root, directory, 'index.html');
@@ -41,49 +41,68 @@ function exportScenes() {
     { cwd: root, stdio: ['ignore', 'inherit', 'inherit'], windowsHide: true });
 }
 
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
-  .registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
+async function packGuide(mode) {
+  const guide = data.guide.modes[mode], photos = {}, stock = data.stock[mode];
+  for (const step of [{ id:inventory(mode) },...guide.steps]) {
+    const regions = data.originals.get(step.id);
+    photos[step.id] = await Promise.all(regions.map(async ({ path, top, width, height }) => {
+      const image = await sharp(read(path)).extract({ left: 0, top, width, height })
+        .webp({ quality: 86, effort: 5 }).toBuffer();
+      return image.toString('base64');
+    }));
+  }
+  const id = spare(mode);
+  return { guide, photos, stock, ...(id ? {extra:{id}} : {}) };
+}
 
 async function pack(mode) {
-  const doc = await io.read(join(cache, mode + '.glb'));
-  await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: 15 }));
-  const nodes = doc.getRoot().listNodes();
-  const ids = nodes.map(n => n.getExtras().part_id).sort();
-  const expected = new Map(json('manifests/' + mode + '.json').filter(p => p.installed)
-    .map(p => [p.id, p.geometry_id]));
-  for (const node of nodes) {
-    const item = node.getExtras();
-    assert.equal(item.geometry_id, expected.get(item.part_id), mode + ' lost a master ID');
-  }
-  const bytes = gzipSync(await io.writeBinary(doc), { level: 9 });
+  const ids = json('manifests/' + mode + '.json').filter(p => p.installed).map(p => p.id).sort();
   const thumb = await sharp(join(cache, mode + '.png')).trim({ threshold: 2 })
     .webp({ quality: 94 }).toBuffer();
   const plate = await sharp(read('previews/' + version + '/' + mode + '.png'))
     .webp({ quality: 89, effort: 5 }).toBuffer();
-  console.log(mode, ids.length, 'parts,', bytes.length, 'compressed bytes,', plate.length, 'plate bytes');
-  return { ids, glb: bytes.toString('base64'), thumb: thumb.toString('base64'), plate: plate.toString('base64') };
+  console.log(mode, ids.length, 'parts,', plate.length, 'plate bytes');
+  return { ...await packGuide(mode), sections:data.sections.modes[mode], scale:data.sections.mm_per_bu,
+    ids, thumb: thumb.toString('base64'), plate: plate.toString('base64') };
 }
 
 async function makeData() {
   if (!freeze && args.includes('--ui-only')) {
     const cacheData = json('cache/viewer/payload.json');
+    // Local drafts may update choreography without rerendering all four kits.
+    if (draft) {
+      for (const mode of modes) {
+        const cached = cacheData.record.sources[mode];
+        cached.guide.instructions = data.source.instructions;
+        cached.guide.sections = data.source.sections;
+        cached.guide.mates = data.source.mates;
+        cached.guide.preparation = data.source.preparation;
+        cached.guide.focus = data.source.focus;
+        cacheData.models[mode].sections = data.sections.modes[mode];
+        cacheData.models[mode].scale = data.sections.mm_per_bu;
+        cacheData.models[mode].guide = data.guide.modes[mode];
+        cacheData.record.packed[mode] = digest(JSON.stringify(cacheData.models[mode]));
+      }
+    }
     assert.deepEqual(cacheData.record.sources, inputs);
     assert.equal(cacheData.record.version, version);
     return cacheData;
   }
   exportScenes();
-  await MeshoptEncoder.ready;
   const record = { version, sources: inputs, packed: {}, views: json('configs/render.json').views };
   const models = {};
   for (const mode of modes) {
     models[mode] = await pack(mode);
     record.packed[mode] = digest(JSON.stringify(models[mode]));
   }
-  writeFileSync(join(cache, 'payload.json'), JSON.stringify({ record, models }));
-  return { record, models };
+  const packed = await library(cache, models, json);
+  record.geometry = digest(Buffer.from(packed, 'base64'));
+  const output = { record, models, packed };
+  writeFileSync(join(cache, 'payload.json'), JSON.stringify(output));
+  return output;
 }
 
-const { record, models } = await makeData();
+const { record, models, packed } = await makeData();
 const bundle = await build({
   entryPoints: [join(root, 'viewer/main.js')], bundle: true, write: false, format: 'iife',
   minify: true, legalComments: 'none', target: 'es2022'
@@ -98,14 +117,14 @@ const css = read('viewer/style.css').toString().replace(/__FONT_(\d)__/g, (_, in
 const blocks = {
   TITLE: 'RX-78-2 · GUNDAM CAPSULE · ' + version,
   CSS: css, JS: bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script'),
-  RECORD: JSON.stringify(record), MODELS: JSON.stringify(models), START: '{}',
+  LIBRARY: JSON.stringify(packed), RECORD: JSON.stringify(record), MODELS: JSON.stringify(models), START: '{}',
   LICENSES: licenses.map(f => f + '\n' + modules(f).toString()).join('\n\n')
 };
 const html = read('viewer/template.html').toString().replace(/__([A-Z]+)__/g, (_, key) => {
   assert.ok(key in blocks, key);
   return blocks[key];
 });
-verify(version, html);
+verify(version, html, draft);
 const temp = join(cache, 'index-' + process.pid + '.html');
 writeFileSync(temp, html);
 renameSync(temp, output);

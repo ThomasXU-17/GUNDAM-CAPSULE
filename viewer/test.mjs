@@ -5,8 +5,10 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { root, read, block, verify, digest, manifestDigest } from './snapshot.mjs';
+import { root, read, block, verify, digest, manifestDigest, instructions } from './snapshot.mjs';
 import { site } from './site.mjs';
+import { guideTest, paper } from './guide-test.mjs';
+import { kinematicTest } from './kinematic-test.mjs';
 import { compareTags, isReleaseTag } from './version.mjs';
 
 const file = process.argv.includes('--release') ? 'release/index.html' : 'exports/index.html';
@@ -15,7 +17,9 @@ const work = join(root, 'cache/viewer/tests');
 mkdirSync(work, { recursive: true });
 const html = read(file).toString('utf8');
 const record = block(html, 'record');
-verify(record.version, html);
+const draft=process.argv.includes('--draft-guide');
+assert.ok(!(draft && process.argv.includes('--release')));
+verify(record.version, html, draft);
 const sheet = read('manifests/Combined.json').toString('utf8').replace(/\r\n/g, '\n');
 assert.equal(manifestDigest(Buffer.from(sheet.replace(/\n/g, '\r\n'))), digest(sheet));
 assert.notEqual(manifestDigest(Buffer.from(sheet + ' ')), digest(sheet));
@@ -25,6 +29,8 @@ for (const tag of ['v1', 'v0.1', '0.1.0', 'v0.01.0', 'v01.0.0', 'v0.1.00', 'v0.1
 const ordered = ['v0.1.0', 'v0.1.2', 'v0.1.10', 'v0.2.0', 'v0.10.0', 'v1.0.0', 'v10.0.0'];
 assert.deepEqual([...ordered].reverse().sort(compareTags), ordered);
 assert.equal(compareTags('v0.1.0', 'v0.1.0'), 0);
+await kinematicTest(block(html,'models'),instructions(draft).probes,
+  block(html,'library'),JSON.parse(read('manifests/Parts.json')).meshes);
 const browser = await chromium.launch({
   ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' }),
   headless: true, args: ['--enable-unsafe-swiftshader']
@@ -278,6 +284,7 @@ async function fullTest() {
   const custom = await download(p, '#save', 'Local.html');
   const customHTML = readFileSync(custom).toString();
   assert.deepEqual(Object.keys(block(customHTML, 'models')), ['Local']);
+  assert.equal(block(customHTML, 'library'), null);
   const embedded = await open(pathToFileURL(custom).href);
   assert.equal(await embedded.textContent('h1'), 'Test');
   assert.equal(await embedded.textContent('#kitName'), 'Local GLB');
@@ -301,9 +308,11 @@ async function fullTest() {
     await phone.setViewportSize({ width, height: 844 });
     assert.ok(await phone.evaluate(() => {
       const rect = selector => document.querySelector(selector).getBoundingClientRect();
-      const nav = rect('#still'), langs = rect('.languages');
+      const nav = rect('#walk'), langs = rect('.languages');
       return document.documentElement.scrollWidth <= innerWidth &&
-        nav.right <= langs.left && rect('#save').right <= innerWidth && rect('#home').right <= innerWidth;
+        (nav.right <= langs.left || nav.top >= langs.bottom) && rect('#save').right <= innerWidth &&
+        rect('#home').right <= innerWidth && rect('.identity').right <= rect('.actions').left &&
+        rect('#save').right > innerWidth - 60;
     }), 'English control layout at ' + width + 'px');
   }
   await phone.setViewportSize({ width: 390, height: 844 });
@@ -312,14 +321,22 @@ async function fullTest() {
   await ready(phone);
   assert.equal(await phone.textContent('#kitName'), '外甲');
   await phone.tap('#browse');
-  await phone.tap('#rows>div:first-child button:first-child');
+  const first = '#rows>div:first-child button:first-child';
+  assert.equal(await phone.textContent(first+' small'), 'Armor_01_Arm_L');
+  await phone.tap(first);
+  assert.equal(await phone.textContent('#partCode'), 'Armor_01_Arm_L');
+  await phone.tap('#browse');
+  await phone.fill('#filter','Armor_01_C');
+  assert.equal(await phone.locator('#rows>div').count(),1);
+  await phone.tap(first);
   assert.equal(await phone.textContent('#partCode'), 'Armor_01_C');
   await phone.close();
 }
 
 try {
   if (hosted) await hostedTest();
-  else await fullTest();
+  else if (!process.argv.includes('--guide-only')) await fullTest();
+  await guideTest({open,ready,download,work,start,hosted,draft});
   const fallback = await open(start, {}, true);
   assert.equal(await fallback.getAttribute('#still', 'aria-pressed'), 'true');
   assert.ok(await fallback.isDisabled('#live'));
@@ -329,6 +346,7 @@ try {
   await fallback.click('#choices button:nth-child(3)');
   await fallback.locator('#plate').evaluate(img => img.decode());
   assert.equal(await fallback.textContent('#kitName'), '内构');
+  await paper(fallback);
   await fallback.close();
   assert.deepEqual(external, []);
   assert.deepEqual(errors, []);

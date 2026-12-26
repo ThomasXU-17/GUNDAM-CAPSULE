@@ -11,6 +11,13 @@
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="drag" viewBox="0 0 24 24"><path d="M9 12V4a1.7 1.7 0 0 1 3.4 0v7-3a1.6 1.6 0 0 1 3.2 0v4-2a1.6 1.6 0 0 1 3.2 0v3-1a1.6 1.6 0 0 1 3.2 0v3c0 4-2 7-6 7h-3c-3 0-4.5-1.5-6.4-4L3 13a1.8 1.8 0 0 1 2.8-2.2L9 14z"/></symbol>
+  <symbol id="slice" viewBox="0 0 24 24"><path d="M3 4h18v4H9v8h12v4H3zM3 10l5-5m-5 11 5-5m-3 9 4-4m2 4 4-4M14 12h8m-3-3-4 3 4 3"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M5 9l4 .6M5 13l4 .6m6-4 4-.6m-4 4.6 4-.6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8z"/></symbol>
+  <symbol id="skip" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7zM19 5v14"/></symbol>
+  <symbol id="reverse" viewBox="0 0 24 24"><path d="M4 8h16M4 8l4-4M4 8l4 4m12 4H4m16 0-4-4m4 4-4 4"/></symbol>
+  <symbol id="trace" viewBox="0 0 24 24"><path d="M3 18c2-9 7-12 17-9m-5-5 5 5-6 3M5 19H3v-2"/></symbol>
   <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
   <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m21 14-5-5L5 20"/></symbol>
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
@@ -51,6 +58,7 @@
     <nav data-aria="mode">
       <button id="live" aria-pressed="true"><svg><use href="#cube"/></svg><span data-text="live"></span></button>
       <button id="still" aria-pressed="false"><svg><use href="#photo"/></svg><span data-text="gallery"></span></button>
+      <button id="walk" aria-pressed="false"><svg><use href="#book"/></svg><span data-text="guide"></span></button>
     </nav>
     <div class="actions">
       <div class="languages" role="group" data-aria="language">
@@ -72,7 +80,54 @@
         <div id="meta"><b id="kitName"></b><span id="count"></span></div>
       </div>
       <div id="sheet" hidden><img id="plate" alt="" draggable="false"></div>
+      <div id="guideStage" hidden>
+        <div id="paper" hidden></div>
+        <svg id="guideVector" aria-hidden="true">
+          <defs><marker id="traceHead" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L11 6 1 11l2-5z" fill="#e25225" stroke="white" stroke-width=".8"/></marker></defs>
+          <g>
+            <path data-trace stroke="white" stroke-width="5.4"/>
+            <path data-trace stroke="#e25225" stroke-width="2.9" marker-end="url(#traceHead)"/>
+          </g>
+        </svg>
+        <svg id="mateMarks" aria-hidden="true" style="visibility:hidden">
+          <path id="mateLine" fill="none" stroke="#263a54" stroke-width="2" stroke-dasharray="4 5"/>
+          <g id="mateSeat">
+            <circle r="10" fill="#f09b1022" stroke="white" stroke-width="5"/>
+            <circle r="10" fill="none" stroke="#dd7900" stroke-width="2.5"/>
+            <path d="M-14 0h7M14 0h-7M0 14v-7M0-14v7" stroke="#a95000" stroke-width="2"/>
+          </g>
+          <circle id="mateTip" r="4.9" fill="#1757ef" stroke="white" stroke-width="2"/>
+        </svg>
+        <button id="gHandle" hidden role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-aria="handle" data-title="handle"><svg><use href="#drag"/></svg></button>
+        <div id="gHeading">
+          <div><b id="gCode"></b><span id="gKicker"></span>
+            <button id="gCompare" aria-controls="gPaperDock" aria-pressed="false" data-title="sideBySide" data-aria="sideBySide"><svg><use href="#photo"/></svg><span data-text="compare"></span></button>
+          </div>
+          <strong id="gCue"></strong>
+          <button id="gSelection" hidden aria-haspopup="dialog" data-title="partSteps"></button>
+        </div>
+        <div id="player">
+          <div class="playline">
+            <button class="icon flip" id="gBefore" data-aria="goBack" data-title="goBack"><svg><use href="#skip"/></svg></button>
+            <button id="gPlay" class="icon"><svg><use href="#play"/></svg></button>
+            <button class="icon" id="gAfter" data-aria="goForward" data-title="goForward"><svg><use href="#skip"/></svg></button>
+            <div class="scrub"><input type="range" id="gProgress" step="1" min="0" max="1000" value="0" data-aria="scrub"><div id="gTicks"></div></div>
+            <output id="gTime" for="gProgress"></output>
+            <button id="gReverse" aria-pressed="false" data-title="reverse" data-aria="reverse"><svg><use href="#reverse"/></svg><span data-text="backward"></span></button>
+            <button id="gSpeed" data-title="speed" data-aria="speed">1×</button>
+          </div>
+          <div id="gReadout">
+            <button id="gHands" aria-pressed="false" data-title="handsTitle" data-aria="handsTitle"><svg><use href="#drag"/></svg><span data-text="hands"></span></button>
+            <div id="gDetail"><span id="gOperation"></span><span id="gActive"></span></div>
+            <button id="gUncut" hidden data-title="liveClose"><svg><use href="#slice"/></svg><span data-text="liveClose"></span></button>
+            <button id="gGhost" aria-pressed="false" data-title="ghostTitle" data-aria="ghostTitle"><svg><use href="#layers"/></svg><span data-text="ghost"></span></button>
+          </div>
+        </div>
+      </div>
       <div id="corners">
+        <button class="icon" id="gMarks" aria-pressed="true" data-title="motionMarks" data-aria="motionMarks"><svg><use href="#trace"/></svg></button>
+        <button class="icon" id="gFit" aria-pressed="false" data-title="fitAssembly" data-aria="fitAssembly"><svg><use href="#cube"/></svg></button>
+        <button class="icon" id="gHome" data-title="resetView" data-aria="resetView"><svg><use href="#focus"/></svg></button>
         <button class="icon" id="capture" data-aria="capture" data-title="capture"><svg><use href="#camera"/></svg></button>
         <button class="icon" id="full" data-aria="fullscreen" data-title="fullscreen"><svg><use href="#expand"/></svg></button>
       </div>
@@ -82,6 +137,7 @@
         <button id="clear" class="icon" data-aria="clear" data-title="clear"><svg><use href="#close"/></svg></button>
         <div class="part-actions">
           <button id="isolate"><svg><use href="#focus"/></svg><span data-text="isolate"></span></button>
+          <button id="partGuide" aria-haspopup="dialog" data-title="partSteps" data-aria="partSteps"><svg><use href="#book"/></svg><span data-text="partNav"></span></button>
           <button id="hidePart"><svg><use href="#hidden"/></svg><span data-text="hide"></span></button>
         </div>
       </section>
@@ -98,6 +154,19 @@
         <div id="tip"><svg><use href="#mouse"/></svg><span></span></div>
       </div>
       <button id="reveal" class="btn" hidden></button>
+    </section>
+    <section id="gPaperDock" data-aria="sideBySide" hidden>
+      <div class="paperTools">
+        <button class="icon" id="dockPrev" data-aria="prevStep" data-title="prevStep"><svg class="flip"><use href="#arrow"/></svg></button>
+        <button id="dockSource" aria-haspopup="dialog" data-title="openManual"><b id="dockCode"></b><span id="dockPages"></span></button>
+        <button class="icon" id="dockNext"><svg><use href="#arrow"/></svg></button>
+        <i></i>
+        <button class="icon" id="dockFollow" aria-pressed="true" data-aria="followSteps" data-title="followSteps"><svg><use href="#focus"/></svg></button>
+        <button class="icon" id="dockMinus" data-aria="zoomOut" data-title="zoomOut"><svg><use href="#minus"/></svg></button>
+        <button class="icon" id="dockPlus" data-aria="zoomIn" data-title="zoomIn"><svg><use href="#plus"/></svg></button>
+        <button class="icon" id="dockClose" data-aria="close" data-title="close"><svg><use href="#close"/></svg></button>
+      </div>
+      <div id="dockScroll" tabindex="0" data-aria="viewStep"></div>
     </section>
     <aside>
       <div id="settings">
@@ -129,6 +198,55 @@
           <p><span data-text="plateInfo"></span></p>
           <button id="getPlate" class="btn"><svg><use href="#download"/></svg><span data-text="downloadPlate"></span></button>
         </section>
+        <section id="instructions" hidden data-aria="guide">
+          <div class="gTop">
+            <button id="gIndex" aria-haspopup="dialog"><svg><use href="#list"/></svg><span data-text="stepIndex"></span></button>
+            <button id="gDemos" aria-haspopup="dialog"><svg><use href="#play"/></svg><span data-text="demoIndex"></span></button>
+            <button id="gCuts" aria-haspopup="dialog"><svg><use href="#slice"/></svg><span data-text="section"></span></button>
+            <button id="gChange" aria-haspopup="dialog" data-title="changeTitle"><svg><use href="#reverse"/></svg><span data-text="change"></span></button>
+            <b id="gCount"></b>
+          </div>
+          <div class="gMeter"><i id="gLength"></i></div>
+          <button id="changeFlag" aria-haspopup="dialog" hidden><span></span><svg><use href="#arrow"/></svg></button>
+          <div class="gStepHead">
+            <h2 id="gTitle"></h2>
+            <button id="gPrep" hidden><svg><use href="#cube"/></svg><span></span></button>
+          </div>
+          <div class="gSteps">
+            <button id="gPrev" class="btn"><svg class="flip"><use href="#arrow"/></svg><span data-text="prevStep"></span></button>
+            <button id="gNext" class="btn primary"><span></span><svg><use href="#arrow"/></svg></button>
+          </div>
+          <div class="gRowTitle"><h3 data-text="actions"></h3>
+            <button id="gOrder" aria-pressed="false"><svg><use href="#reverse"/></svg><span></span></button>
+            <button id="gComplete"><svg><use href="#eye"/></svg><span data-text="stepDone"></span></button></div>
+          <ol id="gRows"></ol>
+          <div class="gIds"><div id="gParts"></div>
+            <button id="gPath" data-title="pathHelp" hidden><svg><use href="#arrow"/></svg><span data-text="path"></span></button>
+            <button id="gMate" aria-pressed="false" data-title="mateHelp" hidden><svg><use href="#focus"/></svg><span data-text="mate"></span></button>
+            <button id="gJoint" aria-haspopup="dialog" hidden><svg><use href="#slice"/></svg><span data-text="seeJoint"></span></button></div>
+          <div id="gPair" hidden>
+            <select id="gMates" data-aria="otherMates"></select>
+            <div><i></i><b id="mateOne"></b><i></i><b id="mateTwo"></b></div>
+            <p id="mateNote"></p>
+            <section id="cutTools" hidden>
+              <button id="gSlice" aria-pressed="false"><svg><use href="#slice"/></svg><span data-text="liveCut"></span></button>
+              <button id="gFlip" hidden data-text="liveFlip"></button>
+              <button id="gTouch" hidden data-text="liveContact"></button>
+              <button id="gPeak" hidden data-text="livePeak"></button>
+              <output id="gTravel" hidden></output>
+            </section>
+          </div>
+          <div class="gInspection"><svg><use href="#check"/></svg><p id="gCheck"></p></div>
+          <div class="manualRow">
+          <button id="gScan" aria-haspopup="dialog">
+            <div><img id="gThumb" alt=""></div>
+            <span><b data-text="openManual"></b><small id="gPages"></small></span>
+            <svg><use href="#expand"/></svg>
+          </button>
+          <button id="gInventory" aria-haspopup="dialog" data-title="kitTip"><svg><use href="#list"/></svg><span data-text="kitCheck"></span></button>
+          </div>
+          <p class="gFine" data-text="guideFine"></p>
+        </section>
         <button id="return" class="btn" hidden><span data-text="return"></span></button>
       </div>
       <section id="catalog" hidden>
@@ -141,6 +259,129 @@
       </section>
     </aside>
   </main>
+  <dialog id="gDirectory" aria-labelledby="gDirectoryTitle">
+    <form method="dialog"><button class="icon" data-title="close" data-aria="close"><svg><use href="#close"/></svg></button></form>
+    <h2 id="gDirectoryTitle"></h2>
+    <div class="search"><svg><use href="#search"/></svg><input type="search" id="gFind" data-placeholder="findStep" data-aria="findStep"></div>
+    <div class="gBrowse">
+      <section id="gPreparations" hidden>
+        <h3 data-text="printFirst"></h3>
+        <div id="gPackets"></div>
+        <h3 data-text="bookSteps"></h3>
+      </section>
+      <section id="gSequences" hidden>
+        <h3 data-text="loopTitle"></h3>
+        <div id="gActivities"></div>
+        <h3 data-text="singleTitle"></h3>
+      </section>
+      <div id="gResults"></div>
+    </div>
+  </dialog>
+  <dialog id="gSection" aria-labelledby="cutTitle">
+    <div class="gDialogTop">
+      <h2 id="cutTitle" data-text="section"></h2>
+      <form method="dialog"><button class="icon" data-title="close" data-aria="close"><svg><use href="#close"/></svg></button></form>
+    </div>
+    <div class="cutSelect">
+      <select id="cutList" data-aria="chooseCut"></select>
+      <span class="cutLinks">
+        <button id="cutToLive" data-text="liveCut" hidden></button>
+        <button id="cutGo" data-text="toStep"></button>
+      </span>
+    </div>
+    <div class="cutDrawing">
+      <svg id="cutSVG" viewBox="-5000 -2600 10000 5200" fill-rule="evenodd" stroke-width="14" role="img" aria-labelledby="cutLabel">
+        <title id="cutLabel"></title>
+        <defs>
+          <pattern width="88" height="88" id="hatchA" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)">
+            <rect width="88" height="88" fill="#bae0ff" stroke="none"/><path d="M0 0V88" stroke="#71b4f7" stroke-width="14"/>
+          </pattern>
+          <pattern width="88" height="88" id="hatchB" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+            <rect width="88" height="88" fill="#ffe2a3" stroke="none"/><path d="M0 0V88" stroke="#f0bd5b" stroke-width="14"/>
+          </pattern>
+        </defs>
+        <path id="cutSecond" fill="url(#hatchB)" stroke="#985318"/>
+        <path id="cutFirst" fill="url(#hatchA)" stroke="#1854a4"/>
+        <path id="cutHit" fill="#ec343a" stroke="#c01b28" stroke-width="18"/>
+      </svg>
+      <div id="cutLegend"><b id="cutA"></b><b id="cutB"></b></div>
+      <span id="cutMeasure"></span>
+    </div>
+    <div class="cutPanel">
+      <div class="cutPosition"><b id="cutStatus" role="status"></b><output id="cutReading" for="cutProgress"></output></div>
+      <div id="cutFlex" class="cutPosition" hidden><span id="cutPart"></span><output id="cutBend" for="cutProgress"></output></div>
+      <input id="cutProgress" type="range" min="0" max="40" step="1" value="0" data-aria="sectionSlide">
+      <div class="cutStops">
+        <button id="cutStart" data-text="cutStart"></button>
+        <button id="cutReady"></button>
+        <button id="cutEnd" data-text="cutEnd"></button>
+      </div>
+      <div class="cutActions">
+        <button id="cutPlay" class="btn primary"><svg><use href="#play"/></svg><span></span></button>
+        <button id="cutBlock" class="btn" aria-pressed="false"><span></span></button>
+      </div>
+      <p id="cutNote"></p>
+    </div>
+  </dialog>
+  <dialog id="gManual" aria-labelledby="gManualTitle">
+    <div class="gDialogTop">
+      <h2 id="gManualTitle"></h2>
+      <button id="gPinPaper" data-text="compare" data-title="sideBySide" data-aria="sideBySide"></button>
+      <button class="icon" id="gSmaller" data-aria="zoomOut" data-title="zoomOut"><svg><use href="#minus"/></svg></button>
+      <button class="icon" id="gLarger" data-aria="zoomIn" data-title="zoomIn"><svg><use href="#plus"/></svg></button>
+      <form method="dialog"><button class="icon" data-title="close" data-aria="close"><svg><use href="#close"/></svg></button></form>
+    </div>
+    <div id="gSources">
+      <button id="gSourceStep" aria-pressed="true" data-text="viewStep"></button>
+      <button id="gSourceKit" aria-pressed="false" data-text="kitRead"></button>
+      <button id="gSourceList" aria-pressed="false" data-text="kitCheck"></button>
+    </div>
+    <div id="gPhotos"></div>
+    <section id="kitReview" hidden>
+      <div class="kitTools">
+        <b id="kitCount" role="status"></b>
+        <label><input type="checkbox" id="kitMissing"><span data-text="kitMissing"></span></label>
+        <input type="search" id="kitFilter" data-placeholder="kitFilter" data-aria="kitFilter">
+      </div>
+      <div id="kitItems"></div>
+      <p data-text="kitIntro"></p>
+    </section>
+    <p id="gSourceFoot"><span data-text="sourceLabel"></span> · <a href="https://gashapon.jp/news/?p=14178" target="_blank" rel="noopener">BANDAI / GASHAPON ↗</a></p>
+  </dialog>
+  <dialog id="changeDialog" aria-labelledby="changeTitle">
+    <div class="gDialogTop">
+      <h2 id="changeTitle" data-text="changeTitle"></h2>
+      <form method="dialog"><button class="icon" data-title="close" data-aria="close"><svg><use href="#close"/></svg></button></form>
+    </div>
+    <div id="changeScroll">
+      <div id="changeWays" role="group" data-aria="changeTitle">
+        <button id="mergeWay" data-text="mergeWay"></button>
+        <button id="splitWay" data-text="splitWay"></button>
+      </div>
+      <p id="changeIntro"></p>
+      <div id="changeStages"></div>
+      <details id="changeGroups">
+        <summary id="changePool"></summary>
+        <p data-text="changeMap"></p>
+        <ol id="changeRows"></ol>
+      </details>
+      <p id="changeAside"></p>
+      <p data-text="changeSight"></p>
+    </div>
+    <div id="changeButtons">
+      <button id="changeContinue" class="btn"></button>
+      <button id="changeStart" class="btn primary"></button>
+    </div>
+  </dialog>
+  <dialog id="partDialog" aria-labelledby="partDialogTitle">
+    <div class="gDialogTop">
+      <div><b id="partDialogCode"></b><h2 id="partDialogTitle"></h2></div>
+      <form method="dialog"><button class="icon" data-title="close" data-aria="close"><svg><use href="#close"/></svg></button></form>
+    </div>
+    <div id="partModes" role="group" data-aria="partModes"></div>
+    <p id="partIntro"></p>
+    <ol id="partList"></ol>
+  </dialog>
   <dialog id="info" aria-labelledby="infoTitle">
     <form method="dialog"><button class="icon" data-title="close" data-aria="close"><svg><use href="#close"/></svg></button></form>
     <h2 id="infoTitle"></h2><div id="history"></div><p id="infoText" data-text="checks"></p>
@@ -152,6 +393,7 @@
 <script type="application/json" id="record">__RECORD__</script>
 <script type="application/json" id="start">__START__</script>
 <script type="application/json" id="published">[]</script>
+<script type="application/json" id="library">__LIBRARY__</script>
 <script type="application/json" id="models">__MODELS__</script>
 <script id="runtime">__JS__</script>
 <script type="text/plain" id="licenses">__LICENSES__</script>

@@ -1,8 +1,8 @@
-# 交互模型与版本发布
+# 交互模型、安装说明与版本发布
 
 ## 只想看模型
 
-**本地 v0.2.0**　打开 [release/index.html](../release/index.html) 查看共享母件版。下面的公共链接保留初始版。
+**本地 v0.3.0**　打开 [release/index.html](../release/index.html) 在三个页面之间切换。下方的公共链接对应初始版。
 
 [打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [查看 v0.1.0](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.1.0/) · [v0.1.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.1.0)
 
@@ -18,41 +18,92 @@ The release opens in Chinese. Select **English** in the header to switch languag
 - **保存分享页**　选择装配、视角、光照和拆解程度后点「保存网页」。打开副本就能回到该状态。相机按钮只保存当前模型视图的 PNG。
 - **临时看其他模型**　「导入 GLB」在本机读取内嵌资源的 GLB 2.0 文件。支持普通网格和 Meshopt，不包含 Draco 或 KTX2 解码器。保存导入模型时，分享页仅包含该模型，不带工程的发布数据。发布前请确认可以分享其中的几何与贴图。
 
-实时画面由 Three.js 渲染。GLB 做了网格量化和压缩，七视图由原始 PNG 转为 WebP。模型固定共用一个场景比例，相机按装配范围自动取景，屏幕上的大小不能用于测量。滑杆遵循 [assembly.py](../scripts/assembly.py) 的展示性展开规则，未模拟装配运动或碰撞。驾驶舱只展示已装入的 39 件，备用瞄准镜仅随合体出现。共用网格的零件会显示母件编号。搜索 `Frame_17_Front_L` 可查同一母件的四根杆，点其中之一仍只选中该实例。
+实时画面由 Three.js 渲染。内置 GLB 中四个场景共用 111 份网格，顶点坐标保留 Blender 导出的单精度值，法线与索引经 Meshopt 压缩，七视图由原始 PNG 转为 WebP。模型共用同一场景比例，相机按装配范围自动取景，屏幕上的大小不能用于测量。交互模型的滑杆遵循 [assembly.py](../scripts/assembly.py) 的展示性展开规则。驾驶舱的完成形态显示 40 件，备用瞄准镜 C02_F 会出现在安装说明和合体形态中。共用网格的零件会显示母件编号。搜索 `Frame_17_Front_L` 可查同一母件的四根杆，点其中之一只选中该实例。
+
+## 照着说明书安装和拆卸
+
+**安装说明** 与 **交互模型**、**渲染图集** 并列。先选外甲、内构、驾驶舱或合体，再按编号找步骤。要试滑轨，建议从[拉出座舱](../release/index.html#play/hatch)开始。演示也能在[Blender 中逐件检查](../references/Mechanisms.md#在-blender-检查运动)。
+
+- **散件预装** 适用于还未组好的试件。A01、A02、F01、C01、M01、M07、M24、M25 八处可从当前页或步骤目录进入。用「清点」找出本组用件，点右侧的动作号定位。勾选结果回到原册后仍保留。可单独「拆回散件」，也可按「开始 M25」等按钮回到原步骤。
+- 点一个动作单独播放，主播放键连续播放本步。箭头指示运动方向，进度条可停在任意中间姿态。点 **动手试装** 后拖动活动件或圆点，按键盘方向键微调，Home 和 End 跳到两端。Page Up 和 Page Down 翻页。
+- **进出全程** 会将离开接口的直线移动和原动作连在一起。100 个动作有这个按钮。比如先抬起驾驶员侧面的瞄准镜，再向前拿出。安装和拆卸都能看。用「返回」恢复原步骤与手册编号。观看两段过程中的任一位置都能保存网页。
+- **原图对照** 边看模型边看日文图，原图随动作移动。点定位图标可暂停跟随。由书页按钮放大或查看整页。试拆和转轴细节有时借用同一张部位图，隐藏结构及动作参数按工程推定。
+- **对位** 把相邻两件着色，蓝点和金环贴着各自的表面移动。若有多组可在列表中切换。用 **透视** 查看周围组件，或在 **接口剖面** 比较正确释放与漏掉解锁时的结果。红色代表受阻。
+- **动态剖切** 在「对位」卡片和「接口剖面」中打开。镜头对准固定件，剖开当前两件。斜线填充来自两件实体在这一帧的截面。点 **看另一侧** 反转切面，点 **对合端** 定位到这段动作的配合端点。带弹性动作的接口还能跳到 **最大让位**。C09 底板横销和舱盖后轴的剖切里，**上销让位** 和 **前扣让位** 表示同步卡销的动作。换到第 1 对可看各自的卡销。蓝色与金色和接口表一致，其中任一件都可能是活动件。
+- 剖切时，播放、反向和进度条只控制当前动作。行程读数以当前动作的对位端点为基准。**单侧让位** 表示运动函数给定的名义值。**退出剖切** 会保留姿态并恢复整步进度条。要查看故意省略解锁时的干涉，打开「看剖面」。设备不支持 WebGL 模板缓冲时仍可查看二维剖面。
+- **拆卸顺序** 从装好的形态开始，沿原路径退出，跳过 32 个回到原位的试动。**反向** 只改变当前步骤的播放方向。**玩法演示** 中有 32 组连续操作。回到原步骤时保留对应姿态。
+- 在 **交互模型** 点选一个零件，点 **装拆**（窄屏上是蓝色书本图标）。列表按手册顺序排列，可跳到相应的安装、拆卸或散件预装动作。在弹窗顶部切换装配，可以比较同一件在两册里的用法。点「对位」后的另一件编号，在对合端查看这两件。回到交互模型时会复原原来的视角、选择和显隐。
+- **换装** 用同一套零件在三件独立成品和合体之间切换。两个方向各 71 页、256 个动作，跨册时按「下一步」继续。点上方进度栏查看 16 组可整组转用的组件。表格左右两侧分别跳到取下和装回的动作。**返回原册** 可回到当前动作对应的原步骤。离线副本也会保留换装进度。
+- **清点零件** 支持按编号和名称过滤、标记已备件、查找首次操作和正式装入的位置。合体使用 111 件，另有 11 件不用，1 件舱盖只用于准备。**保存网页** 保留当前步骤、动作进度、对位选择、剖切方向、原图对照开关、语言和清点结果。
+- 无 WebGL 2 的浏览器仍可翻页，查看原图、双向提示、清点表和剖面。页面直接从本文件读取打包数据，浏览器不需要运行外部脚本或连接服务器。
+
+### 分享到具体动作
+
+在本地或同版静态网页地址后添加下表中的片段。动作和对位组都从 1 开始计数。A、F、C 和 M 分别对应 Armor、Frame、Cockpit、Combined。步骤号由本项目按装配顺序编排，日文原图保留书中的编号。
+
+| 入口 | 打开的位置 |
+| --- | --- |
+| [#merge](../release/index.html#merge) | 从三件独立成品转为合体，从 A17 拆头开始 |
+| [#split](../release/index.html#split) | 从合体转回三套独立形态，从 M36 拆头开始 |
+| [#merge/C06/4](../release/index.html#merge/C06/4) | 在手中合上机腹小门，为 M13 做准备。末尾数字为换装页内的序号 |
+| [#path/M26/3](../release/index.html#path/M26/3) | 从下方抬起颊架，再推入后槽 |
+| [#path/M07/4](../release/index.html#path/M07/4) | 从正面送回瞄准镜，再向下就位 |
+| [#prep/M25/4](../release/index.html#prep/M25/4) | 从散件预装右侧甲，查看开槽销如何压入 |
+| [#unpack/A02/2](../release/index.html#unpack/A02/2) | 拆回散件，打开后盖 |
+| [#install/M16/6](../release/index.html#install/M16/6) | 左侧大缸联动、底脚落锁 |
+| [#remove/M36](../release/index.html#remove/M36) | 从合体成品拆下头部 |
+| [#manual/A04](../release/index.html#manual/A04) | 眼罩和反光箔原图 |
+| [#compare/C03/5](../release/index.html#compare/C03/5) | 机首右钩与原图对照 |
+| [#align/M36/1/2](../release/index.html#align/M36/1/2) | 头颈另一侧导槽与卡销 |
+| [#slice/M36/1/2](../release/index.html#slice/M36/1/2) | 在对合端打开 F08 一侧头颈卡销的三维剖切，点「最大让位」看压缩 |
+| [#slice/M36/3/1](../release/index.html#slice/M36/3/1) | 打开座舱导轨一侧的动态剖切 |
+| [#cut/C06/1](../release/index.html#cut/C06/1) | 底门扁轴解锁剖面 |
+| [#play/socket](../release/index.html#play/socket) | 试拆一支球头杆，点播放或动手试装 |
+
+在仓库完成正式网页核对后，运行 `python scripts/bundle.py --viewer` 可以把该网页、四个工程、母件库和 Blender 演示一起装进 `exports/Blender.zip`。网页和 Blender 共享配合组编号。例子 `#slice/M36/1/2` 对应演示参数 `--step M36 --shot 1 --pair 2 --cut`。
+
+[完整双向动作表](../references/assembly/Actions.csv) · [接口与试件索引](../references/print/Fits.md) · [机构与验证边界](../references/Mechanisms.md)
 
 ## 制作一个新版本
 
 维护者需要 Git、Node.js 24、Blender 5.3.1 和 Chrome。默认查找 Windows 或 macOS 上的标准安装位置，也可设置 `BLENDER` 和 `CHROME` 为完整可执行文件路径。以下命令在仓库根目录运行。
 
-按[版本号约定](../CONTRIBUTING.md#版本号约定)选择标签。初始版本是 `0.1.0`。下例假设从本地 `v0.2.0` 开始只修改模型，因此使用 `v0.2.1`。实际发布时需把所有命令中的示例标签替换成同一个目标标签。
+按[版本号约定](../CONTRIBUTING.md#版本号约定)选择标签。初始版本是 `0.1.0`。下例假设从本地 `v0.3.0` 开始只修改模型，因此使用 `v0.3.1`。实际发布时需把所有命令中的示例标签替换成同一个目标标签。
 
-1. 按[重建说明](../README.md#使用-powershell-重建)更新工程和清单，通过 `scripts/verify.py` 后用 `scripts/preview.py -- --milestone v0.2.1` 生成新目录。四张 PNG 和对应工程应来自同一次建模结果。已有图版会按 Git 首次提交时的工程和清单进行核对。JSON 清单按 Git 的 LF 换行规则计算哈希，工程、母件库与 PNG 按文件原始字节计算。
-2. 第一次使用或依赖变化后安装锁定版本。试构建写入 `exports/index.html`，不会替换发布文件。
+1. 按[重建说明](../README.md#使用-powershell-重建)更新工程和清单，完成[运动、支撑、拆卸和逐动作回放验证](../references/print/README.md#重跑)后，用 `scripts/preview.py -- --milestone v0.3.1` 生成新目录。四张 PNG 和对应工程应来自同一次建模结果。已有图版会按 Git 首次提交时的工程和清单进行核对。JSON 清单按 Git 的 LF 换行规则计算哈希，工程、母件库与 PNG 按文件原始字节计算。
+2. 请保留 `Official_Manual/` 中的原始图和清单。首次使用或依赖变化后安装锁定版本。试构建写入 `exports/index.html`，不会替换发布文件。
 
 ```powershell
 npm ci --prefix viewer
-npm run build --prefix viewer -- v0.2.1
+npm run build --prefix viewer -- v0.3.1
 npm test --prefix viewer
 ```
 
 3. 在浏览器中检查试构建。确认后用相同编号生成正式单文件，再验证实际附件。
 
 ```powershell
-npm run milestone --prefix viewer -- v0.2.1
-npm run verify --prefix viewer -- v0.2.1
+npm run milestone --prefix viewer -- v0.3.1
+npm run verify --prefix viewer -- v0.3.1
 npm test --prefix viewer -- --release
+npm test --prefix viewer -- --release --hosted
 ```
 
-正式构建会重新读取四个检查点及共享母件库，校验 SHA-256、母件映射、已装入的零件 ID 和预览图。仅在旧网页已提交且新版本号更大时才替换 `release/index.html`。同一版本的日常页面调试可以用 `npm run build --prefix viewer -- v0.2.1 --ui-only` 复用上次导出的缓存。模型、预览或版本变化后应完整构建。
+正式构建会重新读取四个检查点及共享母件库，校验 SHA-256、母件映射、已装入的零件 ID 和预览图。仅在旧网页已提交且新版本号更大时才替换 `release/index.html`。同一版本的日常页面调试可以用 `npm run build --prefix viewer -- v0.3.1 --ui-only` 复用上次导出的缓存。模型、预览、安装数据、原图或版本变化后应完整构建。只测安装模块可以用 `node viewer/test.mjs --guide-only`。
 
-4. 把已核对的工程、清单、预览、网页及相关代码随同一版本纳入 Git。标签指向包含全部文件的提交。本地 [release/index.html](../release/index.html) 可直接运行 `npm run verify --prefix viewer -- v0.2.0` 验证。以下推送命令会触发对外发布，只在确定发布时执行。
+4. 把已核对的工程、清单、预览、网页及相关代码随同一版本纳入 Git。标签指向包含全部文件的提交。本地 [release/index.html](../release/index.html) 可直接运行 `npm run verify --prefix viewer -- v0.3.0` 验证。以下推送命令会触发对外发布，只在确定发布时执行。
 
 ```powershell
-git tag -a v0.2.1 -m "RX-78-2 v0.2.1"
-git push origin v0.2.1
+git tag -a v0.3.1 -m "RX-78-2 v0.3.1"
+git push origin v0.3.1
 ```
 
 [发布工作流](../.github/workflows/viewer.yml)按标签检查版本、四个工程、清单、图版及内嵌数据。GitHub 托管环境用 `npm test --prefix viewer -- --release --hosted` 在离线 Chrome 中验证实际 3D 加载、触屏语言切换、四张图版、无 WebGL 降级和版本链接。拖动过程截图、选件、保存与重开等完整交互按第 3 步在本机验收，避免在无显卡的机器上反复渲染运动中的场景。通过后用 [GitHub CLI](https://cli.github.com/manual/gh_release_create) 新建 Release 或给已有 Release 补上标签中的 `index.html`。已存在的同名附件必须逐字节一致，工作流不会覆盖它。此后继续更新主分支时，历史网页仍在对应标签和 Release 中。
+
+## 调试安装动作
+
+调试前准备好与当前模型一致的扫描缓存和分步表。用 `python scripts/installation.py --draft`、`python scripts/sections.py --draft`、`python scripts/mates.py --draft`、`python scripts/prepare_kit.py --draft`、`python scripts/changeover.py --draft` 在缓存中生成草稿。首次构建运行 `node viewer/build.mjs v0.3.0 --draft-guide`。调试界面时可加 `--ui-only` 复用同一版本的模型导出。用 `node viewer/test.mjs --draft-guide --guide-only` 检查交互。示例版本号须与当前预览目录一致。
+
+正式网页校验安装数据、复核表、原图、配合标记、剖面、预装、进出空间记录及其输入哈希。草稿不能覆盖正式网页。修改几何、动作或解锁路径后要重跑受影响的检查。维护图示时同步更新 [manual.json](manual.json) 的原图裁剪位置和 [manual-focus.js](manual-focus.js) 的动作定位。原图坐标按同一步内图片从上到下拼接后的高度百分比表示。
 
 ## 在线浏览
 
@@ -64,11 +115,14 @@ git push origin v0.2.1
 
 **重试附件发布。** 若需重新核验或补发附件，在同一表单的 `milestone` 栏填写已有的三段式标签，如 `v0.1.0`。工作流会先检查主分支的工程、清单、图版和网页是否仍与该标签完全一致，再从标签发布。工作流也支持 **Deploy from a branch → gh-pages → / (root)**。详见 [GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
 
-工作流从已有 `index.html` 附件的正式发行版中选择符合 `va.b.c` 格式的标签，读取各标签的网页，在临时目录生成静态站点。站点根路径跳转到按三段数字比较后版本号最大的页面。每个版本有独立的固定链接，如初始版本的 `/v0.1.0/`。点左上角的版本号可在已发布的页面之间切换。发布目录只包含网页，不包含整个仓库、Blender 工程或说明书。支持从相应的 Git 标签重新运行工作流。
+工作流从已有 `index.html` 附件的正式发行版中选择符合 `va.b.c` 格式的标签，读取各标签的网页，在临时目录生成静态站点。站点根路径跳转到按三段数字比较后版本号最大的页面。每个版本有独立的固定链接，如初始版本的 `/v0.1.0/`。点左上角的版本号可在已发布的页面之间切换。发布目录只部署独立网页。该网页包含模型和安装图示，另存的 Blender 工程和完整 PDF 分册保留在工程中。支持从相应的 Git 标签重新运行工作流。
 
 ## 文件位置
 
 - `viewer/export.py` 只读打开检查点，导出安装件的 GLB 和透明缩略图。模型修改仍在原建模脚本中进行。
+- `viewer/library.mjs` 逐件比对同号网格，将安装件和演示临时件合并为一个多场景 GLB。`viewer/kinematic-test.mjs` 解码后检查共享关系、顶点与面数、三角面退化和弹性变形复位。
 - `viewer/build.mjs` 把资源与浏览器代码打入模板。`viewer/snapshot.mjs` 校验版本、来源和内嵌数据。`viewer/site.mjs` 生成可选在线归档。
+- `viewer/guide.js` 管理安装、拆卸、玩法和原图对照。`guide-stage.js` 管理 3D 姿态，`kinematics.js` 处理运动和让位，`guide-drag.js` 处理试装操作，`sections.js` 显示实体剖面。`cutaway.js` 通过固定件的局部切面和模板缓冲显示实时剖切，同步使用原动画的顶点和变换。
+- `viewer/visibility-test.mjs` 在五个行程位置比较活动组的单独投影和带固定件时的可见面积，查找镜头遮挡。此检查使用正交投影，忽略透明玻璃遮挡、弹片挠度和屏幕控件。
 - `viewer/test.mjs` 通过 Chrome 检查离线交互、保存后重开、触屏布局、无 WebGL 降级及 HTTP 路径。临时文件在 `cache/viewer/`，不会加入 Git。
 - `release/index.html` 是可直接交付的当前快照。页面包含 Three.js、Meshoptimizer、Barlow Condensed 与 Chakra Petch 的许可说明。

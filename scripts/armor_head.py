@@ -1,6 +1,6 @@
 """RX-78-2 helmet. Longitudinal stations trace the shell and the face plates."""
 from geometry import *
-import head_joints
+import head_joints, helmet_links
 from math import sqrt,atan2
 from surfaces import sheet, span, spline, badge
 
@@ -126,6 +126,9 @@ def helmet(refined):
             torus((x,y,2.49),(0,1,0),.112,.0035,'brass')
 
 
+from hinges import JAW, CHEEK, NAPE, CROWN
+
+
 def crown(refined):
     # Two removable cheeks flank the folded sensor. Separate the bearing
     # cheeks along the centreline so the stem can actually be sandwiched.
@@ -135,19 +138,19 @@ def crown(refined):
           (-1.073,3.145),(-1.233,2.542)]
     for s in (-1,1):
         part(2,'Sensor_Chassis','A' if s>0 else 'A_R')
-        yz(s,.158,arch,.144,'gunmetal',.016)
+        yz(s,.158,arch,.118,'gunmetal',.016)
         yz(s,.0004,[(-1.444,2.557),(-1.391,2.933),(-1.21,2.95),
                      (-1.219,2.553)],.222,'gunmetal',.016)
         cyl((s*.12,-.457,3.317),(.38*s,-.457,3.317),.161,'dark')
         cyl((.375*s,-.457,3.317),(.407*s,-.457,3.317),.105,'gold')
         box((.41*s,-.457,3.317),(.009,.02,.154),'brass',.003,(-.52,0,0))
         box((s*.131,1.3,2.11),(.261,.35,.34),'black')
-        cyl((s*.0005,1.41,2.07),(s*.38,1.41,2.07),.086,'steel')
+        cyl((s*.0005,*CROWN[1:]),(s*.386,*CROWN[1:]),.086,'steel',48,.005)
         # Captive hinge lug under the forward camera.
         cyl((s*.132,-1.312,2.80),(s*.329,-1.312,2.80),.083,'steel')
         for y,z in ((-.93,3.299),(.155,3.347),(.946,3.003)):
-            cyl((s*.291,y,z),(s*.319,y,z),.059,'steel',20,.004)
-            cyl((s*.305,y,z),(s*.322,y,z),.031,'black',8,.002)
+            cyl((s*.266,y,z),(s*.286,y,z),.059,'steel',20,.004)
+            cyl((s*.280,y,z),(s*.291,y,z),.031,'black',8,.002)
     part(2,'Crown_Shell','B')
     # Continuous upper profile and a scalloped edge around the pivot.
     arc=[(-1.19,3.583),(-.46,3.695),(.20,3.688),(.72,3.56),(1.37,3.172),(1.68,2.815)]
@@ -158,8 +161,11 @@ def crown(refined):
         yz(s,.297,[(-1.378,2.964),(-1.19,3.548),(-.46,3.61),(.19,3.61),
                  (.72,3.511),(1.34,3.13),(1.66,2.792),(1.61,2.315),
                  (1.326,2.315),(.71,2.936),(.09,3.13),(-.29,3.137),
-                 (-.312,3.35),(-.39,3.45),(-.51,3.45),(-.61,3.36),(-.62,3.11)],
+                 (-.282,3.376),(-.395,3.491),(-.568,3.491),(-.688,3.392),(-.81,3.172)],
              .058,'white',.008)
+        # The entire white ridge lifts on the pair of rear lugs.
+        rod((s*.33,1.488,2.497),(s*.33,*CROWN[1:]),.076,'white',.008,.157)
+        cyl((s*.285,*CROWN[1:]),(s*.377,*CROWN[1:]),.124,'gunmetal',48,.007)
     yz(1,-.355,[(1.68,2.815),(1.61,2.315),(1.472,2.315),
                  (1.536,2.838),(1.625,2.856)],.71,'white',.011)
     def lid(x,y,d=0):
@@ -200,9 +206,13 @@ def crown(refined):
     box((0,-1.325,1.598),(.294,.31,2.242),'dark',.046)
     for i in range(6):
         box((0,-1.482,.765+.31*i),(.212,.032,.119),'black',.008)
-    for z in (.478,2.613):
-        cyl((-.191,-1.319,z),(.191,-1.319,z),.131,'gunmetal')
-        cyl((-.21,-1.319,z),(.21,-1.319,z),.065,'steel')
+    # Keep the hinge low, below the cooling vanes of the inner mask.
+    _,y,z=JAW
+    rod((0,-1.315,.61),JAW,.18,'dark',.021,.154)
+    cyl((-.105,y,z),(.105,y,z),.096,'gunmetal',48,.008)
+    cyl((-.219,y,z),(.219,y,z),.054,'steel',48,.003)
+    cyl((-.191,-1.319,2.613),(.191,-1.319,2.613),.131,'gunmetal')
+    cyl((-.21,-1.319,2.613),(.21,-1.319,2.613),.065,'steel')
 
 def bottom(y):
     return spline([(-1.54,.095),(-1.15,.072),(-.48,.096),(.064,.112),(.45,.19),(1.028,.163),(1.398,.199)],y)[0]
@@ -232,13 +242,7 @@ def shell(refined):
         # Dark gasket under the upper chamfer and at the stepped panel joint.
         trim([side(y,top(y),.002) for y in span(-.632,1.378,59)],.009,'dark')
         sheet(wall,span(-1.376,-1.13,10),span(0,1,18),'white',inset,.01)
-        for z in (.28,1.33):
-            # Two structural tabs, tangent to the inner skin and the carrier bar.
-            for y in (-.37,.458):
-                rod((s*1.21,y,z),side(y,z,-.035),.114,'dark',.016)
-            rod((s*1.2,-.61,z),(s*1.223,.69,z),.137,'dark')
-            rod((s*1.223,.69,z),(s*.67,1.27,z),.137,'gunmetal')
-            cyl((s*1.185,.68,z-.118),(s*1.185,.68,z+.118),.11,'steel')
+        helmet_links.sleeve(s,side)
         # Cheek lip climbs up in two steps to meet the eye aperture.
         lip=[(.082,-1.535,.926),(.6,-1.558,.91),(1.207,-1.567,.889),
              (1.262,-1.533,.90),(1.406,-1.315,.96),(1.897,-1.305,.994),(1.961,-1.298,1.033)]
@@ -365,7 +369,7 @@ def shell(refined):
                 badge(back,.477*s,.394-.023*i,.217+.028*i,.013,'red',.029,.002)
             badge(back,.358*s,1.082,.015,.124,'dark',.028,.002)
             badge(back,.358*s,1.01,.047,.027,'dark',.028,.004)
-        cyl((s*.54-.126,1.33,.223),(s*.54+.126,1.33,.223),.116,'dark')
+        cyl((s*.541-.117,*NAPE[1:]),(s*.541+.117,*NAPE[1:]),.116,'dark',48,.009)
     badge(back,0,.916,.016,1.459,'gray',.004,.005)
 
 
@@ -378,35 +382,43 @@ def shell(refined):
     for s in (-1,1):
         box((s*.393,1.426,1.458),(.355,.182,.272),'gunmetal',.024)
         box((s*.306,1.44,.676),(.092,.15,1.027),'dark',.022)
-        cyl((s*.258,1.33,.223),(s*.477,1.33,.223),.139,'dark',32,.008)
+        cyl((s*.258,*NAPE[1:]),(s*.423,*NAPE[1:]),.131,'dark',48,.009)
+        cyl((s*.379,*NAPE[1:]),(s*.672,*NAPE[1:]),.069,'steel',48,.003)
         box((s*.315,1.39,.268),(.14,.128,.205),'dark',.012)
+        helmet_links.carrier(s)
+    for s,side in ((1,'L'),(-1,'R')):
+        helmet_links.draw_arm(s,side)
 
 
 def face():
     part(21,'Mandible_Yoke')
     for s in (-1,1):
         # Recessed yoke avoids the visible heat exchangers on the inner jaw.
-        rod((0,-1.264,.514),(.522*s,-.722,.615),.115,'dark')
-        rod((.522*s,-.722,.615),(.639*s,-.945,.885),.126,'dark')
-        cyl((s*.639,-.945,.767),(s*.639,-.945,1.037),.105,'gunmetal')
+        x,y,z=CHEEK
+        rod((0,-1.223,.57),(.522*s,-.722,.615),.115,'dark')
+        rod((.522*s,-.722,.615),(x*s,y,.771),.119,'dark')
+        cyl((s*x,y,.713),(s*x,y,.829),.108,'gunmetal',44,.007)
+        cyl((s*x,y,.771),(s*x,y,1.029),.060,'steel',44,.004)
     sections=[(.248,.348,-1.732),(.455,.50,-1.864),(.865,.682,-2.094),
               (1.049,.735,-2.108),(1.244,.74,-2.079),(1.401,.704,-2.04)]
     def chin(u,z,d=0):
         w,y=spline(sections,z)
         x=w*u
-        return Vector((x,y+w*(.43*abs(u)+.224*u*u)-d,z-.178*abs(x)))
+        return Vector((x,y+w*(.43*abs(u)+.224*u*u)-d,z-.178*abs(x)-.029*max(0.,(z-1.21)/.191)))
     for s,num in [(-1,19),(1,20)]:
         part(num,'Cheek_Plate')
         def cheek(u,z):
             # Match the perimeter of the respirator before rolling into the side lip.
             x,y,h=chin(s,z)
             t=(z-.248)/1.153
-            locations=[(0,x*s-.012,y+.019,h),(.43,.904-.052*t,y*.3-.992,h+.068*t-.018),
+            locations=[(0,x*s+.003,y+.037,h),(.43,.904-.052*t,y*.3-.983,h+.068*t-.018),
                        (1,.894+.086*t,-.845,.25+1.09*t)]
             x,y,h=spline(locations,u)
             return (s*x,y,h)
         sheet(cheek,span(0,1,23),span(.248,1.401,26),'pearl',(-.072*s,.078,0),.009)
-        cyl((.614*s,-.94,.89),(.863*s,-.94,.89),.102,'gray')
+        x,y,z=CHEEK
+        cyl((x*s,y,.8304),(x*s,y,1.004),.102,'gray',48,.007)
+        rod((s*.850,-.961,.91),(x*s,y,.91),.093,'gray',.013)
         rod((s*.76,-1.503,.268),(s*.839,-1.437,1.251),.048,'gray')
         for z in (.482,1.048):
             # Two locating tabs seated on the lip of the cheek plate.
@@ -416,7 +428,11 @@ def face():
     # A drawn mask with two through slots, an inset dark liner and brass vanes.
     zs=span(.248,.846,18)[:-1]+span(.846,1.004,6)[:-1]+span(1.004,1.183,6)[:-1]+span(1.183,1.401,7)
     openings=[(12,36,18,24,0,.922,.348,.041,6,0),(12,36,24,30,0,1.095,.348,.041,6,0)]
-    sheet(chin,span(-1,1,48),zs,'white',(0,.085,0),.002,openings)
+    def mask_wall(u,z,p):
+        # A bevel on the inside clears the two cheeks through the closing arc.
+        t=max(0.,min(1.,(abs(u)-.73)/.27))
+        return (-.018*u*t,.085-.055*t,0)
+    sheet(chin,span(-1,1,48),zs,'white',mask_wall,.002,openings)
     sheet(lambda x,z:chin(x,z,-.074),span(-.377,.377,18),span(.853,1.171,7),'black',(0,.061,0),.006)
     for s in (-1,1):
         trim([chin(s,z,.002) for z in span(.251,1.394,32)],.012,'dark')
@@ -430,15 +446,20 @@ def face():
     loft([jaw(.019,.125,-1.972,-1.528),jaw(.207,.225,-2.211,-1.513),
           jaw(.251,.224,-2.216,-1.52),jaw(.559,.156,-2.079,-1.729)],'red',.021)
     for s in [-1,1]:
-        rod((s*.14,-1.675,.249),(s*.14,-1.344,.502),.136,'crimson')
+        _,y,z=JAW
+        rod((s*.157,-1.698,.216),(s*.157,y,z),.099,'crimson',.012)
+        cyl((s*.1064,y,z),(s*.216,y,z),.094,'crimson',48,.007)
     part(17,'Optical_Visor')
+    # The rear pin locks the mask onto #26 before the chin closes.
+    box((0,-1.797,1.554),(.202,.25,.206),'visor_black',.022)
+    cyl((0,-1.74,1.554),(0,-1.656,1.554),.080,'gunmetal',40,.005)
     def visor(x,z,d=0):
         return (x,-2.017+.619*abs(x)+d,z)
     for s in [-1,1]:
         skin([[visor(0,1.371),visor(.56*s,1.264),visor(s*1.06,1.44)],
               [visor(0,1.604),visor(.56*s,1.507),visor(s*1.06,1.711)]],'visor_red',(0,.148,0),.013)
         skin([[visor(0,1.576),visor(.501*s,1.485),visor(s*1.057,1.651)],
-              [visor(0,2.011),visor(.501*s,2.164),visor(s*1.057,2.136)]],'visor_black',(0,.19,0),.017)
+              [visor(0,1.849),visor(.501*s,1.934),visor(s*1.057,2.026)]],'visor_black',(0,.19,0),.017)
         for x in (.364,.718):
             rod(visor(s*x,1.384-min(.097,x*.182),-.006),visor(s*x,1.513,-.005),.013,'crimson',.001)
         outline=[(.152,1.727),(.566,1.656),(.819,1.728),(.835,1.887),(.158,1.792)]

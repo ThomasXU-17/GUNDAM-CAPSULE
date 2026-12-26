@@ -232,10 +232,10 @@ def base(refined):
         p.cy((s*1.485,.039,.523),2,.033,.020,G,12,.003)
     # Three locating posts for the pedestal shoe. The unused posts stay
     # in the base when the flight model is displayed.
-    for x,y in ((-.489,1.431),(.489,1.431),(0,.398)):
+    for x,y in ((-.489,1.431),(.489,1.431)):
         p.cy((x,y,.552),2,.073,.143,N,40,.008)
-    p.b((0,.05,.522),(.021,4.08,.009),D,.002)
-    p.b((0,1.17,.53),(.13,.36,.024),T)
+    p.b((0,.05,.518),(.021,4.08,.017),D,.002)
+    p.b((0,1.17,.527),(.13,.36,.030),T)
     for s,side in SIDES[1:]:
         part(13,'Deck_Stop',side)
         x,y=s*1.34,1.18
@@ -286,7 +286,11 @@ def landing():
     p.cy((0,.2,.7),0,.079,.316,S)
     for s,side in SIDES[1:]:
         part(24,'Landing_Wheel',side)
-        p.cy((s*.177,0,.305),0,.281,.11,T,64,.032)
+        # Two raised tread lands and a rain groove. Keep their radius
+        # below the deck's nearest relief throughout a full revolution.
+        p.cy((s*.177,0,.305),0,.296,.11,T,80,.022)
+        for dx in (-.020,.020):
+            p.cy((s*(.177+dx),0,.305),0,.3052,.033,T,96,.004)
         torus(p.p((s*.206,0,.305)),(1,0,0),.241,.021,B,48)
         torus(p.p((s*.145,0,.305)),(1,0,0),.242,.018,B,48)
         for j in range(8):
@@ -315,7 +319,7 @@ def hatch(refined):
         for y in (.39,.773,1.12):
             p.b((s*.418,y,-.239),(.132,.087,.082),K,.007)
             p.cy((s*.365,y,-.267),1,.041,.087,S,24,.004)
-        p.cy((s*.365,.755,-.267),1,.014,.846,S,28,.002)
+        p.cy((s*.365,.755,-.267),1,.020,.846,S,40,.002)
     p.b((0,1.9,-.214),(1.049,1.104,.05),B,.044)
     p.b((0,1.9,-.247),(.925,.913,.041),S)
     p.b((0,1.9,-.271),(.811,.85,.015),A)
@@ -480,6 +484,19 @@ def flightdeck(refined):
         p.b((s*.413,-.964,.565),(.079,.56,.121),N)
         p.cy((s*.448,-.853,.574),0,.051,.104,S,12)
     p.b((0,-1.156,1.036),(.516,.268,.109),K,.026)
+    for s,_ in SIDES:
+        # The instrument wings stay on the console when the lens is removed.
+        p.b((s*.377,-.978,.608),(.059,.184,.048),N,.007)
+        p.b((s*.377,-.784,.599),(.104,.277,.087),D,.018)
+        for i in range(4):
+            p.cy((s*.372,-.861+i*.057,.645),2,.018,.019,['amber',B,'lens','cyan'][i],14,.002)
+    # C02 / M07. Seat decal 09 from the rear of the clear instrument
+    # lens before inserting the two posts into the console.
+    part(2,'Instrument_Lens','G')
+    lens=[(-.377,.516),(-.244,1.016),(.244,1.016),(.377,.516),(.24,.317),(-.24,.317)]
+    p.plate(1,-1.001,lens,.091,'glass',.007)
+    for s,_ in SIDES:
+        p.cy((s*.148,-1.101,.378),1,.036,.223,'glass',32,.005)
     part(9,'Instrument_Decal')
     p.plate(1,-1.055,[(-.348,.521),(-.23,.994),(.23,.994),(.353,.527),(.249,.439),(-.242,.439)],.025,'blue',.004)
     for s,_ in SIDES:
@@ -497,11 +514,6 @@ def flightdeck(refined):
     for s,_ in SIDES:
         for i in range(5):
             p.b((s*(.128+i*.02),-1.039,.701),(.013,.018,.016),'cyan',.002)
-        # Instrument wings turn toward the pilot on the console's side rails.
-        p.b((s*.329,-.978,.608),(.084,.184,.048),N,.007)
-        p.b((s*.377,-.784,.599),(.104,.277,.087),D,.018)
-        for i in range(4):
-            p.cy((s*.372,-.861+i*.057,.645),2,.018,.019,['amber',B,'lens','cyan'][i],14,.002)
 
     for s,side in SIDES:
         part(2,'Sliding_Wall','D' if s>0 else 'C')
@@ -524,6 +536,16 @@ def flightdeck(refined):
         k.b((s*.518,.891,1.162),(.188,.67,.088),K)
         for z in (.912,1.012):
             k.b((s*.54,.953,z),(.139,.43,.056),D)
+        # C03. A downward L at the leading corner drops behind a shelf.
+        front=Pose()
+        lug=[(-2.428,2.656),(-2.428,2.806),(-2.168,2.912),(-2.033,2.768),
+             (-2.109,2.733),(-2.337,2.733),(-2.337,2.644),(-2.407,2.644)]
+        front.plate(0,s*.572,arc_corners(lug,.013),.114,N,.008)
+        # Reused pilot pin. It crosses the vane in C05 and the round
+        # bearing in the longeron when the cabin wall stands upright.
+        front.cy((s*.666,-.125,2.565),0,.099,.185,G,32,.007)
+        front.cy((s*.895,-.125,2.565),0,.057,.383,S,36,.005)
+        front.c((s*1.081,-.125,2.565),(s*1.108,-.125,2.565),.057,S,36,.002,.043)
         k.cy((s*.524,.843,1.811),0,.116,.176,G,48)
         k.c((s*.579,.843,1.811),(s*.736,.843,1.811),.051,S,36,.002)
     canopy(p)
@@ -536,15 +558,19 @@ def flightdeck(refined):
         k.bolt((sign*.133,.272,.212),1,.041)
     for s,_ in SIDES:
         k.cy((s*.545,0,-.156),2,.153,.15,S)
+        k.cy((s*.718,-.026,-.156),0,.058,.222,G,32,.006)
 
 def scope(p):
     part(2,'Gunsight','F')
-    p.b((0,.166,1.821),(.43,1.11,.061),N)
-    p.b((0,-.358,1.717),(.468,.182,.204),N)
-    p.b((0,-.45,1.715),(.338,.037,.125),D)
-    p.b((0,-.472,1.716),(.18,.018,.06),'cyan')
+    # The forward arm slopes with the windscreen. The scope can be
+    # stowed under the closed canopy before being taken out at C01.
+    p.plate(0,0,[(-.389,1.690),(-.304,1.690),(.018,1.790),(.721,1.790),
+                 (.721,1.852),(.007,1.852),(-.305,1.753),(-.389,1.753)],.43,N,.009)
+    p.b((0,-.358,1.633),(.468,.182,.204),N)
+    p.b((0,-.45,1.631),(.338,.037,.125),D)
+    p.b((0,-.472,1.632),(.18,.018,.06),'cyan')
     for s in (-1,1):
-        p.c((s*.196,.711,1.688),(s*.196,.711,1.838),.055,G)
+        p.c((s*.196,.711,1.564),(s*.196,.711,1.838),.055,G,32,.007)
 
 def spare():
     scope(Pose((3.68,.44,-1.604)))
@@ -553,6 +579,8 @@ def spare():
 def canopy(p):
     """02E. Arched windscreen bounded by two tapered rails and a transverse hinge."""
     part(2,'Canopy','E')
+    # Opaque keeper under the centre of the glazing bead.
+    box((0,-2.576,3.426),(.178,.151,.071),G,.012)
     rows=[]
     for i in range(41):
         t=i/40
@@ -643,6 +671,8 @@ def nose(refined):
                 y=.318+k*.142
                 if k in (5,9):continue
                 p.b((s*(half_width(y)+.057),y,.712),(.006,.029,.106),K,.002,(.23,0,-.084*s))
+        # Paired seats for the two L feet of the flight deck.
+        Pose().b((s*.593,-2.277,2.664),(.232,.392,.205),G,.024)
         # A24 / A25 attach underneath the split keel. Both side plates
         # share the same pin station, independently of the pilot's wall.
         p.plate(0,s*.351,[(1.416,.255),(1.763,.231),(1.704,-.146),
@@ -657,6 +687,7 @@ def nose(refined):
         for y in (1.269,2.059):
             p.b((s*(half_width(y)-.055),y,.788),(.082,.018,.008),K,.002)
     part(18,'Nose_Cowl')
+    box((0,-2.568,3.231),(.273,.244,.349),G,.021)
     # Rear edge meets the windscreen exactly, including the shallow transverse crown.
     fan=[]
     for i in range(19):
@@ -676,6 +707,7 @@ def nose(refined):
     for i in range(-3,4):
         p.b((i*.092,1.839,1.214),(.065,.308,.024),G,.01,(.373,0,0))
     for sign,_ in SIDES:
+        p.cy((sign*.213,1.367,.747),2,.069,.218,D,36,.009)
         # Sealing flanges close the wedges where the front canopy pillars land.
         profile=[(1.188,.78),(2.109,1.237),(2.526,.892),(2.317,.776)]
         p.cut(0,0,arc_corners(profile,.031),[],.158,G,.01,
@@ -716,6 +748,8 @@ def cage(refined):
         for yy,zz in ((.626,1.007),(.538,.049),(2.126,1.014),(2.254,.474),(2.391,.036)):
             p.bolt((s*.055,yy,zz),0,.024,s)
         for yy in (.757,1.856,2.839):p.cy((-s*.112,yy,.038),0,.067,.256,S)
+        for y in (.26,.572):
+            p.b((0,y,-.036),(.067,.115,.168),G,.013)
         part(27 if s<0 else 28,'Vane_Extension')
         p.plate(0,0,[(.005,.007),(.796,.007),(1.285,-.851),(.641,-.851)],.114,G,.014)
         for j in range(2):
@@ -726,6 +760,10 @@ def cage(refined):
             for n in range(7):
                 p.b((s*.118,a+.205+n*.064,z-.148),(.019,.022,.193),H,.004,(.573,0,0))
             p.cy((s*.116,a+.612,z-.196),0,.041,.032,A,16,.003)
+        # Bronze reinforcement around the forward registration pin.
+        p.cy((s*.063,.432,-.459),0,.144,.211,D,36,.007)
+        p.cy((s*.143,.432,-.459),0,.119,.089,F,36,.005)
+        p.cy((s*.187,.432,-.459),0,.092,.019,G,36,.003)
         p.b((0,.991,-.815),(.162,.66,.125),D,.021)
         p.cy((0,1.032,-.803),0,.113,.187,G)
         p.bolt((s*.084,1.032,-.803),0,.059,s)
@@ -753,10 +791,22 @@ def cage(refined):
         p.c((0,.925,-.242),(0,2.255,-.253),.05,H)
         p.b((-s*.122,1.033,-.286),(.215,1.087,.183),G,.014)
         p.b((-s*.159,2.598,-.115),(.198,.446,.418),G,.028)
-        p.cy((-s*.251,2.83,.176),1,.172,.324,D)
-        p.cy((-s*.251,2.985,.176),1,.135,.064,S)
-        p.cy((-s*.251,3.02,.176),1,.106,.034,T)
-        p.cy((-s*.251,3.037,.176),1,.068,.023,D)
+        # The end fitting sits in front of the return elbow. A separate
+        # bearing around its side pin joins the elbow to the web.
+        p.cy((-s*.251,2.577,.145),1,.121,.182,D)
+        p.cy((-s*.251,2.654,.145),1,.105,.045,S)
+        p.cy((-s*.251,2.677,.145),1,.084,.022,T)
+        p.cy((-s*.251,2.689,.145),1,.055,.014,D)
+        p.cy((s*.019,2.808,.084),0,.113,.197,G,32,.006)
+        p.cy((s*.099,2.808,.084),0,.092,.042,D,32,.004)
+        # M09 bearing axis matches the locating post on wall 02C/D.
+        from placements import cockpit as placement, point
+        import numpy as np
+        datum=placement('Combined')['Cockpit_08' if s>0 else 'Cockpit_07']
+        centre=point(np.linalg.inv(datum),(s*.865,-1.180,3.849))
+        Pose().cy(centre,0,.106,.262,G,40,.007)
+        # Front cylinder eye, angled by the compound pitch of the pin.
+        Pose().c((s*.634,.753,2.115),(s*.814,.764,2.155),.114,G,36,.008)
         # Captive transverse peg and high sidewall connectors behind the pilot.
         p.cy((-s*.302,.379,.333),0,.146,.577,G)
         p.cy((-s*.367,.379,.333),0,.157,.193,S)
@@ -776,6 +826,10 @@ def cage(refined):
             windows.append(arc_corners([(s*x,y) for x,y in l],.024))
     p.cut(2,0,arc_corners(outer,.032),windows,.126,G,.009)
     for s,_ in SIDES:
+        # Short horizontal tongues enter the inclined frame rebates
+        # from the inside. The U pipe and bulkhead travel in together.
+        for run,length in ((.896,.243),(1.291,.283)):
+            p.b((s*.808,run,0),(.232,length,.068),G,.008)
         p.bolt((s*.678,.769,.072),2,.036)
         p.bolt((s*.684,.054,.073),2,.033)
     p.cy((0,.909,-.098),1,.099,1.052,K)
@@ -796,6 +850,9 @@ def pods(refined):
         q.tube([(0,-.598,0),(0,-.598,.267),(s*.018,-.479,.381),(s*.018,.445,.381),(-s*.058,.555,.31),(-s*.239,.68,.239),(-s*.239,.68,0)],.076,K)
         q.cy((0,-.598,.158),2,.104,.319,G)
         q.cy((-s*.239,.68,.051),2,.102,.121,G)
+        # The same stepped feet seat on the plinth and the two chest panels.
+        for x,y in ((0,-.598),(-s*.239,.68)):
+            q.cy((x,y,-.033),2,.053,.162,S,32,.006)
         part(5 if s<0 else 6,'Neck_Shield')
         p=Pose((s*1.741,2.334,2.288))
         p.plate(2,0,[(s*x,y) for x,y in [(-.596,-.666),(.166,-.683),(.495,-.217),(.428,.354),(.596,.532),(.481,.699),(.092,.605),(.051,.429),(-.237,.437),(-.282,.661),(-.532,.673)]],.124,G,.017)
@@ -810,6 +867,8 @@ def pods(refined):
             for y in (.393,.661,.756):p.cy((0,y,z),1,r*1.077,.045,F)
             p.cy((0,.856,z),1,r*.871,.082,A)
         p.plate(0,0,[(-.131,-.186),(-.186,.169),(.011,.331),(.327,.289),(.37,-.13),(.081,-.301)],.313,G,.031)
+        # M10. The landing actuator now bears on the lower vane's axle.
+        p.cy((-s*.231,.22485,.02491),0,.057,.219,S,36,.006)
         p.bolt((s*.159,.095,.122),0,.115,s)
         p.bolt((s*.159,.185,-.111),0,.069,s)
         p.cy((0,1.148,.034),0,.264,.385,D,32,.026)
@@ -851,6 +910,8 @@ def pods(refined):
                  (.677,-.493),(-1.21,-.493),(-1.285,-.61),(-1.324,-.441)]
         p.plate(0,0,arc_corners(outline,.044),.135,G,.013)
         p.plate(0,s*.067,arc_corners([(-1.503,.039),(-1.165,.513),(-1.046,.513),(-1.372,.035),(-1.094,-.378),(-1.207,-.38)],.035),.028,K,.008)
+        for y,z in ((-1.031,.526),(-1.054,-.413)):
+            p.cy((-s*.114,y,z),0,.057,.289,S,32,.006)
         p.b((-s*.487,-.691,.368),(1.121,.25,.221),G)
         p.b((-s*.487,-.657,-.341),(1.157,.25,.208),G)
         p.b((-s*1.189,.083,-.052),(.301,1.437,.75),D,.054)

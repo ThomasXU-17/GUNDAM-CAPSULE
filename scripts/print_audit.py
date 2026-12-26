@@ -55,14 +55,17 @@ def inspect_arrays(xyz, tris, hits):
         points = xyz[ids]
         triangles = inverse.reshape(-1, 3).astype(np.uint64)
         try:
-            body = Manifold(Mesh64(points, triangles))
+            # Preserve a face tag through the mesh round trip used by
+            # flexure probes. A tag-less Manifold returns a zero-length array.
+            tags = indices.astype(np.uint64)
+            body = Manifold(Mesh64(points, triangles, face_id=tags))
             vol = body.volume()
             if not math.isfinite(vol) or abs(vol) < 1.e-13:
                 rejected += 1
                 continue
             if vol < 0:
                 inverted += 1
-                body = Manifold(Mesh64(points, triangles[:, ::-1].copy()))
+                body = Manifold(Mesh64(points, triangles[:, ::-1].copy(), face_id=tags))
             closed.append(body)
         except ManifoldError:
             rejected += 1
@@ -108,8 +111,19 @@ def sample_paths(mode, solids):
     if mode == 'Combined':
         paths = [('Armor_07_L', 'Frame_01_L', '+X', [.36,.30,.25,.20,.15,.10,.05,0.],
                   lambda m,t:m.translate((t,0,0)))]
-    return [dict(mode=mode, fixed=a, moving=b, motion=axis, offset=t, intersection=collision(solids[a], move(solids[b],t)))
-            for a,b,axis,samples,move in paths for t in samples if a in solids and b in solids]
+    from retainers import CATCHES, squeezed
+    latches={(p.male,p.female):p for p in CATCHES if p.mode==mode}
+    rows=[]
+    for a,b,axis,samples,move in paths:
+        if a not in solids or b not in solids:
+            continue
+        joint=latches.get((a,b))
+        fixed=squeezed(solids[a],joint) if joint else solids[a]
+        for t in samples:
+            rows.append(dict(mode=mode, fixed=a, moving=b, motion=axis, offset=t,
+                             squeeze=joint.pin if joint else '',
+                             intersection=collision(fixed, move(solids[b],t))))
+    return rows
 
 
 def audit(mode, standalone, *, checkpoints=ROOT / 'checkpoints', cache=CACHE):
