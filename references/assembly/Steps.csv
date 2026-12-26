@@ -1,10 +1,10 @@
 ﻿mode,step,pages,label,parts,join
 Armor,A01,3,拆装头顶并夹入面部支柱,Armor_02_A Armor_02_A_R Armor_26 Armor_02_B Armor_02_C,
-Armor,A02,4,接上后脑并复位后箍和后盖,Armor_01_C Armor_01_D Armor_01_Frame,A01
+Armor,A02,4,接上后脑并复位后箍和后盖,Armor_01_C Armor_01_D Armor_01_Frame Armor_01_Arm_L Armor_01_Arm_R Armor_01_R Armor_01_L,A01
 Armor,A03,5,组颊板并接入下颚,Armor_21 Armor_19 Armor_20 Armor_18,A02
 Armor,A04,6,贴反光箔并合面罩,Armor_06_R Armor_06_L Armor_17,A03
 Armor,A05,7,装额架和两门头炮,Armor_22 Armor_09 Armor_10,A04
-Armor,A06,7,合拢两侧头甲,Armor_01_R Armor_01_L,A05
+Armor,A06,7,合拢两侧头甲,,A05
 Armor,A07,8,安装炮罩,Armor_04 Armor_03,A06
 Armor,A08,8,组装双天线,Armor_14 Armor_15 Armor_16,
 Armor,A09,9,安装眉檐和天线组件,Armor_13 Armor_12,A07 A08
@@ -29,7 +29,7 @@ Frame,F10,8,装两侧后框,Frame_04 Frame_05,F09
 Frame,F11,8,装后盖,Frame_02,F10
 Frame,F12,9,头部沿颈座导槽插入,,F06 F11
 Cockpit,C01,1–2,清点并从预装舱取下瞄准镜,Cockpit_02_A Cockpit_02_C Cockpit_02_D Cockpit_02_E,
-Cockpit,C02,3–4,贴仪表贴纸并装回控制台,Cockpit_02_B Cockpit_09,C01
+Cockpit,C02,3–4,贴仪表贴纸并装回控制台,Cockpit_02_B Cockpit_02_G Cockpit_09,C01
 Cockpit,C03,4–5,装机首罩，先右后左扣入驾驶舱,Cockpit_22_R Cockpit_22_L Cockpit_18,C02
 Cockpit,C04,6,组装左右机身框架,Cockpit_26 Cockpit_28 Cockpit_25 Cockpit_27 Cockpit_08 Cockpit_07,
 Cockpit,C05,7,夹入后框和弯管并接合机首,Cockpit_10 Cockpit_14,C03 C04
@@ -47,7 +47,7 @@ Combined,M03,5,拉开两臂，接红柱并转回侧缸,,M01 M02
 Combined,M04,6,装支臂和双耳接头,Armor_24 Armor_25 Armor_08_L Armor_08_R,M03
 Combined,M05,7,装底座、圆挡块及支座,Cockpit_01 Cockpit_13_L Cockpit_13_R Cockpit_19,
 Combined,M06,7,将躯干底脚装到底座,,M04 M05
-Combined,M07,8–9,复装瞄准镜、贴仪表并接回控制台,Cockpit_02_A Cockpit_02_F Cockpit_02_B Cockpit_09,
+Combined,M07,8–9,复装瞄准镜、贴仪表并接回控制台,Cockpit_02_A Cockpit_02_F Cockpit_02_B Cockpit_02_G Cockpit_09,
 Combined,M08,9–10,撤舱盖、换向侧壁、装后弯管并试锁,Cockpit_02_C Cockpit_02_D Cockpit_14,M07
 Combined,M09,11–12,两侧纵梁依次安装，连接驾驶舱与躯干,Cockpit_07 Cockpit_08,M06 M08
 Combined,M10,13,分别预装两侧格架、延伸段和连杆,Cockpit_25 Cockpit_26 Cockpit_27 Cockpit_28 Cockpit_29 Cockpit_30,
@@ -65,7 +65,7 @@ Combined,M21,22,半框侧装后合另一边,,M19 M20
 Combined,M22,23,肩销短端装入圆盘,Armor_07_L Armor_07_R Frame_01_L Frame_01_R,
 Combined,M23,23,肩销长端连同圆盘装入躯干,,M21 M22
 Combined,M24,24–25,打开头顶夹装传感器和面柱，再复盖,Armor_02_A Armor_02_A_R Armor_02_B Armor_02_C Armor_26 Frame_13,
-Combined,M25,25–26,拆开后脑，接后中架并装下巴,Armor_01_Frame Armor_18,M24
+Combined,M25,25–26,拆开后脑，接后中架并装下巴,Armor_01_Frame Armor_01_Arm_L Armor_01_Arm_R Armor_18,M24
 Combined,M26,27–28,装颊板、颚架及面部内构,Armor_19 Armor_20 Armor_21 Frame_14,M25
 Combined,M27,28,贴箔，装眼罩，合拢面罩,Armor_06_L Armor_06_R Armor_17,M26
 Combined,M28,29,预组内天线,Frame_09 Frame_10 Frame_11,

@@ -1,0 +1,13 @@
+﻿mode,axis,installed,initial_links,single_probes,added_links,single_exits,group_exits,rigidly_held,step,doors,pairs_checked,near_boxes,contact_pairs,min_gap_bu,attachment_groups,volume_overlaps,surface_crossings
+Cockpit,+X,31,92,0,0,0,0,True,C09,closed,465,102,66,0.0006073238499119929,1,0,0
+Cockpit,+Y,31,109,2,2,0,0,True,C09,closed,465,102,66,0.0006073238499119929,1,0,0
+Cockpit,+Z,31,107,0,0,0,0,True,C09,closed,465,102,66,0.0006073238499119929,1,0,0
+Cockpit,-X,31,92,0,0,0,0,True,C09,closed,465,102,66,0.0006073238499119929,1,0,0
+Cockpit,-Y,31,109,0,2,0,0,True,C09,closed,465,102,66,0.0006073238499119929,1,0,0
+Cockpit,-Z,31,107,0,0,0,0,True,C09,closed,465,102,66,0.0006073238499119929,1,0,0
+Cockpit,+X,31,91,0,0,0,0,True,C13,open,465,102,66,0.0006073238499119929,1,0,0
+Cockpit,+Y,31,109,2,2,0,0,True,C13,open,465,102,66,0.0006073238499119929,1,0,0
+Cockpit,+Z,31,107,0,0,0,0,True,C13,open,465,102,66,0.0006073238499119929,1,0,0
+Cockpit,-X,31,91,0,0,0,0,True,C13,open,465,102,66,0.0006073238499119929,1,0,0
+Cockpit,-Y,31,109,0,2,0,0,True,C13,open,465,102,66,0.0006073238499119929,1,0,0
+Cockpit,-Z,31,107,0,0,0,0,True,C13,open,465,102,66,0.0006073238499119929,1,0,0
