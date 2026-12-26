@@ -29,7 +29,8 @@ export function site(directory, releases, getHTML) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [, , destination, list] = process.argv;
+  const [, , destination, list, verified] = process.argv;
   site(destination, readFileSync(list, 'utf8').trim().split(/\s+/),
-    tag => git('show', 'refs/tags/' + tag + ':release/index.html').toString('utf8'));
+    tag => verified ? readFileSync(join(verified, tag, 'index.html'), 'utf8')
+      : git('show', 'refs/tags/' + tag + ':release/index.html').toString('utf8'));
 }

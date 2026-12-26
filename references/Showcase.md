@@ -1,8 +1,8 @@
 # RX-78-2 · v0.3.0
 
-[打开交互网页](../release/index.html)　·　[English walkthrough](#english-walkthrough)　·　[按编号查件](Parts_Index.png)
+[在线演示](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/)　·　[打开本地网页](../release/index.html)　·　[English walkthrough](#english-walkthrough)　·　[按编号查件](Parts_Index.png)
 
-**一套零件，四种装配。** 在电脑上先用浏览器打开 `release/index.html`，可断网演示。拖动旋转，滚轮缩放。页面顶部切换交互模型、渲染图集和安装说明。下列链接适用于已下载的同版工程，网页中的「玩法演示」也能找到这些动作。
+**一套零件，四种装配。** 在电脑上先用浏览器打开 `release/index.html`，可断网演示。拖动旋转，滚轮缩放。页面顶部切换交互模型、渲染图集和安装说明。在 GitHub 阅读时可直接进入[玩法演示](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#play/hatch)或[颈座剖切](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#slice/M36/1/2)。下表为本地工程内的快捷链接。
 
 ## 两分钟演示
 
@@ -26,7 +26,7 @@
 
 ## English walkthrough
 
-Open [the offline viewer](../release/index.html) in a browser and select **English**. Use **3D model** to orbit the bust and separate its parts. Pick a component to compare its positions in two assemblies. **Renders** shows the four seven-view sheets.
+Open [the web viewer](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/) or [the offline viewer](../release/index.html) in a browser and select **English**. Use **3D model** to orbit the bust and separate its parts. Pick a component to compare its positions in two assemblies. **Renders** shows the four seven-view sheets.
 
 In **Assembly guide**, try the [helmet panels](../release/index.html#play/wings), [ball joint](../release/index.html#play/socket), [nose hooks](../release/index.html#play/hooks) and [sliding cockpit](../release/index.html#play/hatch). Press play or drag the progress bar. Open the [neck cutaway](../release/index.html#slice/M36/1/2) and choose **Peak flex**. The two colours show the mating surfaces as the pin compresses and releases.
 

@@ -2,11 +2,9 @@
 
 ## 只想看模型
 
-**本地 v0.3.0**　打开 [release/index.html](../release/index.html) 在三个页面之间切换。下方的公共链接对应初始版。
+[打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [v0.3.0 安装说明](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#install/M01) · [v0.2.0 历史快照](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.2.0/) · [v0.1.0 初始版](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.1.0/) · [Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.0)
 
-[打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [查看 v0.1.0](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.1.0/) · [v0.1.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.1.0)
-
-在线查看无需登录。点「保存网页」即可保留离线副本。也可从 Release 下载原版 [index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.1.0/index.html)，或在本机打开 [release/index.html](../release/index.html)。每个版本只需要这一个文件，模型、图片、字体和渲染代码都在里面。网页不依赖 CDN。左上角的版本号可以查看工程哈希前缀和装入件数。
+在线查看无需登录。点「保存网页」即可保留离线副本。也可从 Release 下载原版 [index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.0/index.html)，或在本机打开 [release/index.html](../release/index.html)。每个版本只需要这一个文件，模型、图片、字体和渲染代码都在里面。网页不依赖 CDN。左上角的版本号可以查看工程哈希前缀和装入件数。
 
 **中文 / English**　发行版默认中文。用页眉的「中文 / English」切换语言，视角、拆解程度、选中件和搜索内容保持不变。两种界面都支持按中英文名称和编号查找零件。「保存网页」生成的副本会保留保存时的语言。
 
@@ -22,7 +20,7 @@ The release opens in Chinese. Select **English** in the header to switch languag
 
 ## 照着说明书安装和拆卸
 
-**安装说明** 与 **交互模型**、**渲染图集** 并列。先选外甲、内构、驾驶舱或合体，再按编号找步骤。要试滑轨，建议从[拉出座舱](../release/index.html#play/hatch)开始。演示也能在[Blender 中逐件检查](../references/Mechanisms.md#在-blender-检查运动)。
+**安装说明** 与 **交互模型**、**渲染图集** 并列。先选外甲、内构、驾驶舱或合体，再按编号找步骤。要试滑轨，建议从[拉出座舱](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#play/hatch)开始。演示也能在[Blender 中逐件检查](../references/Mechanisms.md#在-blender-检查运动)。
 
 - **散件预装** 适用于还未组好的试件。A01、A02、F01、C01、M01、M07、M24、M25 八处可从当前页或步骤目录进入。用「清点」找出本组用件，点右侧的动作号定位。勾选结果回到原册后仍保留。可单独「拆回散件」，也可按「开始 M25」等按钮回到原步骤。
 - 点一个动作单独播放，主播放键连续播放本步。箭头指示运动方向，进度条可停在任意中间姿态。点 **动手试装** 后拖动活动件或圆点，按键盘方向键微调，Home 和 End 跳到两端。Page Up 和 Page Down 翻页。
@@ -43,22 +41,22 @@ The release opens in Chinese. Select **English** in the header to switch languag
 
 | 入口 | 打开的位置 |
 | --- | --- |
-| [#merge](../release/index.html#merge) | 从三件独立成品转为合体，从 A17 拆头开始 |
-| [#split](../release/index.html#split) | 从合体转回三套独立形态，从 M36 拆头开始 |
-| [#merge/C06/4](../release/index.html#merge/C06/4) | 在手中合上机腹小门，为 M13 做准备。末尾数字为换装页内的序号 |
-| [#path/M26/3](../release/index.html#path/M26/3) | 从下方抬起颊架，再推入后槽 |
-| [#path/M07/4](../release/index.html#path/M07/4) | 从正面送回瞄准镜，再向下就位 |
-| [#prep/M25/4](../release/index.html#prep/M25/4) | 从散件预装右侧甲，查看开槽销如何压入 |
-| [#unpack/A02/2](../release/index.html#unpack/A02/2) | 拆回散件，打开后盖 |
-| [#install/M16/6](../release/index.html#install/M16/6) | 左侧大缸联动、底脚落锁 |
-| [#remove/M36](../release/index.html#remove/M36) | 从合体成品拆下头部 |
-| [#manual/A04](../release/index.html#manual/A04) | 眼罩和反光箔原图 |
-| [#compare/C03/5](../release/index.html#compare/C03/5) | 机首右钩与原图对照 |
-| [#align/M36/1/2](../release/index.html#align/M36/1/2) | 头颈另一侧导槽与卡销 |
-| [#slice/M36/1/2](../release/index.html#slice/M36/1/2) | 在对合端打开 F08 一侧头颈卡销的三维剖切，点「最大让位」看压缩 |
-| [#slice/M36/3/1](../release/index.html#slice/M36/3/1) | 打开座舱导轨一侧的动态剖切 |
-| [#cut/C06/1](../release/index.html#cut/C06/1) | 底门扁轴解锁剖面 |
-| [#play/socket](../release/index.html#play/socket) | 试拆一支球头杆，点播放或动手试装 |
+| [#merge](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#merge) | 从三件独立成品转为合体，从 A17 拆头开始 |
+| [#split](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#split) | 从合体转回三套独立形态，从 M36 拆头开始 |
+| [#merge/C06/4](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#merge/C06/4) | 在手中合上机腹小门，为 M13 做准备。末尾数字为换装页内的序号 |
+| [#path/M26/3](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#path/M26/3) | 从下方抬起颊架，再推入后槽 |
+| [#path/M07/4](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#path/M07/4) | 从正面送回瞄准镜，再向下就位 |
+| [#prep/M25/4](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#prep/M25/4) | 从散件预装右侧甲，查看开槽销如何压入 |
+| [#unpack/A02/2](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#unpack/A02/2) | 拆回散件，打开后盖 |
+| [#install/M16/6](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#install/M16/6) | 左侧大缸联动、底脚落锁 |
+| [#remove/M36](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#remove/M36) | 从合体成品拆下头部 |
+| [#manual/A04](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#manual/A04) | 眼罩和反光箔原图 |
+| [#compare/C03/5](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#compare/C03/5) | 机首右钩与原图对照 |
+| [#align/M36/1/2](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#align/M36/1/2) | 头颈另一侧导槽与卡销 |
+| [#slice/M36/1/2](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#slice/M36/1/2) | 在对合端打开 F08 一侧头颈卡销的三维剖切，点「最大让位」看压缩 |
+| [#slice/M36/3/1](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#slice/M36/3/1) | 打开座舱导轨一侧的动态剖切 |
+| [#cut/C06/1](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#cut/C06/1) | 底门扁轴解锁剖面 |
+| [#play/socket](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#play/socket) | 试拆一支球头杆，点播放或动手试装 |
 
 在仓库完成正式网页核对后，运行 `python scripts/bundle.py --viewer` 可以把该网页、四个工程、母件库和 Blender 演示一起装进 `exports/Blender.zip`。网页和 Blender 共享配合组编号。例子 `#slice/M36/1/2` 对应演示参数 `--step M36 --shot 1 --pair 2 --cut`。
 
@@ -111,11 +109,11 @@ git push origin v0.3.1
 
 本仓库在 **Settings → Pages** 里选择了 **GitHub Actions**。站点面向所有访客，仓库和 Release 附件的访问权限由仓库单独控制。部署时只上传生成的站点目录。不要把 `main` 分支根目录设为发布源。
 
-**部署已核验的网页。** 本仓库的 `github-pages` 环境限制了标签部署。确认标签的 `publish` 和 `archive` 步骤成功后，在 **Actions → Release viewer → Run workflow** 选择 `main`，将 `milestone` 栏留空并运行。确认 `pages` 成功后，匿名打开首页和版本链接，核对左上角的版本号。
+**部署已核验的网页。** 本仓库的 `github-pages` 环境限制了标签部署。标签发布后，工作流从 `main` 自动发起部署。需要重新部署时，在 **Actions → Release viewer → Run workflow** 选择 `main`，将 `milestone` 栏留空并运行。确认 `pages` 成功后，匿名打开首页和版本链接，核对左上角的版本号。
 
 **重试附件发布。** 若需重新核验或补发附件，在同一表单的 `milestone` 栏填写已有的三段式标签，如 `v0.1.0`。工作流会先检查主分支的工程、清单、图版和网页是否仍与该标签完全一致，再从标签发布。工作流也支持 **Deploy from a branch → gh-pages → / (root)**。详见 [GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
 
-工作流从已有 `index.html` 附件的正式发行版中选择符合 `va.b.c` 格式的标签，读取各标签的网页，在临时目录生成静态站点。站点根路径跳转到按三段数字比较后版本号最大的页面。每个版本有独立的固定链接，如初始版本的 `/v0.1.0/`。点左上角的版本号可在已发布的页面之间切换。发布目录只部署独立网页。该网页包含模型和安装图示，另存的 Blender 工程和完整 PDF 分册保留在工程中。支持从相应的 Git 标签重新运行工作流。
+工作流从已有 `index.html` 附件的正式发行版中选择符合 `va.b.c` 格式的标签，读取各标签的网页，在临时目录生成静态站点。另保留 v0.2.0 的历史快照，从固定提交提取并按 SHA-256 校验。站点根路径跳转到按三段数字比较后版本号最大的页面。每个版本有独立的固定链接，如初始版本的 `/v0.1.0/`。点左上角的版本号可在正式版和历史快照之间切换。发布目录只部署独立网页。该网页包含模型和安装图示，另存的 Blender 工程和完整 PDF 分册保留在工程中。支持从相应的 Git 标签重新运行工作流。
 
 ## 文件位置
 

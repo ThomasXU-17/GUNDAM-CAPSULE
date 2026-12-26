@@ -142,11 +142,12 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 ## 网页与发行版
 
-**初始版本 `0.1.0` · 2026-12-26（UTC+8）核对**
+**当前正式版 v0.3.0**　[打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [版本目录](README.md#版本与下载)
 
 | 入口 | 版本信息 |
 | --- | --- |
-| [本地离线网页](release/index.html) | 本地 `v0.3.0` 对应 Armor 47 件、Frame 35 件、Cockpit 40 件和 Combined 111 件，以及[四张七视图](previews/v0.3.0/)。[装拆与换装](references/Mechanisms.md#一套零件换装)在同一离线页面。下列 GitHub 记录保留初始版核对结果。 |
+| [v0.3.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.0) · [固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/) | [离线网页](release/index.html) 包含外甲 47 件、内构 35 件、驾驶舱 40 件和合体 111 件。另见[装拆和换装](references/Mechanisms.md)及[四张七视图](previews/v0.3.0/)。 |
+| [v0.2.0 历史快照](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.2.0/) | [原始提交](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/cbf5f113a0d6c8212c98829b028a2762bd0d7c0c) 内的网页按固定 SHA-256 校验后加入版本菜单，未补发历史 Release。 |
 | [v0.1.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.1.0) · [下载 index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.1.0/index.html) | 标签 [`v0.1.0`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.1.0) 指向提交 [`6664f77`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/commit/6664f7746678a49257cc2f6250d7042c9cf20777)。下载的附件与标签内的网页逐字节一致，SHA-256 为 `093fed4a5606fa0cf6dc968e6cf7de3d2d83af8f704ba2c40598cfa6f3f80ee5`。 |
 | [GitHub Pages](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [v0.1.0 固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.1.0/) | 已验证匿名访问。根路径进入最新版，固定链接打开对应版本。可直接用「保存网页」下载离线副本。详见[部署说明](viewer/README.md#在线浏览)。 |
 
@@ -161,7 +162,7 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 | 核对附件 | 用 `npm run milestone --prefix viewer -- v0.3.1` 生成 `release/index.html`。用 `npm run verify --prefix viewer -- v0.3.1` 和 `npm test --prefix viewer -- --release` 检查实际附件。验证初始版时使用 `v0.1.0`。 |
 | 发布与回查 | 用同名标签指向包含模型、清单、图版和网页的提交。推送标签将触发[发布工作流](.github/workflows/viewer.yml)。从 Release 下载 `index.html`，离线打开并对照编号、零件数和哈希。更新上表的核对日期和链接。修订时发布新版本。 |
 
-日常模型 PR 不发标签。工作流核验附件后会更新 `gh-pages` 分支。本仓库的 Pages 环境限制了标签部署。按[在线浏览说明](viewer/README.md#在线浏览)从 `main` 部署，再实际打开根路径和版本链接，确认匿名访问可用。
+日常模型 PR 不发标签。工作流核验附件后会更新 `gh-pages` 分支，并从 `main` 发起 Pages 部署。本仓库的 Pages 环境限制了标签部署。按[在线浏览说明](viewer/README.md#在线浏览)从 `main` 部署，再实际打开根路径和版本链接，确认匿名访问可用。
 
 **网页发行与打印验证分别记录。** 若日后随 Release 提供制造文件，应另列零件清单、尺寸、工艺、校验值、实测记录和未验证范围。
 

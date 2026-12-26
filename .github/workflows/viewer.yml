@@ -63,6 +63,12 @@ jobs:
         with:
           ref: refs/tags/${{ env.MILESTONE }}
           persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Package the linked projects and the verified offline viewer
+        if: env.MILESTONE == 'v0.3.0'
+        run: python3 scripts/bundle.py --viewer
       - name: Publish and verify the standalone attachment
         id: asset
         env:
@@ -70,7 +76,30 @@ jobs:
         run: |
           set -euo pipefail
           tag="$MILESTONE"
-          if gh release view "$tag" --json tagName >/dev/null 2>&1; then
+          if [[ "$tag" == v0.3.0 ]]; then
+            test -s exports/Blender.zip
+            test -s release/NOTES.md
+            if ! gh release view "$tag" --json tagName >/dev/null 2>&1; then
+              gh release create "$tag" release/index.html exports/Blender.zip --verify-tag \
+                --title 'RX-78-2 · v0.3.0 · 装拆与换装 / Assembly Guide' \
+                --notes-file release/NOTES.md --latest
+            fi
+            # Never overwrite an existing asset on retry. Compare uncompressed contents
+            # since archive timestamps change between checkouts.
+            for name in release/index.html exports/Blender.zip; do
+              if ! gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fx "${name##*/}"; then
+                gh release upload "$tag" "$name"
+              fi
+            done
+            gh release download "$tag" --pattern Blender.zip --dir "$RUNNER_TEMP/download"
+            python3 - <<'PY'
+          import os, zipfile
+          with zipfile.ZipFile('exports/Blender.zip') as source, zipfile.ZipFile(os.environ['RUNNER_TEMP']+'/download/Blender.zip') as published:
+              assert sorted(source.namelist()) == sorted(published.namelist())
+              for name in source.namelist():
+                  assert source.read(name) == published.read(name), name
+          PY
+          elif gh release view "$tag" --json tagName >/dev/null 2>&1; then
             if ! gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fx 'index.html'; then
               gh release upload "$tag" release/index.html
             fi
@@ -119,18 +148,29 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: Archive only published, byte-verified HTML pages
+      - name: Archive byte-verified releases and the historical P0 snapshot
         id: site
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash viewer/archive.sh
-      - name: Show how to deploy the verified site from the permitted branch
-        if: steps.site.outputs.mode == 'workflow' && github.ref != 'refs/heads/main'
-        run: echo '::notice::Run Release viewer from main with the milestone field empty to deploy Pages.'
       - uses: actions/upload-pages-artifact@v3
         if: steps.site.outputs.mode == 'workflow' && github.ref == 'refs/heads/main'
         with:
           path: ${{ runner.temp }}/site
+
+  request-pages:
+    # The protected Pages environment accepts main, not tag refs.
+    # Dispatch only after verifying the published assets. Never run tagged code here.
+    needs: archive
+    if: startsWith(github.ref, 'refs/tags/v') && needs.archive.outputs.mode == 'workflow'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Deploy from the allowed branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run viewer.yml --repo "$GITHUB_REPOSITORY" --ref main
 
   pages:
     needs: archive

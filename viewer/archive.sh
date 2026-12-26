@@ -16,7 +16,18 @@ while read -r tag; do
   printf '%s  %s/index.html\n' "$(sha256sum "$RUNNER_TEMP/$tag/index.html" | cut -d' ' -f1)" "$tag"
 done < "$RUNNER_TEMP/releases.txt" > "$RUNNER_TEMP/verified.txt"
 
-node viewer/site.mjs "$site" "$RUNNER_TEMP/releases.txt"
+# v0.2.0 was a local, pre-release milestone. Keep its exact viewer available
+# without inventing a Release, moving a tag, or making it the default.
+if grep -Fxq 'v0.3.0' "$RUNNER_TEMP/releases.txt" && ! grep -Fxq 'v0.2.0' "$RUNNER_TEMP/releases.txt"; then
+  source_commit=cbf5f113a0d6c8212c98829b028a2762bd0d7c0c
+  expected=4da0219c9d7868b35ee7973cb9894d16464f7261337d57fa68c541c5a6116928
+  mkdir -p "$RUNNER_TEMP/v0.2.0"
+  git show "$source_commit:release/index.html" > "$RUNNER_TEMP/v0.2.0/index.html"
+  (cd "$RUNNER_TEMP" && printf '%s  v0.2.0/index.html\n' "$expected" | sha256sum --check -)
+  printf '%s  v0.2.0/index.html (snapshot %s)\n' "$expected" "$source_commit" >> "$RUNNER_TEMP/verified.txt"
+  echo v0.2.0 >> "$RUNNER_TEMP/releases.txt"
+fi
+node viewer/site.mjs "$site" "$RUNNER_TEMP/releases.txt" "$RUNNER_TEMP"
 touch "$site/.nojekyll"
 mode=unconfigured
 if gh api "$repo/pages" > "$RUNNER_TEMP/pages.json" 2>/dev/null; then
