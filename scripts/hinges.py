@@ -53,7 +53,8 @@ def face_routes(mode,g,arc,samples):
         yield (close,'side swing '+side,'deg',panel|{link},prior-panel-{link},
                sorted({a for a in arc if a<=ANGLE}|{ANGLE}),pivot)
     hatch={'Armor_01_D'}
-    swing=hinge(NAPE,0,-1)
+    from nape_register import NAPE_FINAL
+    swing=hinge(NAPE_FINAL,0,-1)
     yield rear,'rear panel','deg',hatch,g[rear]-hatch,arc,swing
     yield (rear,'rear pivot','BU',hatch,g[rear]-hatch,samples(.55),
            Slide(tuple(t[:3,1]),(swing,HINGE_ANGLES['nape'])))

@@ -48,7 +48,9 @@ Armor,A09,3,9,安装眉檐和天线组件,沿额架定位孔推入整组,向前�
 Armor,A10,1,10,展开颈柱并插入底座,在折叠角度套入横轴,保持折叠角度，取出横轴,Armor_11_Ram,False,False,30.944 -> 0.000 mm,,lift folded ram,Fit the axle in the folded position,Lift the folded strut off the axle
 Armor,A10,2,10,展开颈柱并插入底座,向上旋出红柱,把红支柱转到折叠位置,Armor_11_Ram,False,False,152.000 -> 0.000 deg,,fold ram,Swing the red strut up,Fold the red strut down
 Armor,A10,3,10,展开颈柱并插入底座,把支架底销压入 05,释放底销，提起支架,Armor_11 Armor_11_Ram,True,False,13.409 -> 0.000 mm,pedestal Armor_11 Armor_05,brace up,Latch the support into 05,Release the base pin and lift the support
-Armor,A11,1,10,斜插并压平承托板,后舌先入，斜向压平 23,抬起前缘，向前退出托板,Armor_23,False,False,16.916 -> 0.000 mm,,cradle,Feed tab 23 first and press the deck flush,Lift the front edge and withdraw the deck
+Armor,A11,1,10,斜插并压平承托板,略抬 23 前缘，后舌浅入槽口,保持前缘抬起，抽出后舌,Armor_23,False,False,13.615 -> 0.000 mm,,feed deck tab,Raise the front of 23 and start the rear tab in its slot,Keep the nose raised and withdraw the rear tab
+Armor,A11,2,10,斜插并压平承托板,扶住后舌，放低前缘,后舌留在槽口，略抬托板前缘,Armor_23,False,False,8.000 -> 0.000 deg,,level deck,Hold the rear tab and lower the front edge,Leave the tab at the entrance and raise the front of the deck
+Armor,A11,3,10,斜插并压平承托板,沿斜槽推入至贴平,沿斜槽稍向前拉，让后舌离开槽底,Armor_23,False,False,3.301 -> 0.000 mm,,cradle,Slide 23 home along the guide until flush,Pull the deck forward a little to free the rear tab
 Armor,A12,1,11,安装两侧支臂和双耳接头,让左支臂上下两端同时入位,同时拔出左支臂两端,Armor_25,False,False,16.503 -> 0.000 mm,,bar A25,Seat both ends of the left arm,Free both ends of the left arm
 Armor,A12,2,11,安装两侧支臂和双耳接头,让右支臂上下两端同时入位,同时拔出右支臂两端,Armor_24,False,False,16.503 -> 0.000 mm,,bar A24,Seat both ends of the right arm,Free both ends of the right arm
 Armor,A12,3,11,安装两侧支臂和双耳接头,从外侧扣入左双耳接头,托住支臂，沿轴拔出左双耳接头,Armor_08_L,False,False,16.503 -> 0.000 mm,clevis Armor_08_L Armor_25,ear A08_L,Snap in the left clevis from outside,Steady the arm and pull the left clevis straight out
@@ -61,10 +63,10 @@ Armor,A15,1,12,组装领甲两侧和后横梁,对准内衬卡销，扣上左侧�
 Armor,A15,2,12,组装领甲两侧和后横梁,对准内衬卡销，扣上右侧领甲,沿内衬卡销拉开右领甲,Armor_29,False,False,11.140 -> 0.000 mm,liner_R Armor_32 Armor_29,rail seam R,Snap the right rail onto its liner pin,Pull the right rail off the liner pin
 Armor,A15,3,12,组装领甲两侧和后横梁,把右侧组件接到后梁 27,从后梁拆开右侧领甲,Armor_29 Armor_32,True,False,14.853 -> 0.000 mm,,rear rail R,Attach the right rail to bridge 27,Remove the right rail from the rear bridge
 Armor,A15,4,12,组装领甲两侧和后横梁,把左侧接到后梁，核对 U 形,从后梁拆开左侧领甲,Armor_30 Armor_33,False,False,14.853 -> 0.000 mm,,rear rail L,Check the U shape with both sides fitted,Remove the left rail from the rear bridge
-Armor,A16,1,13,逐侧套销并封前横梁,临时抽开左侧，让出肩销,把左侧重新接回后横梁,Armor_30 Armor_33,False,False,0.000 -> 14.853 mm,,rear rail L,Remove the left rail for clearance,Rejoin the left rail to the rear bridge
-Armor,A16,2,13,逐侧套销并封前横梁,避开右销，放下开口半框,保持侧向间隔，向上取框,Armor_27 Armor_29 Armor_32,True,False,40.640 -> 0.000 mm,,lower half frame,Lower the open frame clear of the right pin,Keep the side offset and lift the half frame
-Armor,A16,3,13,逐侧套销并封前横梁,向内平移，锁住右轴套,释放右轴套，平移让开右销,Armor_27 Armor_29 Armor_32,False,False,5.302 -> 0.000 mm,shoulder_tip Armor_07_R Armor_32,seat right frame,Slide in to latch the right socket,Unlatch the right socket and slide clear
-Armor,A16,4,13,逐侧套销并封前横梁,从左侧套销并接横梁,释放左销，向外抽开左侧领甲,Armor_30 Armor_33,False,False,14.853 -> 0.000 mm,shoulder_tip Armor_07_L Armor_33,close left frame,Fit the left socket and bridge ends,Release the left pin and remove the left rail
+Armor,A16,1,13,逐侧套销并封前横梁,向外滑开两侧，导销仍留在后梁内,扶住后梁，将两侧领甲一同推回,Armor_29 Armor_32 Armor_30 Armor_33,False,False,0.000 -> 5.302 mm | 0.000 -> 5.302 mm,,rear rail R | rear rail L,"Spread both rails slightly, keeping both pilots in bridge 27",Hold the rear bridge and slide both rails back in
+Armor,A16,2,13,逐侧套销并封前横梁,避开两枚肩销，整组放下 U 形领框,保持导销浅插，向上提起整副领框,Armor_27 Armor_29 Armor_30 Armor_32 Armor_33,True,False,40.640 -> 0.000 mm,,lower collar,Lower the U-shaped collar clear of both shoulder pins,Lift the whole collar with both pilots engaged
+Armor,A16,3,13,逐侧套销并封前横梁,向内平移右侧，锁住右轴套,释放右轴套，平移让开右销,Armor_29 Armor_32,False,False,5.302 -> 0.000 mm,shoulder_tip Armor_07_R Armor_32,seat right frame,Slide in the right rail to latch its socket,Unlatch the right socket and slide clear
+Armor,A16,4,13,逐侧套销并封前横梁,向内平移左侧，锁住左轴套,解开左轴套，稍向外滑，勿脱开后梁,Armor_30 Armor_33,False,False,5.302 -> 0.000 mm,shoulder_tip Armor_07_L Armor_33,seat left collar,Slide in the left rail to latch its socket,"Release the left socket and slide it out slightly, keeping the pilot engaged"
 Armor,A16,5,13,逐侧套销并封前横梁,字面朝前，同时按入前梁 31 双销,沿双销将前梁 31 平直向前拔出,Armor_31,False,False,16.503 -> 0.000 mm,bridge_L Armor_31 Armor_33 | bridge_R Armor_31 Armor_32,front bridge -Y,"Seat both pins of bridge 31, lettering forward",Draw bridge 31 forwards along both snap pins
 Armor,A17,1,14,头部插入颈柱,头部沿红柱落下并锁定,释放颈部卡销，沿导向提起头部,Armor_01_Arm_L Armor_01_Arm_R Armor_01_C Armor_01_D Armor_01_Frame Armor_01_L Armor_01_R Armor_02_A Armor_02_A_R Armor_02_B Armor_02_C Armor_03 Armor_04 Armor_06_L Armor_06_R Armor_09 Armor_10 Armor_12 Armor_13 Armor_14 Armor_15 Armor_16 Armor_17 Armor_18 Armor_19 Armor_20 Armor_21 Armor_22 Armor_26,False,False,30.944 -> 0.000 mm,head_post Armor_11_Ram Armor_01_Frame,head +Z,Lower the head onto the red post until it locks,Release the neck latch and lift the head along the guide
 Frame,F01,1,2,竖起中座并装回两侧摆臂,沿大轴分别向外抽开两侧摆臂,将左右臂重新套上折叠中座,Frame_03_C Frame_03_Link_L Frame_03_B Frame_03_Link_R,False,False,0.000 -> 6.684 mm | 0.000 -> 6.684 mm,,remove folded arm L | remove folded arm R,Slide both arms out along the cross shaft,Return both arms to the folded cradle
@@ -106,12 +108,12 @@ Frame,F07,2,6,组装天线,插入 F11 天线根部,从根座拔出 F11,Frame_11,
 Frame,F08,1,6–7,夹装天线、顶置单元和面部,接入 14 面部内构,侧向取下面部内构,Frame_14,False,False,24.961 -> 0.000 mm,,face seat,Fit the inner face 14,Remove the inner face sideways
 Frame,F08,2,6–7,夹装天线、顶置单元和面部,将 13 插到顶部槽位,从侧面抽出顶部传感器,Frame_13,False,False,24.961 -> 0.000 mm,,top sensor,Slide 13 into the upper seat,Withdraw the top sensor sideways
 Frame,F08,3,6–7,夹装天线、顶置单元和面部,从额前接入内天线,向前取下内天线,Frame_09 Frame_10 Frame_11,False,False,25.787 -> 0.000 mm,,inner crest,Insert the inner antenna above the eyes,Pull the inner antenna forward
-Frame,F08,4,6–7,夹装天线、顶置单元和面部,合拢 F08，让横销穿入天线根部,向外取下左半头架,Frame_08,False,False,28.056 -> 0.000 mm,,head frame L,Close F08 and engage the pin in the antenna root,Remove the left head frame
+Frame,F08,4,6–7,夹装天线、顶置单元和面部,合拢 F08，让横销穿入天线根部,向外取下左半头架,Frame_08 Frame_08_Rim,False,False,28.056 -> 0.000 mm,,head frame L,Close F08 and engage the pin in the antenna root,Remove the left head frame
 Frame,F09,1,7,装眉框,从正面推入 12 眉框,从正面取下眉框,Frame_12,False,False,25.168 -> 0.000 mm,,visor,Insert brow frame 12 from the front,Remove the brow frame from the front
 Frame,F10,1,8,装两侧后框,从后方接入 F04,取下 F04,Frame_04,False,False,16.503 -> 0.000 mm,,rear F04,Insert F04 from the rear,Remove F04
 Frame,F10,2,8,装两侧后框,从后方接入 F05,取下 F05,Frame_05,False,False,16.503 -> 0.000 mm,,rear F05,Insert F05 from the rear,Remove F05
 Frame,F11,1,8,装后盖,从后方装入 02,向后取下 02 后盖,Frame_02,False,False,17.535 -> 0.000 mm,,rear lid,Fit rear lid 02,Withdraw rear lid 02
-Frame,F12,1,9,头部沿颈座导槽插入,沿双导槽下压，让两只卡销入槽,释放颈部卡销，沿导向提起头部,Frame_02 Frame_04 Frame_05 Frame_07 Frame_08 Frame_09 Frame_10 Frame_11 Frame_12 Frame_13 Frame_14,False,False,30.944 -> 0.000 mm,saddle_L Frame_15 Frame_08 | saddle_R Frame_15 Frame_07,head +Z,Lower the head along both guides and let both pins engage,Release the neck latch and lift the head along the guide
+Frame,F12,1,9,头部沿颈座导槽插入,沿双导槽下压，让两只卡销入槽,释放颈部卡销，沿导向提起头部,Frame_02 Frame_04 Frame_05 Frame_07 Frame_07_Rim Frame_08 Frame_08_Rim Frame_09 Frame_10 Frame_11 Frame_12 Frame_13 Frame_14,False,False,30.944 -> 0.000 mm,saddle_L Frame_15 Frame_08 | saddle_R Frame_15 Frame_07,head +Z,Lower the head along both guides and let both pins engage,Release the neck latch and lift the head along the guide
 Cockpit,C01,1,1–2,清点并从预装舱取下瞄准镜,向后掀起透明舱盖,将舱盖合回预装位置,Cockpit_02_E,False,False,0.000 -> 90.000 deg,,uncover sight,Swing back the transparent canopy,Return the canopy to its packed position
 Cockpit,C01,2,1–2,清点并从预装舱取下瞄准镜,先抬起瞄准镜，再向前取出留存,从前方送入瞄准镜，再向下放回头侧,Cockpit_02_F,False,False,0.000 -> 14.853 mm,,remove sight,"Lift the sight clear, then bring it forward and set it aside",Approach from the front and lower the sight beside the helmet
 Cockpit,C02,1,3–4,贴仪表贴纸并装回控制台,握住舱体，向前抽出控制台,将控制台推回驾驶舱,Cockpit_02_B Cockpit_02_G,False,False,0.000 -> 25.787 mm,,console out,Hold the cockpit and withdraw the console,Return the console to the cockpit
@@ -186,10 +188,14 @@ Combined,M02,3,4,转出红支柱，接外甲底脚,把支架底销压入 05,释�
 Combined,M03,1,5,拉开两臂，接红柱并转回侧缸,暂时向外拉左臂,向内收回左摆臂,Frame_03_C Frame_03_Link_L,False,False,0.000 -> 4.951 mm,,open arm L,Ease the left arm out,Bring the left arm back in
 Combined,M03,2,5,拉开两臂，接红柱并转回侧缸,暂时向外拉右臂,向内收回右摆臂,Frame_03_B Frame_03_Link_R,False,False,0.000 -> 4.951 mm,,open arm R,Ease the right arm out,Bring the right arm back in
 Combined,M03,3,5,拉开两臂，接红柱并转回侧缸,沿斜轴插入红色粗榫,保持两臂张开，斜向退出红柱,Armor_05 Armor_11 Armor_11_Ram,False,False,32.594 -> 0.000 mm,,trunk pin,Align and insert the sloped red post,Keep the arms apart and withdraw the inclined post
-Combined,M03,4,5,拉开两臂，接红柱并转回侧缸,转回左侧小连杆,向外转开左小连杆,Frame_03_Link_L,False,False,16.000 -> 0.000 deg,,swing link L,Return the left link to alignment,Park the left link clear of its pin
-Combined,M03,5,5,拉开两臂，接红柱并转回侧缸,收拢左臂，同时套住横销,拉开左臂，让横销脱开,Frame_03_C Frame_03_Link_L,False,False,4.951 -> 0.000 mm,,spread L,Slide the left arm back over the cross pin,Ease the left arm off the cross pin
-Combined,M03,6,5,拉开两臂，接红柱并转回侧缸,转回右侧小连杆,向外转开右小连杆,Frame_03_Link_R,False,False,16.000 -> 0.000 deg,,swing link R,Return the right link to alignment,Park the right link clear of its pin
-Combined,M03,7,5,拉开两臂，接红柱并转回侧缸,收拢右臂，同时套住横销,拉开右臂，让横销脱开,Frame_03_B Frame_03_Link_R,False,False,4.951 -> 0.000 mm,,spread R,Slide the right arm back over the cross pin,Ease the right arm off the cross pin
+Combined,M03,4,5,拉开两臂，接红柱并转回侧缸,先合回左臂，套住红柱横销,向外拉开左摆臂，避开横销,Frame_03_C Frame_03_Link_L,False,False,4.951 -> 0.000 mm,,open arm L,Return the left arm over the cross pin,Ease the left arm out to clear the cross pin
+Combined,M03,5,5,拉开两臂，接红柱并转回侧缸,先合回右臂，套住红柱横销,向外拉开右摆臂，避开横销,Frame_03_B Frame_03_Link_R,False,False,4.951 -> 0.000 mm,,open arm R,Return the right arm over the cross pin,Ease the right arm out to clear the cross pin
+Combined,M03,6,5,拉开两臂，接红柱并转回侧缸,扶稳中座，略拉开左臂和连杆,向内收回左摆臂,Frame_03_C Frame_03_Link_L,False,False,0.000 -> 4.951 mm,,open arm L,"Support the cradle, then ease out the left arm and link",Bring the left arm back in
+Combined,M03,7,5,拉开两臂，接红柱并转回侧缸,转回左侧小连杆,向外转开左小连杆,Frame_03_Link_L,False,False,16.000 -> 0.000 deg,,swing link L,Return the left link to alignment,Park the left link clear of its pin
+Combined,M03,8,5,拉开两臂，接红柱并转回侧缸,收拢左臂，同时套住横销,拉开左臂，让横销脱开,Frame_03_C Frame_03_Link_L,False,False,4.951 -> 0.000 mm,,spread L,Slide the left arm back over the cross pin,Ease the left arm off the cross pin
+Combined,M03,9,5,拉开两臂，接红柱并转回侧缸,扶稳中座，略拉开右臂和连杆,向内收回右摆臂,Frame_03_B Frame_03_Link_R,False,False,0.000 -> 4.951 mm,,open arm R,"Support the cradle, then ease out the right arm and link",Bring the right arm back in
+Combined,M03,10,5,拉开两臂，接红柱并转回侧缸,转回右侧小连杆,向外转开右小连杆,Frame_03_Link_R,False,False,16.000 -> 0.000 deg,,swing link R,Return the right link to alignment,Park the right link clear of its pin
+Combined,M03,11,5,拉开两臂，接红柱并转回侧缸,收拢右臂，同时套住横销,拉开右臂，让横销脱开,Frame_03_B Frame_03_Link_R,False,False,4.951 -> 0.000 mm,,spread R,Slide the right arm back over the cross pin,Ease the right arm off the cross pin
 Combined,M04,1,6,装支臂和双耳接头,让左支臂上下两端同时入位,同时拔出左支臂两端,Armor_25,False,False,16.503 -> 0.000 mm,,bar A25,Seat both ends of the left arm,Free both ends of the left arm
 Combined,M04,2,6,装支臂和双耳接头,让右支臂上下两端同时入位,同时拔出右支臂两端,Armor_24,False,False,16.503 -> 0.000 mm,,bar A24,Seat both ends of the right arm,Free both ends of the right arm
 Combined,M04,3,6,装支臂和双耳接头,从外侧扣入左双耳接头,托住支臂，沿轴拔出左双耳接头,Armor_08_L,False,False,16.503 -> 0.000 mm,clevis Armor_08_L Armor_25,ear A08_L,Snap in the left clevis from outside,Steady the arm and pull the left clevis straight out
@@ -304,36 +310,38 @@ Combined,M25,2,25–26,拆开后脑，接后中架并装下巴,扶住中架，�
 Combined,M25,3,25–26,拆开后脑，接后中架并装下巴,向后抽出带字的后箍，留待复装,将带字后箍推回原位,Armor_01_C,False,False,0.000 -> 26.818 mm,,rear band,Withdraw the marked band for refitting later,Refit the marked rear band
 Combined,M25,4,25–26,拆开后脑，接后中架并装下巴,按住左臂，沿开槽销方向取下侧甲,把左侧甲套回活动臂,Armor_01_L,False,False,0.000 -> 14.647 mm,shell_L Armor_01_Arm_L Armor_01_L,side panel L release,Hold the left link and slide the shell off its stud,Refit the left shell over the swivel link
 Combined,M25,5,25–26,拆开后脑，接后中架并装下巴,按住右臂，沿开槽销方向取下侧甲,把右侧甲套回活动臂,Armor_01_R,False,False,0.000 -> 14.647 mm,shell_R Armor_01_Arm_R Armor_01_R,side panel R release,Hold the right link and slide the shell off its stud,Refit the right shell over the swivel link
-Combined,M25,6,25–26,拆开后脑，接后中架并装下巴,沿扁轴退出后盖，给后框让位,后盖对齐扁轴插回,Armor_01_D,False,False,0.000 -> 11.346 mm,,rear pivot,Slide off the lowered hatch to clear the rear frames,Refit the lowered hatch to the flats
-Combined,M25,7,25–26,拆开后脑，接后中架并装下巴,保持展开，沿扁轴缺口取下左活动臂,让左活动臂的槽口套回扁轴,Armor_01_Arm_L,False,True,0.000 -> 7.839 mm,,link pivot L,Keep the left link open and slide it off the flats,Slide the left link back over the axle flats
-Combined,M25,8,25–26,拆开后脑，接后中架并装下巴,对准扁面，装回左活动臂,对准扁面取下左活动臂,Armor_01_Arm_L,False,True,7.839 -> 0.000 mm,,link pivot L,Align the flats and refit the left link,Align the flats and slide off the left link
-Combined,M25,9,25–26,拆开后脑，接后中架并装下巴,保持展开，沿扁轴缺口取下右活动臂,让右活动臂的槽口套回扁轴,Armor_01_Arm_R,False,True,0.000 -> 7.839 mm,,link pivot R,Keep the right link open and slide it off the flats,Slide the right link back over the axle flats
-Combined,M25,10,25–26,拆开后脑，接后中架并装下巴,对准扁面，装回右活动臂,对准扁面取下右活动臂,Armor_01_Arm_R,False,True,7.839 -> 0.000 mm,,link pivot R,Align the flats and refit the right link,Align the flats and slide off the right link
-Combined,M25,11,25–26,拆开后脑，接后中架并装下巴,从上方将头顶接入后架,将头顶从后架提起,Armor_02_A Armor_02_A_R Armor_02_B Armor_02_C Armor_26 Frame_13,False,False,20.629 -> 0.000 mm,,carrier,Lower the crown into the carrier,Lift the crown clear of the carrier
-Combined,M25,12,25–26,拆开后脑，接后中架并装下巴,竖放 A18，夹住面柱下轴,把垂下的下巴向下取出,Armor_18,False,False,10.315 -> 0.000 mm,,jaw clip,Fit A18 over the lower axle with the chin down,Slide the lowered chin off the axle
+Combined,M25,6,25–26,拆开后脑，接后中架并装下巴,试拆检查（可跳过）· 后盖放低后对齐扁轴退出,后盖对齐扁轴插回,Armor_01_D,False,True,0.000 -> 11.346 mm,,rear pivot,Optional service check · slide the lowered hatch off the flats,Refit the lowered hatch to the flats
+Combined,M25,7,25–26,拆开后脑，接后中架并装下巴,试拆复位（可跳过）· 后盖推回轴上，保持下垂,保持后盖放低，从扁轴退出,Armor_01_D,False,True,11.346 -> 0.000 mm,,rear pivot,Optional service check · refit the hatch and leave it hanging,Slide the lowered hatch off the axle
+Combined,M25,8,25–26,拆开后脑，接后中架并装下巴,保持展开，沿扁轴缺口取下左活动臂,让左活动臂的槽口套回扁轴,Armor_01_Arm_L,False,True,0.000 -> 7.839 mm,,link pivot L,Keep the left link open and slide it off the flats,Slide the left link back over the axle flats
+Combined,M25,9,25–26,拆开后脑，接后中架并装下巴,对准扁面，装回左活动臂,对准扁面取下左活动臂,Armor_01_Arm_L,False,True,7.839 -> 0.000 mm,,link pivot L,Align the flats and refit the left link,Align the flats and slide off the left link
+Combined,M25,10,25–26,拆开后脑，接后中架并装下巴,保持展开，沿扁轴缺口取下右活动臂,让右活动臂的槽口套回扁轴,Armor_01_Arm_R,False,True,0.000 -> 7.839 mm,,link pivot R,Keep the right link open and slide it off the flats,Slide the right link back over the axle flats
+Combined,M25,11,25–26,拆开后脑，接后中架并装下巴,对准扁面，装回右活动臂,对准扁面取下右活动臂,Armor_01_Arm_R,False,True,7.839 -> 0.000 mm,,link pivot R,Align the flats and refit the right link,Align the flats and slide off the right link
+Combined,M25,12,25–26,拆开后脑，接后中架并装下巴,从上方将头顶接入后架,将头顶从后架提起,Armor_02_A Armor_02_A_R Armor_02_B Armor_02_C Armor_26 Frame_13,False,False,20.629 -> 0.000 mm,,carrier,Lower the crown into the carrier,Lift the crown clear of the carrier
+Combined,M25,13,25–26,拆开后脑，接后中架并装下巴,竖放 A18，夹住面柱下轴,把垂下的下巴向下取出,Armor_18,False,False,10.315 -> 0.000 mm,,jaw clip,Fit A18 over the lower axle with the chin down,Slide the lowered chin off the axle
 Combined,M26,1,27–28,装颊板、颚架及面部内构,装入左颊板的立轴,向上抽出左颊板,Armor_20,False,False,10.315 -> 0.000 mm,,fit cheek L,Fit the left cheek pin,Lift out the left cheek
 Combined,M26,2,27–28,装颊板、颚架及面部内构,装入右颊板的立轴,向上抽出右颊板,Armor_19,False,False,10.315 -> 0.000 mm,,fit cheek R,Fit the right cheek pin,Lift out the right cheek
 Combined,M26,3,27–28,装颊板、颚架及面部内构,从下方托起颊架，对准面柱后槽推入,向后抽开颊架，再向下移出,Armor_19 Armor_20 Armor_21,True,False,12.378 -> 0.000 mm,,cheek yoke,Lift the yoke from below and slide it into the rear slot,"Slide the yoke back, then lower it out"
 Combined,M26,4,27–28,装颊板、颚架及面部内构,左颊板向外转开,收回左颊板,Armor_20,False,False,0.000 -> 70.000 deg,,cheek L,Swing the left cheek out,Return the left cheek
 Combined,M26,5,27–28,装颊板、颚架及面部内构,右颊板向外转开,收回右颊板,Armor_19,False,False,0.000 -> 70.000 deg,,cheek R,Swing the right cheek out,Return the right cheek
-Combined,M26,6,27–28,装颊板、颚架及面部内构,将 F14 从正面推入,保持下巴与两颊打开，抽出 F14,Frame_14,False,False,31.356 -> 0.000 mm,,inner face,Slide F14 in from the front,Withdraw F14 with chin and cheeks open
+Combined,M26,6,27–28,装颊板、颚架及面部内构,将 F14 的定位销插进面柱最下孔,保持下巴与两颊打开，抽出 F14,Frame_14,False,False,31.356 -> 0.000 mm,,inner face,Slide the peg of F14 into the lowest hole in the post,Withdraw F14 with chin and cheeks open
+Combined,M26,7,27–28,装颊板、颚架及面部内构,双颊向前转过侧凸起，留出眼罩入口,将两颊重新向外展开，给内脸让位,Armor_20 Armor_19,False,False,70.000 -> 35.000 deg | 70.000 -> 35.000 deg,,cheek L | cheek R,"Bring both cheeks forward past the side tabs, leaving room for the visor",Swing both cheeks out again to clear the inner face
 Combined,M27,1,28,贴箔，装眼罩，合拢面罩,将两片反光箔贴到 17 背面,分离眼窗背面的两片反光箔,Armor_06_L Armor_06_R,False,False,9.283 -> 0.000 mm,,eye foils,Place both reflectors behind the visor,Separate the two reflectors from the visor
 Combined,M27,2,28,贴箔，装眼罩，合拢面罩,沿 26 推入眼罩，让开槽插舌回弹,释放中间卡舌，向前拔出眼罩,Armor_06_L Armor_06_R Armor_17,True,False,20.629 -> 0.000 mm,visor Armor_17 Armor_26,optics,Slide the visor into 26 until the split tab springs back,Release the centre tab and withdraw the visor
-Combined,M27,3,28,贴箔，装眼罩，合拢面罩,合拢左颊板,向外打开左颊板,Armor_20,False,False,70.000 -> 0.000 deg,,cheek L,Close the left cheek,Open the left cheek
-Combined,M27,4,28,贴箔，装眼罩，合拢面罩,合拢右颊板,向外打开右颊板,Armor_19,False,False,70.000 -> 0.000 deg,,cheek R,Close the right cheek,Open the right cheek
+Combined,M27,3,28,贴箔，装眼罩，合拢面罩,合拢左颊板,向外打开左颊板,Armor_20,False,False,35.000 -> 0.000 deg,,cheek L,Close the left cheek,Open the left cheek
+Combined,M27,4,28,贴箔，装眼罩，合拢面罩,合拢右颊板,向外打开右颊板,Armor_19,False,False,35.000 -> 0.000 deg,,cheek R,Close the right cheek,Open the right cheek
 Combined,M27,5,28,贴箔，装眼罩，合拢面罩,向上翻起红下巴,向下翻开红下巴,Armor_18,False,False,90.000 -> 0.000 deg,,chin hinge,Swing the chin up,Swing the chin down
 Combined,M28,1,29,预组内天线,插入 F10 天线根部,从根座拔出 F10,Frame_10,False,False,9.902 -> 0.000 mm,,F10 blade,Insert the root of F10,Remove blade F10
 Combined,M28,2,29,预组内天线,插入 F11 天线根部,从根座拔出 F11,Frame_11,False,False,9.902 -> 0.000 mm,,F11 blade,Insert the root of F11,Remove blade F11
-Combined,M29,1,29–30,穿接两侧头架、内天线及眉框,套入机体右半头架 F07,向外取下右半头架,Frame_07,False,False,28.056 -> 0.000 mm,,head frame R,Fit the right head frame F07,Remove the right head frame
+Combined,M29,1,29–30,穿接两侧头架、内天线及眉框,套入机体左半头架 F08，接头穿过开孔,向外取下左半头架,Frame_08 Frame_08_Rim,False,False,28.056 -> 0.000 mm,,head frame L,Fit left frame F08 over the projecting joint,Remove the left head frame
 Combined,M29,2,29–30,穿接两侧头架、内天线及眉框,从额前接入内天线,向前取下内天线,Frame_09 Frame_10 Frame_11,False,False,25.787 -> 0.000 mm,,inner crest,Insert the inner antenna above the eyes,Pull the inner antenna forward
-Combined,M29,3,29–30,穿接两侧头架、内天线及眉框,合拢机体左半头架 F08,向外取下左半头架,Frame_08,False,False,28.056 -> 0.000 mm,,head frame L,Close the left frame F08,Remove the left head frame
+Combined,M29,3,29–30,穿接两侧头架、内天线及眉框,合拢机体右半头架 F07,向外取下右半头架,Frame_07 Frame_07_Rim,False,False,28.056 -> 0.000 mm,,head frame R,Close the right frame F07,Remove the right head frame
 Combined,M29,4,29–30,穿接两侧头架、内天线及眉框,从正面推入 12 眉框,从正面取下眉框,Frame_12,False,False,25.168 -> 0.000 mm,,visor,Insert brow frame 12 from the front,Remove the brow frame from the front
-Combined,M30,1,31–32,分别取框、入炮管、复框,暂时抽下左内框,将左内框单独装回,Frame_08,False,False,0.000 -> 28.056 mm,,take frame L,Temporarily remove the left frame,Refit the bare left frame
-Combined,M30,2,31–32,分别取框、入炮管、复框,按异形截面插入左炮管,侧向抽出左炮管,Armor_10,True,False,13.409 -> 0.000 mm,,barrel L outward,Key the left cannon into the frame,Withdraw the left barrel sideways
-Combined,M30,3,31–32,分别取框、入炮管、复框,将左框和炮管一起装回,连同炮管取下左内框,Armor_10 Frame_08,True,False,28.056 -> 0.000 mm,,reseat barrel L,Refit the left frame and barrel together,Remove the left frame with its barrel
-Combined,M30,4,31–32,分别取框、入炮管、复框,暂时抽下右内框,将右内框单独装回,Frame_07,False,False,0.000 -> 28.056 mm,,take frame R,Temporarily remove the right frame,Refit the bare right frame
-Combined,M30,5,31–32,分别取框、入炮管、复框,按异形截面插入右炮管,侧向抽出右炮管,Armor_09,True,False,13.409 -> 0.000 mm,,barrel R outward,Key the right cannon into the frame,Withdraw the right barrel sideways
-Combined,M30,6,31–32,分别取框、入炮管、复框,将右框和炮管一起装回,连同炮管取下右内框,Armor_09 Frame_07,True,False,28.056 -> 0.000 mm,,reseat barrel R,Refit the right frame and barrel together,Remove the right frame with its barrel
+Combined,M30,1,31–32,分别取框、入炮管、复框,取下左炮座薄框，头架留在原位,装回左炮座薄框,Frame_08_Rim,False,False,0.000 -> 14.853 mm,,take frame L,Remove the left surround only,Refit the left cannon surround
+Combined,M30,2,31–32,分别取框、入炮管、复框,炮口朝前，沿异形孔插入左炮管,侧向抽出左炮管,Armor_10,False,False,13.409 -> 0.000 mm,,barrel L outward,Point the muzzle forward and seat the left keyed barrel,Withdraw the left barrel sideways
+Combined,M30,3,31–32,分别取框、入炮管、复框,从外侧装回左炮座薄框,取下左炮座薄框，炮管留在原位,Frame_08_Rim,False,False,14.853 -> 0.000 mm,,reseat barrel L,Refit the left surround around the barrel,Remove the left surround and leave the barrel in place
+Combined,M30,4,31–32,分别取框、入炮管、复框,取下右炮座薄框，头架留在原位,装回右炮座薄框,Frame_07_Rim,False,False,0.000 -> 14.853 mm,,take frame R,Remove the right surround only,Refit the right cannon surround
+Combined,M30,5,31–32,分别取框、入炮管、复框,炮口朝前，沿异形孔插入右炮管,侧向抽出右炮管,Armor_09,False,False,13.409 -> 0.000 mm,,barrel R outward,Point the muzzle forward and seat the right keyed barrel,Withdraw the right barrel sideways
+Combined,M30,6,31–32,分别取框、入炮管、复框,从外侧装回右炮座薄框,取下右炮座薄框，炮管留在原位,Frame_07_Rim,False,False,14.853 -> 0.000 mm,,reseat barrel R,Refit the right surround around the barrel,Remove the right surround and leave the barrel in place
 Combined,M31,1,33,装后框和后箍,从后方接入 F04,取下 F04,Frame_04,False,False,16.503 -> 0.000 mm,,rear F04,Insert F04 from the rear,Remove F04
 Combined,M31,2,33,装后框和后箍,从后方接入 F05,取下 F05,Frame_05,False,False,16.503 -> 0.000 mm,,rear F05,Insert F05 from the rear,Remove F05
 Combined,M31,3,33,装后框和后箍,复位带字的后箍,从后方拔出带字后箍,Armor_01_C,False,False,26.818 -> 0.000 mm,,rear band,Refit the marked rear band,Withdraw the marked rear band
@@ -341,8 +349,7 @@ Combined,M32,1,34–35,装回侧甲，关后盖,将左侧甲套入方肩，压�
 Combined,M32,2,34–35,装回侧甲，关后盖,绕后轴合拢左侧甲，让前端对位,绕后轴展开左侧甲,Armor_01_Arm_L Armor_01_L,False,False,68.000 -> 0.000 deg,,side swing L,Swing the left shell closed and seat its front edge,Swing the left shell out on its rear pivot
 Combined,M32,3,34–35,装回侧甲，关后盖,将右侧甲套入方肩，压到开槽销回弹,压合开槽销，抽下右侧甲,Armor_01_R,False,False,14.647 -> 0.000 mm,shell_R Armor_01_Arm_R Armor_01_R,side panel R release,Slide the right shell over the key until the split stud engages,Squeeze the stud and pull the right shell off
 Combined,M32,4,34–35,装回侧甲，关后盖,绕后轴合拢右侧甲，让前端对位,绕后轴展开右侧甲,Armor_01_Arm_R Armor_01_R,False,False,68.000 -> 0.000 deg,,side swing R,Swing the right shell closed and seat its front edge,Swing the right shell out on its rear pivot
-Combined,M32,5,34–35,装回侧甲，关后盖,后盖放低，对齐轴扁面推入,保持后盖放低，从扁轴退出,Armor_01_D,False,False,11.346 -> 0.000 mm,,rear pivot,Fit the lowered hatch with the flats aligned,Slide the lowered hatch off the axle
-Combined,M32,6,34–35,装回侧甲，关后盖,绕横轴向上合盖,向下翻开后盖,Armor_01_D,False,False,90.000 -> 0.000 deg,,rear panel,Swing the hatch up,Lower the rear hatch
+Combined,M32,5,34–35,装回侧甲，关后盖,绕横轴向上合盖,向下翻开后盖,Armor_01_D,False,False,90.000 -> 0.000 deg,,rear panel,Swing the hatch up,Lower the rear hatch
 Combined,M33,1,35,装左右炮罩,装左炮罩，露出炮口,取下左炮罩,Armor_04,False,False,23.724 -> 0.000 mm,,gun cover L,Fit the left cover around the muzzle,Remove the left cannon cover
 Combined,M33,2,35,装左右炮罩,装右炮罩，露出炮口,取下右炮罩,Armor_03,False,False,23.724 -> 0.000 mm,,gun cover R,Fit the right cover around the muzzle,Remove the right cannon cover
 Combined,M34,1,36,预装外天线、眉檐和定位键,从背面插入 A15 根部,取下 A15,Armor_15,False,False,9.902 -> 0.000 mm,,fin A15,Fit A15 from behind,Remove A15
@@ -350,7 +357,7 @@ Combined,M34,2,36,预装外天线、眉檐和定位键,从背面插入 A16 根�
 Combined,M34,3,36,预装外天线、眉檐和定位键,将双天线接到白色眉檐,分离双天线和眉檐,Armor_14 Armor_15 Armor_16,True,False,12.378 -> 0.000 mm,,outer crest,Join the V-fin to the brow,Separate the V-fin and brow
 Combined,M34,4,36,预装外天线、眉檐和定位键,从上方插入定位键 12,向上取出定位键 12,Armor_12,False,False,10.315 -> 0.000 mm,,key local +Z,Insert key 12 from above,Lift out key 12
 Combined,M35,1,37,外天线叠入内天线，定位键入孔,沿额架定位孔推入整组,向前拔出整组外天线,Armor_12 Armor_13 Armor_14 Armor_15 Armor_16,True,False,30.944 -> 0.000 mm,,crest local -Y,Slide the crest into the forehead mount,Withdraw the outer crest as a unit
-Combined,M36,1,38–39,将头部装入颈座并复核全机,沿双导槽下压，让两只卡销入槽,释放颈部卡销，沿导向提起头部,Armor_01_Arm_L Armor_01_Arm_R Armor_01_C Armor_01_D Armor_01_Frame Armor_01_L Armor_01_R Armor_02_A Armor_02_A_R Armor_02_B Armor_02_C Armor_03 Armor_04 Armor_06_L Armor_06_R Armor_09 Armor_10 Armor_12 Armor_13 Armor_14 Armor_15 Armor_16 Armor_17 Armor_18 Armor_19 Armor_20 Armor_21 Armor_26 Frame_04 Frame_05 Frame_07 Frame_08 Frame_09 Frame_10 Frame_11 Frame_12 Frame_13 Frame_14,False,False,30.944 -> 0.000 mm,saddle_L Frame_15 Frame_08 | saddle_R Frame_15 Frame_07,head +Z,Lower the head along both guides and let both pins engage,Release the neck latch and lift the head along the guide
+Combined,M36,1,38–39,将头部装入颈座并复核全机,沿双导槽下压，让两只卡销入槽,释放颈部卡销，沿导向提起头部,Armor_01_Arm_L Armor_01_Arm_R Armor_01_C Armor_01_D Armor_01_Frame Armor_01_L Armor_01_R Armor_02_A Armor_02_A_R Armor_02_B Armor_02_C Armor_03 Armor_04 Armor_06_L Armor_06_R Armor_09 Armor_10 Armor_12 Armor_13 Armor_14 Armor_15 Armor_16 Armor_17 Armor_18 Armor_19 Armor_20 Armor_21 Armor_26 Frame_04 Frame_05 Frame_07 Frame_07_Rim Frame_08 Frame_08_Rim Frame_09 Frame_10 Frame_11 Frame_12 Frame_13 Frame_14,False,False,30.944 -> 0.000 mm,saddle_L Frame_15 Frame_08 | saddle_R Frame_15 Frame_07,head +Z,Lower the head along both guides and let both pins engage,Release the neck latch and lift the head along the guide
 Combined,M36,2,38–39,将头部装入颈座并复核全机,掀开胸前舱门,将胸门向下合拢,Cockpit_17 Cockpit_17_Door_L Cockpit_17_Door_R,False,True,0.000 -> 90.000 deg,,installed door -RX,Raise the chest door,Lower the chest hatch
 Combined,M36,3,38–39,将头部装入颈座并复核全机,沿导轨前拉座舱，越过卡点到止挡,向后推回座舱并锁定,Cockpit_02_A Cockpit_02_B Cockpit_02_F Cockpit_02_G Cockpit_09,False,True,0.000 -> 12.378 mm,seat_lock Cockpit_02_A Cockpit_02_D,installed seat -Y door open,Pull the cockpit past the detents to the stop,Slide the seat home and latch it
 Combined,M36,4,38–39,将头部装入颈座并复核全机,推回座舱，检查后端锁止,解除滑轨锁止，向前拉到止挡,Cockpit_02_A Cockpit_02_B Cockpit_02_F Cockpit_02_G Cockpit_09,False,True,12.378 -> 0.000 mm,seat_lock Cockpit_02_A Cockpit_02_D,installed seat -Y door open,Push the cockpit back until it latches,Release the detents and pull the seat to the stop

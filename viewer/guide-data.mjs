@@ -9,6 +9,35 @@ const extra = { Cockpit: 'Cockpit_02_F', Combined: 'Cockpit_02_E' };
 export const spare = mode => extra[mode] || '';
 export const inventory = mode => prefix[mode] + '00';
 
+// Mirror the axial withdrawal contract in neck_retention.py. An empty
+// cannon surround comes off its own side of the standalone frame. Check
+// the structure again without either surround as a possible blocker.
+function checkPitchLocks(mode,end) {
+  function inspect({axes,probes},count,exits) {
+    assert.deepEqual(axes.map(a=>a.axis).sort(),['+X','+Y','+Z','-X','-Y','-Z']);
+    for (const a of axes) {
+      assert.equal(a.mode,mode);
+      assert.equal(a.installed,count);
+      assert.equal(a.group_exits,0);
+      assert.equal(a.single_exits,Number(exits.has(a.axis)));
+      assert.equal(a.rigidly_held,!exits.has(a.axis));
+    }
+    const free=probes.filter(p=>p.status==='clear').map(p=>[p.axis,p.members,p.size]);
+    assert.deepEqual(free.sort(),[...exits].map(([axis,id])=>[axis,id,1]).sort());
+  }
+  if (mode==='Frame') {
+    const rims=new Map([['+X','Frame_08_Rim'],['-X','Frame_07_Rim']]);
+    inspect(end,37,rims);
+    inspect(end.without_surrounds,35,new Map());
+    for (const p of end.without_surrounds.probes)
+      for (const id of rims.values())
+        assert.ok(p.blocker!==id && !p.members.split(' ').includes(id));
+  } else {
+    assert.equal(mode,'Combined');
+    inspect(end,113,new Map());
+  }
+}
+
 export function guideInputs({ json, read, digest, manifestDigest }, draft = false) {
   const path = draft ? 'cache/Guide.json' : 'references/assembly/Guide.json';
   const guide = json(path);
@@ -116,7 +145,7 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
     }
     book.packets=packets;
     const paths=prep.access[mode];
-    assert.equal(Object.keys(paths).length,{Armor:19,Frame:13,Cockpit:11,Combined:57}[mode]);
+    assert.equal(Object.keys(paths).length,{Armor:19,Frame:13,Cockpit:11,Combined:59}[mode]);
     for (const [code,entry] of Object.entries(paths)) {
       const [id,n]=code.split('.');
       const a=book.steps.find(s=>s.id===id).actions[+n-1];
@@ -138,7 +167,9 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
   assert.ok(swap.inputs['configs/guide_notes.json']);
   for (const [file,hash] of Object.entries(swap.inputs))
     assert.equal(manifestDigest(read(file)),hash,'Re-run scripts/changeover.py for '+file);
-  assert.equal(swap.groups.length,16);
+  assert.equal(swap.groups.length,18);
+  for (const id of ['Frame_07','Frame_08'])
+    assert.deepEqual(swap.groups.find(g=>g.keys[0]===id)?.keys,[id,id+'_Rim']);
   assert.equal(swap.parked.length,11);
   if (!draft) assert.ok(swap.inputs['references/assembly/Changeover.csv']);
   for (const [mode,book] of Object.entries(guide.modes)) {
@@ -234,10 +265,46 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
     ({ id, geometry_id }) => [id,masters[geometry_id].item]));
   const stock = Object.fromEntries(modes.map((m,i)=>[m,i===3?byKit.flat():byKit[i]]));
   source.kit = digest(Buffer.from(JSON.stringify(stock)));
-  return { guide, sections, source, originals, probes, stock };
+  // Only complete heads can pitch. Use the F11/M35 packing groups as the
+  // independent source of membership and the same mm scale as the joints.
+  const filename = 'references/assembly/Pitch.json';
+  const pitch = {};
+  if (!draft) {
+    const packet = json(filename);
+    source.pitch = manifestDigest(read(filename));
+    const locks = 'references/assembly/PitchLocks.json';
+    const held = json(locks);
+    source.pitchLocks = manifestDigest(read(locks));
+    assert.equal(held.inputs[filename],source.pitch);
+    for (const [input,hash] of Object.entries(held.inputs)) {
+      assert.equal(manifestDigest(read(input)),hash,'Re-run scripts/neck_retention.py for '+input);
+    }
+    for (const [input,hash] of Object.entries(packet.inputs)) {
+      assert.equal(manifestDigest(read(input)),hash,'Re-run scripts/neck_check.py for '+input);
+    }
+    for (const [mode,step] of [['Frame','F11'],['Combined','M35']]) {
+      const rig = packet.modes[mode];
+      const steps = guide.modes[mode].steps;
+      assert.deepEqual(rig.head,[...steps.find(s=>s.id===step).done].sort());
+      assert.equal(rig.step,steps.at(-1).id);
+      assert.equal(rig.links.length,4);
+      const ends=held.modes[mode].endpoints;
+      assert.deepEqual(ends.map(r=>r.angle_deg),rig.limits);
+      for (const end of ends) checkPitchLocks(mode,end);
+      assert.equal(rig.mm_per_bu,sections.mm_per_bu);
+      assert.equal(Object.keys(rig.probes).length,13);
+      assert.deepEqual(rig.limits,json('configs/mechanisms.json').neck_pitch.work_deg);
+      // The Python source can encode -0.0 in a pin axis. Use the exact JSON
+      // value that survives packing into the page. Keep the source hash above.
+      pitch[mode]=JSON.parse(JSON.stringify(rig));
+    }
+  }
+  return { guide, sections, source, originals, probes, stock, pitch };
 }
 
 export function checkGuide(mode, model, data) {
+  assert.deepEqual(model.pitch,data.pitch[mode],'Incorrect pitch linkage in '+mode);
+  if (model.pitch) assert.deepEqual(model.pitch.shown,[...model.ids].sort());
   const pages = model.guide.steps;
   const intro = inventory(mode);
   assert.deepEqual(model.stock, data.stock[mode]);

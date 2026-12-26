@@ -229,6 +229,12 @@ def routes(mode, g):
     from dataclasses import replace
     from helmet_links import mount,ANGLE
     for step,name,unit,moving,fixed,offsets,op in raw_routes(mode,g):
+        if ('M25'<=step<='M32' and 'Armor_01_D' in fixed and isinstance(op,(Joint,Slide))
+                and not name.startswith('side swing')):
+            from nape_register import NAPE_FINAL
+            matrix=placements.head(mode)
+            down=Joint(tuple(placements.point(matrix,NAPE_FINAL)),tuple(-matrix[:3,0]))
+            op=replace(op,fixtures=(*op.fixtures,(('Armor_01_D',),down,90.)))
         if (('M26'<=step<='M31' or 'A02'<=step<='A05')
                 and isinstance(op,(Joint,Slide))):
             holds=[]
@@ -322,8 +328,9 @@ def raw_routes(mode, g):
         for sign,side in placements.SIDES:
             out = Slide((sign,0,0))
             cannon = {'Armor_10' if sign>0 else 'Armor_09'}
-            # In M30, the keyed socket is temporarily removed before fitting the barrel.
-            socket = {'Frame_08' if sign>0 else 'Frame_07'}
+            # The shaft socket, ear and antenna stay installed. Only the thin
+            # removable surround is on the bench during barrel insertion.
+            socket = g['M30']-cannon-{'Frame_08_Rim' if sign>0 else 'Frame_07_Rim'} if not solo else set()
             yield ('A05' if solo else 'M30'),f'barrel {side} outward','BU',cannon, (
                 g['A05']-cannon if solo else socket),samples(.65),out
             if solo:

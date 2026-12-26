@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer/meshopt_decoder.module.js';
 import { validate } from './files.js';
 import { ViewerError } from './i18n.js';
+import { showSeats } from './pitch.js';
 import { studio, contact, drawAxes } from './studio.js';
 
 const V = T.Vector3;
@@ -44,7 +45,7 @@ function partsOf(object, ids) {
     const origin = vector(data.assembly_xyz);
     center.add(origin);
     parts.set(data.part_id, {
-      node, origin, home: node.position.clone(), id: data.part_id,
+      node, origin, home: node.position.clone(), restRotation: node.quaternion.clone(), id: data.part_id,
       name: data.item.replaceAll('_', ' '), kit: data.capsule
     });
   });
@@ -117,7 +118,7 @@ export class Viewer {
       const ray = new T.Raycaster();
       ray.setFromCamera({ x: (e.clientX - r.left) * 2 / r.width - 1,
         y: 1 - (e.clientY - r.top) * 2 / r.height }, this.camera);
-      const visible = [...this.parts.values(), ...this.extras.values()].filter(p => p.node.visible).map(p => p.node);
+      const visible = [...this.parts.values(), ...this.extras.values()].filter(p => p.node.visible && !this.pinSeats?.keys.has(p.id)).map(p => p.node);
       const cut = this.guide?.cutaway;
       let hit = (cut ? cut.pick(ray, visible) : ray.intersectObjects(visible, true)[0])?.object;
       while (hit && !hit.userData.part_id) hit = hit.parent;
@@ -177,6 +178,7 @@ export class Viewer {
     });
     this.guide?.dispose(true);
     this.highlight(null);
+    showSeats(this,null);
     if (this.shared) this.group.removeFromParent();
     else dispose(this.group);
     this.shared = !!ids;
@@ -187,6 +189,7 @@ export class Viewer {
     dispose(this.shadow);
     this.group = group;
     this.scene.add(group);
+    this.linkage = null;
     this.parts = parts;
     this.extras = extras;
     this.direction = direction || [.8, -1.65, .48];
@@ -212,6 +215,7 @@ export class Viewer {
     if (this.parts.size) {
       for (const part of this.parts.values()) {
         if (this.isolated && part.id !== this.isolated) continue;
+        if (this.linkage && !this.linkage.has(part.id)) continue;
         const offset = part.offset.clone().multiplyScalar(this.scale).applyQuaternion(inv);
         const box = projectedBox(part.node, mat);
         box.translate(offset.clone().multiplyScalar(-this.amount));
@@ -260,7 +264,9 @@ export class Viewer {
     this.angle = angle;
     this.orbit.enableDamping = false;
     this.orbit.update();
-    const direction = vector(views[angle] || this.direction).normalize();
+    // Look between the front cylinders so the far rear rod stays in view.
+    const hero = this.linkage ? [.26, -1, .20] : this.direction;
+    const direction = vector(views[angle] || hero).normalize();
     this.orbit.target.set(0, 0, 0);
     this.camera.position.copy(direction).multiplyScalar(15);
     this.camera.zoom = 1;
@@ -321,7 +327,8 @@ export class Viewer {
   showParts() {
     this.renderer.shadowMap.needsUpdate = true;
     for (const [id, part] of this.parts) {
-      part.node.visible = this.isolated ? id === this.isolated : !this.hidden.has(id);
+      part.node.visible = this.isolated ? id === this.isolated :
+        this.linkage ? this.linkage.has(id) || !!this.pinSeats?.keys.has(id) : !this.hidden.has(id);
     }
     this.redraw();
   }
@@ -351,7 +358,7 @@ export class Viewer {
   render() {
     if (this.shadow) {
       const elevation = (this.camera.position.y - this.orbit.target.y) / 15;
-      this.shadow.visible = !this.guide && !this.isolated && !this.hidden.size && this.amount < .15;
+      this.shadow.visible = !this.guide && !this.linkage && !this.isolated && !this.hidden.size && this.amount < .15;
       this.shadow.material.opacity = clamp(elevation * 7, 0, 1) * (1 - this.amount / .15);
     }
     this.renderer.render(this.scene, this.camera);

@@ -100,6 +100,21 @@
       ],
       "overrides_mm": {}
     },
+    "aft_register": {
+      "modes": ["Combined"],
+      "pairs": [["Cockpit_29", "Cockpit_07"], ["Cockpit_30", "Cockpit_08"]],
+      "overrides_mm": {}
+    },
+    "cannon_surrounds": {
+      "modes": ["Frame", "Combined"],
+      "pairs": [["Frame_07_Rim", "Frame_07"], ["Frame_08_Rim", "Frame_08"]],
+      "overrides_mm": {}
+    },
+    "shield_upper": {
+      "modes": ["Combined"],
+      "pairs": [["Cockpit_05", "Frame_03_Neck"], ["Cockpit_06", "Frame_03_Neck"]],
+      "overrides_mm": {}
+    },
     "barrel_chassis": {
       "modes": ["Combined"],
       "pairs": [

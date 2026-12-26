@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'">
+<title>外观对照 · GUNDAM CAPSULE</title>
+<style>
+:root{--ink:#172936;--muted:#536675;--line:#d7e1e6;--accent:#006b67;--soft:#e7f5f2;--navy:#102738;--mono:"Cascadia Mono",Consolas,monospace;--rail:298px;--head:66px}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{font:14px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f2f5f6}
+a{text-decoration:none;color:var(--accent)}
+input,button,select{color:inherit;font:inherit;min-width:0}
+button,a,select{touch-action:manipulation;cursor:pointer}
+button{border:none;background:none;padding:0}
+:focus-visible{outline:3px solid #148da2;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+button:enabled:hover,.btn:hover{background:#e3efef}
+svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+code{font:13px var(--mono);font-variant-numeric:tabular-nums}
+header{height:var(--head);padding:0 24px;display:flex;align-items:center;gap:14px;background:var(--navy);color:white}
+header .symbol{width:36px;height:38px}
+header strong{font-size:18px;letter-spacing:.07em;font-weight:650}
+header small{display:block;font:10px/1.15 var(--mono);color:#94cfc9;letter-spacing:.12em}
+#summary{font-size:13px;color:#c2d2da;border-left:1px solid #405565;padding-left:18px}
+.spacer{flex:1}
+.btn,select{display:inline-flex;justify-content:center;align-items:center;gap:5px;padding:7px 10px;border:1px solid #cbd7de;border-radius:6px;background:white;color:#294655;font-size:13px;line-height:1.4;white-space:nowrap;min-height:34px}
+header .btn{background:transparent;color:#fff;border-color:#496370}
+header .btn:hover{background:#254256}
+.square{padding:7px;width:34px}
+.layout{height:calc(100vh - var(--head));height:calc(100dvh - var(--head));display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+aside{display:flex;flex-direction:column;min-height:0;background:white;border-right:1px solid var(--line)}
+.filters{padding:17px 16px 11px;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:8px}
+h2{font-size:16px}
+#count{color:var(--muted);font:12px var(--mono)}
+.search{position:relative;margin:12px 0 10px}
+.search svg{position:absolute;top:11px;left:11px;color:var(--muted)}
+input{padding:9px 8px 9px 35px;width:100%;border:1px solid #ccd8dd;border-radius:7px}
+.tabs{display:flex;gap:3px;padding:3px;border-radius:7px;background:#e7edef}
+.tabs button{flex:1;white-space:nowrap;padding:6px 9px;font-size:13px;color:var(--muted);border-radius:5px;line-height:1.45}
+.tabs button[aria-pressed=true]{color:var(--accent);font-weight:700;background:white;box-shadow:0 1px 4px #1027381f}
+#list,main{min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9c9d0 transparent}
+#list{padding:9px 9px 18px}
+.item{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;width:100%;padding:10px 8px;border-radius:7px;line-height:1.36}
+.item:hover{background:#f0f5f6}
+.item[aria-current=true]{background:var(--soft);box-shadow:inset 3px 0 var(--accent);color:#005e5c}
+.item b{font-weight:600}
+.item code{display:block;color:var(--muted);font-size:12px;margin-top:3px;overflow-wrap:anywhere}
+.num{font:12px var(--mono);color:var(--muted)}
+.tag{color:#677684;background:#eef2f4;font-weight:600;font-size:12px;border-radius:5px;padding:3px 6px;white-space:nowrap}
+.tag[data-type=精修]{color:#005e5c;background:#d5f2ec}
+.tag[data-type=复色]{color:#714d0a;background:#fff0cf}
+.item .tag{font-size:11px}
+main{padding:0 clamp(15px,2.1vw,35px) 22px}
+.content{margin:auto;max-width:1800px}
+.heading{padding:18px 0 14px;justify-content:space-between}
+.title{display:flex;align-items:center;min-width:0;flex-wrap:wrap;gap:5px 11px}
+h1{font-size:clamp(18px,1.55vw,25px);font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+#identity{color:var(--muted);font-size:13px;display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:5px}
+#identity code{overflow-wrap:anywhere}
+.nav{gap:6px}
+#rank{font:12px var(--mono);color:var(--muted)}
+.workbench{border-radius:11px;border:1px solid #cdd9de;overflow:hidden;background:white}
+.toolbar{padding:10px 13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.toolbar .btn{min-height:35px}
+.primary{color:var(--accent);border-color:#9ac8c0;background:#f3fbf8;font-weight:600}
+.stage{--surface:#263846;--grid:#9db5c20b;--label:#d0dfe7;--strong:white;--badge:#65ddce;--divider:#607784;position:relative;height:clamp(360px, calc(100dvh - 420px), 920px);min-height:360px;isolation:isolate;overflow:hidden;touch-action:none;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) center/28px 28px,linear-gradient(var(--grid) 1px,transparent 1px) center/28px 28px,var(--surface);color:var(--strong)}
+.stage.light{--surface:#dfe7ea;--grid:#859eaa15;--label:#324c5c;--strong:#162e3f;--badge:#006b67;--divider:#a8bdc5}
+.stage:after{position:absolute;top:0;bottom:0;width:1px;left:50%;content:"";background:var(--divider);pointer-events:none}
+.stage canvas{position:absolute;width:100%;height:100%;inset:0;cursor:grab;touch-action:none}
+.stage canvas:active{cursor:grabbing}
+.badge{position:absolute;top:13px;left:16px;display:flex;align-items:center;gap:8px;color:var(--label);font-size:12px;pointer-events:none}
+.badge.after{left:calc(50% + 16px)}
+.badge b{font-size:14px;letter-spacing:.03em;color:var(--strong);font-weight:600}
+.badge.after b{color:var(--badge)}
+.badge span{font-variant-numeric:tabular-nums}
+#zoom,#viewName{position:absolute;bottom:12px;pointer-events:none;color:var(--label);font:12px var(--mono)}
+#zoom{right:15px}
+#viewName{left:15px}
+#message{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;text-align:center;padding:20px;z-index:2;background:#132939ed;color:white}
+#message button{margin-left:12px}
+.footer{padding:10px 14px;justify-content:space-between;flex-wrap:wrap;gap:9px;color:var(--muted);font-size:12px}
+#legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#legend span:before{content:"";display:inline-block;width:10px;height:10px;background:#ea9718;border-radius:3px;margin-right:5px}
+#legend span+span:before{background:#149eaf}
+#legend span+span+span:before{background:#d65d66}
+#how{flex-wrap:wrap;gap:7px 15px}
+#how span{display:inline-flex;align-items:center;gap:5px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:16px 0 11px}
+.notes article{padding:0 18px 0 3px}
+.notes article+article{border-left:1px solid #cbd8de;padding-left:19px}
+.notes h2{display:flex;align-items:center;gap:7px;font-weight:650;font-size:14px;margin-bottom:5px}
+.notes h2 svg{color:var(--accent)}
+.notes p{color:#3d5362;font-size:14px;line-height:1.72}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:5px 16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:11px;color:var(--muted);font-size:12px}
+.strip code{font-size:12px}
+#variants{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#variants a{font:12px var(--mono)}
+#openList,#closeList,#veil{display:none}
+#draft{font-weight:500;color:#ffdfa3;background:#63491c;border-radius:4px;padding:2px 6px;font-size:12px}
+@media(min-width:1700px){:root{--rail:328px}.stage{height:clamp(460px,calc(100dvh - 390px),1000px)}}
+@media(max-width:1170px){:root{--rail:247px}.toolbar{gap:6px;padding:9px}.toolbar .tabs button{padding:6px 8px}.toolbar select{max-width:98px}#summary{display:none}.btn .wide{display:none}.filters{padding:14px 11px 10px}.item{padding:9px 6px;gap:5px}}
+@media(max-width:950px){.layout{display:block}main{height:100%}aside{position:fixed;z-index:5;inset:0 auto 0 0;width:min(330px,87vw);visibility:hidden}body.open aside{visibility:visible}body.open #veil{display:block;position:fixed;inset:0;z-index:4;background:#0b243a77}#openList,#closeList{display:inline-flex}.heading{padding:14px 0}.stage{height:clamp(300px,51dvh,720px);min-height:300px}.toolbar .spacer{display:none}.toolbar .tabs{margin-right:auto}}
+@media(max-width:640px){:root{--head:56px}header{gap:8px;padding:0 11px}header strong{font-size:16px}header small,#rank,header .symbol,.wide,.toolbar .btn svg.hideSmall{display:none}header .btn,.btn{padding:6px 8px;font-size:12px}.square{width:32px}main{padding:0 9px 17px}.title{gap:5px}.tag{font-size:11px}.nav{gap:3px}.heading{padding:12px 1px}.toolbar{gap:5px}.toolbar select{margin-left:auto;max-width:85px}.toolbar .tabs button{padding:6px 9px}.toolbar .tabs{margin:0;flex:1}.toolbar .primary{margin-right:auto}.badge{display:block;top:9px;left:10px}.badge.after{left:calc(50% + 10px)}.badge span{display:block;font-size:11px}.badge b{font-size:13px}#identity{font-size:12px;gap:5px}.stage{height:clamp(290px,43dvh,450px);min-height:290px}.footer{gap:6px;padding:8px 10px}.notes{grid-template-columns:1fr;gap:11px;padding:12px 5px}.notes article,.notes article+article{border:0;padding:0}.notes p{font-size:13px}#how .desktop{display:none}.strip{padding:10px 5px 0}.strip a{word-break:break-word}#openList{width:32px;padding:6px}#draft{font-size:10px}header .btn svg{display:none}}
+.badge,#zoom,#viewName{border-radius:5px;background:#263846dc;padding:3px 7px}
+.stage.light .badge,.stage.light #zoom,.stage.light #viewName{background:#dfe7eadd}
+@media(min-width:641px){#how .mobile{display:none}}
+@media(max-width:640px){.toolbar .tabs{flex:1 1 calc(100% - 95px)}.toolbar .primary{min-width:86px}.badge{left:7px;top:6px}.badge.after{left:calc(50% + 7px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="focusIcon" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 5v6h6M4.5 11a8 8 0 1 1 1 6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></symbol>
+<symbol id="sheet" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5ZM9 11h6m-6 4h6M14 3v5h5"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5m-9 5-9-5m9 5v10"/></symbol>
+</defs></svg>
+<header>
+<button id="openList" class="btn" aria-label="打开零件目录" aria-expanded="false"><svg viewBox="0 0 24 24" style="display:block"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<svg class="symbol" viewBox="0 0 40 42" aria-hidden="true"><path d="m20 2 17 10-17 10L3 12Z" stroke="#75e4d1" stroke-width="2.4"/><path d="m3 20 17 10 17-10M3 28l17 10 17-10" stroke="#f2f7fc" stroke-width="2.4"/><path d="m20 8 7 4-7 4-7-4Z" fill="#75e4d1"/></svg>
+<div><strong>外观对照</strong><small>GUNDAM CAPSULE</small></div>
+<span id="draft" hidden>草稿</span><span id="summary"></span><div class="spacer"></div>
+<a class="btn" id="review" href="Review.html"><svg><use href="#sheet"/></svg>逐件复核</a>
+<a class="btn" href="index.html"><svg><use href="#cube"/></svg>装配演示</a>
+</header>
+<div class="layout">
+<button id="veil" aria-label="关闭零件目录"></button>
+<aside aria-label="零件目录">
+<div class="filters">
+<div class="row"><h2>零件目录</h2><div class="spacer"></div><span id="count"></span><button id="closeList" class="btn">收起</button></div>
+<div class="search"><svg><use href="#searchIcon"/></svg><input type="search" id="search" aria-label="查找零件" placeholder="名称、编号或顺序号" autocomplete="off"></div>
+<div class="tabs" id="groups" aria-label="筛选分册"><button data-key="">全部</button><button data-key="Armor">外甲</button><button data-key="Frame">内构</button><button data-key="Cockpit">驾驶舱</button></div>
+</div>
+<div id="list"></div>
+</aside>
+<main><div class="content">
+<div class="row heading">
+<div>
+<div class="title"><h1 id="title"></h1><span id="kind" class="tag"></span></div>
+<div id="identity"></div>
+</div>
+<div class="row nav"><span id="rank"></span>
+<button id="prevPart" class="btn square" aria-label="上一个零件" title="上一个零件（←）"><svg><use href="#prev"/></svg></button>
+<button id="nextPart" class="btn square" aria-label="下一个零件" title="下一个零件（→）"><svg><use href="#next"/></svg></button></div>
+</div>
+<div class="workbench">
+<div class="toolbar">
+<div class="tabs" id="modes" aria-label="显示方式"><button data-key="paint" title="按面还原配色，33° 锐边">材质</button><button data-key="shape" title="统一材质，查看原始三角面">素模</button><button data-key="edge" title="查看可见表面的深度边界">轮廓</button><button data-key="diff" title="对照当前视角下的深度、材质与轮廓，仅供目视复核（D）">差异</button></div>
+<select id="axis" aria-label="选择视角">
+<option value="iso">斜视</option><option value="f">正面</option><option value="b">背面</option><option value="s">左侧 +X</option><option value="l">右侧 −X</option><option value="t">俯视</option><option value="u">仰视</option><option value="other" disabled>自由视角</option></select>
+<div class="spacer"></div>
+<button id="focus" class="btn primary" title="依次对准本件的加工位置（F）"><svg class="hideSmall"><use href="#focusIcon"/></svg><span id="focusLabel">定位细节</span></button>
+<button id="minus" class="btn square" aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="plus" class="btn square" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="reset" class="btn" title="恢复视角与比例（R）"><svg><use href="#resetIcon"/></svg>复位</button>
+<button id="theme" class="btn square" title="切换深浅背景" aria-label="切换深浅背景" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+</div>
+<div id="stage" class="stage">
+<canvas id="canvas" aria-label="同一视角下的两个三维母件。拖动旋转，右键平移，滚轮缩放。" tabindex="0"></canvas>
+<div class="badge"><b>精修前</b><span id="faces0"></span></div>
+<div class="badge after"><b>精修后</b><span id="faces1"></span></div>
+<div id="zoom"></div><div id="viewName"></div>
+<div id="message" role="status">正在载入模型…</div>
+</div>
+<div class="row footer">
+<div id="how" class="row"><span class="desktop">拖动旋转</span><span class="desktop">右键平移</span><span class="desktop">滚轮缩放</span><span class="desktop">双击聚焦</span><span class="mobile">单指旋转，双指缩放或平移</span></div>
+<div id="legend" hidden><span>深度变化</span><span>材质变化</span><span>轮廓变化</span></div>
+<span id="hint"></span>
+</div>
+</div>
+<div class="notes">
+<article><h2><svg><use href="#focusIcon"/></svg><span id="featureHeading">外观处理</span></h2><p id="feature"></p></article>
+<article><h2><svg><use href="#lock"/></svg>保留部位</h2><p id="preserve"></p></article>
+</div>
+<div class="strip"><div id="variants"></div><span id="details"></span></div>
+</div></main>
+</div>
+<script id="catalog" type="application/json"><!--CATALOG--></script>
+<script type="module">
+import * as T from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const el=id=>document.getElementById(id);
+const {parts,models,colors,draft,total}=JSON.parse(el('catalog').textContent);
+const short=id=>id.replace(/^Armor_/,'A').replace(/^Frame_/,'F').replace(/^Cockpit_/,'C');
+const clean=s=>s.toLowerCase().normalize('NFKC').replace(/[\s_\-·.]/g,'');
+const byId=new Map(parts.flatMap(p=>[[clean(p.id),p],[clean(short(p.id)),p]]));
+const groups={Armor:'外甲',Frame:'内构',Cockpit:'驾驶舱'};
+const num=n=>n.toLocaleString('zh-CN');
+const set=(id,value)=>el(id).textContent=value;
+const pad=n=>String(n).padStart(3,'0');
+const canvas=el('canvas'), stage=el('stage');
+const vec=a=>new T.Vector3(...a);
+const standardViews={f:[0,-1,0],b:[0,1,0],l:[-1,0,0],s:[1,0,0],t:[0,-.00001,1],u:[0,-.00001,-1]};
+const pressed=(id,value)=>el(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===value)));
+const tag=(node,kind)=>{node.textContent=kind;node.dataset.type=kind};
+let current,filter='',filtered=[],display='paint',serial=0,focusIndex=-1;
+let renderer,controls,camera,scene,targets,post,rectCamera,flat,maskMaterial;
+let loaded=null,span=1,offset=new T.Vector3(),half=0,height=0,scheduled=false;
+let fitZoom=1;
+let iso=[.85,-1,.46],activeAxis='iso';
+const ray=new T.Raycaster();
+el('draft').hidden=!draft;
+set('summary',parts.length+(draft?' / '+total:'')+' 个实例 · '+Object.keys(models).length+' 份母件');
+
+function drawer(open) {
+  document.body.classList.toggle('open',open);
+  el('openList').setAttribute('aria-expanded',String(open));
+  if(open)el('search').focus();
+}
+el('openList').onclick=()=>drawer(true);
+el('closeList').onclick=el('veil').onclick=()=>drawer(false);
+function updateNav(){
+  const i=filtered.indexOf(current);
+  set('rank',i===-1?'':(i+1)+' / '+filtered.length);
+  el('prevPart').disabled=i<1;
+  el('nextPart').disabled=i===filtered.length-1||!filtered.length;
+}
+function list(reveal=false){
+  const q=clean(el('search').value),exact=byId.get(q);
+  const host=el('list');
+  host.replaceChildren();
+  filtered=parts.filter(p=>p.id.startsWith(filter)&&(exact?p===exact:
+    [p.id,short(p.id),p.key,short(p.key),p.name,pad(p.number)].some(s=>clean(s).includes(q))));
+  set('count',filtered.length+' / '+parts.length);
+  pressed('groups',filter);
+  for(const p of filtered){
+    const b=document.createElement('button');
+    b.className='item';b.dataset.id=p.id;
+    b.innerHTML='<span class="num"></span><span><b></b><code></code></span><span class="tag"></span>';
+    b.querySelector('.num').textContent=pad(p.number);
+    b.querySelector('b').textContent=p.name;
+    b.querySelector('code').textContent=p.id;
+    tag(b.lastElementChild,models[p.key].kind);
+    b.setAttribute('aria-current',String(current===p));
+    b.onclick=()=>{go(p);drawer(false)};
+    host.append(b);
+  }
+  if(!filtered.length){
+    const reset=document.createElement('button');
+    reset.className='btn';reset.textContent='没有匹配的零件，清空筛选';
+    reset.onclick=()=>{filter='';el('search').value='';list(true)};
+    host.append(reset);
+  }
+  updateNav();
+  if(reveal){
+    const item=host.querySelector('[aria-current=true]');
+    if(item){
+      const top=item.offsetTop-host.offsetTop,bottom=top+item.offsetHeight;
+      if(top<host.scrollTop||bottom>host.scrollTop+host.clientHeight)
+        host.scrollTop=top-(host.clientHeight-item.offsetHeight)/2;
+    }
+  }
+}
+el('search').oninput=()=>list();
+el('search').onkeydown=e=>{if(e.key==='Enter'&&filtered.length){go(filtered[0]);drawer(false)}};
+el('groups').onclick=e=>{if(e.target.tagName==='BUTTON'){filter=e.target.dataset.key;list()}};
+function step(d){
+  const n=filtered[filtered.indexOf(current)+d];
+  if(n)go(n);
+}
+el('prevPart').onclick=()=>step(-1);
+el('nextPart').onclick=()=>step(1);
+function showInfo(p){
+  const data=models[p.key];
+  document.title=p.id+' · 外观对照';
+  set('title',p.name);
+  tag(el('kind'),data.kind);
+  const group=groups[p.id.split('_')[0]];
+  set('identity',pad(p.number)+' · '+group);
+  const id=document.createElement('code');id.textContent=p.id;el('identity').append(id);
+  el('review').href='Review.html#'+p.id;
+  set('featureHeading',data.kind==='保留'?'保留依据':'外观处理');
+  set('feature',data.feature);set('preserve',data.preserve);
+  set('faces0',num(data.before.faces)+' 三角面');
+  set('faces1',num(data.after.faces)+' 三角面');
+  const variants=el('variants');
+  variants.textContent='母件 '+p.key;
+  const others=parts.filter(n=>n!==p&&n.key===p.key);
+  if(others.length)variants.append(' · 其他实例');
+  for(const n of others){
+    const a=document.createElement('a');a.href='#'+n.id;a.textContent=n.id;variants.append(a);
+  }
+  set('details','同一母件坐标 · '+data.before.sha.slice(0,8)+' → '+data.after.sha.slice(0,8));
+  el('focus').disabled=true;
+  set('focusLabel',data.focus.length?'定位细节':'整件对照');
+  updateHint();
+}
+function updateHint(){
+  pressed('modes',display);
+  el('legend').hidden=display!=='diff';
+  el('how').hidden=display==='diff';
+  set('hint',display==='diff'?'右图标出当前视角可见的差异':'左右视角同步 · 正交投影');
+}
+
+// OrbitControls measures horizontal panning over the entire DOM element.
+// The two viewports each occupy half that width.
+class SplitControls extends OrbitControls {
+  _pan(x,y){super._pan(x*2,y)}
+}
+function setup(){
+  renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+  renderer.setClearColor(0,0);
+  renderer.autoClear=false;
+  renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.1;
+  camera=new T.OrthographicCamera(-1,1,1,-1,.01,20);
+  camera.up.set(0,0,1);
+  camera.position.set(4,-5,2);
+  controls=new SplitControls(camera,canvas);
+  controls.minZoom=.35;
+  controls.maxZoom=150;
+  controls.screenSpacePanning=true;
+  controls.addEventListener('change',invalidate);
+  controls.addEventListener('start',()=>{activeAxis=el('axis').value='other'});
+  scene=new T.Scene();
+  const room=new RoomEnvironment();
+  const env=new T.PMREMGenerator(renderer);
+  scene.environment=env.fromScene(room,.04,.1,100,{size:64}).texture;
+  scene.environmentIntensity=.73;
+  room.dispose();env.dispose();
+  scene.add(camera);
+  const key=new T.DirectionalLight(0xfff7ee,1.52);
+  key.position.set(-4,6,4);
+  const rim=new T.DirectionalLight(0xc6dfff,1.21);
+  rim.position.set(4,2,-2);
+  camera.add(key,rim);
+  scene.add(new T.HemisphereLight(0xf1fbff,0x96acc0,.68));
+  flat=new T.MeshStandardMaterial({color:0xb4c2cb,roughness:.77,metalness:.11,flatShading:true});
+  maskMaterial=new T.ShaderMaterial({
+    vertexShader:'attribute float paint; varying float c; void main(){c=paint;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying float c;void main(){gl_FragColor=vec4(c,0.,0.,1.);}'
+  });
+  targets=[0,1].map(()=>{
+    const depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType);
+    return new T.WebGLRenderTarget(1,1,{depthTexture,minFilter:T.NearestFilter,magFilter:T.NearestFilter});
+  });
+  rectCamera=new T.OrthographicCamera(-1,1,1,-1,0,1);
+  post=new T.Scene();
+  const shader=new T.ShaderMaterial({
+    depthWrite:false,depthTest:false,transparent:true,
+    uniforms:{
+      depthA:{value:targets[0].depthTexture},depthB:{value:targets[1].depthTexture},
+      paintA:{value:targets[0].texture},paintB:{value:targets[1].texture},
+      pixel:{value:new T.Vector2()},pass:{value:0},compare:{value:0},light:{value:0},threshold:{value:1e-5}
+    },
+    vertexShader:'varying vec2 tc;void main(){tc=uv; gl_Position=vec4(position.xy,0.,1.);}',
+    fragmentShader:`
+      uniform sampler2D depthA,depthB,paintA,paintB;
+      uniform float pass,compare,light,threshold;
+      uniform vec2 pixel;
+      varying vec2 tc;
+      float at(vec2 pos){return pass<.5?texture2D(depthA,pos).r:texture2D(depthB,pos).r;}
+      void main(){
+        float a=texture2D(depthA,tc).r,b=texture2D(depthB,tc).r;
+        float z=pass<.5?a:b;
+        bool shape=(a>=.99999)!=(b>=.99999);
+        if(z>=.99999 && !(shape && compare>.5 && pass>.5))discard;
+        vec2 u=vec2(pixel.x,0.), v=vec2(0.,pixel.y);
+        float jump=max(max(abs(z-at(tc-u)),abs(z-at(tc+u))),max(abs(z-at(tc-v)),abs(z-at(tc+v))));
+        float line=step(max(.00036,threshold*9.),jump);
+        vec3 ink=mix(vec3(.79,.85,.90),vec3(.22,.31,.39),light);
+        if(compare>.5){
+          float dx=(at(tc+u)-at(tc-u))/pixel.x;
+          float dy=(at(tc+v)-at(tc-v))/pixel.y;
+          vec3 normal=normalize(vec3(dx*5.,dy*5.,1.));
+          float diffuse=max(0.,dot(normal,vec3(-.4,.6,.693)));
+          ink=mix(vec3(.29,.36,.42),vec3(.74,.82,.88),diffuse);
+          if(line>.5)ink*=.65;
+          bool material=abs(texture2D(paintA,tc).r-texture2D(paintB,tc).r)>.001;
+          if(pass>.5){
+            if(material)ink=vec3(.10,.78,.84);
+            if(abs(a-b)>threshold)ink=vec3(1.,.66,.12);
+            if(shape)ink=vec3(.97,.32,.38);
+          }
+        }else if(line>.5){ink=mix(vec3(.17,.27,.34),vec3(.95,.99,1.),light);}
+        gl_FragColor=vec4(ink,1.);
+      }`
+  });
+  post.add(new T.Mesh(new T.PlaneGeometry(2,2),shader));
+  new ResizeObserver(resize).observe(stage);
+  resize();
+}
+function invalidate(){
+  if(!scheduled){scheduled=true;requestAnimationFrame(render)}
+}
+function resize(){
+  const pixel=Math.min(2,window.devicePixelRatio||1);
+  half=Math.max(1,Math.floor(stage.clientWidth*pixel*.5));
+  height=Math.max(1,Math.floor(stage.clientHeight*pixel));
+  renderer.setSize(2*half,height,false);
+  for(const t of targets)t.setSize(half,height);
+  sizeCamera();
+  if(loaded && activeAxis!=='other')preset(activeAxis);
+  invalidate();
+}
+function sizeCamera(){
+  const range=span*.655;
+  const aspect=half/height;
+  camera.right=range*Math.max(1,aspect);
+  camera.left=-camera.right;
+  camera.top=range*Math.max(1,1/aspect);
+  camera.bottom=-camera.top;
+  camera.near=.02*span;
+  camera.far=14*span;
+  camera.updateProjectionMatrix();
+}
+function render(){
+  scheduled=false;
+  if(!loaded)return;
+  const special=display==='edge'||display==='diff';
+  renderer.setRenderTarget(null);
+  renderer.setScissorTest(false);renderer.clear();
+  for(const [i,object] of loaded.meshes.entries()){
+    object.visible=true;
+    object.material=special?maskMaterial:(display==='shape'?flat:loaded.materials);
+    if(special){
+      renderer.setRenderTarget(targets[i]);renderer.setViewport(0,0,half,height);
+      renderer.clear();
+    } else renderer.setViewport(i*half,0,half,height);
+    renderer.render(scene,camera);
+    object.visible=false;
+  }
+  if(special){
+    renderer.setRenderTarget(null);
+    const u=post.children[0].material.uniforms;
+    u.compare.value=display==='diff'?1:0;
+    u.light.value=stage.classList.contains('light')?1:0;
+    u.pixel.value.set(1/half,1/height);
+    u.threshold.value=Math.max(1e-6,.00004/(camera.far-camera.near));
+    for(let i=0;i<2;i++){
+      u.pass.value=i;
+      renderer.setViewport(i*half,0,half,height);
+      renderer.render(post,rectCamera);
+    }
+  }
+  set('zoom',Math.round(100*camera.zoom/fitZoom)+'%');
+  set('viewName',el('axis').selectedOptions[0].textContent);
+}
+
+// Match part_library.py: split smooth fans at sharp edges of 33 degrees.
+// Weight each contribution by the corner angle so thin surface triangles
+// do not pull the normals. The unpainted mode still shows raw flat faces.
+function smoothNormals(g,index,vertices){
+  g.computeVertexNormals();
+  const normals=g.attributes.normal.array, points=g.attributes.position.array;
+  const edge=new Map(), limit=Math.cos(T.MathUtils.degToRad(33));
+  const parent=Int32Array.from(index,(_,i)=>i);
+  const next=i=>i%3===2?i-2:i+1;
+  const root=i=>{
+    while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}
+    return i;
+  };
+  for(let i=0;i<index.length;i++){
+    const a=index[i], b=index[next(i)], reverse=b*vertices+a;
+    const j=edge.get(reverse);
+    if(j===undefined){edge.set(a*vertices+b,i);continue}
+    edge.delete(reverse);
+    const u=i*3,v=j*3;
+    const dot=normals[u]*normals[v]+normals[u+1]*normals[v+1]+normals[u+2]*normals[v+2];
+    if(dot>=limit){
+      parent[root(i)]=root(next(j));
+      parent[root(next(i))]=root(j);
+    }
+  }
+  const sums=new Float32Array(normals.length);
+  const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3();
+  for(let i=0;i<index.length;i++){
+    a.fromArray(points,3*i);
+    b.fromArray(points,3*next(i)).sub(a);
+    c.fromArray(points,3*next(next(i))).sub(a);
+    const weight=b.angleTo(c);
+    const offset=root(i)*3;
+    for(let d=0;d<3;d++)sums[offset+d]+=normals[3*i+d]*weight;
+  }
+  for(let i=0;i<index.length;i++){
+    a.fromArray(sums,root(i)*3).normalize().toArray(normals,i*3);
+  }
+}
+function geometry(bytes,info){
+  const {vertices,faces,width}=info;
+  const positions=new T.BufferAttribute(new Float32Array(bytes,0,vertices*3),3);
+  const Type=width===2?Uint16Array:Uint32Array;
+  const indices=new Type(bytes,vertices*12,faces*3);
+  const data=new Uint8Array(bytes,vertices*12+faces*3*width,faces);
+  const indexed=new T.BufferGeometry();
+  indexed.setAttribute('position',positions);
+  // Group by material while preserving every face and its winding.
+  const bins=new Map();
+  data.forEach((paint,i)=>{
+    if(!bins.has(paint))bins.set(paint,[]);
+    bins.get(paint).push(i);
+  });
+  const reordered=new Type(indices.length),colors=new Uint8Array(indices.length);
+  let start=0;
+  for(const [m,tri] of bins){
+    const count=tri.length*3;
+    indexed.addGroup(start,count,m);
+    colors.fill(m,start,start+count);
+    for(const i of tri){
+      reordered[start++]=indices[3*i];
+      reordered[start++]=indices[3*i+1];
+      reordered[start++]=indices[3*i+2];
+    }
+  }
+  indexed.setIndex(new T.BufferAttribute(reordered,1));
+  const g=indexed.toNonIndexed();
+  indexed.dispose();
+  g.setAttribute('paint',new T.BufferAttribute(colors,1,true));
+  smoothNormals(g,reordered,vertices);
+  g.computeBoundingBox();
+  return g;
+}
+function material(name){
+  const [c,metalness,roughness]=colors[name];
+  // materials.rgb uses a 2.2 power law, rather than the sRGB transfer curve.
+  const rgb=[0,2,4].map(i=>(parseInt(c.slice(i,i+2),16)/255)**2.2);
+  const type=name==='glass'?T.MeshPhysicalMaterial:T.MeshStandardMaterial;
+  const m=new type({color:new T.Color(...rgb),metalness,roughness});
+  if(['lens','cyan','amber'].includes(name)){
+    m.emissive.copy(m.color);
+    m.emissiveIntensity=name==='amber'?.36:.60;
+  }
+  if(name==='glass'){
+    m.transparent=true;m.transmission=.94;m.ior=1.44;m.opacity=.37;m.depthWrite=false;
+  }
+  return m;
+}
+function release(){
+  if(!loaded)return;
+  for(const obj of loaded.meshes){
+    scene.remove(obj);
+    obj.geometry.dispose();
+  }
+  for(const mat of loaded.materials)mat.dispose();
+  loaded=null;
+}
+async function prepare(p,run){
+  const data=models[p.key];
+  const status=el('message');
+  status.hidden=false;
+  status.textContent='正在载入 '+p.id+'…';
+  if(!renderer)throw Error('请使用支持 WebGL 2 的浏览器并启用硬件加速。');
+  if(!window.DecompressionStream)throw Error('此浏览器不支持本地解压，请使用新版 Chrome 或 Edge。');
+  const same=data.before.sha===data.after.sha;
+  const binary=atob(el('data-'+p.key).textContent);
+  const input=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)input[i]=binary.charCodeAt(i);
+  const stream=new Blob([input]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const raw=await new Response(stream).arrayBuffer();
+  if(run!==serial)return;
+  if(raw.byteLength!==data.before.bytes+(same?0:data.after.bytes))throw Error('本地三角面数据长度异常。');
+  const geometries=[geometry(raw,data.before),geometry(same?raw:raw.slice(data.before.bytes),data.after)];
+  const mats=data.palette.map(material);
+  const box=geometries[0].boundingBox.clone().union(geometries[1].boundingBox);
+  offset=box.getCenter(new T.Vector3());
+  span=box.getSize(new T.Vector3()).length();
+  release();
+  const meshes=geometries.map(g=>{
+    const obj=new T.Mesh(g,mats);
+    obj.position.copy(offset).negate();
+    obj.updateMatrixWorld(true);
+    obj.visible=false;
+    scene.add(obj);
+    return obj;
+  });
+  loaded={meshes,materials:mats};
+  const first=data.focus[0]?.[0]||[1,-1,0];
+  iso=[first[0]<0?-.8:.8,first[1]>0?1:-1,first[2]<0?-.56:.5];
+  sizeCamera();
+  preset('iso');
+  el('focus').disabled=!data.focus.length;
+  status.hidden=true;
+  render();
+}
+function position(direction,center,zoom,axis){
+  const n=direction.clone().normalize();
+  if(Math.abs(n.z)>.999999)n.y=-.00001;
+  controls.target.copy(center);
+  camera.position.copy(center).addScaledVector(n,span*4);
+  camera.zoom=Math.min(controls.maxZoom,Math.max(controls.minZoom,zoom));
+  camera.updateProjectionMatrix();
+  camera.lookAt(center);
+  controls.update();
+  activeAxis=el('axis').value=axis;
+  invalidate();
+}
+function preset(id){
+  focusIndex=-1;
+  set('focusLabel',models[current.key].focus.length?'定位细节':'整件对照');
+  const dir=vec(standardViews[id]||iso).normalize();
+  const x=new T.Vector3().crossVectors(camera.up,dir).normalize();
+  const y=new T.Vector3().crossVectors(dir,x);
+  let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity;
+  for(const obj of loaded.meshes){
+    const array=obj.geometry.attributes.position.array;
+    for(let i=0;i<array.length;i+=3){
+      const u=array[i]*x.x+array[i+1]*x.y+array[i+2]*x.z;
+      const v=array[i]*y.x+array[i+1]*y.y+array[i+2]*y.z;
+      left=Math.min(left,u);right=Math.max(right,u);
+      bottom=Math.min(bottom,v);top=Math.max(top,v);
+    }
+  }
+  const center=x.clone().multiplyScalar((left+right)/2-offset.dot(x));
+  center.addScaledVector(y,(top+bottom)/2-offset.dot(y));
+  fitZoom=Math.min(2.8,1.71*camera.right/(right-left),1.58*camera.top/(top-bottom));
+  position(dir,center,fitZoom,id);
+}
+function zoom(factor){
+  camera.zoom=T.MathUtils.clamp(camera.zoom*factor,controls.minZoom,controls.maxZoom);
+  camera.updateProjectionMatrix();
+  invalidate();
+}
+function focus(){
+  const locations=models[current.key].focus;
+  if(!loaded||!locations.length||el('focus').disabled)return;
+  focusIndex=(focusIndex+1)%locations.length;
+  const [normal,point,size,project]=locations[focusIndex];
+  const n=vec(normal).normalize(),center=vec(point).sub(offset);
+  if(project){
+    center.addScaledVector(n,-center.dot(n));
+    ray.set(center.clone().addScaledVector(n,span*2),n.clone().negate());
+    const hit=ray.intersectObject(loaded.meshes[0],false)[0];
+    if(hit)center.copy(hit.point);
+    // A small oblique angle makes the walls of shallow, same-colour cuts visible.
+    if(n.z)n.set(.12,-.18,n.z);
+    else if(n.x)n.set(n.x,-.24,.16);
+    else n.set(.22,n.y,.15);
+  }
+  position(n,center,T.MathUtils.clamp(span/size,1.5,24),'other');
+  set('focusLabel','细节 '+(focusIndex+1)+' / '+locations.length);
+}
+canvas.addEventListener('dblclick',e=>{
+  if(!loaded)return;
+  const box=canvas.getBoundingClientRect(),x=(e.clientX-box.left)*2/box.width;
+  ray.setFromCamera(new T.Vector2(2*(x%1)-1,1-2*(e.clientY-box.top)/box.height),camera);
+  const p=ray.intersectObject(loaded.meshes[x>=1?1:0],false)[0];
+  if(p)position(camera.position.clone().sub(controls.target),p.point,camera.zoom*2,activeAxis);
+});
+function mode(id){
+  display=id;updateHint();invalidate();
+}
+el('modes').onclick=e=>{if(e.target.tagName==='BUTTON')mode(e.target.dataset.key)};
+el('axis').onchange=e=>{if(loaded)preset(e.target.value)};
+el('reset').onclick=()=>{if(loaded)preset('iso')};
+el('focus').onclick=focus;
+el('minus').onclick=()=>{if(loaded)zoom(1/1.35)};
+el('plus').onclick=()=>{if(loaded)zoom(1.35)};
+el('theme').onclick=()=>{
+  const light=stage.classList.toggle('light');
+  el('theme').setAttribute('aria-pressed',String(light));
+  invalidate();
+};
+function failure(error){
+  console.error(error);
+  const node=el('message');
+  node.hidden=false;
+  node.textContent='无法显示三维对照。'+error.message;
+  const reload=document.createElement('button');
+  reload.className='btn';
+  reload.textContent='重新载入';
+  reload.onclick=()=>location.reload();
+  node.append(reload);
+}
+canvas.addEventListener('webglcontextlost',e=>{
+  e.preventDefault();
+  failure(Error('图形上下文已中断。'));
+});
+function go(p){
+  if(!p)return;
+  if(location.hash!=='#'+p.id){location.hash=p.id;return}
+  if(current===p)return;
+  current=p;
+  if(!filtered.includes(p)){filter='';el('search').value=''}
+  list(true);showInfo(p);
+  document.querySelector('main').scrollTop=0;
+  const run=++serial;
+  prepare(p,run).catch(e=>{if(run===serial)failure(e)});
+}
+function route(){
+  let code='';
+  try{code=decodeURIComponent(location.hash.slice(1))}catch{}
+  const p=byId.get(clean(code))||parts[0];
+  if(code!==p.id){
+    try{history.replaceState(null,'','#'+p.id)}catch{location.hash=p.id}
+  }
+  go(p);
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){drawer(false);return}
+  if(e.target.matches('input,select,textarea')||e.altKey||e.ctrlKey||e.metaKey)return;
+  const actions={ArrowLeft:()=>step(-1),ArrowRight:()=>step(1),f:focus,
+    r:()=>el('reset').click(),d:()=>mode(display==='diff'?'paint':'diff')};
+  const a=actions[e.key];
+  if(a){e.preventDefault();a()}
+});
+try{setup()}catch(e){renderer=null;console.error(e)}
+route();
+</script>
+</body>
+</html>

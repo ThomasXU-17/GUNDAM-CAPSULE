@@ -5,6 +5,9 @@
 *.csv text eol=lf
 /references/print/index.html text eol=lf
 /scripts/print_report.html text eol=lf
+/scripts/logic_browser.html text eol=lf
+/scripts/appearance_browser.html text eol=lf
+/references/video/index.html text eol=lf
 *.blend binary
 *.png binary
 *.jpg binary

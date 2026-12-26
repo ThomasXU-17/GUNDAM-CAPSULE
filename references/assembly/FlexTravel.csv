@@ -3,19 +3,19 @@ Armor,A04,compress visor Armor_17,Armor_17,1,538,6471,3017,2622,832,7025,2,True
 Armor,A10,compress pedestal Armor_11,Armor_11,1,530,5135,1723,2592,820,5767,4,True
 Armor,A17,compress head_post Armor_11_Ram,Armor_11_Ram,1,550,5362,1838,2674,850,5916,1,True
 Armor,A06,compress shell_L Armor_01_Arm_L,Armor_01_Arm_L,1,546,9626,6138,2644,844,10188,2,True
-Armor,A14,compress shoulder_root Armor_07_L,Armor_07_L,1,548,5710,2135,2728,847,6274,2,True
+Armor,A14,compress shoulder_root Armor_07_L,Armor_07_L,1,834,8724,3354,4094,1276,9574,2,True
 Armor,A16,compress shoulder_tip Armor_07_L,Armor_07_L,1,530,5320,1879,2621,820,5899,3,True
 Armor,A06,compress shell_R Armor_01_Arm_R,Armor_01_Arm_R,1,538,9279,5839,2608,832,9833,2,True
-Armor,A14,compress shoulder_root Armor_07_R,Armor_07_R,1,548,5016,1441,2728,847,5580,2,True
+Armor,A14,compress shoulder_root Armor_07_R,Armor_07_R,1,834,7682,2312,4094,1276,8532,2,True
 Armor,A16,compress shoulder_tip Armor_07_R,Armor_07_R,1,530,4712,1271,2621,820,5291,3,True
 Armor,A13,compress spoiler Armor_34,Armor_34,1,552,5889,2349,2684,856,6533,4,True
 Armor,A12,compress clevis Armor_08_L,Armor_08_L,1,582,5674,1877,2897,900,6260,1,True
 Armor,A15,compress liner_L Armor_33,Armor_33,1,546,6070,2546,2680,844,6632,2,True
 Armor,A12,compress clevis Armor_08_R,Armor_08_R,1,582,5035,1238,2897,900,5621,1,True
 Armor,A15,compress liner_R Armor_32,Armor_32,1,546,6017,2493,2680,844,6579,2,True
-Armor,A16,compress bridge_L Armor_31,Armor_31,1,1774,15182,4169,8325,2688,18051,8,True
-Armor,A16,compress bridge_R Armor_31,Armor_31,1,1774,15532,4555,8289,2688,18394,8,True
-Armor,A16,front bridge -Y,Armor_31,2,3548,30714,8724,16614,5376,36445,8,True
+Armor,A16,compress bridge_L Armor_31,Armor_31,1,1768,15116,4142,8295,2679,17979,8,True
+Armor,A16,compress bridge_R Armor_31,Armor_31,1,1768,15450,4513,8258,2679,18306,8,True
+Armor,A16,front bridge -Y,Armor_31,2,3536,30566,8655,16553,5358,36285,8,True
 Frame,F04,spread Frame_17_Front_L,Frame_15,1,2419,25026,8046,13294,3686,27446,1,True
 Frame,F04,spread Frame_17_Rear_L,Frame_15,1,2418,24949,8001,13264,3684,27367,0,True
 Frame,F04,spread Frame_17_Front_R,Frame_15,1,2419,25024,7982,13356,3686,27445,1,True
@@ -34,10 +34,10 @@ Cockpit,C09,compress duct_L Cockpit_16,Cockpit_16,1,596,5699,1843,2934,922,6453,
 Cockpit,C09,compress duct_R Cockpit_15,Cockpit_15,1,596,5699,1843,2934,922,6453,5,True
 Cockpit,C03,compress canopy_lock Cockpit_02_E,Cockpit_02_E,1,530,5236,1820,2596,820,5782,2,True
 Cockpit,C03,compress hook_L Cockpit_02_D,Cockpit_02_D,1,538,5402,1973,2597,832,5956,2,True
-Cockpit,C07,compress shield_L Cockpit_06,Cockpit_06,1,538,6319,2817,2670,832,6873,2,True
+Cockpit,C07,compress shield_L Cockpit_06,Cockpit_06,1,538,5816,2325,2659,832,6370,2,True
 Cockpit,C11,compress axle_left Cockpit_23,Cockpit_23,1,546,5416,1876,2696,844,6002,3,True
 Cockpit,C03,compress hook_R Cockpit_02_C,Cockpit_02_C,1,538,5392,1961,2599,832,5946,2,True
-Cockpit,C08,compress shield_R Cockpit_05,Cockpit_05,1,538,6220,2719,2669,832,6774,2,True
+Cockpit,C08,compress shield_R Cockpit_05,Cockpit_05,1,538,5684,2194,2658,832,6238,2,True
 Cockpit,C11,compress axle_right Cockpit_23,Cockpit_23,1,546,5404,1861,2699,844,5994,3,True
 Combined,M08,release seat lock,Cockpit_02_A,1,68,742,290,346,106,898,5,True
 Combined,M17,spread Frame_17_Front_L,Frame_15,1,2419,25026,8046,13294,3686,27446,1,True
@@ -52,13 +52,13 @@ Combined,M36,compress saddle_L Frame_15,Frame_15,1,550,5590,1870,2870,850,6156,2
 Combined,M32,compress shell_L Armor_01_Arm_L,Armor_01_Arm_L,1,546,10406,6918,2644,844,10968,2,True
 Combined,M21,compress longeron_L Cockpit_08,Cockpit_08,1,840,7580,2074,4216,1290,8482,3,True
 Combined,M22,compress shoulder_tip Armor_07_L,Armor_07_L,1,530,5320,1879,2621,820,5899,3,True
-Combined,M23,compress shoulder_root Armor_07_L,Armor_07_L,1,548,5710,2135,2728,847,6274,2,True
+Combined,M23,compress shoulder_root Armor_07_L,Armor_07_L,1,834,8724,3354,4094,1276,9574,2,True
 Combined,M16,compress support_foot Frame_21_Foot_L,Frame_21_Foot_L,1,692,9069,4445,3575,1049,9765,1,True
 Combined,M36,compress saddle_R Frame_15,Frame_15,1,550,5580,1869,2861,850,6146,2,True
 Combined,M32,compress shell_R Armor_01_Arm_R,Armor_01_Arm_R,1,538,10079,6639,2608,832,10633,2,True
 Combined,M21,compress longeron_R Cockpit_07,Cockpit_07,1,841,7651,2129,4230,1292,8558,3,True
 Combined,M22,compress shoulder_tip Armor_07_R,Armor_07_R,1,530,4712,1271,2621,820,5291,3,True
-Combined,M23,compress shoulder_root Armor_07_R,Armor_07_R,1,548,5016,1441,2728,847,5580,2,True
+Combined,M23,compress shoulder_root Armor_07_R,Armor_07_R,1,834,7682,2312,4094,1276,8532,2,True
 Combined,M16,compress support_foot Frame_21_Foot_R,Frame_21_Foot_R,1,692,9108,4484,3575,1049,9804,1,True
 Combined,M13,compress spoiler Armor_34,Armor_34,1,552,5889,2349,2684,856,6533,4,True
 Combined,M04,compress clevis Armor_08_L,Armor_08_L,1,582,5674,1877,2897,900,6260,1,True

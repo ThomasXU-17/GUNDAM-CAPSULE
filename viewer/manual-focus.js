@@ -13,7 +13,7 @@ export const panels = {
   A08:[50,50],
   A09:[16,22,49],
   A10:[52,52,52],
-  A11:[48],
+  A11:[34,80,42],
   A12:[50,50,50,50],
   A13:[34,75],
   A14:[50,50],
@@ -47,7 +47,9 @@ export const panels = {
   C13:[23,23,31,70,70,70],
   M01:[18,36,36,36,60,60,82,82,82],
   M02:[50,50,50],
-  M03:[27,27,38,82,82,82,82],
+  // Spread the arms, seat the red post and close both sides. The lower
+  // three drawings show the separate pull, rotate and return for each link.
+  M03:[16,16,39,39,39,79,82,82,79,82,82],
   M04:[19,51,83,83],
   M05:[43,43,43],
   M06:[48],
@@ -69,14 +71,17 @@ export const panels = {
   M22:[50,50],
   M23:[23,66,66],
   M24:[12,12,12,27,29,46,46,67,67,67],
-  M25:[13,13,13,33,33,33,33,33,33,33,58,86],
-  M26:[10,10,34,68,68,87],
-  M27:[19,53,74,74,74],
+  // Shots 6–7 inspect the hatch pivot. The hatch stays on the carrier.
+  M25:[13,13,13,33,33,16,16,33,33,33,33,58,86],
+  // The lower drawing shows the first inward swing. The cheeks stay
+  // partly open until the visor enters in the next strip.
+  M26:[10,10,34,68,68,87,90],
+  M27:[19,53,56,56,82],
   M28:[50,50],
-  M29:[17,17,51,89],
+  M29:[17,49,52,89],
   M30:[10,25,41,58,75,91],
   M31:[24,24,73],
-  M32:[14,27,49,62,87,87],
+  M32:[14,27,49,62,87],
   M33:[27,73],
   M34:[25,25,73,73],
   M35:[31],

@@ -30,7 +30,7 @@ class Conversion(unittest.TestCase):
         self.assertEqual({m:plan(b) for m,b in self.books.items()},self.swap['modes'])
         pages=self.swap['modes']
         self.assertEqual({k:(len(v),sum(map(len,v.values()))) for k,v in pages.items()},
-            {'Armor':(15,38),'Frame':(11,37),'Cockpit':(11,41),'Combined':(34,140)})
+            {'Armor':(16,42),'Frame':(11,37),'Cockpit':(11,41),'Combined':(34,143)})
         self.assertEqual(self.notes['titles'].keys(),{s['id'] for b in self.books.values() for s in b['steps']})
         for p in self.notes.values():
             if p is self.notes['bypass']:
@@ -45,7 +45,7 @@ class Conversion(unittest.TestCase):
                 for a,b in self.notes['bypass'].get(key,[]):
                     self.assertTrue(set(range(a,b+1)).isdisjoint(pages[m].get(key,[])))
                     omitted+=b+1-a
-        self.assertEqual(omitted,32)
+        self.assertEqual(omitted,34)
 
     def test_inventory(self):
         inventory={r['id'] for m in ('Armor','Frame','Cockpit')
@@ -53,13 +53,13 @@ class Conversion(unittest.TestCase):
         used={r['id'] for r in read(ROOT/'manifests/Combined.json') if r['installed']}
         carried=[k for r in self.rows for k in r['parts'].split()]
         self.assertEqual(len(self.rows),76)
-        self.assertEqual(len(carried),111)
+        self.assertEqual(len(carried),113)
         self.assertEqual(set(carried),(used-{'Cockpit_02_F'})|{'Cockpit_02_E'})
         self.assertEqual(set(self.swap['parked']),inventory-used-{'Cockpit_02_E'})
         groups=[dict(standalone=r['standalone'],combined=r['combined'],keys=r['parts'].split())
                 for r in self.rows if int(r['count'])>1]
         self.assertEqual(groups,self.swap['groups'])
-        self.assertEqual(len(groups),16)
+        self.assertEqual(len(groups),18)
         self.assertEqual(set(self.notes['groups']),{g['keys'][0] for g in groups})
         self.assertIn(['Armor_06_L','Armor_06_R','Armor_17'],[g['keys'] for g in groups])
         self.assertIn(['Cockpit_02_B','Cockpit_02_G','Cockpit_09'],[g['keys'] for g in groups])

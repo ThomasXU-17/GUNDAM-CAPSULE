@@ -42,11 +42,11 @@ def straight_samples(mode,g):
     if mode in ('Frame','Combined'):
         solo=mode=='Frame'
         if solo:
-            yield 'F08','top sensor',parts('F13'),parts('F07 F14'),(1,0,0),1.21,None
-            yield 'F08','face seat',parts('F14'),parts('F07'),(1,0,0),1.21,None
+            yield 'F08','top sensor',parts('F13'),parts('F07 F07_Rim F14'),(1,0,0),1.21,None
+            yield 'F08','face seat',parts('F14'),parts('F07 F07_Rim'),(1,0,0),1.21,None
         cell=parts('F13 F14') if solo else g['M27']
         crest=g['F07' if solo else 'M28']
-        yield 'F08' if solo else 'M29','inner crest',crest,cell|parts('F07'),front,1.25,None
+        yield 'F08' if solo else 'M29','inner crest',crest,cell|parts('F07 F07_Rim' if solo else 'F08 F08_Rim'),front,1.25,None
         for k in ('F10','F11'):
             step='F07' if solo else 'M28'
             yield step,k+' blade',parts(k),g[step]-parts(k),-placements.frame(mode)['Frame_09'][:3,1],.48,None
@@ -98,7 +98,16 @@ def manual_routes(mode,g,arc,samples):
         yield swivel(step,'fold ram',ram,lower,op,amount)
         yield line(step,'lift folded ram',ram,lower,Slide((0,0,1),(op,amount)),1.5)
         if not combined:
-            yield line('A11','cradle',parts('A23'),g['A10'],Slide((0,-1,.13)),.82)
+            # Freehand placement. The tab must remain shallow while the nose
+            # descends. Turning in the bottom of the slot fouls the wedge.
+            depth,tilt=.16,8.
+            rail=Slide((0.,-1.,.13))
+            staged=((('Armor_23',),rail,depth),)
+            level=Joint((0.,-.055-depth,.436+.13*depth),(-1.,0.,0.),setup=staged)
+            feed=Slide(rail.direction,initial=(level,tilt),setup=staged)
+            yield line('A11','feed deck tab',parts('A23'),g['A10'],feed,.82-depth)
+            yield swivel('A11','level deck',parts('A23'),g['A10'],level,tilt)
+            yield line('A11','cradle',parts('A23'),g['A10'],rail,depth)
         else:
             # M03: the two cross pins are wider than the gap at rest.
             # Spread both sides before seating the ram on its slanted axis.
@@ -153,6 +162,10 @@ def manual_routes(mode,g,arc,samples):
                        along(1,-1,fixtures=tuple(angled)),1.52)
             yield line('M31','rear band',parts('A01_C'),g['M31']-parts('A01_C'),along(1),1.3)
         from retainers import CATCHES
+        if combined:
+            # After inserting F14, bring the cheeks forward to the intermediate
+            # pose on p. 28. The half-stroke is an inferred staging angle.
+            angled = [angled[0]] + [(keys, hinge, 35.) for keys,hinge,_ in angled[1:]]
         eyes='M27' if combined else 'A04'
         keeper=next(k for k in CATCHES if k.step==eyes)
         yield line(eyes,'optics',parts('A17 A06_L A06_R'),g[jaw],
@@ -190,12 +203,13 @@ def manual_routes(mode,g,arc,samples):
                            Slide((s,0,0),release=latch('F03',side)),.65)
                 yield line('F06','front end '+side,tip,arm,out,.55)
             mount='M29' if combined else 'F08'
-            frame=parts('F08' if s>0 else 'F07')
+            base='F08' if s>0 else 'F07'
+            rim=parts(base+'_Rim')
+            frame=parts(base)|rim
             yield line(mount,'head frame '+side,frame,g[mount]-frame-parts('F12'),out,1.36)
             if combined:
-                yield line('M30','take frame '+side,frame,g['M29']-frame,out,1.36)
-                pair=frame|parts('A10' if s>0 else 'A09')
-                yield line('M30','reseat barrel '+side,pair,g['M30']-pair,out,1.36)
+                yield line('M30','take frame '+side,rim,g['M29']-rim,out,.72)
+                yield line('M30','reseat barrel '+side,rim,g['M30']-rim,out,.72)
 
 
 def cabin_routes(mode,g,samples):
@@ -327,7 +341,20 @@ def collar_routes(mode,g,samples):
         if not solo and s<0:
             yield frame,'front rail '+side,'BU',wing|rear,front,samples(.72),out
         joint=next(c for c in CATCHES if c.step==step and c.female==insert and not c.pin.startswith('bridge_'))
-        if s<0:
+        if solo:
+            from collar_register import SPREAD
+            if s<0:
+                left={'Armor_30','Armor_33'}
+                held=((tuple(sorted(left)),Slide((1,0,0)),SPREAD),)
+                spread=held+((tuple(sorted(right)),out,SPREAD),)
+                yield (step,'lower collar','BU',half|left,core,samples(1.97),
+                       Slide((0,0,1),setup=spread))
+                yield (step,'seat right frame','BU',right,core|rear|left,samples(SPREAD),
+                       Slide(out.direction,fixtures=held,release=joint))
+            else:
+                yield (step,'seat left collar','BU',wing,half|core,samples(SPREAD),
+                       Slide(out.direction,release=joint))
+        elif s<0:
             lateral=.257
             start=((tuple(sorted(half)),out,lateral),)
             yield step,'lower half frame','BU',half,core,samples(1.97),Slide((0,0,1),setup=start)

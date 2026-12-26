@@ -26,8 +26,12 @@ def seats(key):
     if key == 'Armor_26':
         # F12 keys into the carrier while the side frames remain free
         # to come off again when the two barrels are installed at M30.
-        yield pocket((0,-1.489,1.937),(.167,.362,.087))
-        yield pin((0,-1.67,.792),(0,-1.3115,.792),.06755,1)
+        from retainers import DESIGN, FIT
+        q = DESIGN['mask_spine']
+        z, width, height, back = q['brow_socket']
+        yield pocket((0,back-.181,z),(width,.362,height))
+        z, radius, back = q['optics_bore']
+        yield pin((0,-1.67,z),(0,back,z),radius+FIT['bearing'],1)
     if key == 'Armor_08_L':
         # A08 is common to the two orientations. Mill a round bearing
         # in the datum of the deployed horizontal pin, clear its shoulder.

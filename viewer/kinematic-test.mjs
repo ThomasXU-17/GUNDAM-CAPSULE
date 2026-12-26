@@ -5,6 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer/meshopt_decoder.module.js';
+import { solvePitch, applyPitch } from './pitch.js';
 import { displacement, frame, travel, Flexures } from './kinematics.js';
 import { activities, fullPath } from './activities.js';
 import { jointSection, sectionFrame } from './cutaway.js';
@@ -75,6 +76,42 @@ function addParts(parts,scene,masters,meshes) {
     }
     parts.set(id,{node,rest:node.matrix.clone()});
   });
+}
+
+function checkPitch(mode,model,parts) {
+  const rig=model.pitch;
+  if (!rig) return;
+  assert.ok(['Frame','Combined'].includes(mode));
+  assert.equal(rig.links.length,4);
+  assert.equal(new Set(rig.links.map(l=>l.sleeve)).size,4);
+  assert.deepEqual(rig.links.map(l=>l.rod),['Frame_17_Front_L','Frame_17_Front_R','Frame_17_Rear_L','Frame_17_Rear_R']);
+  assert.ok(rig.limits[0]<0 && rig.limits[1]>0);
+  for (const link of rig.links) {
+    assert.ok(parts.has(link.rod) && parts.has(link.sleeve));
+    assert.equal(parts.get(link.rod).node.userData.geometry_id,'Frame_17_Front_L');
+  }
+  for (const [id,part] of parts) {
+    part.home=part.node.position.clone();
+    part.restRotation=part.node.quaternion.clone();
+  }
+  const fake={parts,group:{updateMatrixWorld(){}},renderer:{shadowMap:{}},redraw(){}};
+  for (const [key,probe] of Object.entries(rig.probes)) {
+    const {poses,strokes}=applyPitch(fake,rig,Number(key));
+    assert.equal(poses.size,rig.head.length+9);
+    assert.ok(Math.abs(strokes[0]-strokes[1])<1e-8 && Math.abs(strokes[2]-strokes[3])<1e-8);
+    if (+key) assert.ok(+key*strokes[0]<0 && +key*strokes[2]>0,'Opposing strokes');
+    for (const [id,part] of parts) {
+      const ref=rig.head.includes(id)?probe.Frame_15:probe[id];
+      const goal=frame(ref).multiply(part.rest);
+      assert.ok(goal.elements.every((x,i)=>Math.abs(x-part.node.matrix.elements[i])<1e-7),
+        'Neck pose '+mode+' '+id+' '+key);
+      assert.ok(Math.abs(part.node.matrix.determinant()-1)<1e-5);
+    }
+  }
+  for (const limit of rig.limits) assert.equal(solvePitch(rig,2*limit).angle,limit);
+  applyPitch(fake,rig,0);
+  for (const p of parts.values()) assert.ok(p.node.matrix.equals(p.rest),'Unchanged rest pose');
+  console.log('PASS '+mode+' pitch, four working struts, head, limits and neutral return');
 }
 
 function checkSpring(parts,joint) {
@@ -276,10 +313,65 @@ export function checkTeardown(steps) {
   return count;
 }
 
+// Counts alone would not catch replacing a cannon surround with a whole
+// frame half, or taking the rear hatch off its axle during the head build.
+export function checkSequence(books) {
+  const pages=Object.fromEntries(Object.values(books).flatMap(b=>b.steps.map(s=>[s.id,s.actions])));
+  const moving=a=>a.runs.flatMap(r=>r.moving).sort();
+  const {A16,F08,M03,M25,M26,M27,M29,M30,M32}=pages;
+  assert.deepEqual(pages.A11.map(a=>a.runs[0].path),['feed deck tab','level deck','cradle']);
+  assert.deepEqual(moving(A16[1]),['Armor_27','Armor_29','Armor_30','Armor_32','Armor_33']);
+  for (const r of A16[0].runs) assert.equal(r.stop,.257);
+  assert.deepEqual(M03.slice(3).map(a=>a.runs[0].path),[
+    'open arm L','open arm R','open arm L','swing link L','spread L','open arm R','swing link R','spread R']);
+  const hatch='Armor_01_D', down=pose(M25[1],hatch,1);
+  assert.deepEqual(M25.flatMap((a,i)=>a.demo?[i+1]:[]),[6,7,8,9,10,11]);
+  assert.deepEqual(M25.slice(5,7).map(moving),[[hatch],[hatch]]);
+  for (const id of ['M25','M26','M27','M29','M30','M31','M32']) {
+    for (const [i,a] of pages[id].entries()) {
+      if (id==='M25' && (i<2 || a.demo) || !a.shown.includes('Armor_01_Frame')) continue;
+      assert.ok(a.shown.includes(hatch),id+' missing rear hatch');
+      compare(pose(a,hatch,0),down,id+' rear hatch start');
+      if (a!==M32.at(-1)) compare(pose(a,hatch,1),down,id+' rear hatch end');
+    }
+  }
+  assert.deepEqual(moving(M32.at(-1)),[hatch]);
+  compare(pose(M32.at(-1),hatch,1),new T.Matrix4(),'Rear hatch failed to close');
+  assert.deepEqual(moving(M26.at(-1)),['Armor_19','Armor_20']);
+  for (const [i,a] of M27.slice(2,4).entries()) {
+    const cheek='Armor_'+(20-i);
+    assert.equal(a.runs[0].start,35);
+    compare(pose(M26.at(-1),cheek,1),pose(a,cheek,0),'Cheek clearance '+cheek);
+  }
+  const left=['Frame_08','Frame_08_Rim'],right=['Frame_07','Frame_07_Rim'];
+  assert.ok(right.every(k=>F08[0].shown.includes(k)));
+  assert.deepEqual(moving(F08.at(-1)),left);
+  assert.deepEqual(M29.map(moving),[left,['Frame_09','Frame_10','Frame_11'],right,['Frame_12']]);
+  assert.deepEqual(M30.map(moving),[[left[1]],['Armor_10'],[left[1]],[right[1]],['Armor_09'],[right[1]]]);
+  for (const a of M30) for (const id of [left[0],right[0]]) {
+    assert.ok(a.shown.includes(id));
+    compare(pose(a,id,0),pose(M29.at(-1),id,1),'M30 displaced '+id);
+  }
+  // Keep the independently selectable alignment points on both sides.
+  for (const [i,side] of ['L','R'].entries()) {
+    const frame='Frame_0'+(8-i), rail='Cockpit_0'+(8-i), pin='Armor_07_'+side;
+    const pair=(a,x,y)=>assert.ok(a.mates.some(m=>m.a===x && m.b===y),'Missing '+x+' to '+y);
+    pair(pages.M11[i],'Cockpit_'+(30-i),rail);
+    pair(pages.M15[i],'Cockpit_0'+(6-i),'Frame_03_Neck');
+    pair(pages.M22[i],'Frame_01_'+side,pin);
+    pair(pages.M23[i],pin,rail);
+    for (const j of [0,2]) {
+      const shot=M30[3*i+j];
+      pair(shot,frame+'_Rim',frame);
+      assert.deepEqual(shot.runs[0].axis,[i?-1:1,0,0]);
+    }
+  }
+}
+
 function checkConversion(models) {
   const {groups,parked}=models.Combined.guide.transfer;
   const picked=new Set(groups.flatMap(r=>r.keys));
-  assert.equal(groups.length,16);
+  assert.equal(groups.length,18);
   assert.equal(picked.size,groups.flatMap(r=>r.keys).length);
   assert.equal(parked.length,11);
   assert.ok(!parked.some(k=>picked.has(k)));
@@ -312,8 +404,8 @@ function checkConversion(models) {
         assert.ok(!routeCursor(way,models,s.id,s.actions.length+1));
       }
     }
-    assert.equal(list.length,256);
-    assert.equal(count,71);
+    assert.equal(list.length,263);
+    assert.equal(count,72);
     assert.equal(resolve(routeCursor(way,models))[0],list[0][0]);
     for (const group of groups) for (const mark of [group.standalone,group.combined]) {
       const [id,a]=resolve(handoffLink(way,models,mark));
@@ -348,6 +440,7 @@ function checkConversion(models) {
 }
 
 export async function kinematicTest(models,probes,packed,meshes) {
+  checkSequence(Object.values(models).map(m=>m.guide));
   checkConversion(models);
   const bytes=gunzipSync(Buffer.from(packed,'base64'));
   const data=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'');
@@ -368,6 +461,7 @@ export async function kinematicTest(models,probes,packed,meshes) {
     const parts=new Map();
     addParts(parts,data.scenes.find(scene=>scene.name===mode),masters,meshes);
     assert.equal(parts.size,model.ids.length+Number(!!model.extra));
+    checkPitch(mode,model,parts);
     cameras.push(...occlusion(parts,model.guide));
     for (const j of Object.values(model.guide.springs)) {
       checkSpring(parts,j);
@@ -446,10 +540,10 @@ export async function kinematicTest(models,probes,packed,meshes) {
   const main=cameras.filter(c=>!c.loop && !c.packet && !c.approach);
   const extra=cameras.filter(c=>c.packet);
   assert.equal(extra.length,47);
-  assert.equal(approach,100);
-  assert.equal(exitRoutes,100);
+  assert.equal(approach,102);
+  assert.equal(exitRoutes,102);
   assert.equal(cameras.filter(c=>c.approach).length,approach);
-  assert.equal(cameras.length,606);
+  assert.equal(cameras.length,623);
   console.log('PASS',approach,'approaches and',exitRoutes,'withdrawals joined to their exact pose');
   assert.equal(prepActions,45);
   assert.equal(prepPairs,63);
@@ -458,7 +552,7 @@ export async function kinematicTest(models,probes,packed,meshes) {
   assert.ok([...prepPlanes].every(c=>planes.has(c)));
   console.log('PASS',extra.length,'reversible preparation actions,',prepPairs,'surface pairs and',prepCuts,'live cuts');
   const weakest=main.reduce((a,b)=>a.average<b.average?a:b);
-  assert.equal(main.length,357);
+  assert.equal(main.length,364);
   console.log('PASS',cameras.length,'camera checks including activity loops, minimum guide shot mean',
     weakest.id,(100*weakest.average).toFixed(1)+'% of moving group visible');
   assert.equal(masters.size,Object.keys(meshes).length);
@@ -466,10 +560,10 @@ export async function kinematicTest(models,probes,packed,meshes) {
   assert.equal(planes.size,Object.values(models).reduce((n,m)=>n+m.sections.length,0));
   assert.equal(slices,181);
   console.log('PASS',slices,'live cuts using all',planes.size,'bearing planes');
-  assert.equal(matches,477);
-  assert.equal(paired,352);
+  assert.equal(matches,487);
+  assert.equal(paired,359);
   console.log('PASS',matches,'matching surface points across',paired,'actions');
-  assert.equal(removed,325);
+  assert.equal(removed,330);
   console.log('PASS',removed,'teardown operations with matching spring position and reversible travel');
   assert.equal(loops,32);
   console.log('PASS',loops,'cycles with continuous motion at every transition');

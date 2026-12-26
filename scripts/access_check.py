@@ -28,6 +28,9 @@ PACKETS = {
     'base': ids('F03_A F03_B F03_C F03_Link_L F03_Link_R F03_Neck'),
     'seat': ids('C02_A C02_B C02_C C02_D C02_E C02_F C02_G')
 }
+# Each F07/F08 side arrives at the head with its surround already on.
+# An independent axial insertion proof is required for *each* incoming pair.
+SURROUNDS = {'Frame_07':-1.,'Frame_08':1.}
 AXES = np.vstack((np.eye(3),-np.eye(3)))
 FREE = .05  # Extra space past the separating plane, in drawing units.
 
@@ -190,12 +193,36 @@ def release(label,items,boxes,moving,fixed,first,shots):
     raise ValueError(('No clear approach',label,moving,blocked))
 
 
+def fit_surrounds(mode, shots):
+    """Isolate a half BEFORE bringing the assembled pair up to the face."""
+    for index,(frame,sign) in enumerate(SURROUNDS.items(),1):
+        rim=frame+'_Rim'
+        view,posed=next((name,s) for name,s,_,_ in shots if frame in s)
+        if rim not in posed or not np.allclose(posed[rim],posed[frame],atol=2.e-8,rtol=0.):
+            raise ValueError((view,'surround must arrive seated',frame))
+        items={k:body(mode,k) for k in (frame,rim)}
+        if not (items[frame]^items[rim]).is_empty():
+            raise ValueError('surround crosses frame at rest')
+        boxes={k:obj.bounding_box() for k,obj in items.items()}
+        d=np.array([sign,0.,0.])
+        gap,_=clearance(boxes,{rim},{frame})
+        length,pairs,stats=proof(mode+' '+rim,items,boxes,{rim},{frame},d)
+        yield dict(mode=mode,chapter='surround',change=index,side='stage',view=view,
+                   next_use=view,withdrawal=1,groups=2,moving=rim,fixed=frame,
+                   outward=' '.join(format(t,'.12g') for t in d),
+                   offset_BU=format(length,'.12g'),axis_gap_BU=format(gap,'.12g'),
+                   close_pairs=pairs,intervals=stats['intervals'],queries=stats['queries'],reserve_BU=RESERVE)
+
+
 def check(mode,steps,*,prep=False):
     packets=[] if prep else [
         group-ids('C02_F') if mode=='Combined' else group for group in PACKETS.values()]
     shots=list(fixtures(steps))
     actions={k:a for k,_,_,a in shots}
     rows=[]
+    if not prep and mode in ('Frame','Combined'):
+        packets.extend({k,k+'_Rim'} for k in SURROUNDS)
+        rows.extend(fit_surrounds(mode,shots))
     for change,(side,view,at,poses,groups) in enumerate(changes(shots,packets),1):
         items={k:body(mode,k).transform(t[:3]) if not np.array_equal(t,EYE)
                else body(mode,k) for k,t in poses.items()}

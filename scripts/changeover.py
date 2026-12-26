@@ -21,14 +21,14 @@ from solid_mesh import solid, np
 DOORS={'Cockpit_17','Cockpit_17_Door_L','Cockpit_17_Door_R'}
 KEEP={
     'A01':[6,7,8,9], 'M24':[6,7,8,9,10],        # mast on the left half
-    'A02':[4,5,6], 'M25':[4,5,6,11,12],         # retain open rear carrier
-    'A03':[3,4,5,6], 'M26':[3,4,5,6],           # cheeks on their yoke
+    'A02':[4,5,6], 'M25':[4,5,12,13],         # retain open rear carrier
+    'A03':[3,4,5,6], 'M26':[3,4,5,6,7],           # cheeks on their yoke
     'A04':[2,3,4,5], 'M27':[2,3,4,5],           # both eye foils stay on
     'A06':[5,10],                               # no service cycles
     'A08':[], 'A09':[3], 'M34':[],              # outer antenna
     'A10':[2,3], 'M02':[2,3],                   # folded red stand
     'A13':[2],                                  # grille with front lip
-    'A15':[], 'A16':[2,3,4,5], 'M20':[4],       # liners and rear rail
+    'A15':[4], 'A16':[1,2,3,4,5], 'M20':[4],       # liners and rear rail
     'F07':[], 'M28':[],                         # inner antenna
     'C01':[], 'C02':[5,6], 'M07':[4,7],         # sight out, keep console
     'C04':[2,4], 'M10':[2,4],                   # paired lattices
@@ -145,7 +145,7 @@ def match(origins,edges):
     b=origins['Combined']
     e=set().union(*(g for mode,g in edges.items() if mode!='Combined'))
     other=edges['Combined']
-    if set(b)-set(a)!={'Cockpit_02_F'} or len(a)!=122 or len(b)!=112:
+    if set(b)-set(a)!={'Cockpit_02_F'} or len(a)!=124 or len(b)!=114:
         raise ValueError(('Spare and temporary parts differ',set(b)-set(a)))
     parked=sorted(set(a)-set(b))
     if len(parked)!=11 or {p for p in e if not set(p)&set(parked)}!=other:

@@ -1,5 +1,9 @@
 # RX-78-2 GUNDAM · EXCEED MODEL TRINITY
 
+**v0.3.2 · Git 工程快照**　[离线交互网页](release/index.html) · [四套工程](checkpoints/) · [七视图](previews/v0.3.2/) · [125 件验收](references/appearance/Pass.csv)
+
+下载当前分支后打开 `release/index.html`，可浏览模型、图集和安装说明。下列 GitHub Pages、Release 和附件仍对应已发布的 v0.3.0。
+
 **[打开最新交互模型 · Open viewer](https://thomasxu-17.github.io/GUNDAM-CAPSULE/)**　｜　[下载离线网页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.0/index.html)　｜　[下载 Blender 工程](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.0/Blender.zip)　｜　[v0.3.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.0)
 
 用一套零件组出外甲、内构、核心战机驾驶舱和合体胸像。点选零件能查到说明书编号，跟随 **安装说明** 可以逐步装配、拆卸和换装。网页支持中英文，浏览无需安装 Blender。
@@ -7,6 +11,14 @@
 [![RX-78-2 合体模型与四套装配选择界面](references/Viewer.png)](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/)
 
 **先试三个动作**　[掀开胸门拉出座舱](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#play/hatch) · [剖开颈座看双销锁止](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#slice/M36/1/2) · [三套成品换装成合体](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#merge)
+
+**[四册装配逻辑复核](references/AssemblyLogic.md)**　按步骤追查预装、换装和留件，按 [零件 ID](references/logic/Parts.csv) 查看原图页码、配合件、运动和实拍线索。表内数字验收与原图推定分开记录。
+
+**v0.3.2 外观与装配**　[第二轮外观精修](references/appearance/README.md)从 Armor_26 开始，按 16 批复核原册 85 个编号的 125 个实例。与[第一轮装配复核](references/logic/Validation.md)相比，[113 份母件](references/logic/Delta.csv)中有 104 份改形，9 份保留。[逐件记录](references/appearance/Pass.csv)列出说明书页码、四路实拍、形面与保留面、配合间隙和换装。独立内构的炮座薄框仍可沿轴直接抽出，保持力未测。
+
+[早期面柱与顶架试验](references/MaskSpine.md)及[成品开脸、顶盖展开复测](references/video/Retest.csv)保留原测试版本。视频补充玩法仅用于复核形态与让位空间。
+
+**v0.3.1 本地开发版**　[颈部俯仰和四杆联动](references/NeckPitch.md) 已接入内构和合体工程。在 Blender 里选 `Neck Pitch`，拖动自定义属性 `Pitch (deg)`。拆头前回到 0°。上方公开下载仍为 v0.3.0。
 
 **v0.3.0** 增加了 78 步安装说明、357 个安装动作和 32 组玩法。可以拖动行程、放大原图，或切换到剖面观察弹片、铰链和止挡。111 份共享母件对应 123 个零件实例。已完成数字几何与指定运动检查，实物配合、打印补偿和拆装寿命仍待验证。
 
@@ -30,11 +42,11 @@
 
 用 Blender 5.3.1 按[四册装配图](Official_Manual/README.md)建立的分件模型。要查看合体，请打开 [Combined.blend](checkpoints/Combined.blend)。四个场景都通过相对路径 `//../assets/Parts.blend` 链接同一个[母件库](assets/Parts.blend)。**复制工程时请一起保留 `checkpoints/` 和同级 `assets/`。** 浏览无需运行脚本。需要单文件时可用[离线网页](release/index.html)。运行 `python scripts/bundle.py` 会把四个工程、母件库、清单、编号图和可选的拆装演示脚本打进 `exports/Blender.zip`。加入 `--viewer` 会用 Node.js 核对同版本网页，并将离线网页、四张七视图和演示指南放进压缩包。解压后无需联网或安装 Node.js。
 
-[123 件编号图](references/Parts_Index.png) · [说明书对照](references/README.md) · [版本预览](previews/) · [工程哈希](manifests/assets.json)
+[125 件编号图](references/Parts_Index.png) · [说明书对照](references/README.md) · [版本预览](previews/) · [工程哈希](manifests/assets.json)
 
 想反馈问题或一起修正模型？请看[模型修正与贡献指南](CONTRIBUTING.md)，从零件编号、说明书依据和同视角对比图开始。
 
-**参与 3D 打印与拆装验证**　从 [123 件任务索引](references/print/Tasks.md)认领一个零件或一组配合件，按[打印构建流程](references/print/Build.md)修复、试切片和复测。欢迎提交[实测数据与失败记录](references/print/Trial.md)。目前整套模型仍待实物验证。
+**参与 3D 打印与拆装验证**　从 [125 件任务索引](references/print/Tasks.md)认领一个零件或一组配合件，按[打印构建流程](references/print/Build.md)修复、试切片和复测。欢迎提交[实测数据与失败记录](references/print/Trial.md)。目前整套模型仍待实物验证。
 
 ## 一起装一遍
 
@@ -56,10 +68,10 @@
 
 | 工程 | 装配内容 | 网格对象 | 分件清单 | v0.3.0 |
 | --- | --- | ---: | --- | --- |
-| [Armor](checkpoints/Armor.blend) | 头部外甲、领甲和独立支架 | 47 | [清单](manifests/Armor.json) | [七视图](previews/v0.3.0/Armor.png) |
-| [Frame](checkpoints/Frame.blend) | 头部内构、传感器和独立支撑 | 35 | [清单](manifests/Frame.json) | [七视图](previews/v0.3.0/Frame.png) |
-| [Cockpit](checkpoints/Cockpit.blend) | 核心战机驾驶舱、起落架、底座和备用瞄准镜 | 41 | [清单](manifests/Cockpit.json) | [七视图](previews/v0.3.0/Cockpit.png) |
-| [Combined](checkpoints/Combined.blend) | 三套零件按合体说明书装配的胸像 | 111 | [清单](manifests/Combined.json) | [七视图](previews/v0.3.0/Combined.png) |
+| [Armor](checkpoints/Armor.blend) | 头部外甲、领甲和独立支架 | 47 | [清单](manifests/Armor.json) | [七视图](previews/v0.3.2/Armor.png) |
+| [Frame](checkpoints/Frame.blend) | 头部内构、传感器和独立支撑 | 37 | [清单](manifests/Frame.json) | [七视图](previews/v0.3.2/Frame.png) |
+| [Cockpit](checkpoints/Cockpit.blend) | 核心战机驾驶舱、起落架、底座和备用瞄准镜 | 41 | [清单](manifests/Cockpit.json) | [七视图](previews/v0.3.2/Cockpit.png) |
+| [Combined](checkpoints/Combined.blend) | 三套零件按合体说明书装配的胸像 | 113 | [清单](manifests/Combined.json) | [七视图](previews/v0.3.2/Combined.png) |
 
 每张图为 4200 × 2700 像素，含前方斜视、正面、侧面、背面、俯视、局部特写和后方斜视。正面、侧面和背面使用相同的正交比例。四张图分别放大外甲面罩、内构光学机构、驾驶员和合体头盔。
 
@@ -68,7 +80,7 @@
 在 Blender 的大纲视图搜索编号。外甲 01–34 共 47 个对象，内构 01–21 共 35 个对象，驾驶舱 01–30 共 41 个对象。独立驾驶舱显示 40 个对象，另一个瞄准镜在 Cockpit | Spare gunsight 集合中隐藏。
 
 - Armor_15_V_Fin 对应外甲 15 号天线。Frame_17_Front_L 对应内构 17 号前左球头杆。Cockpit_02_E 对应驾驶舱 02 号组件中的舱盖。
-- `part_id` 标识实例，`geometry_id` 指向唯一的网格。不同位置的同款件可单独选中和复位。123 个实物实例对应 [111 份母件](manifests/Parts.json)。例如四根 `Frame_17` 杆共用一份，左右镜像有结构差异的件各自保留。合体全部沿用这套母件。
+- `part_id` 标识实例，`geometry_id` 指向唯一的网格。不同位置的同款件可单独选中和复位。125 个实物实例对应 [113 份母件](manifests/Parts.json)。例如四根 `Frame_17` 杆共用一份，左右镜像有结构差异的件各自保留。合体全部沿用这套母件。
 - 合体不使用 Armor 22、Frame 02、Cockpit 02 的舱盖以及 10、15、16、18、20、21、23 和两只 24。合体时改用瞄准镜，重新配置支撑盘、活塞、机首框架和舱体。
 - 如需分开展示，切到 Scripting 工作区，选择工程内的 assembly.py，按 Alt+P 运行一次。回到 3D 视图，按 N 打开 RX-78-2 侧栏。Spread parts 展开，Fit selected 复位选中件，Fit all 全部复位。按 Home 可将所有可见零件移入视野。复位基于检查点中的初始变换，建议将手工改动另存为新文件。
 
@@ -85,7 +97,7 @@ Z 向上，负 Y 为正面，尺寸使用相对单位。说明书未提供零件
 ## 目录和版本
 
 - `checkpoints/` 中只有四个装配工程。`manifests/Parts.json` 记录母件、几何哈希和重复实例。清单记录零件号、名称、装配状态、原点、XYZ 欧拉角（弧度）、尺寸和面数。`manifests/assets.json` 记录四个工程、母件库的 SHA-256 和各模式验收数据。
-- `previews/v0.1.0/` 存放初始版图像，[v0.2.0](previews/v0.2.0/) 保留 P0 预览，[v0.3.0](previews/v0.3.0/) 存放当前版本图像。每次发布按[版本号约定](CONTRIBUTING.md#版本号约定)使用独立目录。`a.b.c` 的三位分别表示大版本里程碑、功能变化和模型变化。每个目录都包含 `Armor.png`、`Frame.png`、`Cockpit.png` 和 `Combined.png`。常规建模和试渲不写入这些目录。
+- `previews/v0.1.0/` 存放初始版图像，[v0.2.0](previews/v0.2.0/) 保留 P0 预览，[v0.3.0](previews/v0.3.0/) 存放已发布的图像。[v0.3.2](previews/v0.3.2/) 对应本轮快照。每次发布按[版本号约定](CONTRIBUTING.md#版本号约定)使用独立目录。`a.b.c` 的三位分别表示大版本里程碑、功能变化和模型变化。每个目录都包含 `Armor.png`、`Frame.png`、`Cockpit.png` 和 `Combined.png`。常规建模和试渲不写入这些目录。
 - `scripts/` 包含建模、材质、相机、灯光、预览、装配辅助和验证脚本。`configs/` 设置装配模式、编号范围、头部俯角和渲染参数。
 - `Official_Manual/` 保存原图和 PDF。`references/` 存放说明书对照及当前的零件编号图。`assets/` 存放共享母件库，`textures/` 存放贴图。
 - `build/`、`renders/`、`exports/`、`cache/` 分别用于临时工程、单帧渲染、导出和缓存。Git 忽略这些目录的临时内容。

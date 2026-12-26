@@ -31,10 +31,14 @@ CAPTIONS = {
     'lift folded ram': ('保持折叠角度，取出横轴','Lift the folded strut off the axle'),
     'fold ram': ('把红支柱转到折叠位置','Fold the red strut down'),
     'brace up': ('释放底销，提起支架','Release the base pin and lift the support'),
-    'cradle': ('抬起前缘，向前退出托板','Lift the front edge and withdraw the deck'),
+    'feed deck tab': ('保持前缘抬起，抽出后舌','Keep the nose raised and withdraw the rear tab'),
+    'level deck': ('后舌留在槽口，略抬托板前缘','Leave the tab at the entrance and raise the front of the deck'),
+    'cradle': ('沿斜槽稍向前拉，让后舌离开槽底','Pull the deck forward a little to free the rear tab'),
     'spoiler': ('沿中央销向前退出蓝色前缘','Ease the trim forward along the centre pin'),
     'grill': ('从托板提起格栅组件','Lift the grille off the deck'),
-    '+rear rail L': ('把左侧重新接回后横梁','Rejoin the left rail to the rear bridge'),
+    '+rear rail R': ('扶住后梁，将两侧领甲一同推回','Hold the rear bridge and slide both rails back in'),
+    'lower collar': ('保持导销浅插，向上提起整副领框','Lift the whole collar with both pilots engaged'),
+    'seat left collar': ('解开左轴套，稍向外滑，勿脱开后梁','Release the left socket and slide it out slightly, keeping the pilot engaged'),
     'lower half frame': ('保持侧向间隔，向上取框','Keep the side offset and lift the half frame'),
     'seat right frame': ('释放右轴套，平移让开右销','Unlatch the right socket and slide clear'),
     'close left frame': ('释放左销，向外抽开左侧领甲','Release the left pin and remove the left rail'),
@@ -151,6 +155,7 @@ for s,zh,en in [('L','左','left'),('R','右','right')]:
     side('wheel * outward','释放分叉轴，取下*轮','Release the split tip and remove the * wheel')
     side('nose clamp *','从球座取下*机首','Remove the * nose half from the socket')
     side('park arm *','连杆让开，退出*臂','Withdraw the * arm with its link parked')
+    side('open arm *','向外拉开*摆臂，避开横销','Ease the * arm out to clear the cross pin')
     side('+open arm *','向内收回*摆臂','Bring the * arm back in')
     side('swing link *','向外转开*小连杆','Park the * link clear of its pin')
     side('spread *','拉开*臂，让横销脱开','Ease the * arm off the cross pin')
@@ -174,12 +179,14 @@ for s,zh,en in [('L','左','left'),('R','右','right')]:
         side('+align rod '+end+' *','转回*'+cn+'球头杆','Return the * '+end+' rod')
     side('rotor * outward','释放短销，分离*盘','Release the short pin and remove the * disk')
     side('shoulder * outward','释放长销，抽出*肩组件','Release the long pin and remove the * shoulder')
-    side('+take frame *','将*内框单独装回','Refit the bare * frame')
-    side('reseat barrel *','连同炮管取下*内框','Remove the * frame with its barrel')
+    side('+take frame *','装回*炮座薄框','Refit the * cannon surround')
+    side('reseat barrel *','取下*炮座薄框，炮管留在原位','Remove the * surround and leave the barrel in place')
 
 
 def reverse_caption(run):
     name=run['path'].removeprefix('installed ')
+    if name=='cheek L' and run['stop']==35. and run['start']==70.:
+        return '将两颊重新向外展开，给内脸让位','Swing both cheeks out again to clear the inner face'
     if name=='side swing L' and run['start']<run['stop']:
         return '绕后轴合拢两侧头甲','Swing both shells closed'
     if name=='seat -Y door open':

@@ -23,7 +23,7 @@ Frame,F04,4,将四根球头杆装入颈座,Frame_15 Frame_17_Front_L Frame_17_Fr
 Frame,F05,4,装后支撑盘并套入前后四缸,Frame_01_L Frame_01_R Frame_21_L Frame_21_Foot_L Frame_21_R Frame_21_Foot_R Frame_20 Frame_19,F04
 Frame,F06,5,扣球头并接两支前缸,,F03 F05
 Frame,F07,6,组装天线,Frame_09 Frame_10 Frame_11,
-Frame,F08,6–7,夹装天线、顶置单元和面部,Frame_07 Frame_08 Frame_13 Frame_14,F07
+Frame,F08,6–7,夹装天线、顶置单元和面部,Frame_07 Frame_08 Frame_07_Rim Frame_08_Rim Frame_13 Frame_14,F07
 Frame,F09,7,装眉框,Frame_12,F08
 Frame,F10,8,装两侧后框,Frame_04 Frame_05,F09
 Frame,F11,8,装后盖,Frame_02,F10
@@ -65,14 +65,14 @@ Combined,M21,22,半框侧装后合另一边,,M19 M20
 Combined,M22,23,肩销短端装入圆盘,Armor_07_L Armor_07_R Frame_01_L Frame_01_R,
 Combined,M23,23,肩销长端连同圆盘装入躯干,,M21 M22
 Combined,M24,24–25,打开头顶夹装传感器和面柱，再复盖,Armor_02_A Armor_02_A_R Armor_02_B Armor_02_C Armor_26 Frame_13,
-Combined,M25,25–26,拆开后脑，接后中架并装下巴,Armor_01_Frame Armor_01_Arm_L Armor_01_Arm_R Armor_18,M24
+Combined,M25,25–26,拆开后脑，接后中架并装下巴,Armor_01_Frame Armor_01_Arm_L Armor_01_Arm_R Armor_01_D Armor_18,M24
 Combined,M26,27–28,装颊板、颚架及面部内构,Armor_19 Armor_20 Armor_21 Frame_14,M25
 Combined,M27,28,贴箔，装眼罩，合拢面罩,Armor_06_L Armor_06_R Armor_17,M26
 Combined,M28,29,预组内天线,Frame_09 Frame_10 Frame_11,
-Combined,M29,29–30,穿接两侧头架、内天线及眉框,Frame_07 Frame_08 Frame_12,M27 M28
+Combined,M29,29–30,穿接两侧头架、内天线及眉框,Frame_07 Frame_08 Frame_07_Rim Frame_08_Rim Frame_12,M27 M28
 Combined,M30,31–32,分别取框、入炮管、复框,Armor_09 Armor_10,M29
 Combined,M31,33,装后框和后箍,Frame_04 Frame_05 Armor_01_C,M30
-Combined,M32,34–35,装回侧甲，关后盖,Armor_01_L Armor_01_R Armor_01_D,M31
+Combined,M32,34–35,装回侧甲，关后盖,Armor_01_L Armor_01_R,M31
 Combined,M33,35,装左右炮罩,Armor_03 Armor_04,M32
 Combined,M34,36,预装外天线、眉檐和定位键,Armor_14 Armor_15 Armor_16 Armor_13 Armor_12,
 Combined,M35,37,外天线叠入内天线，定位键入孔,,M33 M34

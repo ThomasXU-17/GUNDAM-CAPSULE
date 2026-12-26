@@ -58,7 +58,8 @@ def recipe(anchor,kind):
     if kind=='crown':
         return [(anchor,i,None) for i in (4,3,2,1)]
     if kind=='shell':
-        return ([('M25',9,'A01_Frame A01_Arm_R')]+[('M25',i,None) for i in (7,6,5,4)]
+        return ([('M25',10,'A01_Frame A01_Arm_R'),
+                 ('M25',8,'A01_Frame A01_Arm_R A01_Arm_L')]+[('M25',i,None) for i in (6,5,4)]
                 +[(anchor,i,None) for i in (3,2,1)])
     if kind=='base':
         return [('F01',i,None) for i in (8,5,3,2,1)]

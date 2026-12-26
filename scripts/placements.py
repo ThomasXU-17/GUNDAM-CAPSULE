@@ -26,6 +26,7 @@ REPEATS = {
 # Extra physical components within the numbered sets. IDs of the original
 # parts are retained, so assembly annotations remain valid.
 SUBPARTS = {
+    'Frame_07_Rim':'Frame_07','Frame_08_Rim':'Frame_08',
     'Armor_01_Arm_L':'Armor_01_L', 'Armor_01_Arm_R':'Armor_01_R',
     'Armor_01_Frame': 'Armor_01_D', 'Armor_02_A_R': 'Armor_02_A',
     'Armor_11_Ram': 'Armor_11', 'Frame_03_Neck': 'Frame_03_A',
@@ -165,6 +166,8 @@ def frame(mode):
             # below the raised internal V, instead of behind the lenses.
             m = m @ translate(0,-.12,.598)
         poses[f'Frame_{n:02}'] = m
+        if n in (7,8):
+            poses[f'Frame_{n:02}_Rim'] = m
     return poses
 
 

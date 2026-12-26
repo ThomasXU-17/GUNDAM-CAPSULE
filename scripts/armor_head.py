@@ -198,11 +198,18 @@ def crown(refined):
     window(.05,.311,.276,.309,.116,'dark',.033)
     window(.089,.268,.225,.261,.086,'black',.024)
     window(.105,.223,.181,.218,.057,'crimson',.017)
+    # A02_C has a dark reveal followed by an inset red trapezoid, not
+    # a single uniformly lit plate. Keep the draw angle of the return.
+    window(.114,.204,.166,.201,.045,'crimson',.016)
     window(.118,.193,.154,.193,.05,'ruby',.019)
+    window(.120,.176,.139,.176,.025,'red',.013)
     for s in [-1,1]:
         little_mark(s,.361,-1.473,3.38)
     label('CAUTION',(0,-1.352,3.552),.069,'red',(.26,0,0))
     part(26,'Mask_Spine')
+    # This blank reserves insertion space before the front pads are
+    # counterbored. Do not let a mating part grow into a weight pocket.
+    # Finish the post and both keyed bearing ledges in mask_spine.py.
     box((0,-1.325,1.598),(.294,.31,2.242),'dark',.046)
     for i in range(6):
         box((0,-1.482,.765+.31*i),(.212,.032,.119),'black',.008)
@@ -211,8 +218,10 @@ def crown(refined):
     rod((0,-1.315,.61),JAW,.18,'dark',.021,.154)
     cyl((-.105,y,z),(.105,y,z),.096,'gunmetal',48,.008)
     cyl((-.219,y,z),(.219,y,z),.054,'steel',48,.003)
-    cyl((-.191,-1.319,2.613),(.191,-1.319,2.613),.131,'gunmetal')
-    cyl((-.21,-1.319,2.613),(.21,-1.319,2.613),.065,'steel')
+    from retainers import DESIGN
+    centre = DESIGN['mask_spine']['axle_yz']
+    cyl((-.191,*centre),(.191,*centre),.131,'gunmetal')
+    cyl((-.21,*centre),(.21,*centre),.065,'steel')
 
 def bottom(y):
     return spline([(-1.54,.095),(-1.15,.072),(-.48,.096),(.064,.112),(.45,.19),(1.028,.163),(1.398,.199)],y)[0]

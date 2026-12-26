@@ -77,14 +77,23 @@ class AssemblyRestraints(unittest.TestCase):
         # as at C13. C01 is the only downward exit without a tabletop.
         exits={ (r['mode'],r['axis']): r['members'].split()
                 for r in read_table('Withdrawals') if r['status']=='clear'}
-        self.assertEqual(set(exits),{('Cockpit','+Z'),('Cockpit','-Z')})
+        # Only the two new empty-gun surrounds can slide free sideways.
+        # Once A03/A04 are installed in Combined these same exits must close.
+        self.assertEqual(set(exits),{('Cockpit','+Z'),('Cockpit','-Z'),
+                                     ('Frame','+X'),('Frame','-X')})
+        self.assertEqual(exits['Frame','+X'],['Frame_08_Rim'])
+        self.assertEqual(exits['Frame','-X'],['Frame_07_Rim'])
+        support={(r['mode'],r['part']):r for r in read_table('Supports')}
+        for k in ('Frame_07_Rim','Frame_08_Rim'):
+            self.assertTrue(support['Frame',k]['minus_z'])
+            self.assertTrue(support['Combined',k]['minus_z'])
         self.assertEqual(exits['Cockpit','-Z'],['Cockpit_01'])
         steps=read_table('Steps')
         plane={key for r in steps if r['mode']=='Cockpit' and r['step']<='C09'
                for key in r['parts'].split()}
         self.assertEqual(set(exits['Cockpit','+Z']),plane)
         self.assertEqual(sum(int(r['group_exits'])+int(r['single_exits'])
-                             for r in read_table('Restraints')),2)
+                             for r in read_table('Restraints')),4)
 
     def test_aircraft_without_its_stand(self):
         rows=read_table('Airframe')

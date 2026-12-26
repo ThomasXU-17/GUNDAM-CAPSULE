@@ -3,7 +3,7 @@
 Run after the print, step and interval audits. No Blender or cached scans
 are needed. Ordinary geometry tests remain independent of publication files.
 """
-from collections import defaultdict
+from collections import Counter, defaultdict
 import csv
 import hashlib
 import json
@@ -219,7 +219,8 @@ class ReportTests(unittest.TestCase):
         import numpy as np
         from handoffs import EYE, relocation, snapshot, unpack
         proof=table('assembly/Transfers')
-        self.assertEqual(len(proof),75)
+        self.assertEqual(Counter(r['mode'] for r in proof),{'Armor':12,'Frame':11,'Cockpit':15,'Combined':33})
+        self.assertEqual(sum(int(r['moved']) for r in proof),336)
         book=read('references/assembly/Guide.json')
         digest=table('assembly/GuideCheck')[0]['guide_sha256']
         visits=iter(proof)

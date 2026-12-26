@@ -139,5 +139,6 @@ export function verify(version, html, draft = false) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const version = process.argv[2];
   checkHistory(version);
-  verify(version, read('release/index.html').toString('utf8'));
+  const file = process.argv.includes('--review') ? 'cache/viewer/review/index.html' : 'release/index.html';
+  verify(version, read(file).toString('utf8'));
 }

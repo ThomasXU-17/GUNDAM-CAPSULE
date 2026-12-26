@@ -208,7 +208,8 @@ def pivots(mode,entries):
         yield cut('lift crown','crown hinge','Armor_02_B','Armor_02_A',.086,-.33)
         yield cut('lift crown','crown hinge','Armor_02_B','Armor_02_A_R',.086,.33)
         yield cut('jaw clip','chin hinge','Armor_18','Armor_26',.054,.16)
-        yield cut('rear pivot','rear panel','Armor_01_D','Armor_01_Frame',.069,-.553)
+        from nape_register import SHAFT_RADIUS, SECTION_X
+        yield cut('rear pivot','rear panel','Armor_01_D','Armor_01_Frame',SHAFT_RADIUS,-SECTION_X)
         from helmet_links import R
         for s,side in SIDES:
             yield cut('link pivot '+side,'side swing '+side,

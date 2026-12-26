@@ -385,6 +385,8 @@ def side_case(sign,refined):
     # The cannon saddle projects above the curved cranial arch.
     rod((s*.61,-.928,2.25),(s*.65,-.85,2.128),.141,G)
     conform_case()
+    from cannon_rim import frame_rim
+    frame_rim(s)
     part(4 if s>0 else 5,'Occipital_Rail')
     outline=[(.115,.122),(.806,.122),(.968,.297),(.968,1.077),(.83,1.197),(.59,1.197),
              (.514,1.124),(.13,1.124),(.13,.783),(.09,.69),(.09,.55),(.115,.457),(.115,.122)]
@@ -422,8 +424,14 @@ def upper_scanner(refined):
     a,b=(0,-.621,2.835),(0,-1.113,2.835)
     for t0,t1,r,m in [(0,.81,.204,G),(.19,.27,.226,D),(.66,.775,.223,T),
                        (.8,.87,.198,S),(.86,.91,.166,B),(.89,.96,.119,T),
-                       (.95,.985,.086,'glass'),(.96,.981,.052,'cyan')]:
+                       (.95,.965,.086,'black')]:
         sleeve(a,b,t0,t1,r,m,32)
+    # F13, manual Frame p.6. Recess the optic within a turned annular
+    # shoulder. The outer bezel and bearing datums do not move.
+    turn(a,b,[(.952,.082),(.975,.082),(.985,.078),(.985,.068),
+              (.98,.064),(.952,.064)],BLUED,64)
+    sleeve(a,b,.96,.977,.066,'glass',64,.003,.060)
+    sleeve(a,b,.973,.98,.042,'lens',64,.002,.036)
     torus((0,-1.105,2.835),(0,1,0),.093,.019,S)
     for j in range(10):
         t=j*pi/5

@@ -4,6 +4,10 @@
 
 [机构、拆卸和验证](Mechanisms.md) · [入口与配合面](print/Fits.md) · [四册原图和 PDF](../Official_Manual/README.md) · [123 件编号图](Parts_Index.png) · [共享母件](Solids.md) · [逐步零件清单](assembly/Steps.csv)
 
+实物装好后能怎样活动，可对照[实拍时间码](video/index.html)和[逐组说明](VideoMechanisms.md)。其中[颈部侧倾与转头](VideoMechanisms.md#K04)、[传感器升起](VideoMechanisms.md#K07)、[透明舱盖后翻](VideoMechanisms.md#K13)及[开胸与滑舱](VideoMechanisms.md#K15)分别列出画面依据、工程现状与待测项。新增姿态不计入本页已通过的检查。
+
+按零件或步骤进入[实拍查询](video/index.html)。归位时可对照[侧甲与后盖](VideoMechanisms.md#K18)、[顶盖错台](VideoMechanisms.md#K19)和[头颈接合](VideoMechanisms.md#K21)。全展开从[胸门 K23](VideoMechanisms.md#K23)读起，重点看[背部下片与弧罩](VideoMechanisms.md#K25)、[天线前移](VideoMechanisms.md#K30)和[两颊与下巴](VideoMechanisms.md#K33)。原分册保留说明书装配顺序。
+
 如果拿到的是松散的试件，先看[从散件装到开包状态](Mechanisms.md#从散件装到开包状态)。A01、A02、F01、C01、M01、M07、M24、M25 共八个入口各自提供「散件预装」。[预装表](assembly/Preparation.csv)中的 reference 表示所借用的原动作，anchor 表示接下来的原步骤。
 
 如果同一套实物已经装好，打开[三套 → 合体](../release/index.html#merge)或[合体 → 三套](../release/index.html#split)。先看[组件交接说明](Mechanisms.md#一套零件换装)，再按换装页的序号操作。确认装入位置时可查[各组所用原册动作](assembly/Changeover.csv)。

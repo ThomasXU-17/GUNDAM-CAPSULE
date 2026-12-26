@@ -9,10 +9,10 @@
 | 核对清单 | 合体时留出 | 沿用和换位 | 已装实例 |
 | --- | --- | --- | ---: |
 | [外甲清单](../../Official_Manual/01_外甲.pdf#page=2) · [合体第 2 页](../../Official_Manual/04_合体方法.pdf#page=2) | A22 额架 | A11 由托头改支撑躯干，A07 改接肩盘 | 46 |
-| [内构清单](../../Official_Manual/02_内构.pdf#page=2) · [合体第 2 页](../../Official_Manual/04_合体方法.pdf#page=2) | F02 后盖 | F01 两只后支脚改作肩盘，F03 拆开重组，F16–21 重新配对 | 34 |
+| [内构清单](../../Official_Manual/02_内构.pdf#page=2) · [合体第 2 页](../../Official_Manual/04_合体方法.pdf#page=2) | F02 后盖 | F01 两盘改作肩盘，F03 拆开重组，F16–21 重新配对。F07、F08 各含一只独立薄框 | 36 |
 | [驾驶舱清单](../../Official_Manual/03_核心战机驾驶舱.pdf#page=2) · [合体第 3 页](../../Official_Manual/04_合体方法.pdf#page=3) | C02_E 透明舱盖、C10、15、16、18、20、21、23、24_L、24_R | 装上 C02_F 瞄准镜。C22 作躯干斜架，C17 作胸前翻板，C11/12 改装在胸甲上 | 31 |
 
-点步骤号打开本地安装演示，点「拆」打开对应的退出动作。图中的页码链接到原册。[侧缸伸缩](../../release/index.html#play/brace) · [肩盘旋转](../../release/index.html#play/rotor) · [开门拉舱](../../release/index.html#play/hatch)。
+点步骤号打开本地安装演示，点「拆」打开对应的退出动作。完成安装后可选择试转、试拉或试拆，演示角度和行程以模型为准。图中的页码链接到原册。[侧缸伸缩](../../release/index.html#play/brace) · [肩盘旋转](../../release/index.html#play/rotor) · [开门拉舱](../../release/index.html#play/hatch)。
 
 可从散件开始装[折叠中座](../../release/index.html#prep/M01)、[驾驶舱](../../release/index.html#prep/M07)、[顶盖](../../release/index.html#prep/M24)和[两侧头甲](../../release/index.html#prep/M25)。驾驶舱先留出瞄准镜，到 M07 再从正面送入并向下就位。M26 的颊架从下方托起，再送入面柱后槽。
 
@@ -20,26 +20,26 @@
 
 | 步骤与图页 | 装配动作 | 就位检查 |
 | --- | --- | --- |
-| <a id="M01"></a>[M01](../../release/index.html#install/M01) · [拆](../../release/index.html#remove/M01) · [3–4](../../Official_Manual/04_合体方法.pdf#page=3) | 从预装 F03 抽出蓝灰色球座，放倒中央部件。将 C22 机首拆成左右半片，按侧面放大图把球座夹在中间，斜架下沿对入 F03 两臂之间。 | 球头朝上，斜架尖端朝前下。模型用 F03_A 表示中央部分，F03_B/C 为两臂。球座 F03_Neck 和两支连杆 F03_Link_L/R 各自独立。 |
-| <a id="M02"></a>[M02](../../release/index.html#install/M02) · [拆](../../release/index.html#remove/M02) · [4](../../Official_Manual/04_合体方法.pdf#page=4) | 将 A11 原本折回的红色支柱向上旋出，把下端插进 A05 底脚开口。 | 红色粗榫露在上端，底脚保持水平。 |
-| <a id="M03"></a>[M03](../../release/index.html#install/M03) · [拆](../../release/index.html#remove/M03) · [5](../../Official_Manual/04_合体方法.pdf#page=5) | 将 F03 两侧稍向外拉，先插 A11 的中央粗榫，再调两臂使横销对孔，向内推回。左右小缸向前下转，遇阻稍外拉，销对孔后复位。 | 核对背面中央肋片两侧已收拢。**图中明确需要短暂让位**，固定两臂硬推会挡住销。 |
-| <a id="M04"></a>[M04](../../release/index.html#install/M04) · [拆](../../release/index.html#remove/M04) · [6](../../Official_Manual/04_合体方法.pdf#page=6) | 将 A24、A25 从两侧装在 C22 前端与 A11 之间。小幅调整斜架与支柱，直到上下孔同时对齐。再把 A08_R/L 从外侧穿入下方接点，开槽端扣住支臂。 | 正对孔轴看通孔，按圆圈图排除孔口错台。双耳端向外留给 M16。 |
-| <a id="M05"></a>[M05](../../release/index.html#install/M05) · [拆](../../release/index.html#remove/M05) · [7 上](../../Official_Manual/04_合体方法.pdf#page=7) | 将 C19 和两只 C13 压入 C01 的指定孔。 | 侧视检查高的一侧朝底盘外缘，后方三处躯干安装孔保持空出。 |
-| <a id="M06"></a>[M06](../../release/index.html#install/M06) · [拆](../../release/index.html#remove/M06) · [7 下](../../Official_Manual/04_合体方法.pdf#page=7) | 对照底面小图，把 M04 的 A05 三处定位点对准 M05 底盘孔，竖直装入。 | 躯干向 C19 一侧前倾。确认底脚贴平，放手前检查是否晃动。 |
+| <a id="M01"></a>[M01](../../release/index.html#install/M01) · [拆](../../release/index.html#remove/M01) · [3–4](../../Official_Manual/04_合体方法.pdf#page=3) | 保持 F03 折叠，先沿插孔取下蓝灰球座 F03_Neck。扶两臂转动黑色中座 F03_A，把两支小连杆 F03_Link_L/R 转开。用 C22 左、右机首夹住球座，再把斜架装回两臂之间，逐侧收回摆臂。 | 球头朝上，斜架尖端朝前下。机左摆臂 F03_C、机右 F03_B 仍有大轴支承。小连杆暂时转开，给 M03 横销留位。 |
+| <a id="M02"></a>[M02](../../release/index.html#install/M02) · [拆](../../release/index.html#remove/M02) · [4](../../Official_Manual/04_合体方法.pdf#page=4) | 把 A11 的红柱 A11_Ram 从折叠位向上旋出，将 A11 下榫插进底脚 A05。 | 若从散件起步，先在折叠位把红柱套到横轴上。红色粗榫朝上，底脚放平。 |
+| <a id="M03"></a>[M03](../../release/index.html#install/M03) · [拆](../../release/index.html#remove/M03) · [5](../../Official_Manual/04_合体方法.pdf#page=5) | **先接红柱，再接小连杆。** 将两臂稍向外移，沿斜轴把红柱粗榫插进 F03_A，先收回左右臂套住横销。扶稳中座，再略拉开左臂和连杆，转回小连杆对准球座侧孔，收臂接好上销和横销。右侧同法。 | 第二次让位逐侧进行，另一臂保持接合。遇阻先检查 C22 边缘和球座孔，勿硬转连杆。拆时逐侧松开上销、转开连杆，最后两臂让开横销，斜退红柱。 |
+| <a id="M04"></a>[M04](../../release/index.html#install/M04) · [拆](../../release/index.html#remove/M04) · [6](../../Official_Manual/04_合体方法.pdf#page=6) | 先对正 C22、A11 两端的孔位，机左装 A25，机右装 A24。让各支臂两端同时入位，再从外侧扣入 A08_L/R。 | 顺着孔轴查看有无错台。双耳朝外，耳孔留给 M16。 |
+| <a id="M05"></a>[M05](../../release/index.html#install/M05) · [拆](../../release/index.html#remove/M05) · [7 上](../../Official_Manual/04_合体方法.pdf#page=7) | 将 C01 的长缝和矩形凸台转向前方。把两只 C13 圆挡块压入左右大孔，再将 C19 双脚压进同端的双孔。 | 按侧视图检查 **C19 较高的圆柱朝外，较低的方台朝内**。后方三处凸起留给 A05。C11、C12 护栏留给胸甲。 |
+| <a id="M06"></a>[M06](../../release/index.html#install/M06) · [拆](../../release/index.html#remove/M06) · [7 下](../../Official_Manual/04_合体方法.pdf#page=7) | 把 M04 躯干下的 A05 翻看底面，三孔对正 C01 上的三处凸起，保持底脚水平，竖直落下躯干。 | 中间的锁销到位，两旁定位，底脚贴平。躯干向 C19 一侧前倾。 |
 
 ## 驾驶舱、侧框与胸甲
 
 | 步骤与图页 | 装配动作 | 就位检查 |
 | --- | --- | --- |
-| <a id="M07"></a>[M07](../../release/index.html#install/M07) · [拆](../../release/index.html#remove/M07) · [8–9](../../Official_Manual/04_合体方法.pdf#page=8) | 上掀 C02_E，向前抽出 C02_B。若已取下 C02_F，装回驾驶员头侧。取下控制台透明片 C02_G，将 C09 仪表贴从背面贴上，透明片复位，再把控制台推回 C02_A。 | 已贴好仪表时跳过贴纸操作。透过透明片看见彩色仪表，瞄准镜在头盔上方。 |
-| <a id="M08"></a>[M08](../../release/index.html#install/M08) · [拆](../../release/index.html#remove/M08) · [9–10](../../Official_Manual/04_合体方法.pdf#page=9) | 卸下 C02_E 留存。向两侧取下 C02_C/D，按箭头翻转改向。先将中央座板的滑边对入一侧缺口，合另一侧，再把 C14 两端插入后方。 | 向前抽中央舱，推回到底，对照[第 10 页红圈](../../Official_Manual/04_合体方法.pdf#page=10)确认锁止。保留这一动作的空间。 |
-| <a id="M09"></a>[M09](../../release/index.html#install/M09) · [拆](../../release/index.html#remove/M09) · [11–12](../../Official_Manual/04_合体方法.pdf#page=11) | 将第一根纵梁的前端接入舱后侧，托住整舱，使梁上、下两处销分别对准斜架及下方圆孔。再从另一侧按三支箭头装第二根。两梁为 C07、C08。 | 对照放大图逐孔检查，避免只压进上销。舱沿底座中线位于斜架前下方。 |
-| <a id="M10"></a>[M10](../../release/index.html#install/M10) · [拆](../../release/index.html#remove/M10) · [13 上](../../Official_Manual/04_合体方法.pdf#page=13) | 两边各做一组。将带金色格栅的延伸段接到侧框长边，再把连杆的扁端装进延伸段末端。模型分组为 C25＋27＋29 和 C26＋28＋30。 | 两组互为镜像，圆端在外。装到躯干前先按下图翻转整组。 |
-| <a id="M11"></a>[M11](../../release/index.html#install/M11) · [拆](../../release/index.html#remove/M11) · [13 下](../../Official_Manual/04_合体方法.pdf#page=13) | 分别从两侧把 M10 装到舱侧与纵梁处。按小图同时对准上端销、侧框边及斜连杆。 | 金色格栅朝下，圆端朝上，左右框不挡舱前开口。 |
-| <a id="M12"></a>[M12](../../release/index.html#install/M12) · [拆](../../release/index.html#remove/M12) · [14](../../Official_Manual/04_合体方法.pdf#page=14) | 把蓝灰色 A23 从前方向后沿两侧安装点插入。让 F06 下端穿过 A23 中央开口。对准圆柱和削边柱，向下插回中座的双孔。 | 金色双筒在上，双杆朝前下，球头仍露出。 |
-| <a id="M13"></a>[M13](../../release/index.html#install/M13) · [拆](../../release/index.html#remove/M13) · [15](../../Official_Manual/04_合体方法.pdf#page=15) | C03、C04 分别接 C11、C12 护栏。A34 的中央卡销扣到 A28 格栅前沿，合上 C17_Door_L/R，再把 C17 上端接到格栅下方。翻到背面，将左右盖板对入中央件两侧挂点。 | 正视时黄格栅居中，蓝条横在前缘，C17 黄框标记朝外。保留两侧与前门的开合自由度。 |
-| <a id="M14"></a>[M14](../../release/index.html#install/M14) · [拆](../../release/index.html#remove/M14) · [16](../../Official_Manual/04_合体方法.pdf#page=16) | 前门抬起、侧盖展开，把胸甲对准 A23 和舱顶。先向下翻 C17，再将两侧盖向内下方收合。 | 图示舱顶接点**只作定位，不锁定**。看侧面小图检查盖板下缘，前门应能覆盖舱面且不穿进仪表台。 |
-| <a id="M15"></a>[M15](../../release/index.html#install/M15) · [拆](../../release/index.html#remove/M15) · [17](../../Official_Manual/04_合体方法.pdf#page=17) | 识别 C05、C06 的轮廓和弧形缺口，两侧分别从外向内装到球座旁。 | 缺口避开横轴，颈球上方留空。 |
+| <a id="M07"></a>[M07](../../release/index.html#install/M07) · [拆](../../release/index.html#remove/M07) · [8–9](../../Official_Manual/04_合体方法.pdf#page=8) | 若仍有舱盖，先掀开 C02_E。托住舱体抽出控制台 C02_B。若已取下瞄准镜 C02_F，从前方送到驾驶员头顶，再向下插回头侧。仪表未贴时取下 C02_G，在背面贴 C09，装回透明片和控制台。 | 瞄准镜已在头侧时跳过复装。已贴好的仪表随控制台保留。驾驶员正面透过透明片应能看见仪表。 |
+| <a id="M08"></a>[M08](../../release/index.html#install/M08) · [拆](../../release/index.html#remove/M08) · [9–10](../../Official_Manual/04_合体方法.pdf#page=9) | 保持 C02_E 掀起，从轴槽提起留存。水平抽出机左 C02_D，在舱外转 90°，让导轨滑入座板缺口。机右 C02_C 同法，再从后方装入 C14。 | 按[第 10 页红圈](../../Official_Manual/04_合体方法.pdf#page=10)试拉中央座舱到止挡，再推到底锁住。两壁及 C14 留在原位。回拆先推回座舱，再退 C14、分开两壁。 |
+| <a id="M09"></a>[M09](../../release/index.html#install/M09) · [拆](../../release/index.html#remove/M09) · [11–12](../../Official_Manual/04_合体方法.pdf#page=11) | **先浅接左梁，整舱对孔后再推足。** 把 C08 浅插到机左 C02_D，托住整舱从低位送向躯干，再斜向上抬，让上下销对准斜架及下孔。把 C08 推到底，最后从机右对准三处接口装 C07。 | 两梁应同时接住舱侧和躯干。回拆先横退 C07，再把 C08 退到浅接位，托舱斜下移出。舱已离开躯干后才分开 C08。 |
+| <a id="M10"></a>[M10](../../release/index.html#install/M10) · [拆](../../release/index.html#remove/M10) · [13 上](../../Official_Manual/04_合体方法.pdf#page=13) | 机左将 C26 接 C28，再把 C30 扁端装入延伸段端槽。机右用 C25、C27 和 C29 同法装合。 | 两个三件组分开放。圆端朝外，装前按下图翻向，金色格栅朝下。 |
+| <a id="M11"></a>[M11](../../release/index.html#install/M11) · [拆](../../release/index.html#remove/M11) · [13 下](../../Official_Manual/04_合体方法.pdf#page=13) | 先从机左横向推入 C26、C28、C30，再从机右装 C25、C27、C29。按每侧小图的四支箭头对正上销、框边和斜连杆，圆端内侧横销对准同侧纵梁下部。 | 机左 C30 对 C08，机右 C29 对 C07。检查圆端确实入孔，中央滑座仍能前移。[梁耳和横销](../logic/CockpitParts.md)用于定位。拆时握住整框横退，勿单拉连杆。 |
+| <a id="M12"></a>[M12](../../release/index.html#install/M12) · [拆](../../release/index.html#remove/M12) · [14](../../Official_Manual/04_合体方法.pdf#page=14) | 从前方把 A23 沿 C07、C08 的安装位斜向插入。F06 下端对准托板中央开口，上端对准 F03_Neck 正面双孔，竖直压入。 | 金色双筒在上，双杆朝前下，颈球露出。拆时先退 F06，再沿原路抽出托板。 |
+| <a id="M13"></a>[M13](../../release/index.html#install/M13) · [拆](../../release/index.html#remove/M13) · [15](../../Official_Manual/04_合体方法.pdf#page=15) | 机左 C04 接护栏 C12，机右 C03 接 C11。把 A34 扣在 A28 格栅前缘，收好 C17 的两扇小门。保持胸门掀起，将上端接到 A28 横轴。翻看背面，左右盖展开后分别接到两侧轴座。 | 标记朝外，蓝条在上。若小门已预装，可以直接收平。护栏随侧盖转动。 |
+| <a id="M14"></a>[M14](../../release/index.html#install/M14) · [拆](../../release/index.html#remove/M14) · [16](../../Official_Manual/04_合体方法.pdf#page=16) | 前门抬起、两侧盖展开。把胸甲对准 A23 和舱顶，整组下落。先将 C17 向下翻合，再将左右盖内收。 | 原图标注的舱顶接点**只定位，不锁住**。检查两侧下缘，确保胸门能盖住舱面。回拆先展侧盖、再抬门，最后提起整组。 |
+| <a id="M15"></a>[M15](../../release/index.html#install/M15) · [拆](../../release/index.html#remove/M15) · [17](../../Official_Manual/04_合体方法.pdf#page=17) | 机左装 C06，机右装 C05。顶端短销朝内，分别对准 F03_Neck 上侧孔，弧形缺口朝下，避开横轴及小连杆端。从两侧平推就位。 | 检查短销进入球座侧孔，下部对齐相应纵梁。主球头留空。短销用于[横向定位](../logic/FrameParts.md#M15)，未证实它能单独防拔。 |
 
 ## 六支活塞、领甲与肩盘
 
@@ -53,41 +53,49 @@
 
 | 步骤与图页 | 装配动作 | 就位检查 |
 | --- | --- | --- |
-| <a id="M16"></a>[M16](../../release/index.html#install/M16) · [拆](../../release/index.html#remove/M16) · [18](../../Official_Manual/04_合体方法.pdf#page=18) | 两根带弯头的 F16 分别插进大活动轴缸 F21，做成两组。上端侧销入 A08 的转孔，底端入 C01 对应孔。与 F03 不同，F16 上销在这里需要绕轴转动。 | 模型先缩短侧缸并保持底脚水平，接入上轴，再让杆与缸同步转动、伸长，底脚锁入 C01。 |
+| <a id="M16"></a>[M16](../../release/index.html#install/M16) · [拆](../../release/index.html#remove/M16) · [18](../../Official_Manual/04_合体方法.pdf#page=18) | 两根 F16 改配大缸 F21。若活动底脚已取下，先对准扁轴装回，再转到工作位。逐侧略缩短缸组，托平底脚、接入 A08 上轴，再让缸身随底脚下落而转动、伸长，压入 C01。 | 上端可在 A08 耳孔内转动，底脚落座后锁住。左右各完成一组，拆时先松底脚再退上轴。 |
 | <a id="M17"></a>[M17](../../release/index.html#install/M17) · [拆](../../release/index.html#remove/M17) · [19 上](../../Official_Manual/04_合体方法.pdf#page=19) | 将 F15 翻过来，四根 F17 的小球头分别按进底面四角。 | 四杆向外呈 X 形，中央大球窝留空。 |
-| <a id="M18"></a>[M18](../../release/index.html#install/M18) · [拆](../../release/index.html#remove/M18) · [19 下](../../Official_Manual/04_合体方法.pdf#page=19) | 将 M17 翻正，中央球窝向下扣到 F03 蓝灰色主球头上。 | 两根杆在前，两根在后，颈座凸起朝上，供 M36 接入。 |
-| <a id="M19"></a>[M19](../../release/index.html#install/M19) · [拆](../../release/index.html#remove/M19) · [20](../../Official_Manual/04_合体方法.pdf#page=20) | 前方球头杆各套上有左右之分的 F19、F20。后方两杆套 F18，按圆圈图转正小缸弯头。调伸出量，再将四个下端销逐侧装入前后孔。 | 模型在装前缸时暂抬侧盖 32°，向外摆开球头杆约 12° 再套缸。前缸较直，后缸斜向后下。小缸端销朝内，检查弯头没有倒装。 |
-| <a id="M20"></a>[M20](../../release/index.html#install/M20) · [拆](../../release/index.html#remove/M20) · [21](../../Official_Manual/04_合体方法.pdf#page=21) | 分别扣合 A29＋32、A30＋33。在右侧接上 A27 后横梁，从侧面让横槽套住 A31 带字前横梁，做成开口半框。 | 前端低、后端高，黑色轴套向内。另一侧暂时分开。 |
-| <a id="M21"></a>[M21](../../release/index.html#install/M21) · [拆](../../release/index.html#remove/M21) · [22](../../Official_Manual/04_合体方法.pdf#page=22) | 从侧面把半框内孔套上图示侧凸轴，前后梁分别跨过胸甲和后背，再从另一侧合上余下的侧条，让横槽套住 A31 另一头。拆时先将左侧条向外抽开。 | 核对两端横梁和侧部轴孔三处同时就位。注意避开前后红缸。 |
-| <a id="M22"></a>[M22](../../release/index.html#install/M22) · [拆](../../release/index.html#remove/M22) · [23 上](../../Official_Manual/04_合体方法.pdf#page=23) | 把每根 A07 的**短端**插进一只 F01 盘心，做两组。 | 背面长端露出，正面可见盘心。 |
-| <a id="M23"></a>[M23](../../release/index.html#install/M23) · [拆](../../release/index.html#remove/M23) · [23 下](../../Official_Manual/04_合体方法.pdf#page=23) | 把两组长端从外向内插入领甲下方的躯干侧孔。 | 盘面朝外。检查左右同高，圆盘不压到红缸，先放好整套躯干。 |
+| <a id="M18"></a>[M18](../../release/index.html#install/M18) · [拆](../../release/index.html#remove/M18) · [19 下](../../Official_Manual/04_合体方法.pdf#page=19) | 翻正 M17，中央球窝向下压到 F03_Neck 的蓝灰主球头上。 | 两根杆在前、两根在后，四根下端尚能摆开。F15 双销朝上留给 M36。 |
+| <a id="M19"></a>[M19](../../release/index.html#install/M19) · [拆](../../release/index.html#remove/M19) · [20](../../Official_Manual/04_合体方法.pdf#page=20) | 逐侧装缸。先摆开后杆，套入 F18，将下销摆进同侧后摆臂。装前缸时暂抬同侧盖，摆开前杆，机左套 F19、机右套 F20。将下销分别摆进 C08、C07 侧孔后放回盖板。 | 前缸较直，后缸斜向后下。核对小缸弯头及端销方向。回拆时先给前缸让开侧盖，再退下销和缸筒。 |
+| <a id="M20"></a>[M20](../../release/index.html#install/M20) · [拆](../../release/index.html#remove/M20) · [21](../../Official_Manual/04_合体方法.pdf#page=21) | 机左将 A30 扣到 A33，机右将 A29 扣到 A32。**只在右组接两根横梁。** 右组后端接 A27，再从侧面让 A32 前端横槽套住带字前梁 A31。 | 黑色轴套向内，前低后高。左组单独留用。若从独立外甲换装，保留右组和后梁，先卸左组再接前梁。 |
+| <a id="M21"></a>[M21](../../release/index.html#install/M21) · [拆](../../release/index.html#remove/M21) · [22](../../Official_Manual/04_合体方法.pdf#page=22) | 让右半框略偏向机右，避开右侧销，前后梁分别跨过胸甲与后背。向下放好后，向内平移，使 A32 套住 C07。再从机左推入 A30＋A33，同时接好 C08 侧销、前梁和后梁。 | 此时尚未装 A07。核对左侧三处都已入位，前后缸有余隙。回拆先向外抽左组，再释放右轴套，偏开后提起半框。 |
+| <a id="M22"></a>[M22](../../release/index.html#install/M22) · [拆](../../release/index.html#remove/M22) · [23 上](../../Official_Manual/04_合体方法.pdf#page=23) | 取独立内构的两只后盘 F01，各从盘背插入一枚 A07 的**短端**，组成两个肩盘组件。 | 长端外露，留给躯干。若插不进，先复核长短端。勿以长端浅插代替短端入位。 |
+| <a id="M23"></a>[M23](../../release/index.html#install/M23) · [拆](../../release/index.html#remove/M23) · [23 下](../../Official_Manual/04_合体方法.pdf#page=23) | 从机左把 A07_L 长端插入领甲下方的 C08 侧孔。机右把 A07_R 长端插入 C07。 | 盘面向外且两侧同高，盘缘避开红缸。试转只供复核。拆时整组向外退，再从盘背分离短销。 |
 
 ## 头部与最终对接
 
 | 步骤与图页 | 装配动作 | 就位检查 |
 | --- | --- | --- |
-| <a id="M24"></a>[M24](../../release/index.html#install/M24) · [拆](../../release/index.html#remove/M24) · [24–25](../../Official_Manual/04_合体方法.pdf#page=24) | 取下 A02_C，向后掀开并卸下 A02_B，分开 A02_A 和 A02_A_R。对准 A26 上端异形凸部及 F13 底部，合拢骨架夹住两件，复位顶盖及摄像头盖。 | F13 后端须落入骨架内。若顶盖合不上，对照[第 25 页正误图](../../Official_Manual/04_合体方法.pdf#page=25)调整传感器后端，避免跨坐在框边。小外饰随盖脱落时装回。 |
-| <a id="M25"></a>[M25](../../release/index.html#install/M25) · [拆](../../release/index.html#remove/M25) · [25–26](../../Official_Manual/04_合体方法.pdf#page=25) | 展开两侧头甲，下翻后盖 A01_D，向后退出带字后箍 A01_C。使两侧方肩接头脱开，暂存 A01_L/R。模型沿扁轴槽临时取下后盖，为两侧后框让位。M24 从上向下插入后中架到底。A18 用红色双耳夹住 A26 下端，暂留向下打开。 | 后中架两侧的 A01_Arm_L/R 外露，供内构穿过。后中架为 A01_Frame。后箍在 M31 装回，侧甲与后盖 A01_D 在 M32 装回。 |
-| <a id="M26"></a>[M26](../../release/index.html#install/M26) · [拆](../../release/index.html#remove/M26) · [27–28](../../Official_Manual/04_合体方法.pdf#page=27) | A21 中央凸部朝上，装 A19、A20，整组从后方接入 A26。把 F14 背面凸点插入 A26 **最下方孔**，按图把两侧颊板向前转，越过面部两侧凸部。 | 颊板移到面部内构前方。确认两侧都能绕过凸部，暂不合下巴。 |
-| <a id="M27"></a>[M27](../../release/index.html#install/M27) · [拆](../../release/index.html#remove/M27) · [28](../../Official_Manual/04_合体方法.pdf#page=28) | 把两片 A06 从背面贴在 A17 的黄色眼窗后。从正面装入眼罩，向内收两颊，最后向上翻合 A18。 | 眼窗均匀露出，面罩中缝和下巴居中。 |
-| <a id="M28"></a>[M28](../../release/index.html#install/M28) · [拆](../../release/index.html#remove/M28) · [29 上](../../Official_Manual/04_合体方法.pdf#page=29) | 将 F10、F11 根部从两侧接入 F09，先单独组好内天线。 | 双开口朝前，左右翼上扬。 |
-| <a id="M29"></a>[M29](../../release/index.html#install/M29) · [拆](../../release/index.html#remove/M29) · [29–30](../../Official_Manual/04_合体方法.pdf#page=29) | 依次套上 F07、F08。后中架的横向接头须穿过头架指定孔。合第二侧时对入 M28，再从前方安装 F12。 | 按蓝箭头确认连接臂穿出，背面红圈处无缝。检查眉框和眼窗上下位置，接头留给 M32。 |
-| <a id="M30"></a>[M30](../../release/index.html#install/M30) · [拆](../../release/index.html#remove/M30) · [31–32](../../Official_Manual/04_合体方法.pdf#page=31) | 暂时取下红色示意的内框，按异形截面和“前”标记插入金色炮管，再把框装回。另一侧同法，逐侧处理。模型配对 A10 对 F08、A09 对 F07。 | 炮口向前，装回内框前先检查炮管能否在座孔中保持。红色示意框没有独立实例号。 |
-| <a id="M31"></a>[M31](../../release/index.html#install/M31) · [拆](../../release/index.html#remove/M31) · [33](../../Official_Manual/04_合体方法.pdf#page=33) | 从后面装入 F04、F05，注意上下缺口。把 M25 拆下的 A01_C 两处内榫对准后上方开口插回。 | 背面上方带字后箍就位，下方后盖仍打开。 |
-| <a id="M32"></a>[M32](../../release/index.html#install/M32) · [拆](../../release/index.html#remove/M32) · [34–35](../../Official_Manual/04_合体方法.pdf#page=34) | 把 A01_L/R 分别套回活动臂的方肩接头。压入开槽销后绕后轴向内合。两侧闭合后，保持 A01_D 放低并对准扁轴推回，再向上合盖。 | 侧面阶梯缝咬合，排气栅朝前，后盖与后箍齐平。 |
-| <a id="M33"></a>[M33](../../release/index.html#install/M33) · [拆](../../release/index.html#remove/M33) · [35](../../Official_Manual/04_合体方法.pdf#page=35) | 两片炮罩 A04、A03 逐侧对准头顶两处座位，罩在炮管和头架外。 | A04 让出 A10，A03 让出 A09，两门炮口均露出。 |
-| <a id="M34"></a>[M34](../../release/index.html#install/M34) · [拆](../../release/index.html#remove/M34) · [36](../../Official_Manual/04_合体方法.pdf#page=36) | 将 A15、A16 根部装进红色 A14 背面的槽，接上白色眉檐 A13。A12 台阶面向上、平面向下，由上压入卡位。 | 正反面核对红件字样、两翼和后伸定位键的方向。 |
-| <a id="M35"></a>[M35](../../release/index.html#install/M35) · [拆](../../release/index.html#remove/M35) · [37](../../Official_Manual/04_合体方法.pdf#page=37) | 从前面对准两层天线，让白色外翼沿黑色内翼重叠入位，同时把 A12 末端插入眉部深处的孔。 | 检查 A15 对 F10、A16 对 F11，定位键应真正入孔。图示覆盖关系要求内侧有容纳空间。 |
-| <a id="M36"></a>[M36](../../release/index.html#install/M36) · [拆](../../release/index.html#remove/M36) · [38–39](../../Official_Manual/04_合体方法.pdf#page=38) | 将 M35 整头翻看底面，内部两槽对准 M23 躯干上 F15 的凸起，沿槽推到底锁住。 | 两边到位后对照[第 39 页三视图](../../Official_Manual/04_合体方法.pdf#page=39)。复核下巴与领甲、后盖与后缸间距，检查叠层天线、双肩盘及底脚。 |
+| <a id="M24"></a>[M24](../../release/index.html#install/M24) · [拆](../../release/index.html#remove/M24) · [24–25](../../Official_Manual/04_合体方法.pdf#page=24) | 取下前盖 A02_C，掀起并提走顶盖 A02_B，抽开右半架 A02_A_R。把开口朝前的 A26 上端装到左半架 A02_A，再从侧面插入 F13。合回右半架，竖起顶盖套轴，合盖后装回前盖。 | F13 红窗朝前，后端落入槽底。若顶盖翘起，按[第 25 页正误图](../../Official_Manual/04_合体方法.pdf#page=25)退回调整，勿强压。小外饰若脱落须复位。 |
+| <a id="M25"></a>[M25](../../release/index.html#install/M25) · [拆](../../release/index.html#remove/M25) · [25–26](../../Official_Manual/04_合体方法.pdf#page=25) | 展开两侧头甲，下翻后盖 A01_D。向后取下带字后箍 A01_C，扶住活动臂，逐侧取下 A01_L、A01_R。**后盖留在轴上，保持下垂。** 将 M24 顶组从上方插进 A01_Frame 到底，再把垂下的 A18 红色双耳套到 A26 下轴。 | 两支 A01_Arm 留在中架，接头外露。演示第 6–11 个动作是后盖和活动臂的可选试拆与复位。正常装配留轴，M31 复后箍，M32 收侧甲后才合后盖。 |
+| <a id="M26"></a>[M26](../../release/index.html#install/M26) · [拆](../../release/index.html#remove/M26) · [27–28](../../Official_Manual/04_合体方法.pdf#page=27) | A21 中央凸部朝上，左接 A20，右接 A19。托起颊架，从下方送到 A26 背槽推入。向外打开两颊，将 F14 的定位销插入 A26 **最下孔**，再将双颊向前转过两侧凸起。 | 两颊先停在中间位置，眼罩入口留空，下巴仍垂下。回拆 F14 前先重新把两颊向外打开。 |
+| <a id="M27"></a>[M27](../../release/index.html#install/M27) · [拆](../../release/index.html#remove/M27) · [28](../../Official_Manual/04_合体方法.pdf#page=28) | 若尚未贴箔，将两片 A06 贴在 A17 黄色双眼背面。从正面让眼罩舌片沿 A26 推入上方定位孔。等舌片回弹，再收左颊、右颊，最后合上 A18。 | F14 仍占最下孔。眼窗均匀露出，面罩中缝和下巴居中。已有的两片箔随眼罩保留。 |
+| <a id="M28"></a>[M28](../../release/index.html#install/M28) · [拆](../../release/index.html#remove/M28) · [29 上](../../Official_Manual/04_合体方法.pdf#page=29) | 另起一组，F09 双开口朝前。将机右 F10、机左 F11 的根部从两侧插入 F09。 | 两翼向上展开。留待 M29 夹入两半头架之间。 |
+| <a id="M29"></a>[M29](../../release/index.html#install/M29) · [拆](../../release/index.html#remove/M29) · [29–30](../../Official_Manual/04_合体方法.pdf#page=29) | 确认 F08_Rim、F07_Rim 分别在各自炮座上。**先装机左 F08**，让左活动臂接头穿出对应开孔。接着从额前装入 M28 内天线，再合机右 F07，右接头也要穿出。最后从正面推入 F12。 | 核对后中架与两半架贴合，内天线根部被夹住，F12 中央键接到 A26。两侧外露接头留给 M32。独立 [F08 步](Frame.md#F08) 的支承侧与此处不同。 |
+| <a id="M30"></a>[M30](../../release/index.html#install/M30) · [拆](../../release/index.html#remove/M30) · [31–32](../../Official_Manual/04_合体方法.pdf#page=31) | **只取炮座薄框，头架和耳部留在原位。** 先从机左抽下 F08_Rim，沿异形座孔装 A10，再从外侧装回薄框。右侧取下 F07_Rim，装 A09 后复框。 | 炮口朝前，异形端平面朝下。薄框沿用原编号 08、07 的子件名。反拆先退薄框、再退炮管，勿连半架拔出。 |
+| <a id="M31"></a>[M31](../../release/index.html#install/M31) · [拆](../../release/index.html#remove/M31) · [33](../../Official_Manual/04_合体方法.pdf#page=33) | 保持 A01_D 在轴上下垂。从后方把 F04 接到机左 F08，F05 接到机右 F07。核对上下缺口，再将带字后箍 A01_C 的两榫对准后窗下方插回。 | 左右后框就位后，后箍在外，后盖仍打开。遇阻先核对缺口方向。回拆先退后箍，再后抽两框。 |
+| <a id="M32"></a>[M32](../../release/index.html#install/M32) · [拆](../../release/index.html#remove/M32) · [34–35](../../Official_Manual/04_合体方法.pdf#page=34) | 将 A01_L 套回机左活动臂的方肩接头，等开槽销回弹，再绕后轴向内收合。机右 A01_R 同法。双侧都已合拢，最后将仍连轴的 A01_D 向上翻合。 | 侧面阶梯缝贴合，排气栅朝前，后盖与后箍齐平。逆拆先下翻后盖，再展侧甲、退方肩，保留活动臂。 |
+| <a id="M33"></a>[M33](../../release/index.html#install/M33) · [拆](../../release/index.html#remove/M33) · [35](../../Official_Manual/04_合体方法.pdf#page=35) | 先装机左 A04，再装机右 A03。让长孔分别套过 A10 和 A09，内缘缺口对准顶架两侧安装位。 | 银色通风嵌片朝外，两侧炮口均露出。 |
+| <a id="M34"></a>[M34](../../release/index.html#install/M34) · [拆](../../release/index.html#remove/M34) · [36](../../Official_Manual/04_合体方法.pdf#page=36) | 从红色 A14 背面装入机右 A15 和机左 A16，再接白色眉檐 A13。A12 台阶面朝上、平面朝下，由上压入卡位。 | A14 文字朝前，两翼加强筋朝后。整组在 M35 装到头部。 |
+| <a id="M35"></a>[M35](../../release/index.html#install/M35) · [拆](../../release/index.html#remove/M35) · [37](../../Official_Manual/04_合体方法.pdf#page=37) | 从正面对齐两层天线，白色外翼在深色内翼前方。沿额架定位孔推入整组，让 A12 末端进入 F12 上方深孔。 | 机右 A15 对 F10，机左 A16 对 F11。检查双层贴合、定位键到底。取外组时内天线仍留在头架内。 |
+| <a id="M36"></a>[M36](../../release/index.html#install/M36) · [拆](../../release/index.html#remove/M36) · [38–39](../../Official_Manual/04_合体方法.pdf#page=38) | 回正颈座。查看头底，让两槽对准 M23 躯干上 F15 的双销，沿槽推到底，核对两侧均锁住。按[第 39 页三视图](../../Official_Manual/04_合体方法.pdf#page=39)核对整体。 | 检查下巴与领框、后盖与后缸、两层天线及双肩盘。试拉座舱前先抬胸门，推回锁住后再关门。拆头前先回正颈座，同时释放双销再提头。 |
 
-## v0.3.0 几何复核
+## 复核与旧版记录
 
-73 件躯干与 38 件头部共用 100 份不同几何。6,105 对已装件、36 步分组和 140 处指定配合通过。共 213 段行程，25,386 个抽样位置。前梁 A31 用开侧槽横向接入两侧。F16 在 A08 的通孔内转动，底脚由开槽销锁住。M10、M20 和 M22 各保留两个子组件。M16 按底脚高度同步计算上杆、缸体及底脚姿态。M30 包括带炮内框的退出与回装。M36 装好后复查肩盘旋转与胸门开合，先开门至 90° 再前移滑座 0.6 BU。
+按[外甲](../logic/Armor.md)、[内构](../logic/Frame.md)、[驾驶舱](../logic/Cockpit.md)三份原图复核查阅装配依据。颈甲短销、侧框横销、后盖下轴及炮座薄框的模型处理另见[颈座](../logic/FrameParts.md)、[侧框](../logic/CockpitParts.md)、[领框](../logic/ArmorParts.md)和[头部](../logic/HeadParts.md)记录。
+
+最新件数、动作数及区间检查见[验收记录](../logic/Validation.md)。各册的步骤依据、换装顺序和验证范围见[装配逻辑总览](../AssemblyLogic.md)。
 
 [动作表](Actions.csv) · [步骤分组](Groups.csv) · [指定配合](Interfaces.csv) · [运动区间](Travel.csv) · [全部抽样](Paths.csv) · [机构与限制](../Mechanisms.md)
 
 <details>
-<summary>修复前的检查记录 · 旧模型</summary>
+<summary>修订前基线 · v0.3.0 几何复核及更早的设计排查</summary>
+
+以下统计和试装结论只适用于各自的历史版本。旧文中的“当前”指排查当时的模型。报告链接随仓库更新。
+
+### v0.3.0 几何复核
+
+73 件躯干与 38 件头部共用 100 份不同几何。6,105 对已装件、36 步分组和 140 处指定配合通过。共 213 段行程，25,386 个抽样位置。前梁 A31 用开侧槽横向接入两侧。F16 在 A08 的通孔内转动，底脚由开槽销锁住。M10、M20 和 M22 各保留两个子组件。M16 按底脚高度同步计算上杆、缸体及底脚姿态。M30 包括带炮内框的退出与回装。M36 装好后复查肩盘旋转与胸门开合，先开门至 90° 再前移滑座 0.6 BU。
 
 以下保留初次设计排查的测量和修正建议。链接指向现用的报告文件，旧数值仅供对照。
 

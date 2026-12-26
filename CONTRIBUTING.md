@@ -23,9 +23,9 @@
 | 装配 | 建模入口 | 说明书编号 | 网格对象 / 装入数 |
 | --- | --- | --- | ---: |
 | Armor 外甲 | [头部](scripts/armor_head.py) · [领甲和支撑](scripts/armor_body.py) | 01–34 | 47 / 47 |
-| Frame 内构 | [头部和支撑机构](scripts/frame.py) | 01–21 | 35 / 35 |
+| Frame 内构 | [头部和支撑机构](scripts/frame.py) | 01–21 | 37 / 37 |
 | Cockpit 驾驶舱 | [舱体、底座和起落架](scripts/cockpit.py) | 01–30 | 41 / 40 |
-| Combined 合体 | [装配入口](scripts/main.py)依[刚体位姿](scripts/placements.py)放置同一套母件 | 沿用三套编号 | 111 / 111 |
+| Combined 合体 | [装配入口](scripts/main.py)依[刚体位姿](scripts/placements.py)放置同一套母件 | 沿用三套编号 | 113 / 113 |
 
 - **编号与命名**　用 [geometry.py](scripts/geometry.py) 的 `part(number, name, suffix='')` 定义零件。工程、对象和预览使用英文名。`part_id` 由分册名 `capsule`、两位编号 `manual_number` 和可选后缀 `instance` 组成。例如 `Armor_15_V_Fin` 的 ID 是 `Armor_15`，`Frame_17_Front_L_Ball_Rod` 的 ID 是 `Frame_17_Front_L`。合体沿用原 ID，保留现有左右、前后和子件后缀。
 - **分件与材质**　每个实例独占一个对象，装入后能单独选中、展开和复位。同一件在不同模式下以 `geometry_id` 链接 [Parts.blend](assets/Parts.blend) 中唯一的网格。固定螺钉和铭文与本体连为单一闭合实体。各模式共用同一套[母件规则](references/Solids.md)。复用 [materials.py](scripts/materials.py) 中的材质，改共享色值时要检查所有使用该材质的零件。
@@ -46,7 +46,7 @@
 
 **当前模型可以拆件查看，整套实物的打印、拼装和无损拆卸仍待验证。** 可以只认领一个零件、一个配合面或一次复测。没有打印机也可以提交几何修正，注明下一步需要谁验证。
 
-1. **认领。** 在 [123 件任务索引](references/print/Tasks.md)点编号查看现有 Issue。用[打印任务模板](.github/ISSUE_TEMPLATE/print-part.md)写出完整 ID、装配模式、说明书步骤和计划做到的阶段。接口任务把两侧 ID 都写进标题，两位作者分别改两侧时，共用一份尺寸约定和验收记录。
+1. **认领。** 在 [125 件任务索引](references/print/Tasks.md)点编号查看现有 Issue。用[打印任务模板](.github/ISSUE_TEMPLATE/print-part.md)写出完整 ID、装配模式、说明书步骤和计划做到的阶段。接口任务把两侧 ID 都写进标题，两位作者分别改两侧时，共用一份尺寸约定和验收记录。
 2. **复现和修复。** 按[打印构建指南](references/print/Build.md)安装审计依赖，记录修改前的结果。修改建模源码，再用相同命令复测。下例检查起落架和左轮，导出毫米坐标的试切片 STL。只做检查时去掉 `--stl`。
 
    ```powershell

@@ -6,7 +6,7 @@ const labels = {
   Swing_Link: '摆臂连杆', Pivot_Foot: '枢轴底脚', Access_Door: '机腹舱门',
   Rear_Coronet: '头部后箍', Rear_Hatch: '头部后盖', Side_Armor: '侧面装甲', Swivel_Link: '侧甲活动臂',
   Sensor_Chassis: '传感器骨架', Crown_Shell: '头顶外壳', Forehead_Camera: '前额摄像头',
-  Vulcan_Cowling: '火神炮护罩', Pedestal_Foot: '支架底脚', Reflector_Foil: '反光贴',
+  Vulcan_Cowling: '火神炮护罩', Cannon_Surround: '炮座薄框', Pedestal_Foot: '支架底脚', Reflector_Foil: '反光贴',
   Shoulder_Pin: '肩部销轴', Double_Clevis: '双叉支架', Vulcan_Barrel: '火神炮炮管',
   Articulated_Spine: '关节支柱', Antenna_Key: '天线固定件', Visor_Brim: '目镜上沿',
   Crest_Keystone: '天线基座', V_Fin: 'V 字天线', Optical_Visor: '光学目镜',
@@ -34,7 +34,8 @@ export function label(part, lang = language) {
   const where = lang === 'en'
     ? { Front: 'Front ', Rear: 'Rear ', L: 'Left ', R: 'Right ' }
     : { Front: '前', Rear: '后', L: '左', R: '右' };
-  const prefix = part.id.split('_').slice(2).map(s => where[s] || '').join('');
+  const rimSide = { Frame_07_Rim:'R', Frame_08_Rim:'L' }[part.id];
+  const prefix = rimSide ? where[rimSide] : part.id.split('_').slice(2).map(s => where[s] || '').join('');
   if (lang === 'en') return prefix + (part.node.userData.item === 'V_Fin' ? 'V-Fin Antenna' : part.name);
   return prefix + (labels[part.node.userData.item] || part.name);
 }

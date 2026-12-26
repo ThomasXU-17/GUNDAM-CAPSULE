@@ -1,4 +1,5 @@
 {
+  "cannon_rim": {"root_x": 0.760, "thickness": 0.052, "outer": 0.180, "clearance": 0.001},
   "units": "BU",
   "fit": {
     "bearing": 0.00155,
@@ -6,6 +7,18 @@
     "rotation": 0.0016,
     "rail": 0.0017,
     "lead": 0.01
+  },
+  "mask_spine": {
+    "axle_yz": [-1.319, 2.613],
+    "flat_drop": 0.030,
+    "ramp_start": 0.028,
+    "ramp_slope": 0.72,
+    "seat_half_depth": 0.084,
+    "seat_inner_x": 0.152,
+    "seat_floor": 2.548,
+    "key_clearance": 0.00155,
+    "optics_bore": [0.792, 0.066, -1.3115],
+    "brow_socket": [1.937, 0.167, 0.087, -1.308]
   },
   "helmet_link": {
     "axis": [0.968, 1.365, 1.44],
@@ -18,6 +31,7 @@
     "stud": {"radius": 0.061, "crest": 0.164, "end": 0.222, "lip": 0.007,
              "half_slot": 0.025, "press": 0.0095}
   },
+  "neck_pitch": {"work_deg": [-6.0, 6.0], "pocket_deg": [-6.55, 6.55]},
   "nose": {"drop": 0.116, "roll_lift": 0.112},
   "intake": {"withdrawal": 1.5},
   "fork_register": {

@@ -29,7 +29,7 @@ F12 F13 F14 F04 F05 F02 F07 F08
 C02_E C02_B C02_A C14 C23 C02_C C02_D C07 C08 C17
 A34 A28 A23 A31 A27 A32 A33 A29 A30
 C03 C04 C11 C12 C05 C06 C18 C29 C30 C10 C25 C26 C27 C28 C22_L C22_R
-C20 C21 C15 C16 C19 C01
+C20 C21 C15 C16 C19 C01 F07_Rim F08_Rim
 """.split()
 
 
@@ -497,7 +497,7 @@ def bridge_loops(v,f,t,pivot):
     return local+pivot,faces,paint
 
 
-def fit(groups,blanks,dest):
+def fit(groups,blanks,dest,raw=None):
     mates=contacts(groups,blanks)
     prepared={}
     records={}
@@ -512,6 +512,10 @@ def fit(groups,blanks,dest):
         from actuators import collar_tools, link_tools
         cutters=[*collar_tools(key),*link_tools(key)]
         for (src,_),(rel,forced) in mates[key].items():
+            # The M30 surrounds seat on a measured hub. A stock cutter here
+            # would destroy the lip. Reject a conflict at verification instead.
+            if key in ('Frame_07_Rim','Frame_08_Rim'):
+                continue
             u=prepared[src].transform(rel[:3])
             if not forced and b.min_gap(u,.0017)>.00128:
                 continue
@@ -582,6 +586,70 @@ def fit(groups,blanks,dest):
               f'{time.time()-start:.2f}s',' '.join(samples),flush=True)
 
 
+    # Keep the original clearance envelope at the other interfaces.
+    # Only the paired crown sockets receive new material inside that envelope.
+    from mask_spine import finish_mask
+    for key, body in finish_mask(dest).items():
+        v,f,t,pivot,chip,void,filled=finish(key,body)
+        change=100*(1-solid(v,f).volume()/prepared[key].volume())
+        if (chip>1e-6 or void>1e-6 or filled>1e-6 or not -2 < change < 30 or
+                len(body.decompose())!=1):
+            raise ValueError(f'{key} review mask machining {change}, {chip}, {void}, {filled}')
+        rec=records[key]
+        rec['mask_relief_pct']=change
+        rec['removed_pct']+=change*(1-rec['removed_pct']/100.)
+        save(dest/(key+'.npz'),v=v,f=f,t=t,pivot=pivot)
+        print(code(key),'mask machining',round(change,3),len(f),'faces',flush=True)
+
+    # Mill the working neck only after the four static fits. This is a final
+    # subtractive operation. Enlarging a bore cannot grow another part or
+    # accidentally introduce a new key by using that bore as a negative.
+    from neck_mill import finish_milling
+    poses=layouts(groups)
+    for key,part in prepared.items():
+        arc=finish_milling(key,prepared,poses)
+        if arc is None:
+            continue
+        body,ch,vo=main_shell(key,arc,'neck sweep')
+        v,f,t,pivot,ch2,vo2,filled=finish(key,body)
+        record=records[key]
+        more=100*(1.-solid(v,f).volume()/part.volume())
+        record['pitch_relief_pct']=more
+        record['removed_pct']+=more*(1.-record['removed_pct']/100.)
+        record['offcut_pct']+=ch+ch2
+        record['void_pct']+=vo+vo2
+        record['filled_pocket_pct']+=filled
+        if (more<-.001 or more>7. or record['removed_pct']>36. or
+                record['offcut_pct']>1. or record['void_pct']>.001):
+            raise ValueError(f'{key} review pitch pocket {record}')
+        save(dest/(key+'.npz'),v=v,f=f,t=t,pivot=pivot)
+        print(code(key),'pitch relief',f'{more:.3f}%',len(f),'faces',flush=True)
+    # These matched additions are designed from the final seats. They must
+    # never become sweep tools that silently carve their own path into a mate.
+    from nape_register import finish_nape
+    from cabin_register import finish_register, finish_receiver
+    from shoulder_register import finish_shoulder
+    from collar_register import finish_collar
+    for operation,limits in ((finish_nape,(-7.,.2)), (finish_register,(-2.5,17.)),
+                             (finish_receiver,(3.,6.)), (finish_shoulder,(-.8,0.)),
+                             (finish_collar,(-2.,2.))):
+        for key,body in operation(dest).items():
+            path=dest/(key+'.npz')
+            with np.load(path) as old:
+                original=solid(old['v'],old['f']).volume()
+            v,f,t,pivot,chip,void,filled=finish(key,body)
+            change=100*(1-solid(v,f).volume()/original)
+            if (max(chip,void,filled)>1e-6 or not limits[0]<change<limits[1] or
+                    len(body.decompose())!=1 or len(self_hits(v-pivot,f))):
+                raise ValueError((key,operation.__name__,change,chip,void,filled))
+            record=records[key]
+            record['register_relief_pct']=change
+            record['removed_pct']+=change*(1.-record['removed_pct']/100.)
+            save(path,v=v,f=f,t=t,pivot=pivot)
+            print(code(key),operation.__name__,round(change,4),len(f),'faces',flush=True)
+    if raw is not None:
+        from appearance import apply_all
+        apply_all(dest,raw,records)
     (dest/'machining.json').write_text(json.dumps(records,indent=2),encoding='utf-8')
 
 
@@ -616,7 +684,7 @@ def blank(key, path):
     return solid(v,f,t)
 
 
-def compile_solids(folder, dest):
+def compile_solids(folder, dest, exterior=True):
     groups={k:p.stem[6:] for p in sorted(folder.glob('group_*.json'))
             for k in json.loads(p.read_text(encoding='utf-8'))}
     start=time.time()
@@ -628,7 +696,7 @@ def compile_solids(folder, dest):
             raise ValueError(f'{key} bore produced a detached piece or blind void')
         blanks[key]=clean(body)
     print(f'Checked and united {len(groups)} blanks in {time.time()-start:.1f}s',flush=True)
-    fit(groups,blanks,dest)
+    fit(groups,blanks,dest,folder if exterior else None)
     print(f'Fitted all four layouts in {time.time()-start:.1f}s',flush=True)
 
 
@@ -636,5 +704,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('blanks',type=Path)
     parser.add_argument('output',type=Path)
+    parser.add_argument('--stock-only',action='store_true',help='make reference solids without the exterior pass')
     args=parser.parse_args()
-    compile_solids(args.blanks,args.output)
+    compile_solids(args.blanks,args.output,not args.stock_only)

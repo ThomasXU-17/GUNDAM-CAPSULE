@@ -46,7 +46,9 @@
         3
       ],
       "A11": [
-        1
+        1,
+        2,
+        3
       ],
       "A12": [
         1,
@@ -61,7 +63,11 @@
         1,
         2
       ],
+      "A15": [
+        4
+      ],
       "A16": [
+        1,
         2,
         3,
         4,
@@ -220,7 +226,11 @@
         4,
         5,
         6,
-        7
+        7,
+        8,
+        9,
+        10,
+        11
       ],
       "M04": [
         1,
@@ -353,15 +363,15 @@
       "M25": [
         4,
         5,
-        6,
-        11,
-        12
+        12,
+        13
       ],
       "M26": [
         3,
         4,
         5,
-        6
+        6,
+        7
       ],
       "M27": [
         2,
@@ -393,8 +403,7 @@
         2,
         3,
         4,
-        5,
-        6
+        5
       ],
       "M33": [
         1,
@@ -467,7 +476,7 @@
       ]
     },
     {
-      "standalone": "A16.2",
+      "standalone": "A15.4",
       "combined": "M20.4",
       "keys": [
         "Armor_27",
@@ -484,7 +493,7 @@
       ]
     },
     {
-      "standalone": "A16.4",
+      "standalone": "A15.4",
       "combined": "M21.3",
       "keys": [
         "Armor_30",
@@ -548,6 +557,22 @@
       ]
     },
     {
+      "standalone": "F08.1",
+      "combined": "M29.3",
+      "keys": [
+        "Frame_07",
+        "Frame_07_Rim"
+      ]
+    },
+    {
+      "standalone": "F08.4",
+      "combined": "M29.1",
+      "keys": [
+        "Frame_08",
+        "Frame_08_Rim"
+      ]
+    },
+    {
       "standalone": "F08.3",
       "combined": "M29.2",
       "keys": [
@@ -571,11 +596,11 @@
     "Frame_02"
   ],
   "inputs": {
-    "references/assembly/Guide.json": "71863e65c802bc31a894662a09f86f3804471cb45687a4d816a6b9a160295fe6",
-    "manifests/assets.json": "c4d93a22d2c9b212dfdc46bc799382fad0ed272d45533f20b3ad7ffdf0835955",
-    "configs/guide_notes.json": "bac69a7aea6833a50090c2c24959da0e0438b09e7b33427174a821fdc6a84575",
-    "scripts/changeover.py": "fee47ceaeafecbaf3052010f8010a8e6a6bd3f627cc170ca6aa352e4301b9301",
+    "references/assembly/Guide.json": "eb51c224fb1d0d7acb4711fcea2bc945a213a75a3bf2b9658e6832a1ee23f162",
+    "manifests/assets.json": "294d44dfd71ae809ea28b57a745d6a79cf5b76bbb1d3b8ef230a8c54a54f96f1",
+    "configs/guide_notes.json": "e316d15f8500af61beba8995098369976c7e7948cb992264ddad86e19bb3393b",
+    "scripts/changeover.py": "db6dd0cbf62f259d28b5d32df016c90e67dfbaad70fd3af78562c2f73540fc61",
     "scripts/handoffs.py": "0062a70f59e2ae0b3a71c5b21173f31f1327834739be942fe725237b7f6d62a4",
-    "references/assembly/Changeover.csv": "e285d6683d6b8a2c749cfbd408b7137d6f315c72834a7443af5c7a07bb42c0b6"
+    "references/assembly/Changeover.csv": "2372007f17229ff5c129446ad93aed2659209886ef5b978fd1890a0c58b6a4d0"
   }
 }

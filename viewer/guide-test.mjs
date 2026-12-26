@@ -294,16 +294,28 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   await p.click('#gFit');
   await p.click('#gHome');
   await p.click('#gInventory');
-  assert.equal(await p.locator('#kitItems .kitPiece').count(),123);
+  assert.equal(await p.locator('#kitItems .kitPiece').count(),125);
   assert.equal(await p.locator('#kitItems .kitPiece small').count(),11);
   await p.fill('#kitFilter','Armor_01_L');
   const visits=p.locator('#kitItems .kitPiece:visible button');
   assert.deepEqual(await visits.allTextContents(),['M25 ›','M32 ›']);
+  await p.fill('#kitFilter','Armor_01_D');
+  assert.deepEqual(await visits.allTextContents(),['M25 ›','M32 ›']);
+  for (const [term,id] of [['左炮座薄框','Frame_08_Rim'],['right cannon surround','Frame_07_Rim']]) {
+    await p.fill('#kitFilter',term);
+    assert.equal(await p.locator('#kitItems .kitPiece:visible label').getAttribute('title'),id);
+    assert.deepEqual(await visits.allTextContents(),['M29 ›','M30 ›']);
+  }
+  await visits.last().click();
+  assert.equal(await p.textContent('#gCode'),'M30');
+  assert.equal(await p.inputValue('#gProgress'),'3000');
+  assert.match(await p.textContent('#gSelection'),/Frame_07_Rim/);
+  await p.click('#gInventory');
   await p.fill('#kitFilter','A01_Arm_L');
   const link=p.locator('#kitItems .kitPiece:visible');
   assert.equal(await link.count(),1);
   await link.locator('input').check();
-  assert.ok((await p.textContent('#kitCount')).includes('1 / 123'));
+  assert.ok((await p.textContent('#kitCount')).includes('1 / 125'));
   await p.check('#kitMissing');
   assert.equal(await link.count(),0);
   await p.uncheck('#kitMissing');
@@ -448,8 +460,8 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   assert.equal(totals.steps,78);
   assert.equal(totals.cuts,98); // 96 cuts and two reused canopy bearings at M07–M08
   if (!hosted) {
-    assert.equal(totals.motions,357);
-    assert.equal(totals.removed,325);
+    assert.equal(totals.motions,364);
+    assert.equal(totals.removed,330);
   }
   await p.click('#live');
   assert.ok(await p.isVisible('#heading'));
@@ -601,6 +613,27 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   await address('#play/hooks');
   await linked.locator('#gCode').filter({hasText:'C03'}).waitFor();
   assert.equal(await linked.locator('#gRows li').count(),10);
+  await address('#play/post');
+  await linked.locator('#gCode').filter({hasText:'M03'}).waitFor();
+  assert.equal(await linked.locator('#gRows li').count(),18);
+  await address('#remove/M25');
+  await linked.locator('#gCode').filter({hasText:'M25'}).waitFor();
+  assert.equal(await linked.locator('#gRows li').count(),7);
+  assert.equal(await linked.locator('#gRows small:not(.bench)').count(),0);
+  for (const [id,shot,angle] of [['A11',2,8],['M26',7,70],['M27',3,35],['M32',5,90]]) {
+    await address('#install/'+id+'/'+shot);
+    await linked.locator('#gCode').filter({hasText:id}).waitFor();
+    assert.equal(await linked.inputValue('#gProgress'),String((shot-1)*1000));
+    assert.equal(await linked.textContent('#gTime'),angle+'°');
+  }
+  for (const [link,mobile,fixed] of [
+    ['M11/2/2','Cockpit_29','Cockpit_07'],['M15/1/2','Cockpit_06','Frame_03_Neck'],
+    ['M30/1/1','Frame_08_Rim','Frame_08'],['M30/4/1','Frame_07_Rim','Frame_07']
+  ]) {
+    await address('#align/'+link);
+    await linked.locator('#mateOne[title="'+mobile+'"]').waitFor();
+    assert.equal(await linked.getAttribute('#mateTwo','title'),fixed);
+  }
   await address('#align/M08/1/2');
   await linked.locator('#mateOne[title="Cockpit_02_E"]').waitFor();
   await linked.click('#gJoint');
@@ -708,7 +741,7 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   await packet.click('#gNext');
   assert.equal(await packet.textContent('#gCode'),'M25');
   await packet.click('#gInventory');
-  assert.equal(await packet.locator('#kitItems .kitPiece').count(),123);
+  assert.equal(await packet.locator('#kitItems .kitPiece').count(),125);
   assert.ok(await packet.isChecked(right+' input'));
   await packet.close();
   await address('#unpack/A02/2');
@@ -774,17 +807,18 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   await conversion('#merge/A01','A01');
   await linked.click('#gNext');
   await linked.locator('#gCode').filter({hasText:'F12'}).waitFor();
-  assert.equal(await linked.textContent('#gCount'),'16 / 71');
+  assert.equal(await linked.textContent('#gCount'),'17 / 72');
   await linked.click('#gPrev');
   await linked.locator('#gCode').filter({hasText:'A01'}).waitFor();
-  assert.equal(await linked.textContent('#gCount'),'15 / 71');
+  assert.equal(await linked.textContent('#gCount'),'16 / 72');
   await conversion('#merge/C06/4','C06');
   assert.equal(await linked.inputValue('#gProgress'),'3000');
   assert.match(await linked.textContent('#gCue'),/在手中合上/);
   await linked.click('#gChange');
   await linked.click('#changeGroups summary');
   const groups=linked.locator('#changeRows li');
-  assert.equal(await groups.count(),16);
+  assert.equal(await groups.count(),18);
+  assert.equal(await groups.filter({hasText:'炮座薄框'}).count(),2);
   for (const [id,term] of [['A01','左半架'],['A02','后架与侧甲']])
     assert.match(await groups.filter({hasText:id+'.'}).first().textContent(),new RegExp(term));
   await groups.filter({hasText:'反光箔'}).locator('button').last().click();
@@ -801,7 +835,7 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   const savedRoute=await open(pathToFileURL(swap).href);
   assert.equal(await savedRoute.inputValue('#gProgress'),peakAt);
   assert.equal(await savedRoute.textContent('#gCode'),'A16');
-  assert.equal(await savedRoute.textContent('#gCount'),'02 / 71');
+  assert.equal(await savedRoute.textContent('#gCount'),'02 / 72');
   assert.equal(await savedRoute.getAttribute('#mateOne','title'),'Armor_31');
   for (const id of ['#gChange','#gFlip','#gSlice']) assert.equal(await pressed(savedRoute,id),'true');
   await savedRoute.click('#gUncut');
@@ -817,7 +851,7 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   assert.equal(await pressed(linked,'#splitWay'),'true');
   await linked.click('#changeStages button[data-mode="Armor"]');
   await linked.locator('#gCode').filter({hasText:'A01'}).waitFor();
-  assert.equal(await linked.textContent('#gCount'),'57 / 71');
+  assert.equal(await linked.textContent('#gCount'),'57 / 72');
   await linked.click(zh);
   await linked.click('#gOrder');
   assert.equal(await pressed(linked,'#gOrder'),'false');

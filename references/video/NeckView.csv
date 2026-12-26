@@ -1,0 +1,6 @@
+﻿source,frame_0based,time_mm_ss_mmm,barrel_L_x,barrel_L_y,barrel_R_x,barrel_R_y,rail_L_x,rail_L_y,rail_R_x,rail_R_y,relative_deg,chin_x,rods_mid_x,delta_x_px,ratio,file
+V1,5901,03:16.700,147,336,378,282,225,839,420,843,-14.3,,,,,frames/V1_05901.jpg
+V1,5924,03:17.467,266,284,499,315,237,836,431,846,4.6,,,,,frames/V1_05924.jpg
+V1,5944,03:18.133,,,,,301,,509,,,438,381,57,0.27,frames/V1_05944.jpg
+V1,5965,03:18.833,,,,,296,,503,,,326,376,-50,-0.24,frames/V1_05965.jpg
+V1,5995,03:19.833,,,,,274,,481,,,340,350,-10,-0.05,frames/V1_05995.jpg

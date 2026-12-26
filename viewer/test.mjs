@@ -11,7 +11,10 @@ import { guideTest, paper } from './guide-test.mjs';
 import { kinematicTest } from './kinematic-test.mjs';
 import { compareTags, isReleaseTag } from './version.mjs';
 
-const file = process.argv.includes('--release') ? 'release/index.html' : 'exports/index.html';
+const review = process.argv.includes('--review');
+assert.ok(!review || !(process.argv.includes('--release') || process.argv.includes('--draft-guide')));
+const file = review ? 'cache/viewer/review/index.html' :
+  process.argv.includes('--release') ? 'release/index.html' : 'exports/index.html';
 const hosted = process.argv.includes('--hosted');
 const work = join(root, 'cache/viewer/tests');
 mkdirSync(work, { recursive: true });
@@ -236,12 +239,66 @@ async function fullTest() {
   await p.click('#home');
   assert.equal(await p.inputValue('#amount'), '0');
   console.log('PASS rotation, selection, part search, hiding and reset');
+  if (!draft) {
+    await p.click('#lookUp');
+    assert.equal(await p.inputValue('#pitch'),'-6');
+    assert.match(await p.textContent('#frontStroke'),/^\+/);
+    assert.match(await p.textContent('#rearStroke'),/^-/);
+    await p.click('#linkage');
+    assert.equal(await p.getAttribute('#linkage','aria-pressed'),'true');
+    await p.click('#lookDown');
+    assert.equal(await p.inputValue('#pitch'),'6');
+    assert.match(await p.textContent('#rearStroke'),/^\+/);
+    await p.screenshot({ path: join(work, 'Struts.png') });
+    const trial=await download(p,'#save','Pitch.html');
+    const again=await open(pathToFileURL(trial).href);
+    assert.equal(await again.inputValue('#pitch'),'6');
+    assert.equal(await again.getAttribute('#linkage','aria-pressed'),'true');
+    await again.close();
+    await p.click('#playPitch');
+    await p.waitForFunction(()=>+document.getElementById('pitch').value<5);
+    await p.click('#centerPitch');
+    assert.equal(await p.inputValue('#pitch'),'0');
+    await p.fill('#pitch','-2.3');
+    await p.fill('#amount','30');
+    assert.equal(await p.inputValue('#pitch'),'0');
+    assert.equal(await p.getAttribute('#linkage','aria-pressed'),'false');
+    await p.click('#lookUp');
+    assert.equal(await p.inputValue('#amount'),'0');
+    await p.click('#walk');
+    assert.equal(await p.inputValue('#pitch'),'0');
+    await p.click('#live');
+    await p.click('#home');
+    const phone=await open(start+'#pitch/Frame/struts',{
+      reducedMotion:'reduce',hasTouch:true,viewport:{width:390,height:844}
+    });
+    assert.equal(await phone.textContent('#kitName'),'内构');
+    assert.equal(await phone.getAttribute('#linkage','aria-pressed'),'true');
+    assert.equal(await phone.getAttribute('#playPitch','aria-pressed'),'false');
+    await phone.tap(english);
+    await phone.tap('#lookDown');
+    assert.equal(await phone.inputValue('#pitch'),'6');
+    assert.match(await phone.textContent('#rearStroke'),/^\+/);
+    await phone.close();
+    console.log('PASS four-strut inspection, saved pitch, mobile links and neutral handoff to the guide');
+  }
   for (const [index, kit] of ['Combined', 'Armor', 'Cockpit', 'Frame'].entries()) {
     const slot = [1, 2, 4, 3][index];
     await p.click('#choices button:nth-child(' + slot + ')');
     await ready(p);
     assert.equal(await p.textContent('#count'), record.sources[kit].installed + ' 个零件');
     assert.equal(await pressed('#live'), 'true');
+    const neck = !draft && ['Frame','Combined'].includes(kit);
+    assert.equal(await p.isVisible('#neck'),neck);
+    if (neck) {
+      await p.click('#lookDown');
+      assert.equal(await p.inputValue('#pitch'),'6');
+      assert.match(await p.textContent('#frontStroke'),/^-/);
+      await p.click('#linkage');
+      await p.click('#home');
+      assert.equal(await p.inputValue('#pitch'),'0');
+      assert.equal(await pressed('#linkage'),'false');
+    }
     await p.click('#still');
     await p.locator('#plate').evaluate(img => img.decode());
     assert.deepEqual(await p.locator('#plate').evaluate(img => [img.naturalWidth, img.naturalHeight]), [4200, 2700]);

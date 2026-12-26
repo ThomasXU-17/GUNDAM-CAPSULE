@@ -24,7 +24,18 @@ def test_assembly(objects):
     bpy.ops.object.select_all(action='DESELECT')
     act[0].select_set(True)
     bpy.context.view_layer.objects.active=act[0]
+    pitch=ns['pitch_control'](bpy.context.scene)
+    if pitch is not None:
+        pitch['Pitch (deg)']=-4.5
+        pitch.update_tag()
+        bpy.context.view_layer.update()
+        saddle=objects['Frame_15']
+        assert not restored(saddle,orig[act.index(saddle)])
     assert bpy.ops.rx78.arrange_parts(action='EXPAND')=={'FINISHED'}
+    if pitch is not None:
+        assert pitch['Pitch (deg)']==0.
+        assert all(o.delta_location.length<1.e-6 and max(map(abs,o.delta_rotation_euler))<1.e-6
+                   for o in act)
     assert any((o.location-m.translation).length>.1 for o,m in zip(act,orig))
     act[0].rotation_euler.rotate_axis('Z',.45)
     act[0].scale*=1.12
@@ -131,6 +142,8 @@ for kit in cfg['modes']:
         expected={a for ids in groups.values() for a in ids if a[:a.rfind('_')] not in omissions and a not in omissions}
         expected.discard('Cockpit_02_E')
         assert expected==set(objects),expected^set(objects)
+    import neck_rig
+    neck_rig.verify(scene,objects,masters)
     test_assembly(objects)
     summary={'scene':filename,'pieces':len(objects),'installed':sum(not ob.hide_render for ob in objects.values()),
         'faces':sum(len(ob.data.polygons) for ob in objects.values()),
@@ -139,14 +152,20 @@ for kit in cfg['modes']:
     print(summary,flush=True)
     report.append(summary)
 assert seen==set(masters),set(masters)^seen
-# A BVH overlap is not proof of connection. Reopen from disk without the UI,
-# check every triangle and measure distances between solids allowing small gaps.
-import print_scan, python_host
-print_scan.main()
-python_host.run('solid_check.py')
-results=json.loads((print_scan.CACHE/'solids.json').read_text(encoding='utf-8'))
-for row in report:
-    row['geometry']=results[row['scene']]['summary']
 print('Shared geometry library verified',len(seen),'masters')
-(ROOT/'manifests/assets.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
-print('OK - all checkpoint files, meshes and combined IDs verified')
+if '--links-only' in sys.argv:
+    # Recheck driver evaluation and relative links without regenerating scans.
+    frozen=json.loads((ROOT/'manifests/assets.json').read_text(encoding='utf8'))
+    assert report==[{k:v for k,v in r.items() if k!='geometry'} for r in frozen]
+    print('OK - read-only checkpoint, master and assembly control checks (no solid rescan)')
+else:
+    # A BVH overlap is not proof of connection. Reopen from disk without the UI,
+    # check every triangle and measure distances between solids allowing small gaps.
+    import print_scan, python_host
+    print_scan.main()
+    python_host.run('solid_check.py')
+    results=json.loads((print_scan.CACHE/'solids.json').read_text(encoding='utf-8'))
+    for row in report:
+        row['geometry']=results[row['scene']]['summary']
+    (ROOT/'manifests/assets.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
+    print('OK - all checkpoint files, meshes and combined IDs verified')

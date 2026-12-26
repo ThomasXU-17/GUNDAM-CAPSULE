@@ -17,7 +17,9 @@ assert.ok(!(draft && freeze), 'A draft cannot replace the release');
 const data = instructions(draft);
 const inputs = sources(version, data);
 const cache = join(root, 'cache/viewer');
-const directory = freeze ? 'release' : 'exports';
+const review = args.includes('--review');
+assert.ok(!review || !(freeze || draft), 'A review requires the checked guide and a separate output');
+const directory = freeze ? 'release' : review ? 'cache/viewer/review' : 'exports';
 const output = join(root, directory, 'index.html');
 if (freeze || existsSync(join(root, '.git'))) checkHistory(version);
 if (freeze && existsSync(output)) {
@@ -62,7 +64,7 @@ async function pack(mode) {
   const plate = await sharp(read('previews/' + version + '/' + mode + '.png'))
     .webp({ quality: 89, effort: 5 }).toBuffer();
   console.log(mode, ids.length, 'parts,', plate.length, 'plate bytes');
-  return { ...await packGuide(mode), sections:data.sections.modes[mode], scale:data.sections.mm_per_bu,
+  return { ...await packGuide(mode), pitch:data.pitch[mode], sections:data.sections.modes[mode], scale:data.sections.mm_per_bu,
     ids, thumb: thumb.toString('base64'), plate: plate.toString('base64') };
 }
 

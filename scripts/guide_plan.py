@@ -22,8 +22,8 @@ SIDES = (('L','左','left'),('R','右','right'))
 def crown(g, combined):
     play = g.play
     g.begin('M24' if combined else 'A01', 'Open the crown and capture the face post',
-            '面柱开口朝前。'+('传感器红窗朝前，先装到左半架。' if combined else '两半骨架夹住面柱，顶盖应能绕横轴转动。'),
-            'Face the post slot forward. '+('Fit the sensor to the left half with its red window forward.'
+            '面柱开口朝前。'+('传感器红窗朝前，先装到左半架。后端落进槽底再合盖。若顶盖翘起，退回检查，勿强压。' if combined else '两半骨架夹住面柱，顶盖应能绕横轴转动。'),
+            'Face the post slot forward. '+('Fit the sensor to the left half with its red window forward. Seat its rear in the groove before closing. If the roof lifts, reseat the sensor.'
             if combined else 'Trap the post between both halves and check that the lid turns on its axle.'),
             'A02_C A02_B A02_A A02_A_R','topFront')
     play('camera cap','向前拔出摄像头盖','Remove the front camera cap',out=True,drop=True)
@@ -42,8 +42,8 @@ def crown(g, combined):
 def cheeks(g, combined):
     play = g.play
     if combined:
-        g.begin('M26','Fit the cheek yoke and inner face','内构下端小销对准 A26。装面部前，红下巴应垂下，左右颊板向外张开。',
-                'Line up the lower pin with A26. Leave the chin down and both cheeks open.','A21')
+        g.begin('M26','Fit the cheek yoke and inner face','颊架中央凸部朝上。红下巴垂下，左右颊板向外张开。把 F14 下端小销对准 A26 最下孔。',
+                'Keep the yoke boss up, the chin down and both cheeks open. Aim the lower pin of F14 at the bottom hole in A26.','A21')
     else:
         g.begin('A03','Fit the cheek yoke and chin','颊架凸部朝上。机体右侧用 19，左侧用 20。下巴垂下以便装眼罩。',
                 'Keep the yoke boss up. Use 19 on the right and 20 on the left. Leave the chin down.','A21')
@@ -55,7 +55,10 @@ def cheeks(g, combined):
     for side,cn,en in SIDES:
         play('cheek '+side,cn+'颊板向外转开','Swing the '+en+' cheek out',out=True,view='lower')
     if combined:
-        play('inner face','将 F14 从正面推入','Slide F14 in from the front',view='right')
+        play('inner face','将 F14 的定位销插进面柱最下孔','Slide the peg of F14 into the lowest hole in the post',view='right')
+        play('cheek L|cheek R','双颊向前转过侧凸起，留出眼罩入口',
+             'Bring both cheeks forward past the side tabs, leaving room for the visor',
+             bounds=(70.,35.),view='lower')
 
 
 def eyes(g, combined):
@@ -67,7 +70,8 @@ def eyes(g, combined):
          base='A17',view='rear')
     play('optics','沿 26 推入眼罩，让开槽插舌回弹','Slide the visor into 26 until the split tab springs back',view='left',cut=True)
     for side,cn,en in SIDES:
-        play('cheek '+side,'合拢'+cn+'颊板','Close the '+en+' cheek')
+        play('cheek '+side,'合拢'+cn+'颊板','Close the '+en+' cheek',
+             bounds=(35.,0.) if combined else None)
     play('chin hinge','向上翻起红下巴','Swing the chin up',view='right')
 
 
@@ -89,8 +93,15 @@ def unpack_helmet(g,combined):
                    'Hold the '+en+' link and slide the shell off its stud',
                    out=True,drop=True,hide=crown,view='topFront',
                    carry=held+' A01_D'+(' A01_R' if side=='L' else ''))
-        g.play('rear pivot','沿扁轴退出后盖，给后框让位','Slide off the lowered hatch to clear the rear frames',
-               out=True,drop=True,hide=crown,carry=held,view='backLeft')
+        # A service cycle for building the preassembled kit from loose parts.
+        # Both ends of this optional pair have the same down, attached pose.
+        g.play('rear pivot','试拆检查（可跳过）· 后盖放低后对齐扁轴退出',
+               'Optional service check · slide the lowered hatch off the flats',
+               out=True,drop=True,hide=crown,carry=held,view='backLeft',game=True)
+        g.play('rear pivot','试拆复位（可跳过）· 后盖推回轴上，保持下垂',
+               'Optional service check · refit the hatch and leave it hanging',
+               hide=crown,carry=held,view='backLeft',game=True)
+        held+=' A01_D'
         for side,cn,en in SIDES:
             service_link(g,side,cn,en,held)
     else:
@@ -113,7 +124,6 @@ def service_link(g,side,cn,en,carry):
 
 
 def rear(g):
-    g.play('rear pivot','后盖放低，对齐轴扁面推入','Fit the lowered hatch with the flats aligned',view='backLeft')
     g.play('rear panel','绕横轴向上合盖','Swing the hatch up',view='backLeft')
 
 
@@ -193,16 +203,24 @@ def collar(g, combined):
         g.play('front rail R','让右侧横槽从侧面套住前梁 31','Slide the right slot over front bridge 31',base='A31',cut=True)
     else:
         g.play('rear rail L','把左侧接到后梁，核对 U 形','Check the U shape with both sides fitted',carry='A29 A32')
-    g.begin('M21' if combined else 'A16','Seat the collar one side at a time',
-            '先装机体右侧，轴肩进入环槽后再合左侧。'+('前后横梁都要入孔。' if combined else '示范中暂时取下左侧以绕开肩销，前横梁按清单记为 31。'),
-            'Seat the right shoulder first. Engage the other side once the collar clicks in. '+(
-            'Engage both bridges.' if combined else 'Temporarily remove the left rail to clear the pins. Use 31 for the front bridge.'),view='topFront')
-    if not combined:
-        g.play('rear rail L','临时抽开左侧，让出肩销','Remove the left rail for clearance',out=True,carry='A29 A32')
-    g.play('lower half frame','避开右销，放下开口半框','Lower the open frame clear of the right pin',cut=True)
-    g.play('seat right frame','向内平移，锁住右轴套','Slide in to latch the right socket',view='right')
-    g.play('close left frame','从左侧套销并接横梁','Fit the left socket and bridge ends',view='left')
-    if not combined:
+    if combined:
+        g.begin('M21','Seat the collar one side at a time',
+                '先装机体右侧，轴肩进入环槽后再合左侧。前后横梁都要入孔。',
+                'Seat the right socket first. Slide the left rail over its pin and both bridges.',view='topFront')
+        g.play('lower half frame','避开右销，放下开口半框','Lower the open frame clear of the right pin',cut=True)
+        g.play('seat right frame','向内平移，锁住右轴套','Slide in to latch the right socket',view='right')
+        g.play('close left frame','从左侧套销并接横梁','Fit the left socket and bridge ends',view='left')
+    else:
+        from collar_register import SPREAD
+        g.begin('A16','Seat both sides of the U-shaped collar',
+                '扶住后梁，留住两侧导销。先接一边，再接另一边，最后接前梁 31。导销的浅插行程是模型推定。',
+                'Hold bridge 27 with both pilots engaged. Seat one side, then the other. Fit 31 last. The pilot travel is inferred.',view='topFront')
+        g.play('rear rail R|rear rail L','向外滑开两侧，导销仍留在后梁内',
+               'Spread both rails slightly, keeping both pilots in bridge 27',bounds=(0.,SPREAD),view='rear')
+        g.play('lower collar','避开两枚肩销，整组放下 U 形领框',
+               'Lower the U-shaped collar clear of both shoulder pins',cut=True)
+        g.play('seat right frame','向内平移右侧，锁住右轴套','Slide in the right rail to latch its socket',view='right')
+        g.play('seat left collar','向内平移左侧，锁住左轴套','Slide in the left rail to latch its socket',view='left')
         g.play('front bridge -Y','字面朝前，同时按入前梁 31 双销','Seat both pins of bridge 31, lettering forward',view='front')
 
 
@@ -228,8 +246,10 @@ def armor(g):
     crest(g, False)
     ram(g, False)
     g.begin('A11','Feed the support deck at an angle',
-            '前端略抬，让后舌先入槽，沿斜面推至前端贴平。','Raise the front slightly. Engage the rear tab first and slide until flush.')
-    g.play('cradle','后舌先入，斜向压平 23','Feed tab 23 first and press the deck flush',view='left')
+            '先抬前缘让后舌浅入，压平后沿斜槽推到底。演示抬角约 8°，为手持让位的推定值。','Start the rear tab with the nose raised. Lower it, then slide home. The 8° tilt is an estimate for hand clearance.')
+    g.play('feed deck tab','略抬 23 前缘，后舌浅入槽口','Raise the front of 23 and start the rear tab in its slot',view='left')
+    g.play('level deck','扶住后舌，放低前缘','Hold the rear tab and lower the front edge',view='left')
+    g.play('cradle','沿斜槽推入至贴平','Slide 23 home along the guide until flush',view='left')
     bars(g, False)
     g.begin('A13','Build and seat the grille',
             '蓝条在前，格栅下方定位销应进入 23。','The blue strip goes in front. Check both pegs under the grille engage 23.','A28')
@@ -331,19 +351,22 @@ def inner_crest(g, combined):
 def head_frame(g, combined):
     if combined:
         g.begin('M29','Fit both head frames, antenna and visor',
-                '右架先套住面部，两架之间夹住内天线。12 的中央键接到面柱。两侧炮孔暂时留空。',
-                'Fit the right frame, trap the inner antenna between the halves and seat the centre key of 12. Keep the cannon ports clear.')
-        g.play('head frame R','套入机体右半头架 F07','Fit the right head frame F07',view='right',hide=g.groups['M28'])
+                '先确认左右炮座薄框在位。左架先套住面部，摆臂穿孔，后中架贴合无缝。内天线靠面柱定位，再合右架。12 的中央键接到面柱。',
+                'Start with both surrounds on. Pass the link through the left half and seat the rear carrier flush. Locate the antenna at the face post, fit the right half, then seat the centre key of 12.')
+        g.play('head frame L','套入机体左半头架 F08，接头穿过开孔','Fit left frame F08 over the projecting joint',view='left',hide=g.groups['M28'])
     else:
         g.begin('F08','Trap the face, sensor and antenna',
-                '以右架 07 作支撑，金色面栅和传感器红窗朝前。左架合拢时逐处检查定位耳。',
-                'Start with right frame 07. Keep the gold grille and red window forward. Check each tab as the left half closes.',
-                'F07')
+                '炮座薄框如已拆下，先沿炮孔轴线从外侧装回各自头架。以右架 07 作支撑，面栅和红窗朝前，左架合拢时检查定位耳。',
+                'If loose, slide each surround onto its frame from outside along the barrel axis. Support on 07, grille and red window forward. Check each tab as the left half closes.',
+                'F07 F07_Rim')
         g.play('face seat','接入 14 面部内构','Fit the inner face 14',view='left')
         g.play('top sensor','将 13 插到顶部槽位','Slide 13 into the upper seat',view='left')
     g.play('inner crest','从额前接入内天线','Insert the inner antenna above the eyes',view='topFront')
-    g.play('head frame L','合拢机体左半头架 F08' if combined else '合拢 F08，让横销穿入天线根部',
-           'Close the left frame F08' if combined else 'Close F08 and engage the pin in the antenna root',view='left')
+    if combined:
+        g.play('head frame R','合拢机体右半头架 F07','Close the right frame F07',view='right')
+    else:
+        g.play('head frame L','合拢 F08，让横销穿入天线根部',
+               'Close F08 and engage the pin in the antenna root',view='left')
     if not combined:
         g.begin('F09','Install the brow frame',
                 '弧边贴合眼窗下缘，两端进入头架前缘座孔。','Follow the lower edges of the eyes. Seat both ends in the frame.')
@@ -352,8 +375,8 @@ def head_frame(g, combined):
 
 def head_lock(g, combined):
     g.begin('M36' if combined else 'F12','Lock the head'+(' and operate the cockpit' if combined else ' on the saddle'),
-            '双导槽对准 15 的两支卡销。拆卸时先同时释放两销。'+('打开胸门后再拉座舱，推回锁定才能关门。' if combined else '检查后支脚和前端的支撑位置。'),
-            'Align both guides with the split pins on 15. Release both to remove the head. '+(
+            '先回正颈座，对准 15 的双销。扣紧后可在交互模型试俯仰，拆卸前回到 0° 再同时释放双销。'+('打开胸门后再拉座舱，推回锁定才能关门。' if combined else '检查后支脚和前端的支撑位置。'),
+            'Centre 15 and engage both pins. Try neck pitch in the 3D view. Return to 0° before releasing both pins. '+(
             'Open the hatch before pulling out the seat. Relatch the seat before closing.' if combined else 'Check the support points at the front and rear.'))
     g.play('head +Z','沿双导槽下压，让两只卡销入槽','Lower the head along both guides and let both pins engage')
 
@@ -447,8 +470,8 @@ def lattice(g, combined):
 def base(g, combined):
     if combined:
         g.begin('M05','Prepare the display base',
-                'C13 较高的一边朝外。后部的三个凸起保留给 A05。护栏另留给胸甲。',
-                'Keep the high edges of C13 out. Reserve the three rear posts for A05 and both guards for the chest.',
+                'C19 高圆销朝外，低方台朝内。装上两侧圆挡块 C13。后部三处凸起留给 A05，护栏留给胸甲。',
+                'Point the tall round pins of C19 out and the low square pads in. Fit both C13 stops. Keep the rear posts for A05 and the guards for the chest.',
                 'C01','topFront')
     else:
         g.begin('C10','Fit the stand details',
@@ -547,14 +570,20 @@ def trunk(g):
     hub(g, True)
     ram(g, True)
     g.begin('M03','Spread both arms and engage the red strut',
-            '先让横销有空间，再斜向推入粗榫。转回小连杆并收拢两臂，核对背面两侧的销孔。',
-            'Make room for the cross pins before inserting the sloped post. Swing the small links back and check both rear journals.',
+            '先让开横销，插入红柱，合回两臂。扶住中座，逐侧略拉开臂与连杆，转入再推回。勿同时拔开两侧。',
+            'Clear the pins, seat the post and close both arms. Support the cradle. Ease one side out at a time, swing its link in and reseat the arm.',
             view='backLeft')
     for side,cn,en in SIDES:
         g.play('open arm '+side,'暂时向外拉'+cn+'臂','Ease the '+en+' arm out',out=True,
                view='backLeft' if side=='L' else 'backRight')
     g.play('trunk pin','沿斜轴插入红色粗榫','Align and insert the sloped red post',view='left')
     for side,cn,en in SIDES:
+        g.play('open arm '+side,'先合回'+cn+'臂，套住红柱横销',
+               'Return the '+en+' arm over the cross pin',carry=g.groups['M02'],view='rear')
+    for side,cn,en in SIDES:
+        g.play('open arm '+side,'扶稳中座，略拉开'+cn+'臂和连杆',
+               'Support the cradle, then ease out the '+en+' arm and link',
+               carry=g.groups['M02'],out=True,view=en)
         g.play('swing link '+side,'转回'+cn+'侧小连杆','Return the '+en+' link to alignment',view=en)
         g.play('spread '+side,'收拢'+cn+'臂，同时套住横销','Slide the '+en+' arm back over the cross pin',view='rear')
     bars(g,True)
@@ -683,22 +712,24 @@ def combined(g):
     rotors(g)
     crown(g,True)
     g.begin('M25','Attach the rear carrier and lowered chin',
-            '取下后箍、两侧头甲。模型的后盖要暂时退出扁轴，给 M31 的后框让位。保留两臂展开，红下巴打开。',
-            'Set the band and both shells aside. On this model detach the hatch to clear the rear frames at M31. Keep the links open and the chin down.')
+            '取下后箍和两侧头甲。后盖保持下垂，直至第 32 步才合盖。已预装可跳过扁轴和摆臂的试拆。',
+            'Remove the band and both shells. Keep the hatch hanging through M31. Skip the service checks on a preassembled kit.')
     unpack_helmet(g,True)
     g.play('jaw clip','竖放 A18，夹住面柱下轴','Fit A18 over the lower axle with the chin down',view='under')
     cheeks(g,True)
     eyes(g,True)
     inner_crest(g,True)
     head_frame(g,True)
-    g.begin('M30','Fit each barrel with its frame removed',
-            '一次只拆一侧。A10 对 F08，A09 对 F07。核对炮口朝前，再将装好炮管的框架复位。',
-            'Work one side at a time. Match A10 to F08 and A09 to F07. Face the muzzle forward and refit the frame.')
+    g.begin('M30','Remove the surrounds, fit the barrels and refit the surrounds',
+            '保持耳部和头架不动。只取下炮座外的薄框。A10 对 F08，A09 对 F07，异形端的平面朝下。',
+            'Keep both head frames in place. Remove only the narrow surrounds. Match A10 to F08 and A09 to F07, flat down.')
     for side,cn,en in SIDES:
-        g.play('take frame '+side,'暂时抽下'+cn+'内框','Temporarily remove the '+en+' frame',out=True,view=en,carry='A10' if side=='R' else '')
-        g.play('barrel '+side+' outward','按异形截面插入'+cn+'炮管','Key the '+en+' cannon into the frame',
-               base='F08' if side=='L' else 'F07',cut=True,view=en)
-        g.play('reseat barrel '+side,'将'+cn+'框和炮管一起装回','Refit the '+en+' frame and barrel together',view=en,cut=True)
+        g.play('take frame '+side,'取下'+cn+'炮座薄框，头架留在原位',
+               'Remove the '+en+' surround only',out=True,drop=True,view=en,carry='A10' if side=='R' else '')
+        g.play('barrel '+side+' outward','炮口朝前，沿异形孔插入'+cn+'炮管',
+               'Point the muzzle forward and seat the '+en+' keyed barrel',view=en)
+        g.play('reseat barrel '+side,'从外侧装回'+cn+'炮座薄框',
+               'Refit the '+en+' surround around the barrel',view=en)
     rear_frames(g,True)
     g.begin('M32','Refit both side panels and shut the rear hatch',
             '两片侧甲套回头架露出的接头。检查排气栅方向，后盖上翻后与后箍齐平。',

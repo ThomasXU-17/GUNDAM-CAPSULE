@@ -24,7 +24,11 @@ export class Kit {
       // Some assemblies arrive fitted. Point to the first time a part is
       // handled as well as the page where it joins the final assembly.
       const first=steps.find(s=>s.actions.some(a=>a.shown.includes(id)));
-      const places=order.filter(s=>s.id===page?.id || s.id===first?.id);
+      // The surrounds arrive on their frame halves at M29 and come off at
+      // M30. The hatch arrives on the carrier at M25 and closes at M32.
+      const later={ Cannon_Surround:'M30', Rear_Hatch:'M32' }[item];
+      const places=order.filter(s=>s.id===page?.id || s.id===first?.id ||
+        (s.id===later && s.actions.some(a=>a.runs.some(r=>r.moving.includes(id)))));
       if (this.guide.change && !places.length) {
         const anchor=order.find(s=>s.actions.some(a=>a.shown.includes(id)));
         if (anchor) places.push(anchor);

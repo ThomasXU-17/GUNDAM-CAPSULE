@@ -1,0 +1,5 @@
+﻿mode,scope,start_deg,end_deg,changing_pairs,intervals,queries,reserve_BU,covered
+Frame,working stops,-6.0,6.0,2,255,266,1e-06,True
+Frame,all other moving pairs,-6.45,6.45,468,5156,6236,1e-06,True
+Combined,working stops,-6.0,6.0,2,255,266,1e-06,True
+Combined,all other moving pairs,-6.45,6.45,3490,6267,8461,1e-06,True

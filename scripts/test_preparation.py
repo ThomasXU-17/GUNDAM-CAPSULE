@@ -71,8 +71,15 @@ class Preparation(unittest.TestCase):
             self.assertEqual(digest(ROOT/name),sha,name)
         sha=digest(OUT/'Guide.json')
         rows=read_table('Access')
-        self.assertEqual(Counter(r['chapter']=='manual' for r in rows),{True:250,False:39})
+        self.assertEqual(Counter(r['chapter']=='manual' for r in rows),{True:246,False:43})
         self.assertEqual({r['guide_sha256'] for r in rows},{sha})
+        rings = [r for r in rows if r['chapter']=='surround']
+        self.assertEqual(len(rings),4)
+        self.assertEqual({(r['mode'],r['moving'],r['fixed']) for r in rings},
+                         {(m,k+'_Rim',k) for m in ('Frame','Combined') for k in ('Frame_07','Frame_08')})
+        for r in rings:
+            self.assertGreater(int(r['intervals']),0)
+            self.assertEqual(float(r['outward'].split()[0]),1. if r['fixed']=='Frame_08' else -1.)
         intake=[]
         for r in rows:
             self.assertTrue(set(r['moving'].split()).isdisjoint(r['fixed'].split()))
@@ -96,9 +103,9 @@ class Preparation(unittest.TestCase):
         result=extend(rows,self.guide)
         self.assertEqual(result,self.data['access'])
         self.assertEqual({m:len(t) for m,t in result.items()},
-                         {'Armor':19,'Frame':13,'Cockpit':11,'Combined':57})
+                         {'Armor':19,'Frame':13,'Cockpit':11,'Combined':59})
         count=Counter(e['before'] for b in result.values() for e in b.values())
-        self.assertEqual(count,{True:89,False:11})
+        self.assertEqual(count,{True:91,False:11})
         for m,key,axis,before in [('Armor','A03.3',5,True),('Combined','M26.3',5,True),
                                   ('Cockpit','C01.2',4,False),('Combined','M07.4',4,True),
                                   ('Frame','F01.2',2,False)]:

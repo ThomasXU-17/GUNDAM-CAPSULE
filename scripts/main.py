@@ -81,6 +81,9 @@ def build(name,quick=False,rear=False,*,spec=None,output=ROOT):
         return
     for sub in ['checkpoints','renders','manifests']:
         (output/sub).mkdir(exist_ok=True,parents=True)
+    import neck_rig
+    masters=json.loads((output/'manifests/Parts.json').read_text(encoding='utf-8'))['meshes']
+    neck_rig.install(scene,g.OBJECTS,masters)
     workspace.prepare()
     scene.render.filepath='//../renders/'+name+'.png'
     info=[]
@@ -94,6 +97,16 @@ def build(name,quick=False,rear=False,*,spec=None,output=ROOT):
     out=output/'checkpoints'/(name+'.blend')
     # Resolve absolutely while placing in the unsaved scene. Persist a portable
     # sibling link relative to checkpoints, including in isolated print runs.
+    # Blender's File Browser and library paths occupy fixed buffers. A shorter
+    # RNA assignment can leave the previous absolute path after the NUL.
+    # Fill with relative segments before writing the two portable paths.
+    for screen in bpy.data.screens:
+        for area in screen.areas:
+            for space in area.spaces:
+                if space.type=='FILE_BROWSER' and space.params is not None:
+                    space.params.directory=b'//'+b'./'*490
+                    space.params.directory=b'//'
+    library.filepath='//'+'./'*490+'../assets/Parts.blend'
     library.filepath='//../assets/Parts.blend'
     bpy.ops.wm.save_as_mainfile(filepath=str(out),compress=True,relative_remap=False)
 

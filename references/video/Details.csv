@@ -1,0 +1,217 @@
+﻿file,focus_ids,reference_ids,state,action,view,evidence,issue
+frames/V1_05368.jpg,Frame_03_Neck,Frame_06,外露,核对主球朝向,左前斜视,画面可见,主球压入空间、金色双杆避让
+frames/V1_05375.jpg,Frame_15 Frame_17_Front_L Frame_17_Front_R,Frame_03_Neck,对位,颈座带悬杆下落,左前斜视,画面可见,前杆摆动与主球干涉
+frames/V1_05381.jpg,Frame_15,Frame_03_Neck Frame_17_Front_L Frame_17_Front_R,压入,向下扣合颈座,左前斜视,画面可见,球窝扣深、四角杆让位
+frames/V1_05391.jpg,Frame_18_L,Frame_17_Rear_L Frame_15,套入,侧向套入左后缸,左侧面,画面可见,后缸有效套深、下销转向
+frames/V1_05403.jpg,Frame_21_R Frame_21_L,Frame_16_R Frame_16_L,对位,从下方套接侧撑,后下斜视,部件推定,左右侧未定，列两侧候选，检查杆缸同轴与下端销
+frames/V1_05421.jpg,Armor_29 Armor_31,Frame_18_R Frame_20,对位,从右侧靠近黄色领框,右侧面,画面可见,领框下缘与前后红缸干涉
+frames/V1_05427.jpg,Frame_01_L,Armor_07_L Frame_18_L,对位,从左肩外侧送入圆盘,左侧仰视,部件推定,肩销受遮挡，核对插深及肩盘与后缸净距
+frames/V1_02141.jpg,Frame_01_L,Frame_21_Foot_L Frame_21_L,握持,捏住内构左后支撑盘,左后斜视,画面可见,盘心定位、底脚转动间隙
+frames/V1_02149.jpg,Frame_01_L Frame_21_L,Frame_21_Foot_L Frame_17_Rear_L,外摆,单侧摆盘带动后缸,左后斜视,画面可见,后杆抽脱、端销偏斜
+frames/V1_02198.jpg,Frame_17_Rear_L Frame_21_L,Frame_01_L,局部特写,检查后杆外露段,左后斜视,画面可见,最短搭接、盘面着地
+frames/V2_08474.jpg,Frame_17_Front_L Frame_16_L Frame_17_Rear_L,Frame_19 Frame_18_L Frame_21_L,局部特写,比较前中后银杆伸出量,左侧面,画面可见,前中后配对、套筒重叠量
+frames/V2_08538.jpg,Frame_19 Frame_18_L Frame_21_L,Frame_17_Front_L Frame_16_L Frame_17_Rear_L,调整,调整杆缸并提示易脱出,左侧面,作者描述,脱出位置和侧别未证实，画面近侧用作参照
+frames/V1_02266.jpg,Frame_17_Front_L Frame_17_Rear_L,Frame_19 Frame_21_L,起始,对照内构前后杆,左前斜视,画面可见,俯仰基准、银杆外露量
+frames/V1_02279.jpg,Frame_17_Front_L Frame_17_Rear_L,Frame_19 Frame_21_L,抬头,抬起内构下巴,左侧面,画面可见,前杆抽脱、后缸压底
+frames/V1_02299.jpg,Frame_17_Front_L Frame_17_Rear_L,Frame_19 Frame_21_L,低头,压低内构下巴,左前斜视,画面可见,前缸压底、后杆抽脱
+frames/V1_05865.jpg,Armor_18,Armor_31 Frame_06,低头,对照合体下巴和领口,右前斜视,画面可见,下巴与前梁净距
+frames/V1_05877.jpg,Armor_18 Frame_17_Rear_R,Armor_31 Frame_06 Frame_18_R,抬头,抬高下巴露出金色双杆,右前斜视,画面可见,后杆压底余量、下巴扫过范围
+frames/V1_05895.jpg,Armor_18,Armor_31 Frame_06,低头,下巴重新靠近前领,右前斜视,画面可见,前领干涉、低头回程
+frames/V1_05901.jpg,Armor_09 Armor_10,Armor_31,侧倾,比较炮口连线左低右高,正面,画面可见,画面左低，查两前杆长度差，投影角非限位
+frames/V1_05924.jpg,Armor_09 Armor_10,Armor_31,反向侧倾,比较炮口连线左高右低,正面,画面可见,画面右低，查颈甲侧隙及下销偏斜
+frames/V1_05937.jpg,Armor_09 Armor_10,Armor_31,过渡,反向回摆后仍见倾斜,正面,画面可见,炮口连线仍斜，回中位置待核
+frames/V1_05944.jpg,Armor_18,Frame_06 Armor_31,转头,下巴偏画面右侧,正面,画面可见,偏航时下巴与领框干涉
+frames/V1_05965.jpg,Armor_18,Frame_06 Armor_31,反向转头,下巴偏画面左侧,正面,画面可见,反向偏航、下巴与领框间隙
+frames/V1_05985.jpg,Armor_18,Frame_06 Armor_31,转头,下巴再次偏画面右侧,正面,画面可见,偏航往返、侧倾叠加
+frames/V1_05995.jpg,Armor_18,Frame_06 Armor_31,近中位,对照下巴和双杆中线,正面,画面可见,中位残差、机位视差
+frames/V2_11824.jpg,Armor_25 Cockpit_22_L,Armor_11 Armor_11_Ram Frame_03_C,半装,对照斜架三角孔与下臂,左侧面,部件推定,按红柱及斜架方向推侧别，查半装四孔闭合
+frames/V2_11839.jpg,Armor_25 Cockpit_22_L Armor_11_Ram,Armor_11 Frame_03_C,摆动,改变半装框架夹角,左侧面,部件推定,侧别按斜架推定，底座和胸甲装入后活动量待核
+frames/V2_11919.jpg,Frame_03_B Frame_03_C,Armor_11 Armor_11_Ram,分离,对照摆臂端孔和横销,侧面特写,部件推定,翻转后左右未定，列两侧候选，检查端销偏心
+frames/V2_11955.jpg,Armor_11,Frame_03_B Frame_03_C,局部特写,核对异形孔及销端,侧面特写,部件推定,左右未定，查孔型与飞边，不能据此扩孔
+frames/V2_10350.jpg,Armor_11_Ram,Armor_11,外露,抬起外甲头部露出红柱,斜俯视,画面可见,红柱上端承托、拆头路径
+frames/V2_10576.jpg,Armor_11_Ram,Armor_11,局部特写,作者称红柱活塞为造型,斜俯视,作者描述,验证根部转动，柱身伸缩无依据
+frames/V1_02327.jpg,Frame_03_C,Frame_01_L,收拢,定位金色圆饰下弧形片,左侧特写,部件推定,薄片无独立编号，摆臂只标邻近区域
+frames/V1_02356.jpg,Frame_03_C,Frame_01_L,过渡,拨下内构弧形片,左侧特写,部件推定,薄片根部被挡，检查片端与红缸净距
+frames/V1_02371.jpg,Frame_03_C,Frame_01_L,展开,露出内构侧板金色细节,左侧特写,部件推定,片端回收空间、薄片归属未定
+frames/V1_06510.jpg,Frame_03_B,Frame_01_R,收拢,定位合体右肩盘后翻片,右后斜视,部件推定,薄片无独立编号，检查领框下缘净距
+frames/V1_06537.jpg,Frame_03_B,Frame_01_R,过渡,从圆饰下缘拨开翻片,右后斜视,部件推定,根部连接未明，查肩盘背面干涉
+frames/V1_06550.jpg,Frame_03_B,Frame_01_R,展开,观察翻片离开侧板,右后斜视,部件推定,摆臂只标邻近区域，薄片归属与对侧结构待核
+frames/V1_02076.jpg,Frame_13,Frame_08,收纳,捏住头顶传感器,左侧特写,画面可见,头架槽深、红管收纳
+frames/V1_02090.jpg,Frame_13,Frame_08,上提,向上提起传感器,左侧特写,画面可见,导向间隙、红管扫过区
+frames/V1_02126.jpg,Frame_13,Frame_08,升起,松手观察传感器高位,左侧特写,画面可见,高位保持、支撑啮合
+frames/V2_08109.jpg,Frame_13,Frame_08,局部特写,查看传感器下方细柱,左侧面,画面可见,支柱截面、根部止挡未明
+frames/V2_08228.jpg,Frame_13,Frame_08,升起,对照高位轮廓和头架,左前斜视,画面可见,支撑倾角、回收路径
+frames/V1_06108.jpg,Armor_02_B,Armor_02_C Armor_02_A,起开,抬起白色顶盖前唇,左侧面,画面可见,顶盖与前额件分缝、顶架让位
+frames/V1_06126.jpg,Armor_02_B,Armor_02_C Frame_13 Armor_02_A,后翻,向后翻开白色顶盖,左侧面,画面可见,顶盖后端扫掠、传感器净距
+frames/V1_06430.jpg,Armor_02_C,Armor_02_B Armor_14,对位,触碰前额白色小盖,左前俯视,部件推定,前额活动件对应编号待核，检查额心让位
+frames/V1_06457.jpg,Armor_02_C,Frame_13 Armor_14,下压,向前压低额盖露出红管,左前俯视,部件推定,前额盖留轴或脱扣未明，核查下缘干涉
+frames/V1_06471.jpg,Frame_13,Armor_02_C Armor_02_B Armor_02_A,上提,捏住黑红传感器上提,左前俯视,画面可见,提起时红管与额盖、顶架净距
+frames/V1_06499.jpg,Frame_13 Armor_02_B Armor_02_C,Armor_02_A,展开,对照顶盖额盖与传感器三层位置,左前俯视,部件推定,额盖编号暂定，复盖前核查传感器后端落槽
+frames/V1_06135.jpg,Armor_14 Armor_16,Frame_11,握持,捏住额心和外翼根部,左前斜视,画面可见,外翼根部让位、定位键入孔待核
+frames/V1_06149.jpg,Armor_14 Armor_16,Frame_11 Frame_09,错开,分开白色外翼与黑色内翼,左前斜视,画面可见,天线层间净距、滑动或翻转未明
+frames/V1_06171.jpg,Armor_04,Armor_10 Frame_08,起开,触碰机体左炮罩后缘,左前斜视,画面可见,罩孔与炮管的初始对中
+frames/V1_06185.jpg,Armor_04,Armor_10 Frame_08,展开,拨起左炮罩露出内框,左前斜视,画面可见,炮罩孔口与炮管干涉、支点未明
+frames/V2_13850.jpg,Armor_16 Armor_14,Frame_11,展开,侧看内外天线层次,左侧面,画面可见,外翼与内芯间距、根部保持
+frames/V2_13888.jpg,Armor_04,Armor_10 Frame_08,展开,侧看炮罩和炮管间隙,左侧斜视,画面可见,炮罩下缘净距、炮管定位
+frames/V1_06213.jpg,Armor_01_D,Armor_01_C Frame_04,起开,拉开白色后盖接缝,左后斜视,画面可见,后箍与盖上缘间隙
+frames/V1_06258.jpg,Armor_01_D,Armor_01_C Frame_04 Frame_05,下翻,放低后盖露出后脑内框,左后斜视,画面可见,后盖下缘与后领干涉、回合对位
+frames/V1_06273.jpg,Armor_01_L,Armor_04,起开,拨动机体左侧甲前缘,正面,画面可见,侧甲前唇与炮罩下沿间隙
+frames/V1_06318.jpg,Armor_01_L,Armor_04 Frame_08,外摆,向外摆开左侧甲,正面,画面可见,侧甲与内框脱开距离、后臂支点未明
+frames/V1_06702.jpg,Armor_01_R,Armor_01_D Armor_01_C Armor_03,局部特写,查看右侧甲后缘合缝,右后斜视,画面可见,记录未压缝宽、排查内框顶住
+frames/V1_06726.jpg,Armor_01_R,Armor_01_D Armor_01_C,压合,按压右侧甲后缘接缝,右后斜视,画面可见,受压缝宽、定位深度
+frames/V1_06735.jpg,Armor_01_R,Armor_01_D Armor_01_C,回弹,减压后接缝再次张开,右后斜视,画面可见,样品回弹、扣位保持力和内框干涉待查
+frames/V1_06348.jpg,Armor_19,Armor_18 Frame_14 Armor_01_R,起开,拨开机体右颊板露出面部侧缘,右前斜视,画面可见,右颊板与侧甲前唇、内构凸点干涉
+frames/V1_06378.jpg,Armor_20 Armor_18,Armor_19 Frame_14 Armor_17,过渡,打开另一侧颊板并掀离面罩上缘,右前斜视,画面可见,左颊板被手遮挡，核查面罩与眼窗下缘净距
+frames/V1_06408.jpg,Armor_18,Frame_14 Armor_17 Armor_19 Armor_20,下翻,下翻面罩和红下巴,右前斜视,画面可见,下巴扫过领口、回合时面罩与颊板搭接
+frames/V2_11340.jpg,Armor_19 Armor_20 Armor_18,Armor_17 Armor_26,展开,查看独立外甲打开后的面柱,正面,画面可见,无面部内构时的颊板开度与下巴回收空间
+frames/V2_13966.jpg,Frame_14,Armor_18 Armor_19 Armor_20 Armor_17,展开,对照合体金属色面部内构,左前仰视,画面可见,内构两侧凸点、眼窗下沿与颊板净距
+frames/V1_04560.jpg,Cockpit_22_R,Cockpit_23 Cockpit_24_R Cockpit_01,近水平,对照机首和底座高度,右侧面,画面可见,机体起始姿态、轮架支撑
+frames/V1_04584.jpg,Cockpit_22_R,Cockpit_23 Cockpit_24_R Cockpit_01,下压,按低机首并抬高机尾,右侧面,画面可见,实际转轴未定，检查轮架上接头和轮轴
+frames/V1_04596.jpg,Cockpit_22_R,Cockpit_01 Cockpit_19 Cockpit_24_R,低头,机首降至近桌面,右侧面,画面可见,机首触地、双轮离座和姿态保持待核
+frames/V2_05994.jpg,Cockpit_23,Cockpit_17 Cockpit_01,局部特写,从机腹观察轮架上接头,后下仰视,画面可见,矩形接口受遮挡，查机腹开口与支柱间隙
+frames/V2_06014.jpg,Cockpit_23 Cockpit_24_L Cockpit_24_R,Cockpit_01,局部特写,对照支柱双轮与底座,后下仰视,画面可见,轮缘部分被挡，检查轮轴与底座插脚
+frames/V1_04614.jpg,Cockpit_02_E,Cockpit_02_C Cockpit_02_B,闭合,捏住透明舱盖前缘,右侧特写,画面可见,盖前缘、仪表台与侧框贴合
+frames/V1_04626.jpg,Cockpit_02_E,Cockpit_02_A Cockpit_02_C,起开,舱盖前缘离开舱口,右侧特写,画面可见,舱盖掠过驾驶员头盔
+frames/V1_04642.jpg,Cockpit_02_E,Cockpit_02_A Cockpit_02_C,开启,观察舱盖后缘和座后位置,右侧特写,画面可见,后轴留槽状态待查
+frames/V2_05919.jpg,Cockpit_02_E,Cockpit_02_A Cockpit_02_D,闭合,从上方握住透明盖,左前俯视,画面可见,闭合基准、前缘扣位
+frames/V2_05931.jpg,Cockpit_02_E,Cockpit_02_A Cockpit_02_D,近竖直,把舱盖掀至近竖直,左前俯视,画面可见,后轴与座后框间隙
+frames/V2_05949.jpg,Cockpit_02_E,Cockpit_02_D Cockpit_02_A,后翻,越过竖直位置向机背后翻,左侧面,画面可见,后翻区间、轴槽脱出风险
+frames/V2_05967.jpg,Cockpit_02_E,Cockpit_02_D Cockpit_02_A,展开,松手观察舱盖贴近机背,左侧面,画面可见,机背首碰及机械止挡未确认
+frames/V1_04632.jpg,Cockpit_02_A,Cockpit_02_B Cockpit_02_E,就座,观察开盖后的驾驶员坐姿,右侧特写,画面可见,驾驶员与座椅共用编号，查头部和膝部净空
+frames/V1_04664.jpg,Cockpit_02_A,Cockpit_02_B Cockpit_02_G,前倾,捏住驾驶员上身向前倾,右侧特写,画面可见,靠背脱开、双手与仪表台干涉
+frames/V1_04671.jpg,Cockpit_02_A,Cockpit_02_B Cockpit_02_G,取出,向上提出驾驶员并保留座椅,右侧特写,画面可见,膝部和手部退出路径，驾驶员尚未独立编号
+frames/V1_04692.jpg,Cockpit_02_A,,拆下,单独展示驾驶员及手边小件,正面特写,画面可见,驾驶员未单列，手边操纵件归属待核
+frames/V2_05106.jpg,Cockpit_02_A,Cockpit_02_E,分离,并排对照空座与驾驶员,正面俯视,画面可见,座椅凸台与驾驶员背孔配对待核
+frames/V2_05214.jpg,Cockpit_02_A,,局部特写,翻看驾驶员背部矩形凹位,背面特写,画面可见,背孔深度与回插方向待核，驾驶员尚未独立编号
+frames/V1_06005.jpg,Cockpit_17,Armor_34 Cockpit_25,闭合,握住胸门下沿,右侧面,画面可见,胸门下缘与格架齐平、起开空间
+frames/V1_06013.jpg,Cockpit_17,Armor_28 Armor_34,上翻,抬起胸门下沿,右侧面,画面可见,上沿转动时与蓝色前缘干涉
+frames/V1_06026.jpg,Cockpit_17,Armor_34 Cockpit_25 Cockpit_02_A,开启,胸门已开且座舱尚未抽出,右侧面,画面可见,门下净空、滑舱后位保持
+frames/V1_06036.jpg,Cockpit_02_A,Cockpit_17 Cockpit_25,握持,开门后抓住蓝色座部,右侧面,画面可见,手指操作空间、滑座起动阻力
+frames/V1_06056.jpg,Cockpit_02_A Cockpit_02_B,Cockpit_17 Cockpit_25 Cockpit_02_C,抽出,沿胸口中线拉出座舱,右侧面,画面可见,滑座侧隙、导轨限位和胸门净距
+frames/V1_06077.jpg,Cockpit_02_A Cockpit_02_B Cockpit_02_F,Cockpit_25 Cockpit_26 Cockpit_17,展开,对照瞄准镜与留在胸内的双格架,左前斜视,画面可见,瞄准镜与门底间隙、格架和座舱侧隙
+frames/V2_13443.jpg,Cockpit_23 Cockpit_24_L Cockpit_24_R,Cockpit_17,试装,把带轮支架接近胸门,右前斜视,画面可见,支架固定未证实，检查双轮与胸门开口
+frames/V2_13521.jpg,Cockpit_02_E,Cockpit_17 Cockpit_23 Armor_34,试装,将透明罩移至带轮胸门下方,右侧面,画面可见,双盖锁紧未证实，复核两盖和轮架避让
+frames/V2_13560.jpg,Cockpit_17,Cockpit_02_E Armor_34,拆下,单独拿出实体门板,右前斜视,画面可见,换装拆门过程有剪切，透明盖支点待核
+frames/V2_13618.jpg,Cockpit_02_E,Armor_34 Cockpit_02_A,闭合,正面查看透明罩替代实体胸门,正面,画面可见,框口宽度、前缘贴合及闭锁待查
+frames/V2_13677.jpg,Cockpit_02_E,Armor_34 Cockpit_02_A,上翻,掀起换装透明罩,左侧面,画面可见,透明罩根部与蓝色前缘间隙、支点未明
+frames/V2_13774.jpg,Cockpit_02_A,Cockpit_02_E,抽出,透明罩开启后拉出座舱,左侧面,画面可见,字幕提示滑轨不顺，查摩擦、侧隙和回推保持
+frames/V3_03096.jpg,Armor_01_L Armor_01_R Armor_18,Armor_17,半开,半边展开 · 正面看两侧展开差异,斜前,画面可见,左右开度、颊板与侧甲分层。单侧具体编号待核
+frames/V3_03312.jpg,Armor_02_B Frame_13,Armor_02_C,展开,半边展开 · 俯看顶盖与红管,俯视,画面可见,左右开度、颊板与侧甲分层。单侧具体编号待核
+frames/V3_03528.jpg,Armor_18 Frame_14,Armor_17,展开,半边展开 · 面罩下翻露出内构,斜前,画面可见,左右开度、颊板与侧甲分层。单侧具体编号待核
+frames/V3_03672.jpg,Armor_01_L Armor_01_R Armor_19 Armor_20,Armor_17,半开,半边展开 · 侧甲内面与颊板分层,侧前,部件推定,左右开度、颊板与侧甲分层。单侧具体编号待核
+frames/V3_03888.jpg,Armor_01_D Armor_01_L Armor_01_R,Armor_01_C,半开,半边展开 · 从背面看外甲间隙,背面,部件推定,左右开度、颊板与侧甲分层。单侧具体编号待核
+frames/V3_04032.jpg,Armor_01_L Armor_01_R,Armor_01_C,半开,半边展开 · 留半边的展示角度,侧后,作者描述,左右开度、颊板与侧甲分层。单侧具体编号待核
+frames/V3_05570.jpg,Armor_01_L Armor_01_R,Armor_01_C Armor_01_D,展开,侧甲先收后盖再合 · 侧甲与上边留有楔形缝,侧后,部件推定,先侧后背、搭接干涉与接缝回弹。两侧编号供定位
+frames/V3_05590.jpg,Armor_01_L Armor_01_R,Armor_01_C Armor_01_D,过渡,侧甲先收后盖再合 · 先把侧甲向内送,侧后,部件推定,先侧后背、搭接干涉与接缝回弹。两侧编号供定位
+frames/V3_05610.jpg,Armor_01_L Armor_01_R,Armor_01_C Armor_01_D,对位,侧甲先收后盖再合 · 压平侧甲上沿,侧后,部件推定,先侧后背、搭接干涉与接缝回弹。两侧编号供定位
+frames/V3_05649.jpg,Armor_01_L Armor_01_R,Armor_01_C Armor_01_D,复位,侧甲先收后盖再合 · 后盖仍离开侧甲,侧后,作者描述,先侧后背、搭接干涉与接缝回弹。两侧编号供定位
+frames/V3_05682.jpg,Armor_01_D,Armor_01_C Armor_01_L Armor_01_R,过渡,侧甲先收后盖再合 · 后盖沿接缝靠拢,侧后,画面可见,先侧后背、搭接干涉与接缝回弹。两侧编号供定位
+frames/V3_05728.jpg,Armor_01_D,Armor_01_C Armor_01_L Armor_01_R,闭合,侧甲先收后盖再合 · 检查竖缝和横缝,侧后,画面可见,先侧后背、搭接干涉与接缝回弹。两侧编号供定位
+frames/V3_05770.jpg,Armor_02_B Frame_13,Armor_02_C,展开,顶盖复位查后端落槽 · 白盖开启，红管外露,俯视,画面可见,F13 后端凸起与框边，盖前唇高差，凸起归属待核
+frames/V3_05868.jpg,Armor_02_B,Armor_02_C,复位,顶盖复位查后端落槽 · 盖前端与前额交界,斜上,画面可见,F13 后端凸起与框边，盖前唇高差，凸起归属待核
+frames/V3_06048.jpg,Armor_02_B,Armor_02_C,错台,顶盖复位查后端落槽 · 从侧面看盖面高差,侧面,画面可见,F13 后端凸起与框边，盖前唇高差，凸起归属待核
+frames/V3_06198.jpg,Armor_02_B Frame_13,Armor_02_C,重开,顶盖复位查后端落槽 · 重新翻开查看内部,侧面,画面可见,F13 后端凸起与框边，盖前唇高差，凸起归属待核
+frames/V3_06324.jpg,Frame_13,,特写,顶盖复位查后端落槽 · 金属色零件边缘凸起,局部,部件推定,F13 后端凸起与框边，盖前唇高差，凸起归属待核
+frames/V3_06450.jpg,Armor_02_A Armor_02_A_R,Armor_02_B,特写,顶盖复位查后端落槽 · 后轴前方的承接区域,俯视,部件推定,F13 后端凸起与框边，盖前唇高差，凸起归属待核
+frames/V3_06672.jpg,Frame_15,Frame_06,去头,颈杆球关节脱出 · 扶住灰色颈座,斜上,画面可见,单杆球头脱出，未指明哪根。区分上球窝、下销、套深
+frames/V3_06732.jpg,Frame_17_Front_L Frame_17_Front_R,Frame_15 Frame_06,外露,颈杆球关节脱出 · 银杆与红色套筒,侧上,部件推定,单杆球头脱出，未指明哪根。区分上球窝、下销、套深
+frames/V3_06864.jpg,Frame_17_Front_L Frame_17_Front_R,Frame_15 Frame_06,过渡,颈杆球关节脱出 · 观察颈座与筒口间距,侧上,部件推定,单杆球头脱出，未指明哪根。区分上球窝、下销、套深
+frames/V3_06993.jpg,Frame_15 Frame_17_Front_L Frame_17_Front_R,Frame_06 Frame_19 Frame_20,外露,颈杆球关节脱出 · 俯看四角与中间双杆,俯视,画面可见,单杆球头脱出，未指明哪根。区分上球窝、下销、套深
+frames/V3_07104.jpg,Frame_17_Front_L Frame_17_Front_R Frame_17_Rear_L Frame_17_Rear_R,Frame_15,特写,颈杆球关节脱出 · 侧视颈座下方,斜前,作者描述,单杆球头脱出，未指明哪根。区分上球窝、下销、套深
+frames/V3_07248.jpg,Frame_17_Front_L Frame_17_Front_R Frame_17_Rear_L Frame_17_Rear_R,Frame_15,外露,颈杆球关节脱出 · 作者说明仅其中一根,斜前,作者描述,单杆球头脱出，未指明哪根。区分上球窝、下销、套深
+frames/V3_07350.jpg,Frame_15,Armor_18,拆下,整头对接颈座 · 头与身架分离,斜前,画面可见,整头松脱与双槽插深，不同于单杆脱球。内框接口被遮挡
+frames/V3_07470.jpg,Frame_15,Frame_06,特写,整头对接颈座 · 颈座朝上，观察两侧凸缘,俯视,画面可见,整头松脱与双槽插深，不同于单杆脱球。内框接口被遮挡
+frames/V3_07560.jpg,Frame_15,Armor_18 Frame_06,对位,整头对接颈座 · 头架靠近颈座,俯视,画面可见,整头松脱与双槽插深，不同于单杆脱球。内框接口被遮挡
+frames/V3_07670.jpg,Frame_15,Armor_18 Frame_06,分离,整头对接颈座 · 接合面仍可见,斜上,作者描述,整头松脱与双槽插深，不同于单杆脱球。内框接口被遮挡
+frames/V3_07740.jpg,Frame_07 Frame_08 Frame_15,Armor_31,接入,整头对接颈座 · 托住头部沿座接入,斜侧,部件推定,整头松脱与双槽插深，不同于单杆脱球。内框接口被遮挡
+frames/V3_07860.jpg,Frame_07 Frame_08 Frame_15,Armor_18 Armor_31,装好,整头对接颈座 · 装回后检查居中,正面,部件推定,整头松脱与双槽插深，不同于单杆脱球。内框接口被遮挡
+frames/V3_01080.jpg,Cockpit_02_E,Armor_34,闭合,选装透明盖与瞄准镜 · 透明盖位于胸前,正面,画面可见,透明盖与瞄准镜净空，实体胸门、换装留件
+frames/V3_02592.jpg,Cockpit_02_E,Armor_34,过渡,选装透明盖与瞄准镜 · 从下沿抬起透明盖,斜前,画面可见,透明盖与瞄准镜净空，实体胸门、换装留件
+frames/V3_02790.jpg,Cockpit_02_E,Cockpit_02_A Armor_34,展开,选装透明盖与瞄准镜 · 盖已打开，驾驶员露出,正面,画面可见,透明盖与瞄准镜净空，实体胸门、换装留件
+frames/V3_05400.jpg,Cockpit_02_F,,拆下,选装透明盖与瞄准镜 · 单独展示瞄准镜侧形,局部,画面可见,透明盖与瞄准镜净空，实体胸门、换装留件
+frames/V3_05490.jpg,Cockpit_02_F,Cockpit_02_A,特写,选装透明盖与瞄准镜 · 对照瞄准镜与座位,局部,画面可见,透明盖与瞄准镜净空，实体胸门、换装留件
+frames/V3_08280.jpg,Cockpit_02_E Cockpit_17,Armor_34,对照,选装透明盖与瞄准镜 · 左为透明盖，右为实体门,斜前,作者描述,透明盖与瞄准镜净空，实体胸门、换装留件
+frames/V4_00029.jpg,Cockpit_17,Armor_34 Cockpit_25 Cockpit_26,闭合,胸门上翻 · 胸门直立，蓝色前缘在上,斜前,画面可见,C17 上沿与 A34，开门时滑舱留位。格架左右按候选
+frames/V4_00060.jpg,Cockpit_17,Armor_34 Cockpit_25 Cockpit_26,起手,胸门上翻 · 扶住肩部，捏住门底,斜前,画面可见,C17 上沿与 A34，开门时滑舱留位。格架左右按候选
+frames/V4_00077.jpg,Cockpit_17,Armor_34 Cockpit_25 Cockpit_26,过渡,胸门上翻 · 门下沿先离开胸口,斜前,画面可见,C17 上沿与 A34，开门时滑舱留位。格架左右按候选
+frames/V4_00089.jpg,Cockpit_17,Armor_34 Cockpit_25 Cockpit_26,过渡,胸门上翻 · 门板斜展,斜前,画面可见,C17 上沿与 A34，开门时滑舱留位。格架左右按候选
+frames/V4_00106.jpg,Cockpit_17,Armor_34 Cockpit_25 Cockpit_26,展开,胸门上翻 · 门板接近水平,斜前,画面可见,C17 上沿与 A34，开门时滑舱留位。格架左右按候选
+frames/V4_00115.jpg,Cockpit_17,Armor_34 Cockpit_25 Cockpit_26,展开,胸门上翻 · 舱仍在后方,斜前,画面可见,C17 上沿与 A34，开门时滑舱留位。格架左右按候选
+frames/V4_00125.jpg,Cockpit_02_A Cockpit_02_B,Cockpit_17 Cockpit_25 Cockpit_26,后位,滑舱前拉 · 门下方换手,斜前,部件推定,门底净高、格架与滑舱边缘，导轨限位和回锁
+frames/V4_00134.jpg,Cockpit_02_A Cockpit_02_B,Cockpit_17 Cockpit_25 Cockpit_26,起手,滑舱前拉 · 指尖接触座部前端,斜前,部件推定,门底净高、格架与滑舱边缘，导轨限位和回锁
+frames/V4_00142.jpg,Cockpit_02_A Cockpit_02_B,Cockpit_17 Cockpit_25 Cockpit_26,过渡,滑舱前拉 · 座部开始离开格架,斜前,部件推定,门底净高、格架与滑舱边缘，导轨限位和回锁
+frames/V4_00150.jpg,Cockpit_02_A Cockpit_02_B,Cockpit_17 Cockpit_25 Cockpit_26,过渡,滑舱前拉 · 前端伸出量增大,斜前,部件推定,门底净高、格架与滑舱边缘，导轨限位和回锁
+frames/V4_00161.jpg,Cockpit_02_A Cockpit_02_B,Cockpit_17 Cockpit_25 Cockpit_26,过渡,滑舱前拉 · 露出滑动部下沿,斜前,部件推定,门底净高、格架与滑舱边缘，导轨限位和回锁
+frames/V4_00178.jpg,Cockpit_02_A Cockpit_02_B,Cockpit_17 Cockpit_25 Cockpit_26,前位,滑舱前拉 · 手移开后保持前位,斜前,部件推定,门底净高、格架与滑舱边缘，导轨限位和回锁
+frames/V4_00192.jpg,Frame_03_B Frame_03_C,Frame_03_A Armor_27 Armor_11_Ram,闭合,背部长片下翻 · 对照两侧灰色长片,侧后,部件推定,背板下缘与红柱、侧缸及上弧罩干涉。F03 两臂为候选，未见独立片号
+frames/V4_00201.jpg,Frame_03_B Frame_03_C,Frame_03_A Armor_27 Armor_11_Ram,起手,背部长片下翻 · 指尖伸到金色圆饰下,侧后,部件推定,背板下缘与红柱、侧缸及上弧罩干涉。F03 两臂为候选，未见独立片号
+frames/V4_00211.jpg,Frame_03_B Frame_03_C,Frame_03_A Armor_27 Armor_11_Ram,过渡,背部长片下翻 · 从内缘向外拨,侧后,部件推定,背板下缘与红柱、侧缸及上弧罩干涉。F03 两臂为候选，未见独立片号
+frames/V4_00219.jpg,Frame_03_B Frame_03_C,Frame_03_A Armor_27 Armor_11_Ram,过渡,背部长片下翻 · 长片下端已离开红柱,侧后,部件推定,背板下缘与红柱、侧缸及上弧罩干涉。F03 两臂为候选，未见独立片号
+frames/V4_00229.jpg,Frame_03_B Frame_03_C,Frame_03_A Armor_27 Armor_11_Ram,展开,背部长片下翻 · 长片呈托板状,侧后,部件推定,背板下缘与红柱、侧缸及上弧罩干涉。F03 两臂为候选，未见独立片号
+frames/V4_00244.jpg,Frame_03_B Frame_03_C,Frame_03_A Armor_27 Armor_11_Ram,展开,背部长片下翻 · 上方弧罩仍闭合,侧后,部件推定,背板下缘与红柱、侧缸及上弧罩干涉。F03 两臂为候选，未见独立片号
+frames/V4_00246.jpg,Frame_03_B Frame_03_C,Frame_03_A Armor_27 Armor_11_Ram,闭合,背部弧罩翻开 · 下片打开，上罩未动,侧后,部件推定,带纹圆筒、散热片、下方长片的让位顺序。F03 两臂为候选，未见独立片号
+frames/V4_00258.jpg,Frame_03_B Frame_03_C,Frame_03_A Armor_27 Armor_11_Ram,起手,背部弧罩翻开 · 手指从上沿接近,侧后,部件推定,带纹圆筒、散热片、下方长片的让位顺序。F03 两臂为候选，未见独立片号
+frames/V4_00267.jpg,Frame_03_B Frame_03_C,Frame_03_A Armor_27 Armor_11_Ram,起手,背部弧罩翻开 · 接触弧罩顶边,侧后,部件推定,带纹圆筒、散热片、下方长片的让位顺序。F03 两臂为候选，未见独立片号
+frames/V4_00273.jpg,Frame_03_B Frame_03_C,Frame_03_A Armor_27 Armor_11_Ram,过渡,背部弧罩翻开 · 罩体向下翻离圆柱,侧后,部件推定,带纹圆筒、散热片、下方长片的让位顺序。F03 两臂为候选，未见独立片号
+frames/V4_00282.jpg,Frame_03_B Frame_03_C,Frame_03_A Armor_27 Armor_11_Ram,展开,背部弧罩翻开 · 圆筒竖纹露出,侧后,部件推定,带纹圆筒、散热片、下方长片的让位顺序。F03 两臂为候选，未见独立片号
+frames/V4_00291.jpg,Frame_03_B Frame_03_C,Frame_03_A Armor_27 Armor_11_Ram,展开,背部弧罩翻开 · 对侧外罩保持闭合,侧后,部件推定,带纹圆筒、散热片、下方长片的让位顺序。F03 两臂为候选，未见独立片号
+frames/V4_00298.jpg,Armor_01_D,Armor_01_C,闭合,后脑盖下翻 · 后盖合起，观察中央竖线,背面,画面可见,上缘与后箍、白盖与领框、双后框和颈杆净空
+frames/V4_00305.jpg,Armor_01_D,Armor_01_C,起手,后脑盖下翻 · 上缘离开后箍,背面,画面可见,上缘与后箍、白盖与领框、双后框和颈杆净空
+frames/V4_00312.jpg,Armor_01_D,Armor_01_C Frame_04 Frame_05,过渡,后脑盖下翻 · 露出左右金属纹面,背面,画面可见,上缘与后箍、白盖与领框、双后框和颈杆净空
+frames/V4_00318.jpg,Armor_01_D,Armor_01_C Frame_04 Frame_05,过渡,后脑盖下翻 · 白盖经过斜开位,背面,画面可见,上缘与后箍、白盖与领框、双后框和颈杆净空
+frames/V4_00326.jpg,Armor_01_D,Armor_27 Frame_04 Frame_05,展开,后脑盖下翻 · 盖内表面转向上方,背面,画面可见,上缘与后箍、白盖与领框、双后框和颈杆净空
+frames/V4_00337.jpg,Armor_01_D,Armor_27 Frame_04 Frame_05,展开,后脑盖下翻 · 下翻后停在黄领上方,背面,画面可见,上缘与后箍、白盖与领框、双后框和颈杆净空
+frames/V4_00346.jpg,Armor_01_L Armor_01_R,Armor_13 Armor_19 Armor_20,闭合,百叶侧甲外摆 · 手握有百叶孔的白侧甲,侧前,部件推定,可见单侧，左右候选。前缘与眉檐，方肩插深与活动臂
+frames/V4_00358.jpg,Armor_01_L Armor_01_R,Armor_13 Armor_19 Armor_20,起手,百叶侧甲外摆 · 前缘开始离开颊板,侧前,部件推定,可见单侧，左右候选。前缘与眉檐，方肩插深与活动臂
+frames/V4_00370.jpg,Armor_01_L Armor_01_R,Armor_13 Armor_19 Armor_20,过渡,百叶侧甲外摆 · 炮罩下方形成开缝,侧前,部件推定,可见单侧，左右候选。前缘与眉檐，方肩插深与活动臂
+frames/V4_00383.jpg,Armor_01_L Armor_01_R,Armor_13 Armor_19 Armor_20,过渡,百叶侧甲外摆 · 露出耳部圆件与金属层,侧前,部件推定,可见单侧，左右候选。前缘与眉檐，方肩插深与活动臂
+frames/V4_00404.jpg,Armor_01_L Armor_01_R,Armor_13 Armor_19 Armor_20,展开,百叶侧甲外摆 · 侧甲移至耳部外侧,侧前,部件推定,可见单侧，左右候选。前缘与眉檐，方肩插深与活动臂
+frames/V4_00421.jpg,Armor_01_L Armor_01_R,Armor_13 Armor_19 Armor_20,展开,百叶侧甲外摆 · 后端连接仍在头后方,侧前,部件推定,可见单侧，左右候选。前缘与眉檐，方肩插深与活动臂
+frames/V4_00426.jpg,Armor_13 Armor_14,Armor_17 Armor_18,闭合,外天线起手托眉檐 · 侧甲已开，手伸向眉檐,侧前,画面可见,手指遮挡，眉檐与眼窗间缝隙，检验阻力和插入深度
+frames/V4_00439.jpg,Armor_13 Armor_14,Armor_17 Armor_18,起手,外天线起手托眉檐 · 一手稳住炮罩一侧,侧前,画面可见,手指遮挡，眉檐与眼窗间缝隙，检验阻力和插入深度
+frames/V4_00452.jpg,Armor_13 Armor_14,Armor_17 Armor_18,起手,外天线起手托眉檐 · 从红色额心下方托住,侧前,部件推定,手指遮挡，眉檐与眼窗间缝隙，检验阻力和插入深度
+frames/V4_00462.jpg,Armor_13 Armor_14,Armor_17 Armor_18,过渡,外天线起手托眉檐 · 眉檐下出现空隙,侧前,部件推定,手指遮挡，眉檐与眼窗间缝隙，检验阻力和插入深度
+frames/V4_00472.jpg,Armor_13 Armor_14,Armor_17 Armor_18,开缝,外天线起手托眉檐 · 手移开看眼窗下沿,侧前,部件推定,手指遮挡，眉檐与眼窗间缝隙，检验阻力和插入深度
+frames/V4_00479.jpg,Armor_13 Armor_14,Armor_17 Armor_18,开缝,外天线起手托眉檐 · 金属细节仍露在面罩上方,侧前,画面可见,手指遮挡，眉檐与眼窗间缝隙，检验阻力和插入深度
+frames/V4_00489.jpg,Armor_14 Armor_15 Armor_16,Armor_13,起手,外天线前移 · 再捏住红色额心,斜前,画面可见,额心、内外翼与定位键。区分卡点和松脱
+frames/V4_00533.jpg,Armor_14 Armor_15 Armor_16,Armor_13,过渡,外天线前移 · 另一手固定白色头架,斜前,部件推定,额心、内外翼与定位键。区分卡点和松脱
+frames/V4_00584.jpg,Armor_14 Armor_15 Armor_16,Armor_13,过渡,外天线前移 · 额心被手遮住,斜前,部件推定,额心、内外翼与定位键。区分卡点和松脱
+frames/V4_00610.jpg,Armor_14 Armor_15 Armor_16,Frame_10 Frame_11,过渡,外天线前移 · 外翼根部与内翼错开,斜前,画面可见,额心、内外翼与定位键。区分卡点和松脱
+frames/V4_00633.jpg,Armor_14 Armor_15 Armor_16,Frame_10 Frame_11,前位,外天线前移 · 外翼向前，内层尖端露出,斜前,画面可见,额心、内外翼与定位键。区分卡点和松脱
+frames/V4_00662.jpg,Armor_14 Armor_15 Armor_16,Frame_09 Frame_10 Frame_11,前位,外天线前移 · 额心后方可见灰色双孔,斜前,画面可见,额心、内外翼与定位键。区分卡点和松脱
+frames/V4_00677.jpg,Armor_02_B,Armor_02_C,起手,顶盖上掀与前额窗放低 · 外天线已前移，手到顶盖,斜上,画面可见,分辨前窗倾转与传感器上提，前唇及红管干涉，窗归属待核
+frames/V4_00686.jpg,Armor_02_B,Armor_02_C,过渡,顶盖上掀与前额窗放低 · 后方白盖向上抬,斜上,画面可见,分辨前窗倾转与传感器上提，前唇及红管干涉，窗归属待核
+frames/V4_00700.jpg,Armor_02_B,Armor_02_C Frame_13,展开,顶盖上掀与前额窗放低 · 顶盖竖起，红色前窗仍朝前,斜上,画面可见,分辨前窗倾转与传感器上提，前唇及红管干涉，窗归属待核
+frames/V4_00730.jpg,Armor_02_C,Armor_02_B Frame_13,起手,顶盖上掀与前额窗放低 · 指尖转到前窗上沿,斜上,部件推定,分辨前窗倾转与传感器上提，前唇及红管干涉，窗归属待核
+frames/V4_00758.jpg,Armor_02_C,Armor_02_B Frame_13,过渡,顶盖上掀与前额窗放低 · 前窗倾斜，背后红管显露,斜上,部件推定,分辨前窗倾转与传感器上提，前唇及红管干涉，窗归属待核
+frames/V4_00776.jpg,Armor_02_C,Armor_02_B Frame_13,低位,顶盖上掀与前额窗放低 · 前窗放低，后盖仍立起,斜上,部件推定,分辨前窗倾转与传感器上提，前唇及红管干涉，窗归属待核
+frames/V4_00769.jpg,Armor_03 Armor_04,Armor_09 Armor_10,闭合,头炮罩展开 · 白罩仍包住金属炮口,斜上,画面可见,炮管口与白色罩孔、顶盖及红管，检查支点
+frames/V4_00782.jpg,Armor_03 Armor_04,Armor_09 Armor_10,起手,头炮罩展开 · 手指接近两侧外罩,斜上,画面可见,炮管口与白色罩孔、顶盖及红管，检查支点
+frames/V4_00790.jpg,Armor_03 Armor_04,Armor_09 Armor_10,过渡,头炮罩展开 · 白罩抬离炮管,斜上,画面可见,炮管口与白色罩孔、顶盖及红管，检查支点
+frames/V4_00797.jpg,Armor_03 Armor_04,Armor_09 Armor_10,过渡,头炮罩展开 · 圆孔与炮口错开,斜上,画面可见,炮管口与白色罩孔、顶盖及红管，检查支点
+frames/V4_00808.jpg,Armor_03 Armor_04,Armor_09 Armor_10 Armor_02_B,展开,头炮罩展开 · 两只罩抬起，内侧露出,斜上,画面可见,炮管口与白色罩孔、顶盖及红管，检查支点
+frames/V4_00842.jpg,Armor_03 Armor_04,Armor_09 Armor_10 Armor_02_B,展开,头炮罩展开 · 松手后对照炮罩内面和炮管,斜上,画面可见,炮管口与白色罩孔、顶盖及红管，检查支点
+frames/V4_00858.jpg,Armor_19 Armor_20,Armor_01_L Armor_01_R Armor_18,闭合,窄颊板外摆 · 大侧甲已开，中央面罩仍合,斜前,部件推定,两颊立轴、A18 与内框肋纹，局部遮挡，左右候选
+frames/V4_00863.jpg,Armor_19 Armor_20,Armor_01_L Armor_01_R Armor_18,起手,窄颊板外摆 · 指尖靠近眼窗下侧,斜前,部件推定,两颊立轴、A18 与内框肋纹，局部遮挡，左右候选
+frames/V4_00869.jpg,Armor_19 Armor_20,Armor_18 Armor_17,过渡,窄颊板外摆 · 窄颊板边缘出现黑缝,斜前,部件推定,两颊立轴、A18 与内框肋纹，局部遮挡，左右候选
+frames/V4_00876.jpg,Armor_19 Armor_20,Armor_18 Armor_17,过渡,窄颊板外摆 · 颊板向外移开,斜前,部件推定,两颊立轴、A18 与内框肋纹，局部遮挡，左右候选
+frames/V4_00887.jpg,Armor_19 Armor_20,Armor_18 Frame_14,展开,窄颊板外摆 · 金属肋纹显露,斜前,画面可见,两颊立轴、A18 与内框肋纹，局部遮挡，左右候选
+frames/V4_00900.jpg,Armor_19 Armor_20,Armor_18 Armor_17,展开,窄颊板外摆 · 正视确认两颊与中央分离,正面,画面可见,两颊立轴、A18 与内框肋纹，局部遮挡，左右候选
+frames/V4_00903.jpg,Armor_18,Armor_17 Armor_19 Armor_20,闭合,中央面罩和红下巴下翻 · 面罩居中，两颊已开,正面,画面可见,面罩顶缘、红色连接臂、眼窗和颈前双杆间隙
+frames/V4_00914.jpg,Armor_18,Armor_17 Armor_19 Armor_20,起手,中央面罩和红下巴下翻 · 手指从面罩上沿施力,正面,画面可见,面罩顶缘、红色连接臂、眼窗和颈前双杆间隙
+frames/V4_00921.jpg,Armor_18,Armor_17 Frame_14,过渡,中央面罩和红下巴下翻 · 面罩上端离开眼窗,正面,画面可见,面罩顶缘、红色连接臂、眼窗和颈前双杆间隙
+frames/V4_00930.jpg,Armor_18,Armor_17 Frame_14,过渡,中央面罩和红下巴下翻 · 中央金属格栅逐步露出,正面,画面可见,面罩顶缘、红色连接臂、眼窗和颈前双杆间隙
+frames/V4_00946.jpg,Armor_18,Armor_17 Frame_14 Frame_06,展开,中央面罩和红下巴下翻 · 白壳内面朝上,正面,画面可见,面罩顶缘、红色连接臂、眼窗和颈前双杆间隙
+frames/V4_00974.jpg,Armor_18,Armor_17 Frame_14 Frame_06,展开,中央面罩和红下巴下翻 · 下巴悬在双杆前方,正面,画面可见,面罩顶缘、红色连接臂、眼窗和颈前双杆间隙
+frames/V4_00964.jpg,Frame_14 Armor_18,Armor_17,全开,全开面部层次 · 松手前看红色下颌连接,正面,画面可见,遮挡层次、颊板内侧偏置、下巴最低点
+frames/V4_00982.jpg,Frame_14 Armor_19 Armor_20,Armor_01_L Armor_01_R,全开,全开面部层次 · 正面比较两侧露出宽度,正面,画面可见,遮挡层次、颊板内侧偏置、下巴最低点
+frames/V4_00997.jpg,Frame_14 Armor_17,Armor_18,全开,全开面部层次 · 正面确认眼窗与内构中线,正面,画面可见,遮挡层次、颊板内侧偏置、下巴最低点
+frames/V4_01007.jpg,Armor_01_L Armor_01_R Armor_19 Armor_20,Frame_14,全开,全开面部层次 · 斜面看颊板和炮管,斜前,画面可见,遮挡层次、颊板内侧偏置、下巴最低点
+frames/V4_01045.jpg,Armor_01_L Armor_01_R Frame_14,Armor_03 Armor_04,全开,全开面部层次 · 从侧前方看耳部空隙,斜前,画面可见,遮挡层次、颊板内侧偏置、下巴最低点
+frames/V4_01088.jpg,Armor_18 Frame_14,Armor_31,全开,全开面部层次 · 比较下翻面罩与黄领距离,斜前,画面可见,遮挡层次、颊板内侧偏置、下巴最低点
+frames/V4_01110.jpg,Cockpit_17 Cockpit_02_A,Armor_31,全开,全开转台 · 斜前方看胸门与座舱,斜前,画面可见,展示总宽、前后空间、底座支撑。仅换视角
+frames/V4_01175.jpg,Armor_01_L Armor_01_R,Armor_31,全开,全开转台 · 前方看侧甲宽度,斜前,画面可见,展示总宽、前后空间、底座支撑。仅换视角
+frames/V4_01220.jpg,Armor_01_L Armor_01_R Cockpit_17,Armor_31,全开,全开转台 · 正面看头胸中线,正面,画面可见,展示总宽、前后空间、底座支撑。仅换视角
+frames/V4_01304.jpg,Cockpit_17 Armor_18,Armor_31,全开,全开转台 · 另一斜向看门板突出量,斜前,画面可见,展示总宽、前后空间、底座支撑。仅换视角
+frames/V4_01420.jpg,Cockpit_17 Armor_01_D,Frame_01_L Frame_01_R,全开,全开转台 · 侧面看前门和后脑盖,侧面,画面可见,展示总宽、前后空间、底座支撑。仅换视角
+frames/V4_01511.jpg,Armor_01_D Armor_01_L Armor_01_R,Frame_01_L Frame_01_R,全开,全开转台 · 侧后方看领框后缘与后盖,侧后,画面可见,展示总宽、前后空间、底座支撑。仅换视角
