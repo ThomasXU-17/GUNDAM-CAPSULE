@@ -46,7 +46,7 @@ Frame,F05,heel slot R,flat_key,Frame_21_Foot_R,Frame_21_R,closed,0.043,0.0001441
 Frame,F05,heel slot R,flat_key,Frame_21_Foot_R,Frame_21_R,half open,0.043,6.578030059e-05,0.001599927319,heel slot R,
 Cockpit,C09,duct_L,split_pin,Cockpit_08,Cockpit_16,latched,0.043,3.754087661e-05,0.000621925561,intake L,
 Cockpit,C09,duct_R,split_pin,Cockpit_07,Cockpit_15,latched,0.043,3.754087568e-05,0.0006472352655,intake R,
-Cockpit,C03,canopy_lock,split_pin,Cockpit_02_E,Cockpit_18,latched,0.02354720352,6.081490709e-06,0.0006500022904,close canopy,0.55
+Cockpit,C03,canopy_lock,split_pin,Cockpit_02_E,Cockpit_18,latched,0.02354720352,6.081552289e-06,0.0006493209497,close canopy,0.55
 Cockpit,C03,hook_L,split_pin,Cockpit_22_L,Cockpit_02_D,latched,0.043,3.628979813e-06,0.0006498098373,lift hooks,
 Cockpit,C07,shield_L,split_pin,Cockpit_21,Cockpit_06,latched,0.043,9.420603069e-06,0.0006430745125,underside L,
 Cockpit,C11,axle_left,split_pin,Cockpit_24_L,Cockpit_23,latched,0.043,1.504411261e-05,0.003,wheel L outward,

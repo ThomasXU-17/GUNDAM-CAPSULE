@@ -64,6 +64,15 @@ def collect(folder, sections=None):
         collect_gauges(folder,'Armor',lambda: armor_body._shoulder_rails(-4.12,True,fixture=True),4)
 
 
+    if not sections or 'Cockpit' in sections or 'Airframe' in sections:
+        def airframe():
+            cockpit.aft_bulkhead(fixture=True)
+            for s,_ in cockpit.SIDES:
+                cockpit.intake(s,fixture=True)
+            cockpit.landing(fixture=True)
+        collect_gauges(folder,'Cockpit',airframe,4)
+
+
 def collect_gauges(folder,capsule,draw,count):
     """Keep tooling out of the parts inventory and out of all four scenes."""
     fixtures=folder/'fixtures'

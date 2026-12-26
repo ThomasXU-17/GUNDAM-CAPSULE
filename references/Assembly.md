@@ -1,5 +1,7 @@
 # RX-78-2 分件装配与设计检查
 
+> 本页保留 v0.3.0 的设计和当时统计。v0.3.6 请看[全库总验收](appearance/Aircraft.md#全库最终验收)、[当前零件表](appearance/Pass.csv)及[四态数据](appearance/Checks.csv)。正文链接的验收表随分支更新。
+
 **v0.3.0**　四册共 78 步。推荐先打开 [安装说明](../release/index.html#install/M01) 选装配和步骤，再对照分册中的原图页码。要按编号查找，可在交互模型中选中零件后点 **装拆**，在安装说明中点 **清点零件**，或在[双向动作表](assembly/Actions.csv)中搜完整的零件 ID。
 
 [机构、拆卸和验证](Mechanisms.md) · [入口与配合面](print/Fits.md) · [四册原图和 PDF](../Official_Manual/README.md) · [123 件编号图](Parts_Index.png) · [共享母件](Solids.md) · [逐步零件清单](assembly/Steps.csv)

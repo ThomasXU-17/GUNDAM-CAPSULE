@@ -267,8 +267,8 @@ def base(refined):
     p.cy((0,0,.245),0,.126,.65,G)
     p.b((0,0,.353),(.209,.225,.087),G)
 
-def landing():
-    part(23,'Landing_Strut')
+def landing(fixture=False):
+    part(23,'Landing_Strut','Gauge' if fixture else '')
     p=Pose((0,.48,.52))
     p.cy((0,0,.095),2,.09,.38,S)
     p.cy((0,0,.305),0,.081,.493,S,48,.003)
@@ -284,6 +284,18 @@ def landing():
         p.tube([(s*.079,.267,.736),(s*.05,.078,.823),(s*.053,.213,1.087)],.016,K,.109)
     p.cy((0,-.568,.428),0,.046,.32,P)
     p.cy((0,.2,.7),0,.079,.316,S)
+    if fixture:
+        return
+    # C11–12. The two stays turn back behind the sloping post. The
+    # crosshead closes the front fork but leaves the rear triangles open.
+    for s,_ in SIDES:
+        elbow=(s*.056,.432,.359)
+        p.c((s*.056,.200,.700),elbow,.025,K,24,.003)
+        p.c(elbow,(s*.056,.060,.335),.025,K,24,.003)
+        p.q(elbow,.033,S)
+    blade=[(-.554,.464),(-.406,.594),(-.275,.655),(.193,.722),
+           (.205,.671),(-.262,.609),(-.377,.562),(-.534,.427)]
+    p.plate(0,0,arc_corners(blade,.020),.134,P,.007)
     for s,side in SIDES[1:]:
         part(24,'Landing_Wheel',side)
         # Two raised tread lands and a rain groove. Keep their radius
@@ -814,16 +826,26 @@ def cage(refined):
             for j in range(5):
                 p.cy((-s*.110,1.04+j*.175,.124),0,.047,.108,S)
                 p.cy((-s*.163,1.04+j*.175,.124),0,.024,.016,B,12)
-    part(10,'Aft_Bulkhead')
+    aft_bulkhead()
+
+
+def aft_bulkhead(fixture=False):
+    part(10,'Aft_Bulkhead','Gauge' if fixture else '')
     p=Pose((0,2.693,3.011),(2.367,0,0))
     outer=[(-.762,0),(-.73,1.511),(.73,1.511),(.762,0)]
     windows=[]
-    for s,_ in SIDES:
-        for l in ([(-.663,.11),(-.663,.482),(-.061,.169),(-.061,.089)],
+    # C05. The diagonal starts high at the centre and drops toward the
+    # outer rail. The top opening remains in the same narrow cross member.
+    openings=([(-.663,.11),(-.649,.405),(-.061,.669),(-.061,.089)],
+              [(-.061,.777),(-.649,.517),(-.618,1.169),(-.061,1.169)])
+    if fixture:
+        openings=([(-.663,.11),(-.663,.482),(-.061,.169),(-.061,.089)],
                   [(-.068,.274),(-.637,.585),(-.637,.707),(-.061,.707)],
-                  [(-.614,.805),(-.618,1.169),(-.061,1.169),(-.061,.805)],
-                  [(-.605,1.269),(-.599,1.419),(-.069,1.419),(-.069,1.269)]):
-            windows.append(arc_corners([(s*x,y) for x,y in l],.024))
+                  [(-.614,.805),(-.618,1.169),(-.061,1.169),(-.061,.805)])
+    upper=[(-.605,1.269),(-.599,1.419),(-.069,1.419),(-.069,1.269)]
+    for s,_ in SIDES:
+        for opening in (*openings,upper):
+            windows.append(arc_corners([(s*x,y) for x,y in opening],.024))
     p.cut(2,0,arc_corners(outer,.032),windows,.126,G,.009)
     for s,_ in SIDES:
         # Short horizontal tongues enter the inclined frame rebates
@@ -837,6 +859,34 @@ def cage(refined):
     p.b((0,1.298,-.048),(.32,.135,.118),G,.026)
     p.b((0,.74,-.133),(.184,.247,.196),G)
     p.b((0,-.032,-.089),(.714,.237,.245),D,.036)
+
+
+def intake(s,fixture=False):
+    part(15 if s<0 else 16,'Intake','Gauge' if fixture else '')
+
+    p=Pose((s*1.614,.798,2.752))
+    # Each intake lip and slat is chevron-shaped in profile, opening
+    # forward along the nose. Thin interleaved cooling ribs catch light.
+    p.b((0,.519,.037),(1.425,.145,1.139),B)
+    for a in (-1,1):
+        yz=[(-.406,.021),(-.029,.619),(.663,.619),(.655,-.519),(-.06,-.519),(-.128,-.581),(-.132,-.463)]
+        p.plate(0,a*.674,arc_corners(yz,.027),.103,G,.012)
+    p.b((0,.291,.576),(1.391,.693,.096),G,.024)
+    p.b((0,.268,-.482),(1.393,.727,.098),G,.021)
+    p.b((0,.279,.622),(1.354,.647,.018),D,.007)
+    for i in range(4):
+        x=s*(i-1.5)*.306
+        fin=[(-.328,.031),(.005,.528),(.482,.534),(.468,-.442),(-.047,-.436)]
+        p.plate(0,x,arc_corners(fin,.018),.138,G,.009)
+        p.plate(0,x,[(-.344,.037),(-.015,.513),(.031,.502),(-.293,.039),(.004,-.421),(-.046,-.422)],.142 if fixture else .216,K,.006)
+        for j in range(15):
+            z=(j-7)*.062+.045
+            y=-.215+.6*abs(z-.04)
+            p.b((x,y,z),(.173,.094,.038),D,.003)
+            p.b((x,y+.034,z),(.169,.042,.025),T,.004)
+        for a in (-1,1):
+            p.plate(0,x+a*.088,[(-.264,.036),(.054,.488),(.399,.49),(.398,-.381),(.008,-.381)],.012,D,.002)
+    p.cy((-s*.831,.309,.123),0,.131,.357,S)
 
 
 def pods(refined):
@@ -878,31 +928,7 @@ def pods(refined):
         for d in range(3):
             a=d*2*pi/3
             p.cy((s*.235,1.148+.194*cos(a),.034+.194*sin(a)),0,.017,.021,B,10,.002)
-        part(15 if s<0 else 16,'Intake')
-
-        p=Pose((s*1.614,.798,2.752))
-        # Each intake lip and slat is chevron-shaped in profile, opening
-        # forward along the nose. Thin interleaved cooling ribs catch light.
-        p.b((0,.519,.037),(1.425,.145,1.139),B)
-        for a in (-1,1):
-            yz=[(-.406,.021),(-.029,.619),(.663,.619),(.655,-.519),(-.06,-.519),(-.128,-.581),(-.132,-.463)]
-            p.plate(0,a*.674,arc_corners(yz,.027),.103,G,.012)
-        p.b((0,.291,.576),(1.391,.693,.096),G,.024)
-        p.b((0,.268,-.482),(1.393,.727,.098),G,.021)
-        p.b((0,.279,.622),(1.354,.647,.018),D,.007)
-        for i in range(4):
-            x=s*(i-1.5)*.306
-            fin=[(-.328,.031),(.005,.528),(.482,.534),(.468,-.442),(-.047,-.436)]
-            p.plate(0,x,arc_corners(fin,.018),.138,G,.009)
-            p.plate(0,x,[(-.344,.037),(-.015,.513),(.031,.502),(-.293,.039),(.004,-.421),(-.046,-.422)],.142,K,.006)
-            for j in range(15):
-                z=(j-7)*.062+.045
-                y=-.215+.6*abs(z-.04)
-                p.b((x,y,z),(.173,.094,.038),D,.003)
-                p.b((x,y+.034,z),(.169,.042,.025),T,.004)
-            for a in (-1,1):
-                p.plate(0,x+a*.088,[(-.264,.036),(.054,.488),(.399,.49),(.398,-.381),(.008,-.381)],.012,D,.002)
-        p.cy((-s*.831,.309,.123),0,.131,.357,S)
+        intake(s)
         part(20 if s<0 else 21,'Duct_Yoke')
         p=Pose((s*2.292,1.996,2.734))
         outline=[(-1.625,.046),(-1.209,.616),(.781,.614),(.836,.426),

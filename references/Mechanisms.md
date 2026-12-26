@@ -1,5 +1,7 @@
 # RX-78-2 · P1 插接、锁止和拆装
 
+> 本页保留 v0.3.0 的设计和当时统计。v0.3.6 请看[全库总验收](appearance/Aircraft.md#全库最终验收)、[当前零件表](appearance/Pass.csv)及[四态数据](appearance/Checks.csv)。正文链接的验收表随分支更新。
+
 **先试一次开舱。** 在 v0.3.0 本地网页的「安装说明」里选择「合体」，点「玩法演示 → 开胸门，拉出座舱」。观察门轴和座椅止挡。需要看卡舌怎样让开时，选「近看座舱止挡和回锁」，打开透视或点「看剖面」。要从编号反查对应的试件，见[接口与 STL 对照表](print/Fits.csv)。
 
 [双向动作表](assembly/Actions.csv) · [步骤与零件号](assembly/Steps.csv) · [零件总览](Parts_Index.png) · [运动行程](assembly/Travel.csv) · [锁止对照](assembly/Retention.csv) · [回放记录](assembly/GuideCheck.csv)

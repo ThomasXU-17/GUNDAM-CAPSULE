@@ -596,8 +596,8 @@
     "Frame_02"
   ],
   "inputs": {
-    "references/assembly/Guide.json": "c8f135bdc9b705dc1c3ea54b80bdf38b3456cebad21427f125657903ee44ae2d",
-    "manifests/assets.json": "9e714602327cdf841c558a08d4ce6ebaaa7ff61077066b45666e17df1e80e127",
+    "references/assembly/Guide.json": "9edf2aee48628a0ebe9ddce2a4a22a0523610f435eb54ebecb2072dc1b701b7e",
+    "manifests/assets.json": "318a630cc45638182e9049d0fa888d70f6f526d4be59071bbf9169a8b644e1ba",
     "configs/guide_notes.json": "e316d15f8500af61beba8995098369976c7e7948cb992264ddad86e19bb3393b",
     "scripts/changeover.py": "db6dd0cbf62f259d28b5d32df016c90e67dfbaad70fd3af78562c2f73540fc61",
     "scripts/handoffs.py": "0062a70f59e2ae0b3a71c5b21173f31f1327834739be942fe725237b7f6d62a4",

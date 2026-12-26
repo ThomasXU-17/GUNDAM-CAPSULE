@@ -308,6 +308,28 @@ def eye_sight(base,op,palette):
     return body
 
 
+def cowl_crown(body,op):
+    """Roll the access cover across the fuselage and sweep back the short nose.
+
+    Cut the outline before curving it, so the recessed line follows the
+    hatch. Both ramps end forward of the latch. The feet stay planar.
+    """
+    _,_,_,y0,width,length,drop,sweep=op
+    def ramp(t):
+        t=np.clip(t,0.,1.)
+        return t*t*(3-2*t)
+    def bend(v):
+        out=v.copy()
+        x,y,z=v.T
+        d=np.abs(x)/(width/2)
+        crown=(ramp((length/2+.125-np.abs(y-y0))/.093)*ramp((1.36-d)/.29)
+               *ramp((z-3.045-.344*(y-y0))/.089)*ramp((z-2.978)/.073))
+        out[:,2]-=drop*np.minimum(1.1,d*d)*crown
+        out[:,1]+=sweep*np.minimum(1.,(x/.289)**2)*ramp((-3.646-y)/.13)
+        return out
+    return body.refine_to_length(.019).warp_batch(bend)
+
+
 def machine(key,source,palette,ops,raw=None):
     from solid_build import clean
     v0,f0,t0,pivot=(source[n] for n in ('v','f','t','pivot'))
@@ -317,7 +339,13 @@ def machine(key,source,palette,ops,raw=None):
     lines=[]
     precision=0.
     redraw=None
+    crown=None
     for op in ops:
+        if op[0]=='crown':
+            if key!='Cockpit_18' or crown is not None:
+                raise ValueError('crown needs C18')
+            crown=op
+            continue
         if op[0]=='sight':
             if key!='Cockpit_02_F' or redraw or op is not ops[0]:
                 raise ValueError('sight operation needs the original C02F')
@@ -341,7 +369,7 @@ def machine(key,source,palette,ops,raw=None):
         if removed<1.e-10:
             raise ValueError(('outside surface',key,op,removed))
         tools.append(cutter)
-    if not tools and not lines and redraw is None:
+    if not tools and not lines and redraw is None and crown is None:
         t0=t0.copy()
         if coatings:shade(v0,f0,t0,palette,coatings)
         return dict(v=v0,f=f0,t=t0,pivot=pivot)
@@ -360,6 +388,8 @@ def machine(key,source,palette,ops,raw=None):
         if not 1.e-9 < inside < line.volume()-1.e-9:
             raise ValueError((key,'line must be anchored and exposed',inside))
         result=result+line
+    if crown is not None:
+        result=cowl_crown(result,crown)
     if len(result.decompose())!=1:
         raise ValueError((key,'would split skin or leave enclosed air'))
     for tol in (precision,.00001,.000025,.00005):

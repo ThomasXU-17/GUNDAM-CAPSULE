@@ -714,7 +714,8 @@ def compile_solids(folder, dest, exterior=True):
     print(f'Checked and united {len(groups)} blanks in {time.time()-start:.1f}s',flush=True)
     fixtures=folder/'fixtures'
     drawings={}
-    for key in ('Frame_03_A','Frame_19','Frame_20','Armor_29','Armor_30','Armor_32','Armor_33'):
+    for key in ('Frame_03_A','Frame_19','Frame_20','Armor_29','Armor_30','Armor_32','Armor_33',
+                'Cockpit_10','Cockpit_15','Cockpit_16','Cockpit_23'):
         prefix='Frame_03' if key=='Frame_03_A' else key
         gauge=fixtures/(prefix+'_Gauge.npz')
         if not gauge.is_file():

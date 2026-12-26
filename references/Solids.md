@@ -1,5 +1,7 @@
 # RX-78-2 · P0 几何验收
 
+> 本页保留 v0.3.0 的设计和当时统计。v0.3.6 请看[全库总验收](appearance/Aircraft.md#全库最终验收)、[当前零件表](appearance/Pass.csv)及[四态数据](appearance/Checks.csv)。正文链接的验收表随分支更新。
+
 **v0.3.0 的 123 个实物实例使用 111 份母件。** 四个 Blender 场景均从同一库链接网格。每件是一个连通的闭合实体，所有已装件在保存姿态下均有正净距。工艺补偿、支撑、薄壁、配合保持和实物循环装拆尚未验证。
 
 [装配工程](../checkpoints/) · [七视图](../previews/v0.3.0/) · [零件编号图](Parts_Index.png) · [离线交互模型](../release/index.html) · [逐件报告](print/index.html)

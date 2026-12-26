@@ -1,6 +1,6 @@
 {
   "inputs": {
-    "references/assembly/Pitch.json": "a03aa20086532c3cfd647d4f0144139e1650b6c6c4a4c78be7c2d799aed1872e",
+    "references/assembly/Pitch.json": "cec78ce4ecc1e018f4054ee3eb4ce85e9f23af185f13cbc1f98000139d9e0326",
     "scripts/neck_retention.py": "0ce3209791fd64005dff372741051638e21ffb0e5384dc99bcbc8adb03a9ef47",
     "scripts/restraint_check.py": "660f439acc644b8ef9d8268c1b3493ffe60680db0700b83e27ac18c896616137",
     "scripts/access_check.py": "df2d98251a3de0e305ee2c80324ea50bf9a87addadd0a97b920d4b3797292fac",

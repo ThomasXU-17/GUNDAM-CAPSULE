@@ -119,7 +119,7 @@ npm test --prefix viewer -- --release --hosted
 
 正式构建会重新读取四个检查点及共享母件库，校验 SHA-256、母件映射、已装入的零件 ID 和预览图。仅在旧网页已提交且新版本号更大时才替换 `release/index.html`。同一版本的日常页面调试可以用 `npm run build --prefix viewer -- v0.3.1 --ui-only` 复用上次导出的缓存。模型、预览、安装数据、原图或版本变化后应完整构建。只测安装模块可以用 `node viewer/test.mjs --guide-only`。
 
-4. 把已核对的工程、清单、预览、网页及相关代码随同一版本纳入 Git。标签指向包含全部文件的提交。本地 [release/index.html](../release/index.html) 可直接运行 `npm run verify --prefix viewer -- v0.3.0` 验证。以下推送命令会触发对外发布，只在确定发布时执行。
+4. 把已核对的工程、清单、预览、网页及相关代码随同一版本纳入 Git。标签指向包含全部文件的提交。本地 [release/index.html](../release/index.html) 当前可运行 `npm run verify --prefix viewer -- v0.3.6` 验证。其他分支请改用网页中的实际版本号。以下推送命令会触发对外发布，只在确定发布时执行。
 
 ```powershell
 git tag -a v0.3.1 -m "RX-78-2 v0.3.1"

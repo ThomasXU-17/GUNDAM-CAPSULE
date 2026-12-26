@@ -2,7 +2,7 @@
 
 本页以四册[官方原图](../Official_Manual/README.md)为准。分册按 A、F、C、M 检索，数字是项目步骤号。文中说“件 A26”指 Armor_26，不能与“步骤 A01”混用。左右一律按机体。先确认画面里的子装配、取下件与尚未安装的零件，再对照模型。
 
-**本地工作版**　按[第一轮装配复核](logic/Validation.md)查接口与顺序，按[第二轮外观精修](appearance/README.md)查当前外形、分色和数字验收。[逐件结果](logic/Review.csv)将 16 批里的每个实例与换装、支撑和静态净距对应起来。[第二轮母件差异](logic/Delta.csv)按重开网格比较，[第一轮记录](logic/FirstPass.csv)单独保留。编号 07、08 的炮座薄框分别独立，原顺位 18、19 保留，子件补为第 124、125 项。
+**v0.3.6**　[最新四套总验收](appearance/Aircraft.md#全库最终验收)与[分版逐件对照](appearance/Iterations.csv)记录本轮修正。　按[第一轮装配复核](logic/Validation.md)查接口与顺序，按[第二轮外观精修](appearance/README.md)查当前外形、分色和数字验收。[逐件结果](logic/Review.csv)将 16 批里的每个实例与换装、支撑和静态净距对应起来。[第二轮母件差异](logic/Delta.csv)按重开网格比较，[第一轮记录](logic/FirstPass.csv)单独保留。编号 07、08 的炮座薄框分别独立，原顺位 18、19 保留，子件补为第 124、125 项。
 
 | 修改前查阅 | 要点 |
 | --- | --- |
