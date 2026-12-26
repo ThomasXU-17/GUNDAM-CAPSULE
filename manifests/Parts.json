@@ -1,7 +1,7 @@
 {
   "library": "assets/Parts.blend",
-  "sha256": "26e8681543de70233dabd962cbac04357c575a9d02233071558fa960ad37a641",
-  "source_sha256": "44caf0c83e067052b243afc7b0858627a9c675417e41be4f0ba244ff8037154c",
+  "sha256": "e2f54e0bf271a089761b53eb0048645e7071ecbec98d235986ddf8f5b43e2dc1",
+  "source_sha256": "e107068f2bbbf5adfaf2364e9f3de0b070a8392675f49f092ddb706f601503a1",
   "meshes": {
     "Armor_01_Arm_L": {
       "item": "Swivel_Link",
@@ -563,9 +563,9 @@
         -1.02224999666214,
         3.1330000162124634
       ],
-      "vertices": 13077,
-      "faces": 26186,
-      "sha256": "56542798c39ff8e1da950421fbf90a920ddc3aed3cfb8aeb3a7d6f9316961509"
+      "vertices": 15170,
+      "faces": 30372,
+      "sha256": "c9aeae920081dd0298809ba82d07a6822f8625f2714a99a2a6dd8e6c206bc14f"
     },
     "Cockpit_02_B": {
       "item": "Console",
@@ -575,9 +575,9 @@
         -2.081499934196472,
         2.7610000371932983
       ],
-      "vertices": 1690,
-      "faces": 3376,
-      "sha256": "0ce448e7b6d8b96fdc6028ca64786f6944296f3cf537d7c4de8b266cbd39830c"
+      "vertices": 2099,
+      "faces": 4194,
+      "sha256": "63aa127c7ce70a31fdf5b80a6da6cf7e27c51b7a374347da62bd7ab4673ad501"
     },
     "Cockpit_02_C": {
       "item": "Sliding_Wall",
@@ -623,9 +623,9 @@
         0.5824999809265137,
         0.08750004321336746
       ],
-      "vertices": 1002,
-      "faces": 2000,
-      "sha256": "f7d87176c9ebb8011e4eee0af9a871cd876357785213215e21acc0942bb86a01"
+      "vertices": 1378,
+      "faces": 2752,
+      "sha256": "112814322ff14784d38ad05437fa9f835a2a347830d3e817ea0f04a3ffa260ae"
     },
     "Cockpit_02_G": {
       "item": "Instrument_Lens",
@@ -647,9 +647,9 @@
         2.23842716217041,
         3.3707499504089355
       ],
-      "vertices": 5457,
-      "faces": 10910,
-      "sha256": "f9ce535c812631af829f4ec8394e675f86e929db39c28a9686dbd26a9cc8dbd5"
+      "vertices": 5947,
+      "faces": 11890,
+      "sha256": "0074bc873111e10734eb7469931488a84ba7076af17eeef87e57867366c52acd"
     },
     "Cockpit_04": {
       "item": "Marked_Cover",
@@ -659,9 +659,9 @@
         2.23842716217041,
         3.3707499504089355
       ],
-      "vertices": 5463,
-      "faces": 10922,
-      "sha256": "f02e622c881be62323a928f31af464061efff48725b2e6a461b65e27991ef480"
+      "vertices": 5953,
+      "faces": 11902,
+      "sha256": "68814cc24da5875f2116c099e2aaf8ecb7954b9862b3977f2ed66735b14fc843"
     },
     "Cockpit_05": {
       "item": "Neck_Shield",
@@ -815,9 +815,9 @@
         1.3605000376701355,
         -0.005749978125095367
       ],
-      "vertices": 10807,
-      "faces": 21634,
-      "sha256": "2258a82e391de47c85fbc5e818ff0cfb075a8636200477b0c604f964df440795"
+      "vertices": 10783,
+      "faces": 21586,
+      "sha256": "3da4408c0ef9be5cdafbe9c58f8fb6af524bfd2af124ae59f097312914b436a8"
     },
     "Cockpit_17_Door_L": {
       "item": "Access_Door",
@@ -971,9 +971,9 @@
         0.11474175862010932,
         2.566394173943866
       ],
-      "vertices": 3064,
-      "faces": 6136,
-      "sha256": "cfcb8e0b762be84dd78e0e7d44c5126a939485e5f6e0911fe53a4369371005f0"
+      "vertices": 3811,
+      "faces": 7638,
+      "sha256": "f864a3ac24b6aa095fc4b0bc1a1f2942184be62f33d68574507afb7480cb92ff"
     },
     "Cockpit_28": {
       "item": "Vane_Extension",
@@ -983,9 +983,9 @@
         0.11474166680192438,
         2.566401463188556
       ],
-      "vertices": 3064,
-      "faces": 6136,
-      "sha256": "0681b53b58e1b4d983ab9eb38c828992335630e0e7f2578600907345b8f6aa03"
+      "vertices": 3812,
+      "faces": 7640,
+      "sha256": "76b01ce2ee3f1c7f3a1216a29d1f06ed8a44a3a76d61b9bd4924b90ce123cbc6"
     },
     "Cockpit_29": {
       "item": "Actuator",
@@ -995,9 +995,9 @@
         2.0973623394966125,
         2.8137526512145996
       ],
-      "vertices": 3883,
-      "faces": 7766,
-      "sha256": "26163ddf30f21cb8b5a92d74d9f8367666b48a9743bb3ad6b32be2010a2c1e90"
+      "vertices": 4739,
+      "faces": 9478,
+      "sha256": "82e812ee7b7d2df6443a6d9ac95c88d29228098b0f2e6ac1b41c674701ebde65"
     },
     "Cockpit_30": {
       "item": "Actuator",
@@ -1007,9 +1007,9 @@
         2.0973623394966125,
         2.8137526512145996
       ],
-      "vertices": 3886,
-      "faces": 7772,
-      "sha256": "62c2364e4c3264681917b429377f038bb07ed4efb73b612215dfcbe96ad99b0b"
+      "vertices": 4742,
+      "faces": 9484,
+      "sha256": "8b0cc3b582841c501e0dd40ec657d1cef89f8b8711708cd7a5b1fe2494111649"
     },
     "Frame_01_L": {
       "item": "Shoulder_Rotor",

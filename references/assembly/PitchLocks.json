@@ -1,6 +1,6 @@
 {
   "inputs": {
-    "references/assembly/Pitch.json": "642fc917e04768aaff51783c0e4f9eda9ef7bc3cb300bb0bc8c905e3208a4d29",
+    "references/assembly/Pitch.json": "a95e99182dcf4ddb373683feaea1a76068bb017e48168130ed97493ea93a890a",
     "scripts/neck_retention.py": "0ce3209791fd64005dff372741051638e21ffb0e5384dc99bcbc8adb03a9ef47",
     "scripts/restraint_check.py": "660f439acc644b8ef9d8268c1b3493ffe60680db0700b83e27ac18c896616137",
     "scripts/access_check.py": "df2d98251a3de0e305ee2c80324ea50bf9a87addadd0a97b920d4b3797292fac",
@@ -1722,7 +1722,7 @@
               "part": "Cockpit_17",
               "blocker": "Cockpit_02_B",
               "stroke_BU": "1.3166002312",
-              "overlap_BU3": "7.12279907645e-06",
+              "overlap_BU3": "2.20212454811e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -1732,12 +1732,12 @@
               "axis": "+Z",
               "size": 1,
               "members": "Cockpit_02_F",
-              "stroke_mm": "130.2944631",
+              "stroke_mm": "131.6989132",
               "status": "blocked",
               "part": "Cockpit_02_F",
               "blocker": "Armor_02_B",
-              "stroke_BU": "6.31600784082",
-              "overlap_BU3": "4.38502182173e-06",
+              "stroke_BU": "6.38408838523",
+              "overlap_BU3": "1.664341627e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -1962,7 +1962,7 @@
               "part": "Cockpit_02_B",
               "blocker": "Cockpit_17",
               "stroke_BU": "1.3166002312",
-              "overlap_BU3": "7.12279907645e-06",
+              "overlap_BU3": "2.20212454812e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2067,7 +2067,7 @@
               "part": "Armor_02_A",
               "blocker": "Cockpit_02_F",
               "stroke_BU": "6.12486307839",
-              "overlap_BU3": "4.92681097788e-07",
+              "overlap_BU3": "4.92681097787e-07",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2440,7 +2440,7 @@
               "part": "Cockpit_17",
               "blocker": "Cockpit_02_B",
               "stroke_BU": "1.3166002312",
-              "overlap_BU3": "7.12279907645e-06",
+              "overlap_BU3": "2.20212454811e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2450,12 +2450,12 @@
               "axis": "+Z",
               "size": 1,
               "members": "Cockpit_02_F",
-              "stroke_mm": "130.2736834",
+              "stroke_mm": "131.1095777",
               "status": "blocked",
               "part": "Cockpit_02_F",
               "blocker": "Armor_02_B",
-              "stroke_BU": "6.31500055089",
-              "overlap_BU3": "1.28817891236e-07",
+              "stroke_BU": "6.35552042068",
+              "overlap_BU3": "2.55098091662e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2665,7 +2665,7 @@
               "part": "Cockpit_02_B",
               "blocker": "Cockpit_17",
               "stroke_BU": "1.3166002312",
-              "overlap_BU3": "7.12279907645e-06",
+              "overlap_BU3": "2.20212454812e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""

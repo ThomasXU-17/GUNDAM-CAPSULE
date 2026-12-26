@@ -16,6 +16,7 @@ import os
 import io
 
 from appearance import machine,digest
+from materials import finish_palette
 from solid_mesh import ROOT,solid,np,exposed,self_hits,arrays
 from solid_check import check_mesh,PROXIMITY,MIN_GAP
 from motion_check import gap_box,RESERVE
@@ -216,7 +217,8 @@ class Bench:
         key=row['geometry_id']
         k=row['part_id']
         plan=self.plans[key]
-        raw,pal=self.original(key)
+        raw,stock=self.original(key)
+        pal=finish_palette(stock,plan)
         for frame in plan['frames']:
             r=self.sources[frame]
             require((ROOT/'references/video'/r['file']).is_file(),frame)
@@ -231,8 +233,8 @@ class Bench:
                 raw=mesh(BASE/'revised'/(key+'.npz'))
                 folder=BASE/'forms'
                 with np.load(folder/(key+'.npz')) as ar:
-                    require(ar['palette'].tolist()==pal,key+' palette changed')
-                require(digest(**raw,palette=pal)==plan['drawing_sha256'],key+' incorrect new drawing')
+                    require(ar['palette'].tolist()==stock,key+' palette changed')
+                require(digest(**raw,palette=stock)==plan['drawing_sha256'],key+' incorrect new drawing')
             self.current[key]=machine(key,raw,pal,plan['ops'],folder)
             self.shape.cache_clear()
         out=self.shape(key)
@@ -280,7 +282,7 @@ def reconcile():
         m=record['geometry_id']
         body=mesh(OUT/(m+'.npz'))
         with np.load(BASE/'blanks'/(m+'.npz')) as blob:
-            pal=blob['palette'].tolist()
+            pal=finish_palette(blob['palette'].tolist(),plans[m])
         require(k==trial['id'] and m==trial['master'] and fingerprint(plans[m])==trial['plan_hash'],k)
         require(digest(**body,palette=pal)==masters[m]['sha256']==trial['mesh'],k+' mesh mismatch')
         require(len(body['f'])==masters[m]['faces']==trial['faces'],k+' triangle count')

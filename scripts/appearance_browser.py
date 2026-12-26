@@ -161,6 +161,11 @@ def targets(key, ops, pivot):
 
 
 def collect(draft, baseline):
+    if __package__:
+        from .materials import finish_palette
+    else:
+        from materials import finish_palette
+
     with (ROOT / "references/logic/Order.csv").open(encoding="utf-8-sig", newline="") as f:
         queue = sorted(csv.DictReader(f), key=lambda row: (int(row["batch"]), int(row["order"])))
     require(len(queue) == len({r["part_id"] for r in queue}) == COUNT, "Expected 125 distinct instances")
@@ -196,9 +201,12 @@ def collect(draft, baseline):
                 f"Missing or failed instance checks for {pid}")
         if key not in catalog["models"]:
             with np.load(CACHE / "blanks" / (key + ".npz"), allow_pickle=False) as d:
-                palette = d["palette"].tolist()
+                stock = d["palette"].tolist()
+            # The final palette is a strict extension, so both display buffers
+            # can use its slot indices while the baseline keeps its own hash.
+            palette = finish_palette(stock, plan)
             require(set(palette) <= materials.keys(), f"Unrecognized material for {key}")
-            _, pivot, before, a = mesh_bytes(CACHE / "stock" / (key + ".npz"), palette)
+            _, pivot, before, a = mesh_bytes(CACHE / "stock" / (key + ".npz"), stock)
             _, post_pivot, after, b = mesh_bytes(CACHE / "accepted" / (key + ".npz"), palette)
             if "drawing_sha256" in plan:
                 # Recounting the ribs can shift the fitted drawing's computed

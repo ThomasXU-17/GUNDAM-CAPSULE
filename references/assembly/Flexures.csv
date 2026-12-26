@@ -679,23 +679,23 @@ Cockpit,C11,compress axle_right Cockpit_23,Cockpit_23,0.8125,250,0.0073125,0.100
 Cockpit,C11,compress axle_right Cockpit_23,Cockpit_23,0.875,250,0.007875,0.1009553715,1,0,0.000649995129
 Cockpit,C11,compress axle_right Cockpit_23,Cockpit_23,0.9375,250,0.0084375,0.1009542966,1,0,0.000649995129
 Cockpit,C11,compress axle_right Cockpit_23,Cockpit_23,1.0,250,0.009,0.1009532217,1,0,0.000649995129
-Combined,M08,release seat lock,Cockpit_02_A,0.0,0,0,1.534464144,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.0625,32,0.0019375,1.53445524,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.125,32,0.003875,1.534446335,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.1875,32,0.0058125,1.53443743,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.25,32,0.00775,1.534428526,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.3125,32,0.0096875,1.534419621,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.375,32,0.011625,1.534410717,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.4375,32,0.0135625,1.534401812,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.5,32,0.0155,1.534392907,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.5625,32,0.0174375,1.534384003,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.625,32,0.019375,1.534375098,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.6875,32,0.0213125,1.534366194,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.75,32,0.02325,1.534357289,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.8125,32,0.0251875,1.534348384,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.875,32,0.027125,1.53433948,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,0.9375,32,0.0290625,1.534330575,1,0,0.0007500102268
-Combined,M08,release seat lock,Cockpit_02_A,1.0,32,0.031,1.534321671,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.0,0,0,1.534445193,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.0625,32,0.0019375,1.534436289,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.125,32,0.003875,1.534427384,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.1875,32,0.0058125,1.534418479,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.25,32,0.00775,1.534409575,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.3125,32,0.0096875,1.53440067,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.375,32,0.011625,1.534391766,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.4375,32,0.0135625,1.534382861,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.5,32,0.0155,1.534373956,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.5625,32,0.0174375,1.534365052,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.625,32,0.019375,1.534356147,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.6875,32,0.0213125,1.534347243,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.75,32,0.02325,1.534338338,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.8125,32,0.0251875,1.534329433,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.875,32,0.027125,1.534320529,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,0.9375,32,0.0290625,1.534311624,1,0,0.0007500102268
+Combined,M08,release seat lock,Cockpit_02_A,1.0,32,0.031,1.534302719,1,0,0.0007500102268
 Combined,M17,spread Frame_17_Front_L,Frame_15,0.0,0,0,0.5197179236,1,0,0.001298522827
 Combined,M17,spread Frame_17_Front_L,Frame_15,0.0625,1156,0.00078125,0.5197388424,1,0,0.001298985658
 Combined,M17,spread Frame_17_Front_L,Frame_15,0.125,1156,0.0015625,0.5197597652,1,0,0.001299012059

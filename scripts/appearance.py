@@ -251,6 +251,63 @@ def line_stock(op,palette):
     return solid(np.vstack(rings),np.asarray(triangles,dtype=np.int32),palette.index(paint)+1)
 
 
+def vane_field(base,op,palette):
+    """Machine the raised insert only. Preserve the axle and the round index pad."""
+    _,view,y,z,span,height,edge=op
+    sign=1 if view=='s' else -1
+    center=y+(span/2)
+    skew=.645
+    shape=CrossSection([[center+u-skew*v,z+v] for u,v in
+                        [(-span/2-.017,-height/2),(span/2+.017,-height/2),
+                         (span/2+.017,height/2),(-span/2-.017,height/2)]])
+    # Preserve the small badge and the overlapping bearing flange.
+    shape-=circle(.044).translate((y+.407,z-.048))
+    shape-=circle(.146).translate((-.125,2.565))
+    plane=np.array([[0.,0.,sign,edge*sign],[1.,0.,0.,0.],[0.,1.,0.,0.]])
+    cutter=stamped(Manifold.extrude(shape,.024).transform(plane),palette.index('gold')+1)
+    return cutter
+
+
+def eye_sight(base,op,palette):
+    """Replace the roof slab forward of the original two-post socket."""
+    _,_,x,z,width,height,station=op
+    # Build the arm in the C01 loose-part drawing. The old root is also
+    # used for registration in M07. Do not move either round peg.
+    def block(low,high,r,name):
+        lo,hi=np.array(low),np.array(high)
+        center=(lo+hi)*.5+[x,0,0]
+        size=hi-lo-2*r
+        if min(size)<=0:
+            raise ValueError('undersized corner section')
+        core=Manifold.cube(size,True)
+        return stamped(core.minkowski_sum(Manifold.sphere(r,16)).translate(center),palette.index(name)+1)
+    def rear(y):
+        return Manifold.cube((2,2,2),True).translate((x,1+y,0))
+    body=base^rear(station)
+    pieces=[
+        block((-.375,.690,.185),(-.114,.782,.230),.009,'navy'),
+        block((-.375,.690,-.173),(-.320,.750,.230),.012,'navy'),
+        block((-.375,.056,-.181),(-.320,.746,-.119),.013,'navy'),
+        block((-.374,.051,-.189),(-.104,.112,-.125),.010,'navy'),
+        block((-.117,.044,z-.032),(.117,.107,z+.032),.012,'dark')]
+    for d in (-1,1):
+        c=d*width*.25
+        pieces.extend((
+            block((c-width*.25+.003,.004,z-height/2),(c+width*.25-.003,.122,z+height/2),.022,'navy'),
+            block((c-.043,-.007,z-.036),(c+.043,.015,z+.036),.009,'gunmetal'),
+            block((c-.031,-.013,z-.022),(c+.031,.002,z+.022),.005,'dark')))
+    for obj in pieces:
+        if (body^obj).volume()<1.e-8:
+            raise ValueError('floating sight detail')
+        body+=obj
+    # Confirm that the two round pegs and all of the rear plate are exactly
+    # retained. The surface of the small overlap at the bridge can change.
+    check=rear(.79)
+    if abs((body^check).volume()-(base^check).volume())>1.e-10:
+        raise ValueError('mount changed')
+    return body
+
+
 def machine(key,source,palette,ops,raw=None):
     from solid_build import clean
     v0,f0,t0,pivot=(source[n] for n in ('v','f','t','pivot'))
@@ -259,7 +316,13 @@ def machine(key,source,palette,ops,raw=None):
     coatings=[]
     lines=[]
     precision=0.
+    redraw=None
     for op in ops:
+        if op[0]=='sight':
+            if key!='Cockpit_02_F' or redraw or op is not ops[0]:
+                raise ValueError('sight operation needs the original C02F')
+            redraw=eye_sight(base,op,palette)
+            continue
         if op[0]=='line':
             lines.append(line_stock(op,palette))
             continue
@@ -273,12 +336,12 @@ def machine(key,source,palette,ops,raw=None):
         if op[0]=='polish':
             precision=op[1]
             continue
-        cutter={'roll':roll,'turn':turning,'scribe':scribe}.get(op[0],relief)(base,op,palette)
+        cutter={'roll':roll,'turn':turning,'scribe':scribe,'vane':vane_field}.get(op[0],relief)(base,op,palette)
         removed=(base^cutter).volume()
         if removed<1.e-10:
             raise ValueError(('outside surface',key,op,removed))
         tools.append(cutter)
-    if not tools and not lines:
+    if not tools and not lines and redraw is None:
         t0=t0.copy()
         if coatings:shade(v0,f0,t0,palette,coatings)
         return dict(v=v0,f=f0,t=t0,pivot=pivot)
@@ -289,7 +352,9 @@ def machine(key,source,palette,ops,raw=None):
     if locked:
         offset=len(palette)+1
         base=solid(v0,f0,np.arange(len(f0))+offset)
-    result=base-Manifold.batch_boolean(tools,OpType.Add) if tools else base
+    result=base if redraw is None else redraw
+    if tools:
+        result-=Manifold.batch_boolean(tools,OpType.Add)
     for line in lines:
         inside=(result^line).volume()
         if not 1.e-9 < inside < line.volume()-1.e-9:
@@ -310,7 +375,10 @@ def machine(key,source,palette,ops,raw=None):
         except ValueError:
             continue
         amount=1.-finished.volume()/base.volume()
-        if not (-.02 if lines else 0.)<amount<.05:
+        # A redrawn optic removes the old overhead slab while keeping the
+        # rear mount. It has a separate, measured material budget.
+        lo,hi=(.52,.54) if redraw is not None else (-.02 if lines else 0.,.05)
+        if not lo<amount<hi:
             raise ValueError((key,'review removed volume',amount))
         if coatings:shade(local+pivot,f,t,palette,coatings)
         return dict(v=local+pivot,f=f,t=t,pivot=pivot)
@@ -318,6 +386,7 @@ def machine(key,source,palette,ops,raw=None):
 
 
 def apply_all(directory,raw,records):
+    from materials import finish_palette
     from solid_build import save
     plans=json.loads((ROOT/'configs/appearance.json').read_text('utf8'))
     if set(plans)!=set(records):
@@ -325,7 +394,7 @@ def apply_all(directory,raw,records):
     for key,item in plans.items():
         path=directory/(key+'.npz')
         with np.load(raw/(key+'.npz')) as d:
-            palette=d['palette'].tolist()
+            palette=finish_palette(d['palette'].tolist(),item)
         with np.load(path) as shape:
             out=machine(key,shape,palette,item['ops'],raw)
             previous=solid(shape['v'],shape['f']).volume()

@@ -118,6 +118,7 @@ def mesh_from_solid(key, v, f, t, palette):
 
 def write_library(output, raw, fitted):
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    plans=json.loads((ROOT/'configs/appearance.json').read_text(encoding='utf-8-sig'))
     path=output/'assets/Parts.blend'
     path.parent.mkdir(parents=True, exist_ok=True)
     index=output/'manifests/Parts.json'
@@ -128,7 +129,8 @@ def write_library(output, raw, fitted):
     meshes=set()
     for key,group in sorted(groups.items()):
         with np.load(raw/(key+'.npz')) as ar:
-            item, palette = str(ar['name']), ar['palette'].tolist()
+            item = str(ar['name'])
+            palette = materials.finish_palette(ar['palette'].tolist(), plans[key])
         with np.load(fitted/(key+'.npz')) as ar:
             origin=ar['pivot']
             mesh=mesh_from_solid(key, ar['v']-origin, ar['f'], ar['t'], palette)

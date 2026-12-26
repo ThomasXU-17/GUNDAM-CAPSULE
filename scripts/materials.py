@@ -1,5 +1,4 @@
 """Paint, anodized alloys, elastomers and transparent optics."""
-import bpy
 COLORS = {
     "white":  ("E8EBEF",.17,.32), "pearl": ("BEC9D3",.25,.33),
     "gray":   ("687683",.42,.35), "steel": ("86919A",.77,.29),
@@ -11,11 +10,27 @@ COLORS = {
     "gold": ("E6A44E",.76,.25), "brass": ("B67E45",.79,.28),
     "blue": ("214790",.34,.29),"navy": ("46617C",.36,.38),
     "glass": ("B3D5DE",.05,.09), "lens": ("EB1737",.30,.16),
+    "harness": ("638984",.03,.59), "pilot_glass": ("28504F",.30,.16),
+    "brow": ("65527F",.15,.34),
     "amber": ("EDAA09",.52,.27), "ruby": ("A41024",.46,.19), "cyan": ("71D5F9",.30,.19)
 }
 def rgb(h):
     return tuple((int(h[i:i+2],16)/255)**2.2 for i in [0,2,4])
+
+def finish_palette(stock, plan):
+    """Keep every stock material index stable, including cached baseline hashes."""
+    extra = plan.get("extra_palette", [])
+    if not isinstance(extra, list):
+        raise ValueError("extra_palette must be a list of material names")
+    palette = list(stock)
+    for name in extra:
+        if not isinstance(name, str) or name not in COLORS or name in palette:
+            raise ValueError(f"Unknown or duplicate extra_palette material {name!r}")
+        palette.append(name)
+    return palette
+
 def get(name):
+    import bpy
     if name in bpy.data.materials: return bpy.data.materials[name]
     h,met,rough=COLORS[name]
     mat=bpy.data.materials.new(name)
