@@ -144,6 +144,15 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 **当前正式版 v0.3.0**　[打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [版本目录](README.md#版本与下载)
 
+2026-12-26（UTC+8）完成核对。[v0.3.0 标签](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.3.0) 对应 [`91e48d1`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/commit/91e48d1dfe6f215a769d48b2a5100880f41a8b2c)。[附件发布记录](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/actions/runs/51924143709)和 [Pages 部署记录](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/actions/runs/51925149475)均已通过。从首页切换至三个版本，合体装入数按新到旧分别为 111、108 和 98。
+
+| Release 附件 | 下载字节数 | SHA-256 |
+| --- | ---: | --- |
+| [index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.0/index.html) | 31,304,006 | `d049042ff010247c1a509f4eda946337504364582366f5601dcc08e29be4dc49` |
+| [Blender.zip](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.0/Blender.zip) | 98,521,397 | `7b45d07a0190dc80f533520dd4071bf0cb0ff3d6bc83d78757bd87ea8f11b51f` |
+
+离线网页与标签内的文件逐字节相同。Pages 额外填入版本菜单，在线网页可按 [`gh-pages` 归档](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/1567f3af49a23c308ce53d698e99dd865fc631e4) 核对。便携包内已核对四个工程、共享母件、操作脚本、七视图和离线网页。重新打包时文件时间可能改变压缩包哈希。
+
 | 入口 | 版本信息 |
 | --- | --- |
 | [v0.3.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.0) · [固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/) | [离线网页](release/index.html) 包含外甲 47 件、内构 35 件、驾驶舱 40 件和合体 111 件。另见[装拆和换装](references/Mechanisms.md)及[四张七视图](previews/v0.3.0/)。 |
