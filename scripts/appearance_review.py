@@ -224,7 +224,16 @@ class Bench:
         require(plan['feature'] and plan['preserve'],key+' evidence')
         previous=solid(raw['v'],raw['f']).volume()
         if key not in self.accepted:
-            self.current[key]=machine(key,raw,pal,plan['ops'],BASE/'blanks')
+            folder=BASE/'blanks'
+            if 'drawing_sha256' in plan:
+                # This replacement came through the normal machining path
+                # with the original neighbour gauges and seat locations.
+                raw=mesh(BASE/'revised'/(key+'.npz'))
+                folder=BASE/'forms'
+                with np.load(folder/(key+'.npz')) as ar:
+                    require(ar['palette'].tolist()==pal,key+' palette changed')
+                require(digest(**raw,palette=pal)==plan['drawing_sha256'],key+' incorrect new drawing')
+            self.current[key]=machine(key,raw,pal,plan['ops'],folder)
             self.shape.cache_clear()
         out=self.shape(key)
         current=solid(out['v'],out['f']).volume()

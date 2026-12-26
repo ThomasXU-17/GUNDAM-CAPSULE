@@ -1,4 +1,4 @@
-﻿test,cards,start,actions,record,status,model_revision,sample,pose,first_contact,min_gap_mm,result,evidence
+test,cards,start,actions,record,status,model_revision,sample,pose,first_contact,min_gap_mm,result,evidence
 T01,K01–04,装好头颈，领框固定,俯仰回零，单轴侧倾回零，单轴偏航回零，最后叠加,各杆最短重叠量、下销剩余长度、最先接触的零件及姿态,俯仰已分项复核,v0.3.1 / Neck Pitch,,,,,Frame 与 Combined 的 X 轴 ±6° 四杆数字检查已记录。侧倾、偏航、多轴叠加和实物保持力未测。,../NeckPitch.md
 T02,K05–06,同一框架分阶段加件,M04 → M06 → M09。M23 后再单独拨翻片,上下孔心差、支柱长度变化、翻片与盘背最小间隙,待测,,,,,,,
 T03,K07–09,内构和合体各做一次,顶盖、前额让位后升降 F13。天线与炮罩分别单动,支点轨迹、顶件啮合量、炮口与孔缘距离、复盖齐平度,已分项复核,,,,,,见同编号逐项记录。未测项保留。,../MaskSpine.md#T03
@@ -160,3 +160,12 @@ T18,K34,Combined,双颊闭合时 A18 单独下翻再收拢,A18 与 F14 最小采
 T18,K34,Combined,A18 单独下翻与逆向收回,整件对余下 112 件,区间通过,v0.3.2 / c2aabb18 / 外观精修,数字单动,0°→90°→0°,,,按本轮 T04，覆盖 5951 个区间。此项只含单动，与颊板提前受阻分列。,V4#903 V4#914 V4#930 V4#974 / 同版 T04 / ../../scripts/mask_paths.py
 T19,K36,Combined,M36 闭合成品静置对照,体积形心投影至支撑多边形边界,静态已核,v0.3.2 / c2aabb18 / 外观精修,等密度模型,头颈归零，装甲和舱门关闭,,,闭合对照的形心高 87.399 mm，投影边距 42.260 mm。仅用作零位对照，未采用视频全开姿态。,V4#1110 V4#1220 V4#1420 / ../assembly/Balance.csv
 T19,K35–36,Combined,胸门、滑舱、头甲及背部全开，转台三视角后复位,全开宽度、伸出量、重心和完整回程,未测,v0.3.2 / c2aabb18 / 外观精修,实拍参考,,,,K35–36 是展示姿态。T14 背部未分件，T15、T18 有阻挡，未建成可逆全开状态。闭合成品稳定性或分项通过不能外推。,V4#964 V4#1045 V4#1110 V4#1175 V4#1220 V4#1420 V4#1511
+T02,K05,Combined,Frame_03_C · M03 让臂、装柱与合臂,open arm L、trunk pin、spread L,路径通过,v0.3.3 / 26e86815 / 中座、支撑与纵梁,M03,0–0.24 BU，0–1.58 BU,,0.01340840919,实拍主体。仅核摆臂与红柱装配。未测肩后翻片、背部双罩及自由摆幅。 净距只取成品与 Armor_11_Ram 的静态面距。,V2#11919 / ../assembly/Travel.csv / ../print/Contacts.csv / ../appearance/Support.md
+T02,K05,Combined,Cockpit_22_L · M04 接支臂，M06 落座，M09 接纵梁,bar A25、torso up、longeron L,路径通过,v0.3.3 / 26e86815 / 中座、支撑与纵梁,M04 M06 M09,0–0.8 BU，0–0.675 BU,,0.0134053165,实拍主体。机首架随框架落座，两端另核支臂和纵梁的装入路径。未测自由摆幅。 净距只取成品与 Armor_25 的静态面距。,V2#11824 V2#11839 / ../assembly/Travel.csv / ../print/Contacts.csv / ../appearance/Support.md
+T05,K12,Cockpit,Cockpit_22_L · C13 机首架随机体落座,airframe +Z,路径通过,v0.3.3 / 26e86815 / 中座、支撑与纵梁,C13,0–1.5 BU,,,仅图组关联，未逐帧确认该件。仅核机体整组落座，未测装好后压低机首。,V1#4560 V1#4584 / ../assembly/Travel.csv / ../appearance/Support.md
+T02,K05,Combined,Frame_03_B · M03 让臂、装柱与合臂,open arm R、trunk pin、spread R,路径通过,v0.3.3 / 26e86815 / 中座、支撑与纵梁,M03,0–0.24 BU，0–1.58 BU,,0.01340837049,实拍主体。仅核摆臂与红柱装配。未测肩后翻片、背部双罩及自由摆幅。 净距只取成品与 Armor_11_Ram 的静态面距。,V2#11919 / ../assembly/Travel.csv / ../print/Contacts.csv / ../appearance/Support.md
+T02,K05,Combined,Cockpit_22_R · M04 接支臂，M06 落座，M09 接纵梁,bar A24、torso up、longeron R,路径通过,v0.3.3 / 26e86815 / 中座、支撑与纵梁,M04 M06 M09,0–0.8 BU，0–0.675 BU,,0.01340477509,仅图组关联，未逐帧确认该件。机首架随框架落座，两端另核支臂和纵梁的装入路径。未测自由摆幅。 净距只取成品与 Armor_24 的静态面距。,V2#11824 V2#11839 V2#11919 V2#11955 / ../assembly/Travel.csv / ../print/Contacts.csv / ../appearance/Support.md
+T05,K12,Cockpit,Cockpit_22_R · C13 机首架随机体落座,airframe +Z,路径通过,v0.3.3 / 26e86815 / 中座、支撑与纵梁,C13,0–1.5 BU,,,实拍主体。仅核机体整组落座，未测装好后压低机首。,V1#4560 V1#4584 / ../assembly/Travel.csv / ../appearance/Support.md
+T11,K21,Combined,Frame_15 · M36 回正，双槽对接颈座,compress saddle_L Frame_15、compress saddle_R Frame_15、head +Z,路径通过,v0.3.3 / 26e86815 / 中座、支撑与纵梁,M36,0–1 ratio，0–1.5 BU,,,实拍主体。已核两侧解锁形变和轴向路径。未测斜插和实物保持力。,V3#7470 V3#7560 V3#7740 / ../assembly/Travel.csv / ../appearance/Support.md
+T01,K03,Frame,Frame_15 · 装头后单轴俯仰,额定两端与止挡的距离,路径通过,v0.3.3 / 26e86815 / 中座、支撑与纵梁,F12,-6° 至 6°,,,仅图组关联，未逐帧确认该件。两端在额定姿态均保有净距。未将越程首碰角当作可用行程。,V1#2266 V1#2279 V1#2299 / ../assembly/PitchTravel.csv / ../assembly/PitchStops.csv / ../appearance/Support.md
+T01,K03,Combined,Frame_15 · 装头后单轴俯仰,额定两端与止挡的距离,路径通过,v0.3.3 / 26e86815 / 中座、支撑与纵梁,M36,-6° 至 6°,,,仅图组关联，未逐帧确认该件。两端在额定姿态均保有净距。未将越程首碰角当作可用行程。,V1#5865 V1#5877 V1#5895 / ../assembly/PitchTravel.csv / ../assembly/PitchStops.csv / ../appearance/Support.md

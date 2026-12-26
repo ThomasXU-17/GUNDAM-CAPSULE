@@ -1,6 +1,6 @@
 """Second-pass exterior work, in the native coordinate system of each tool.
 
- Shape operations remove material from the fitted master. Never use a
+ Features use the fitted master as the datum. Never use a
  neighbour as a cutter. Coordinates of relief drawings are measured in BU.
  f/b project X,Z; s/l project Y,Z; t/u project X,Y. The selected surface
  supplies the contact plane. Sketch dimensions are tangent-plane distances.
@@ -221,14 +221,48 @@ def shade(v,f,t,palette,ops):
         t[mask]=palette.index(paint)+1
 
 
+def line_stock(op,palette):
+    """Closed circular section swept along a spatial spline with parallel transport."""
+    from scipy.interpolate import CubicSpline
+    _,_,points,radius,paint,steps=op
+    points=np.asarray(points,dtype=float)
+    s=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(points,axis=0),axis=1))]
+    curve=CubicSpline(s,points,bc_type='natural')
+    grid=np.linspace(0.,s[-1],steps+1)
+    directions=curve(grid,1)
+    axis=unit(directions[0])
+    x=np.eye(3)[np.argmin(np.abs(axis))]
+    count=20
+    angles=np.arange(count)*(2*math.pi/count)
+    rings=[]
+    for origin,tangent in zip(curve(grid),directions):
+        n=unit(tangent)
+        x=unit(x-n*np.dot(n,x))
+        y=np.cross(n,x)
+        rings.append(origin+radius*(np.outer(np.cos(angles),x)+np.outer(np.sin(angles),y)))
+    triangles=[]
+    for i in range(count):
+        j=(i+1)%count
+        for a in range(0,count*steps,count):
+            triangles.extend(((a+i,a+j,a+count+j),(a+i,a+count+j,a+count+i)))
+    top=count*steps
+    for i in range(1,count-1):
+        triangles.extend(((0,i+1,i),(top,top+i,top+i+1)))
+    return solid(np.vstack(rings),np.asarray(triangles,dtype=np.int32),palette.index(paint)+1)
+
+
 def machine(key,source,palette,ops,raw=None):
     from solid_build import clean
     v0,f0,t0,pivot=(source[n] for n in ('v','f','t','pivot'))
     base=solid(v0,f0,t0)
     tools=[]
     coatings=[]
+    lines=[]
     precision=0.
     for op in ops:
+        if op[0]=='line':
+            lines.append(line_stock(op,palette))
+            continue
         if op[0]=='shade':
             coatings.append(op)
             continue
@@ -244,7 +278,7 @@ def machine(key,source,palette,ops,raw=None):
         if removed<1.e-10:
             raise ValueError(('outside surface',key,op,removed))
         tools.append(cutter)
-    if not tools:
+    if not tools and not lines:
         t0=t0.copy()
         if coatings:shade(v0,f0,t0,palette,coatings)
         return dict(v=v0,f=f0,t=t0,pivot=pivot)
@@ -255,7 +289,12 @@ def machine(key,source,palette,ops,raw=None):
     if locked:
         offset=len(palette)+1
         base=solid(v0,f0,np.arange(len(f0))+offset)
-    result=base-Manifold.batch_boolean(tools,OpType.Add)
+    result=base-Manifold.batch_boolean(tools,OpType.Add) if tools else base
+    for line in lines:
+        inside=(result^line).volume()
+        if not 1.e-9 < inside < line.volume()-1.e-9:
+            raise ValueError((key,'line must be anchored and exposed',inside))
+        result=result+line
     if len(result.decompose())!=1:
         raise ValueError((key,'would split skin or leave enclosed air'))
     for tol in (precision,.00001,.000025,.00005):
@@ -271,7 +310,7 @@ def machine(key,source,palette,ops,raw=None):
         except ValueError:
             continue
         amount=1.-finished.volume()/base.volume()
-        if not 0.<amount<.05:
+        if not (-.02 if lines else 0.)<amount<.05:
             raise ValueError((key,'review removed volume',amount))
         if coatings:shade(local+pivot,f,t,palette,coatings)
         return dict(v=local+pivot,f=f,t=t,pivot=pivot)

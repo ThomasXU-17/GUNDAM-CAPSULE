@@ -984,13 +984,17 @@ def actuator_carrier(s,refined):
     sidebolt(b[0]+s*.091,b[1],b[2],.127,s,T)
 
 
-def cradle(z,refined):
-    part(3,'Articulated_Cradle','A')
+def cradle(z,refined,*,fixture=False):
+    part(3,'Articulated_Cradle','Gauge' if fixture else 'A')
     y,h=.298,.515
     cyl((-.704,y,h),(.704,y,h),.119,'steel',40,.009)
     cyl((-.339,y,h),(.339,y,h),.336,D)
-    for i in range(-2,3):
-        x=i*.114
+    # Four separate ribs between the two outer shells, including the two
+    # shoulders at +/- .228. The shoulders and carrier axle stay in place.
+    # A separate cutting fixture retains the original pitch used to size
+    # the centre bores of the two arms. It never goes into the library.
+    stations=(i*.114 for i in range(-2,3)) if fixture else (-.228,-.076,.076,.228)
+    for x in stations:
         cyl((x-.035,y,h),(x+.035,y,h),.48,G,14,.011)
     box((0,.101,.694),(.575,.689,.562),D,.04)
     for j in range(6):
@@ -1007,6 +1011,8 @@ def cradle(z,refined):
     # Bearing land behind the centre drum. The deployed and the
     # upright sockets are both cut into the same ribbed casting.
     box((0,.719,.569),(.462,.269,.382),D,.032)
+    if fixture:
+        return
     part(3,'Swivel_Housing','Neck')
     box((0,.545,1.061),(.391,.628,.186),N,.031)
     for s in (-1,1):

@@ -49,9 +49,9 @@ Armor,Armor_34,Armor_34_Chest_Blue_Spoiler,Armor_34,True,2087,4170,0,0,0,0,0,0,0
 Frame,Frame_01_L,Frame_01_L_Shoulder_Rotor,Frame_01_L,True,6933,13866,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.3498451237,0.3187803418,0,0,
 Frame,Frame_01_R,Frame_01_R_Shoulder_Rotor,Frame_01_L,True,6933,13866,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.3498451237,0.3187803418,0,0,
 Frame,Frame_02,Frame_02_Rear_Access_Hatch,Frame_02,True,6326,12680,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.8844342949,0.4661758776,0,0,
-Frame,Frame_03_A,Frame_03_A_Articulated_Cradle,Frame_03_A,True,5293,10582,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.9680704523,0.5250527487,0,0,
-Frame,Frame_03_B,Frame_03_B_Swing_Arm,Frame_03_B,True,10013,20038,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.8217981014,0.6092507567,0,0,
-Frame,Frame_03_C,Frame_03_C_Swing_Arm,Frame_03_C,True,9996,20004,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.8217984946,0.6092515579,0,0,
+Frame,Frame_03_A,Frame_03_A_Articulated_Cradle,Frame_03_A,True,5055,10106,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.9680708906,0.5149697636,0,0,
+Frame,Frame_03_B,Frame_03_B_Swing_Arm,Frame_03_B,True,10576,21184,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.8217981001,0.6107449866,0,0,
+Frame,Frame_03_C,Frame_03_C_Swing_Arm,Frame_03_C,True,10568,21168,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.8217984932,0.6107457076,0,0,
 Frame,Frame_03_Link_L,Frame_03_Link_L_Swing_Link,Frame_03_Link_L,True,3108,6212,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.09237397867,0.03979117011,0,0,
 Frame,Frame_03_Link_R,Frame_03_Link_R_Swing_Link,Frame_03_Link_R,True,3108,6212,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.09237398904,0.03979116867,0,0,
 Frame,Frame_03_Neck,Frame_03_Neck_Swivel_Housing,Frame_03_Neck,True,7309,14614,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.255014316,0.7151318944,0,0,
@@ -68,7 +68,7 @@ Frame,Frame_11,Frame_11_Antenna_Core,Frame_11,True,3315,6634,0,0,0,0,0,0,0,0,1,1
 Frame,Frame_12,Frame_12_Frontal_Visor,Frame_12,True,4443,8898,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.4830860269,0.1409812344,0,0,
 Frame,Frame_13,Frame_13_Optical_Spine,Frame_13,True,19075,38234,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.414977295,0.9972407261,0,0,
 Frame,Frame_14,Frame_14_Face_Optics,Frame_14,True,22482,45112,0,0,0,0,0,0,0,0,1,1,0,0,0,0,2.039565236,0.9783886529,0,0,
-Frame,Frame_15,Frame_15_Neck_Saddle,Frame_15,True,15553,31110,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.464673673,0.520063413,0,0,
+Frame,Frame_15,Frame_15_Neck_Saddle,Frame_15,True,17534,35072,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.464673673,0.5197179236,0,0,
 Frame,Frame_16_L,Frame_16_L_Hinged_Rod,Frame_16_L,True,1294,2584,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.06307420527,0.02577077989,0,0,
 Frame,Frame_16_R,Frame_16_R_Hinged_Rod,Frame_16_L,True,1294,2584,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.06307420361,0.02577077921,0,0,
 Frame,Frame_17_Front_L,Frame_17_Front_L_Ball_Rod,Frame_17_Front_L,True,1997,3990,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.03720648394,0.02422014429,0,0,
@@ -113,8 +113,8 @@ Cockpit,Cockpit_18,Cockpit_18_Nose_Cowl,Cockpit_18,True,3171,6338,0,0,0,0,0,0,0,
 Cockpit,Cockpit_19,Cockpit_19_Stand_Receiver,Cockpit_19,True,2716,5436,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.6356793483,0.4050529457,0,0,
 Cockpit,Cockpit_20,Cockpit_20_Duct_Yoke,Cockpit_20,True,2884,5768,0,0,0,0,0,0,0,0,1,1,0,0,0,0,2.72409624,0.6932219065,0,0,
 Cockpit,Cockpit_21,Cockpit_21_Duct_Yoke,Cockpit_21,True,2890,5780,0,0,0,0,0,0,0,0,1,1,0,0,0,0,2.724095653,0.6932212456,0,0,
-Cockpit,Cockpit_22_L,Cockpit_22_L_Nose_Lattice,Cockpit_22_L,True,7078,14220,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.118417061,0.3731582356,0,0,
-Cockpit,Cockpit_22_R,Cockpit_22_R_Nose_Lattice,Cockpit_22_R,True,7240,14544,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.1295886,0.378814034,0,0,
+Cockpit,Cockpit_22_L,Cockpit_22_L_Nose_Lattice,Cockpit_22_L,True,7462,14988,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.118417061,0.3731525624,0,0,
+Cockpit,Cockpit_22_R,Cockpit_22_R_Nose_Lattice,Cockpit_22_R,True,7724,15512,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.1295886,0.3788083626,0,0,
 Cockpit,Cockpit_23,Cockpit_23_Landing_Strut,Cockpit_23,True,5370,10748,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.3541383306,0.10097042,0,0,
 Cockpit,Cockpit_24_L,Cockpit_24_L_Landing_Wheel,Cockpit_24_L,True,4568,9132,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.03776685119,0.03043454294,0,0,
 Cockpit,Cockpit_24_R,Cockpit_24_R_Landing_Wheel,Cockpit_24_L,True,4568,9132,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.03776685119,0.03043454294,0,0,
@@ -193,8 +193,8 @@ Combined,Cockpit_17,Cockpit_17_Ventral_Hatch,Cockpit_17,True,10807,21634,0,0,0,0
 Combined,Cockpit_17_Door_L,Cockpit_17_Door_L_Access_Door,Cockpit_17_Door_L,True,1437,2870,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.02774947186,0.01923770698,0,0,-8.215650382e-13
 Combined,Cockpit_17_Door_R,Cockpit_17_Door_R_Access_Door,Cockpit_17_Door_R,True,1749,3494,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.02774947199,0.01926590558,0,0,-8.659739592e-13
 Combined,Cockpit_19,Cockpit_19_Stand_Receiver,Cockpit_19,True,2716,5436,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.6356793483,0.4050529457,0,0,-2.220446049e-14
-Combined,Cockpit_22_L,Cockpit_22_L_Nose_Lattice,Cockpit_22_L,True,7078,14220,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.118417038,0.3731582276,0,0,-2.133414267e-06
-Combined,Cockpit_22_R,Cockpit_22_R_Nose_Lattice,Cockpit_22_R,True,7240,14544,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.129588576,0.3788140259,0,0,-2.133414279e-06
+Combined,Cockpit_22_L,Cockpit_22_L_Nose_Lattice,Cockpit_22_L,True,7462,14988,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.118417038,0.3731525544,0,0,-2.133414267e-06
+Combined,Cockpit_22_R,Cockpit_22_R_Nose_Lattice,Cockpit_22_R,True,7724,15512,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.129588576,0.3788083545,0,0,-2.133414279e-06
 Combined,Cockpit_25,Cockpit_25_Trapezoid_Spar,Cockpit_25,True,4332,8696,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.4454328665,0.1604589947,0,0,8.881784197e-14
 Combined,Cockpit_26,Cockpit_26_Trapezoid_Spar,Cockpit_26,True,4337,8706,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.4454326524,0.1604591221,0,0,1.776356839e-13
 Combined,Cockpit_27,Cockpit_27_Vane_Extension,Cockpit_27,True,3064,6136,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.140703246,0.0813063004,0,0,8.881784197e-14
@@ -203,9 +203,9 @@ Combined,Cockpit_29,Cockpit_29_Actuator,Cockpit_29,True,3883,7766,0,0,0,0,0,0,0,
 Combined,Cockpit_30,Cockpit_30_Actuator,Cockpit_30,True,3886,7772,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.3330462651,0.1786356733,0,0,-1.895277346e-06
 Combined,Frame_01_L,Frame_01_L_Shoulder_Rotor,Frame_01_L,True,6933,13866,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.3498451237,0.3187803418,0,0,1.998401444e-13
 Combined,Frame_01_R,Frame_01_R_Shoulder_Rotor,Frame_01_L,True,6933,13866,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.3498451237,0.3187803418,0,0,-3.330669074e-14
-Combined,Frame_03_A,Frame_03_A_Articulated_Cradle,Frame_03_A,True,5293,10582,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.9680704666,0.5250527564,0,0,1.477799816e-06
-Combined,Frame_03_B,Frame_03_B_Swing_Arm,Frame_03_B,True,10013,20038,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.821798076,0.6092507379,0,0,-3.090938738e-06
-Combined,Frame_03_C,Frame_03_C_Swing_Arm,Frame_03_C,True,9996,20004,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.8217984691,0.609251539,0,0,-3.090938583e-06
+Combined,Frame_03_A,Frame_03_A_Articulated_Cradle,Frame_03_A,True,5055,10106,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.9680709049,0.5149697712,0,0,1.477799816e-06
+Combined,Frame_03_B,Frame_03_B_Swing_Arm,Frame_03_B,True,10576,21184,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.8217980747,0.6107449677,0,0,-3.090938772e-06
+Combined,Frame_03_C,Frame_03_C_Swing_Arm,Frame_03_C,True,10568,21168,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.8217984678,0.6107456887,0,0,-3.090938561e-06
 Combined,Frame_03_Link_L,Frame_03_Link_L_Swing_Link,Frame_03_Link_L,True,3108,6212,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.09237397658,0.03979116921,0,0,-2.26324457e-06
 Combined,Frame_03_Link_R,Frame_03_Link_R_Swing_Link,Frame_03_Link_R,True,3108,6212,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.09237398695,0.03979116777,0,0,-2.263244647e-06
 Combined,Frame_03_Neck,Frame_03_Neck_Swivel_Housing,Frame_03_Neck,True,7309,14614,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.255014316,0.7151318944,0,0,4.440892099e-14
@@ -222,7 +222,7 @@ Combined,Frame_11,Frame_11_Antenna_Core,Frame_11,True,3315,6634,0,0,0,0,0,0,0,0,
 Combined,Frame_12,Frame_12_Frontal_Visor,Frame_12,True,4443,8898,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.483086027,0.1409812345,0,0,2.59653854e-08
 Combined,Frame_13,Frame_13_Optical_Spine,Frame_13,True,19075,38234,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.414977296,0.9972407264,0,0,2.596545201e-08
 Combined,Frame_14,Frame_14_Face_Optics,Frame_14,True,22482,45112,0,0,0,0,0,0,0,0,1,1,0,0,0,0,2.039565236,0.9783886531,0,0,2.596534099e-08
-Combined,Frame_15,Frame_15_Neck_Saddle,Frame_15,True,15553,31110,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.464673673,0.520063413,0,0,-3.330669074e-14
+Combined,Frame_15,Frame_15_Neck_Saddle,Frame_15,True,17534,35072,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.464673673,0.5197179236,0,0,-3.330669074e-14
 Combined,Frame_16_L,Frame_16_L_Hinged_Rod,Frame_16_L,True,1294,2584,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.0630742058,0.0257707801,0,0,8.355425019e-07
 Combined,Frame_16_R,Frame_16_R_Hinged_Rod,Frame_16_L,True,1294,2584,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.06307420839,0.02577078116,0,0,7.58566554e-06
 Combined,Frame_17_Front_L,Frame_17_Front_L_Ball_Rod,Frame_17_Front_L,True,1997,3990,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.03720647946,0.02422014138,0,0,-1.203654766e-05

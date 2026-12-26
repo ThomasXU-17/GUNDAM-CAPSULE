@@ -1,7 +1,7 @@
 {
   "library": "assets/Parts.blend",
-  "sha256": "c2aabb184d28153bd1426957590cb30f7d125f7dd11b05d585e91eaf2f3c4b9c",
-  "source_sha256": "310747d274ca0c0b9d0ddfa59a13c6cf7d382d56f0299a3221bab29a0a09343c",
+  "sha256": "26e8681543de70233dabd962cbac04357c575a9d02233071558fa960ad37a641",
+  "source_sha256": "44caf0c83e067052b243afc7b0858627a9c675417e41be4f0ba244ff8037154c",
   "meshes": {
     "Armor_01_Arm_L": {
       "item": "Swivel_Link",
@@ -899,9 +899,9 @@
         -3.2933923106275786,
         2.4557398557662964
       ],
-      "vertices": 7078,
-      "faces": 14220,
-      "sha256": "f80177a363cb456118ca58f2f4788dafcd6857ee61f8df5688b72b7887adf236"
+      "vertices": 7462,
+      "faces": 14988,
+      "sha256": "27a36eafdcef7935657144ec246880bc3093313de37b7e0b8f0da46cd78d1a2e"
     },
     "Cockpit_22_R": {
       "item": "Nose_Lattice",
@@ -911,9 +911,9 @@
         -3.253014953663328,
         2.4557398557662964
       ],
-      "vertices": 7240,
-      "faces": 14544,
-      "sha256": "140fbdebec0f569a54af0c1642878e307c89735586c706d6b0cacff11f61c0c5"
+      "vertices": 7724,
+      "faces": 15512,
+      "sha256": "7d06b70911e596d6315464255e64c2dfb1d573dcba336589d75d81f35dcd2640"
     },
     "Cockpit_23": {
       "item": "Landing_Strut",
@@ -1039,13 +1039,13 @@
       "item": "Articulated_Cradle",
       "group": "Frame",
       "pivot": [
-        -1.4704227169204387e-08,
-        0.09459562890120149,
-        0.5185108306323367
+        1.3546511468121025e-08,
+        0.09459561557405666,
+        0.518510830632325
       ],
-      "vertices": 5293,
-      "faces": 10582,
-      "sha256": "108e279229e2caa286fd0d78d6d9ff26dc39f6c23d02e8e7ff9e4ff19c47c9ed"
+      "vertices": 5055,
+      "faces": 10106,
+      "sha256": "56600c09a4bedaae2a0208d2fd3b1baf9fb41d4e606c58b0a2a9140338595e42"
     },
     "Frame_03_B": {
       "item": "Swing_Arm",
@@ -1055,9 +1055,9 @@
         -0.3980000168085098,
         0.4691599905490875
       ],
-      "vertices": 10013,
-      "faces": 20038,
-      "sha256": "7039c34d4251c5d07ef18d05c187c62608c26c0979fb438fcee64adc55cf7d11"
+      "vertices": 10576,
+      "faces": 21184,
+      "sha256": "a35c963c90abe81c33b83c619d50191351a86500d678882c41c67ac5258e4dc0"
     },
     "Frame_03_C": {
       "item": "Swing_Arm",
@@ -1067,9 +1067,9 @@
         -0.398000031709671,
         0.4691599905490875
       ],
-      "vertices": 9996,
-      "faces": 20004,
-      "sha256": "e0c8c9c5e7eb1485a11cdbad8112aa51035f930932ba9e254d83060bb9868520"
+      "vertices": 10568,
+      "faces": 21168,
+      "sha256": "b6c1994c500fef627e0f8da69b7a2c475a1c9fcce75841a5969f0310633551d7"
     },
     "Frame_03_Link_L": {
       "item": "Swing_Link",
@@ -1271,9 +1271,9 @@
         -0.14750003069639206,
         2.607
       ],
-      "vertices": 15553,
-      "faces": 31110,
-      "sha256": "c30df348fba2c92fdd2586268e874bdda9c9a06f5f499d353af28807091dc6d3"
+      "vertices": 17534,
+      "faces": 35072,
+      "sha256": "ca74255a2312ef025afeba59b184b96341f7572f0cf587ec33f43158ada1a397"
     },
     "Frame_16_L": {
       "item": "Hinged_Rod",

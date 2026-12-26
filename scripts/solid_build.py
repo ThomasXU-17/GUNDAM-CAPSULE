@@ -497,7 +497,7 @@ def bridge_loops(v,f,t,pivot):
     return local+pivot,faces,paint
 
 
-def fit(groups,blanks,dest,raw=None):
+def fit(groups,blanks,dest,raw=None,drawings=None):
     mates=contacts(groups,blanks)
     prepared={}
     records={}
@@ -569,7 +569,15 @@ def fit(groups,blanks,dest,raw=None):
         b,chip,void=main_shell(key,b,'mates')
         v,f,t,pivot,ch2,vo2,filled=finish(key,b)
         prepared[key]=solid(v,f)
-        loss=100*(1-prepared[key].volume()/begin)
+        # Cutter geometry for subsequent parts stays fixed. Use the same
+        # physical axle and fork cutters on the updated radiator itself.
+        if drawings and key in drawings:
+            body=drawings[key]
+            begin=body.volume()
+            fitted=Manifold.batch_boolean([body,*cutters],OpType.Subtract) if cutters else body
+            b,chip,void=main_shell(key,fitted,'mates')
+            v,f,t,pivot,ch2,vo2,filled=finish(key,b)
+        loss=100*(1-solid(v,f).volume()/begin)
         # Offcuts are a consequence of milling positive stock. A large
         # offcut, a sealed pocket, or a missing structural section needs review.
         if chip+ch2>1. or void+vo2>.001 or loss>36.:
@@ -696,7 +704,17 @@ def compile_solids(folder, dest, exterior=True):
             raise ValueError(f'{key} bore produced a detached piece or blind void')
         blanks[key]=clean(body)
     print(f'Checked and united {len(groups)} blanks in {time.time()-start:.1f}s',flush=True)
-    fit(groups,blanks,dest,folder if exterior else None)
+    fixtures=folder/'fixtures'
+    drawings={}
+    gauge=fixtures/'Frame_03_Gauge.npz'
+    if gauge.is_file():
+        key='Frame_03_A'
+        drawings[key]=blanks[key]
+        body,chip,void=main_shell(key,mill(key,blank(key,gauge)),'fixture')
+        if chip>.001 or void>.001:
+            raise ValueError(f'{key} invalid gauge')
+        blanks[key]=clean(body)
+    fit(groups,blanks,dest,folder if exterior else None,drawings)
     print(f'Fitted all four layouts in {time.time()-start:.1f}s',flush=True)
 
 

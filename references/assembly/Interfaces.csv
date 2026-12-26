@@ -74,8 +74,8 @@ Frame,F05,pivot_foot,Frame_21_L,Frame_21_Foot_L,0.001535385444,0.03167384003
 Frame,F05,pivot_foot,Frame_21_R,Frame_21_Foot_R,0.001535368453,0.03167348952
 Frame,F05,stand_disks,Frame_01_L,Frame_21_Foot_L,0.0006464301688,0.01333536529
 Frame,F05,stand_disks,Frame_01_R,Frame_21_Foot_R,0.0006464365422,0.01333549677
-Frame,F01,centre_arm,Frame_03_B,Frame_03_A,0.0006332252239,0.01306295727
-Frame,F01,centre_arm,Frame_03_C,Frame_03_A,0.0006301896138,0.01300033493
+Frame,F01,centre_arm,Frame_03_B,Frame_03_A,0.0006332028728,0.01306249618
+Frame,F01,centre_arm,Frame_03_C,Frame_03_A,0.0006301672636,0.01299987386
 Frame,F01,arm_links,Frame_03_B,Frame_03_Link_R,0.0006434246898,0.01327336453
 Frame,F01,arm_links,Frame_03_C,Frame_03_Link_L,0.0006364298447,0.01312906617
 Frame,F01,neck_housing,Frame_03_A,Frame_03_Neck,0.0006487107406,0.01338241176
@@ -155,7 +155,7 @@ Combined,M22,shoulder,Armor_07_R,Frame_01_R,0.0006379302957,0.01316001934
 Combined,M23,shoulder_spindle,Armor_07_L,Cockpit_08,0.0006498500318,0.01340591448
 Combined,M23,shoulder_spindle,Armor_07_R,Cockpit_07,0.0006498371958,0.01340564968
 Combined,M02,neck_ram,Armor_11,Armor_11_Ram,0.001448301071,0.0298773553
-Combined,M03,trunk_socket,Armor_11_Ram,Frame_03_A,0.0006414056787,0.01323171386
+Combined,M03,trunk_socket,Armor_11_Ram,Frame_03_A,0.0006414364279,0.0132323482
 Combined,M04,trunk_socket,Armor_24,Cockpit_22_R,0.0006497948001,0.01340477509
 Combined,M04,trunk_socket,Armor_25,Cockpit_22_L,0.0006498210449,0.0134053165
 Combined,M25,helmet_carrier,Armor_01_Frame,Armor_02_A,0.0006498737101,0.01340640295
@@ -233,11 +233,11 @@ Combined,M20,collar_rails,Armor_27,Armor_29,0.0006407694305,0.01321858854
 Combined,M20,collar_rails,Armor_27,Armor_30,0.000638764634,0.01317723111
 Combined,M20,collar_rails,Armor_31,Armor_32,0.0006445907056,0.01329741856
 Combined,M20,collar_rails,Armor_31,Armor_33,0.0006490914855,0.01339026624
-Combined,M01,centre_arm,Frame_03_B,Frame_03_A,0.0006328458311,0.01305513068
-Combined,M01,centre_arm,Frame_03_C,Frame_03_A,0.0006328439817,0.01305509253
+Combined,M01,centre_arm,Frame_03_B,Frame_03_A,0.0006328607318,0.01305543807
+Combined,M01,centre_arm,Frame_03_C,Frame_03_A,0.0006328588824,0.01305539992
 Combined,M01,arm_links,Frame_03_B,Frame_03_Link_R,0.0006434246898,0.01327336453
 Combined,M01,arm_links,Frame_03_C,Frame_03_Link_L,0.0006364374983,0.01312922406
-Combined,M01,neck_housing,Frame_03_A,Frame_03_Neck,0.0006499420439,0.01340781262
+Combined,M01,neck_housing,Frame_03_A,Frame_03_Neck,0.0006499274888,0.01340751236
 Combined,M12,neck_housing,Frame_03_Neck,Frame_06,0.000649958849,0.01340815929
 Combined,M28,inner_aerial,Frame_09,Frame_10,0.0006463370359,0.01333344403
 Combined,M28,inner_aerial,Frame_09,Frame_11,0.0006462730034,0.01333212309

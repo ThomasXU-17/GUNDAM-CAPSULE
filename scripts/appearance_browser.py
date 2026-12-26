@@ -121,6 +121,11 @@ def targets(key, ops, pivot):
                 direction = np.array([.19, 1, .44] if key == "Frame_03_Neck" else [.09, -.22, 1])
             center = np.insert(np.asarray(point, dtype=float), i, (lo + hi) * .5)
             size, project = r * 2.3, False
+        elif kind == "line":
+            direction = np.asarray(DIRECTIONS[op[1]], dtype=float)
+            path = np.asarray(op[2])
+            center = (path.min(axis=0)+path.max(axis=0))/2
+            size, project = max(np.ptp(path,axis=0).max()*1.7,op[3]*9), False
         elif kind == "turn":
             _, origin, axis, section, _ = op
             direction = np.asarray(axis, dtype=float)
@@ -195,7 +200,15 @@ def collect(draft, baseline):
             require(set(palette) <= materials.keys(), f"Unrecognized material for {key}")
             _, pivot, before, a = mesh_bytes(CACHE / "stock" / (key + ".npz"), palette)
             _, post_pivot, after, b = mesh_bytes(CACHE / "accepted" / (key + ".npz"), palette)
-            require(np.array_equal(pivot, post_pivot), f"Changed drawing origin for {key}")
+            if "drawing_sha256" in plan:
+                # Recounting the ribs can shift the fitted drawing's computed
+                # centre by a float32 rounding step. Keep both buffers exact.
+                with np.load(CACHE / "revised" / (key + ".npz"), allow_pickle=False) as source:
+                    require(np.array_equal(source["pivot"], post_pivot), f"Wrong origin for {key}")
+                require(np.max(abs(pivot - post_pivot)) <= np.finfo("f4").eps,
+                        f"Drawing needs a registered comparison transform for {key}")
+            else:
+                require(np.array_equal(pivot, post_pivot), f"Changed drawing origin for {key}")
             if previous is not None:
                 require(previous[key]["sha256"] == before["sha"], f"Incorrect baseline for {key}")
             if not draft:
@@ -203,7 +216,7 @@ def collect(draft, baseline):
                 require(entry["sha256"] == after["sha"] and entry["faces"] == after["faces"]
                         and entry["vertices"] == after["vertices"], f"Library mismatch for {key}")
             same = before["sha"] == after["sha"]
-            cues = targets(key, plan["ops"], pivot)
+            cues = targets(key, plan["ops"], post_pivot)
             paint_only = a[:-before["faces"]] == b[:-after["faces"]]
             kind = "保留" if same else ("复色" if paint_only else "精修")
             catalog["models"][key] = dict(before=before, after=after, palette=palette, focus=cues,

@@ -32,10 +32,17 @@ Armor_31 的圆角在前缘，两个开槽弹销的长直段位于后方。第�
 
 正式工程走主构建路径。按[工程 README](../../README.md)和[复测命令](../print/README.md)运行。重建母件时，已纳入 `configs/appearance.json` 和 `scripts/appearance.py` 的源码指纹。不依赖逐件试验缓存来生成最终实体。
 
-逐件重放还需要上一轮的已验收库和扫描。用与本轮相同的 Blender 和数值库，在干净的工作副本中准备 `cache/appearance/blanks`，从 Blender 调用 `part_blanks.collect`。以下命令以仓库根为工作目录，示例的快照路径指向本机第一轮复开结果，其他机器可改成同内容的快照路径。历史缓存和网页在新一轮开始时分开存放。
+逐件重放还需要第一轮已验收库和扫描。为保持差异表口径一致，`blanks`、`stock` 固定取 v0.3.2 使用的旧草图与未精修实体。在独立的 v0.3.2 工作副本里，从 Blender 调用 `part_blanks.collect` 生成 `cache/appearance/blanks`，再执行第一条命令。将这两个缓存目录原样带入新工作副本。以下命令以仓库根为工作目录，示例的快照路径指向本机第一轮复开结果，其他机器可改成同内容的快照路径。历史缓存和网页在新一轮开始时分开存放。
 
 ```powershell
 python -B scripts/solid_build.py cache/appearance/blanks cache/appearance/stock --stock-only
+```
+
+从 v0.3.3 开始，在当前工作副本用 Blender 另生成 `forms`。F03 中座采用四道肋的新草图。旧形定位工装仅用于在邻件上重现已验过的配合面，不装入场景。只有配置中指定 `drawing_sha256` 的母件使用新草图，各自核验加工前指纹。`accepted` 和 `progress.json` 只用作本次试验的中间结果，完整重放应从空进度开始。
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python-expr "import sys,pathlib; sys.path.insert(0,str(pathlib.Path('scripts').resolve())); import part_blanks; part_blanks.collect(pathlib.Path('cache/appearance/forms').resolve())"
+python -B scripts/solid_build.py cache/appearance/forms cache/appearance/revised --stock-only
 python -B scripts/appearance_review.py --reference ../Backups/Appearance-f07ac7c --through 125
 ```
 
@@ -56,7 +63,9 @@ python -B scripts/logic_browser.py --check
 
 若只检查已有归档的顺序、哈希、图证和装配表，可用 `python -B -m unittest discover -s scripts -p 'test_appearance.py'`。上述检查和逐件复核页需要另备本地原帧。公开版提供[题注与时间码](../video/index.html)。离线三维对照页自带两版三角网格。安装演示页由[网页构建脚本](../../viewer/README.md)单独生成。
 
-## 快照复验
+`Pass.csv` 与 `Delta.csv` 始终对照第一轮。`Iterations.csv` 按版本逐件比较相邻两次复开后的网格指纹，`Checks.csv` 按形态列出当次全量回归计数、静态最近配对与工程指纹。记录的静态净距不能代替整条路径的最小间距。复核网页可用 `--output ../Reviews/v0.3.3/Review.html` 和 `--output ../Reviews/v0.3.3/Compare.html` 指定同一版本目录。生成和 `--check` 使用同一输出路径，按需要替换版本号。
+
+## v0.3.2 快照复验
 
 保存四个工程前清空 Blender 文件浏览器中的本机目录，并覆盖链接库路径缓冲中上次绝对路径的残值。重开后 238 份网格扫描文件的 SHA-256 与清理前逐份一致。重新检查坐标、四份装配清单、静态支撑与平衡、颈部俯仰与锁止、装配说明和逐镜回放。两次完整回放的 364 行检查数据逐列一致，仅整册输入哈希随清单和支撑表更新。无需在工程中写入本机依赖路径。
 

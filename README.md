@@ -1,6 +1,6 @@
 # RX-78-2 GUNDAM · EXCEED MODEL TRINITY
 
-**v0.3.2 · Git 工程快照**　[离线交互网页](release/index.html) · [四套工程](checkpoints/) · [七视图](previews/v0.3.2/) · [125 件验收](references/appearance/Pass.csv)
+**v0.3.3 · Git 工程快照**　[离线交互网页](release/index.html) · [四套工程](checkpoints/) · [七视图](previews/v0.3.3/) · [125 件验收](references/appearance/Pass.csv)
 
 下载当前分支后打开 `release/index.html`，可浏览模型、图集和安装说明。下列 GitHub Pages、Release 和附件仍对应已发布的 v0.3.0。
 
@@ -13,6 +13,8 @@
 **先试三个动作**　[掀开胸门拉出座舱](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#play/hatch) · [剖开颈座看双销锁止](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#slice/M36/1/2) · [三套成品换装成合体](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#merge)
 
 **[四册装配逻辑复核](references/AssemblyLogic.md)**　按步骤追查预装、换装和留件，按 [零件 ID](references/logic/Parts.csv) 查看原图页码、配合件、运动和实拍线索。表内数字验收与原图推定分开记录。
+
+**v0.3.3**　[颈座、支撑与纵梁](references/appearance/Support.md)复核 23 件，修正中座四道折肩、两臂管路、颈座孔缘与机首架的红色圆端。[按件对比相邻版本](references/appearance/Iterations.csv) · [四套工程的验收数据](references/appearance/Checks.csv)
 
 **v0.3.2 外观与装配**　[第二轮外观精修](references/appearance/README.md)从 Armor_26 开始，按 16 批复核原册 85 个编号的 125 个实例。与[第一轮装配复核](references/logic/Validation.md)相比，[113 份母件](references/logic/Delta.csv)中有 104 份改形，9 份保留。[逐件记录](references/appearance/Pass.csv)列出说明书页码、四路实拍、形面与保留面、配合间隙和换装。独立内构的炮座薄框仍可沿轴直接抽出，保持力未测。
 
@@ -68,10 +70,10 @@
 
 | 工程 | 装配内容 | 网格对象 | 分件清单 | v0.3.0 |
 | --- | --- | ---: | --- | --- |
-| [Armor](checkpoints/Armor.blend) | 头部外甲、领甲和独立支架 | 47 | [清单](manifests/Armor.json) | [七视图](previews/v0.3.2/Armor.png) |
-| [Frame](checkpoints/Frame.blend) | 头部内构、传感器和独立支撑 | 37 | [清单](manifests/Frame.json) | [七视图](previews/v0.3.2/Frame.png) |
-| [Cockpit](checkpoints/Cockpit.blend) | 核心战机驾驶舱、起落架、底座和备用瞄准镜 | 41 | [清单](manifests/Cockpit.json) | [七视图](previews/v0.3.2/Cockpit.png) |
-| [Combined](checkpoints/Combined.blend) | 三套零件按合体说明书装配的胸像 | 113 | [清单](manifests/Combined.json) | [七视图](previews/v0.3.2/Combined.png) |
+| [Armor](checkpoints/Armor.blend) | 头部外甲、领甲和独立支架 | 47 | [清单](manifests/Armor.json) | [七视图](previews/v0.3.3/Armor.png) |
+| [Frame](checkpoints/Frame.blend) | 头部内构、传感器和独立支撑 | 37 | [清单](manifests/Frame.json) | [七视图](previews/v0.3.3/Frame.png) |
+| [Cockpit](checkpoints/Cockpit.blend) | 核心战机驾驶舱、起落架、底座和备用瞄准镜 | 41 | [清单](manifests/Cockpit.json) | [七视图](previews/v0.3.3/Cockpit.png) |
+| [Combined](checkpoints/Combined.blend) | 三套零件按合体说明书装配的胸像 | 113 | [清单](manifests/Combined.json) | [七视图](previews/v0.3.3/Combined.png) |
 
 每张图为 4200 × 2700 像素，含前方斜视、正面、侧面、背面、俯视、局部特写和后方斜视。正面、侧面和背面使用相同的正交比例。四张图分别放大外甲面罩、内构光学机构、驾驶员和合体头盔。
 
@@ -97,7 +99,7 @@ Z 向上，负 Y 为正面，尺寸使用相对单位。说明书未提供零件
 ## 目录和版本
 
 - `checkpoints/` 中只有四个装配工程。`manifests/Parts.json` 记录母件、几何哈希和重复实例。清单记录零件号、名称、装配状态、原点、XYZ 欧拉角（弧度）、尺寸和面数。`manifests/assets.json` 记录四个工程、母件库的 SHA-256 和各模式验收数据。
-- `previews/v0.1.0/` 存放初始版图像，[v0.2.0](previews/v0.2.0/) 保留 P0 预览，[v0.3.0](previews/v0.3.0/) 存放已发布的图像。[v0.3.2](previews/v0.3.2/) 对应本轮快照。每次发布按[版本号约定](CONTRIBUTING.md#版本号约定)使用独立目录。`a.b.c` 的三位分别表示大版本里程碑、功能变化和模型变化。每个目录都包含 `Armor.png`、`Frame.png`、`Cockpit.png` 和 `Combined.png`。常规建模和试渲不写入这些目录。
+- `previews/v0.1.0/` 存放初始版图像，[v0.2.0](previews/v0.2.0/) 保留 P0 预览，[v0.3.0](previews/v0.3.0/) 存放已发布的图像。[v0.3.2](previews/v0.3.3/) 对应本轮快照。每次发布按[版本号约定](CONTRIBUTING.md#版本号约定)使用独立目录。`a.b.c` 的三位分别表示大版本里程碑、功能变化和模型变化。每个目录都包含 `Armor.png`、`Frame.png`、`Cockpit.png` 和 `Combined.png`。常规建模和试渲不写入这些目录。
 - `scripts/` 包含建模、材质、相机、灯光、预览、装配辅助和验证脚本。`configs/` 设置装配模式、编号范围、头部俯角和渲染参数。
 - `Official_Manual/` 保存原图和 PDF。`references/` 存放说明书对照及当前的零件编号图。`assets/` 存放共享母件库，`textures/` 存放贴图。
 - `build/`、`renders/`、`exports/`、`cache/` 分别用于临时工程、单帧渲染、导出和缓存。Git 忽略这些目录的临时内容。

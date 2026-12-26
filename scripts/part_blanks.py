@@ -54,6 +54,19 @@ def collect(folder, sections=None):
         print('Drawn', capsule, group, len(g.OBJECTS) - start, flush=True)
 
 
+    if not sections or 'Frame' in sections:
+        # Model the old cutting gauge outside the list of real components.
+        fixtures=folder/'fixtures'
+        fixtures.mkdir(exist_ok=True)
+        g.begin('Frame',bpy.context.scene.collection)
+        frame.cradle(2.40,True,fixture=True)
+        g.finish()
+        gauge=g.OBJECTS.pop()
+        assert gauge['part_id']=='Frame_03_Gauge'
+        read_mesh(gauge,'Fixture',fixtures)
+        bpy.data.objects.remove(gauge,do_unlink=True)
+
+
 if __name__ == '__main__':
     args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
     collect(ROOT/'cache/blanks', args)
