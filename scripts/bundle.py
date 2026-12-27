@@ -40,39 +40,39 @@ def pack(output, folder, files, instructions):
 
 def check_guide():
     """Package the player only when its checked motion data still match."""
-    path='references/assembly/Guide.json'
+    path='references/data/engineering/assembly/Guide.json'
     data=read(ROOT/path)
     def normalized(name):
         return hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
-    required={'manifests/assets.json','configs/mechanisms.json','references/assembly/Travel.csv',
-              'references/assembly/Retention.csv','references/assembly/Flexures.csv',
-             'references/assembly/FlexTravel.csv','scripts/flex_check.py',
-              'references/assembly/Supports.csv','references/assembly/Balance.csv','scripts/guide_table.py','scripts/handoffs.py',
-              'references/assembly/Restraints.csv','references/assembly/Withdrawals.csv','references/assembly/Airframe.csv','scripts/restraint_check.py'}
+    required={'manifests/assets.json','configs/mechanisms.json','references/data/engineering/assembly/Travel.csv',
+              'references/data/engineering/assembly/Retention.csv','references/data/engineering/assembly/Flexures.csv',
+             'references/data/engineering/assembly/FlexTravel.csv','scripts/flex_check.py',
+              'references/data/engineering/assembly/Supports.csv','references/data/engineering/assembly/Balance.csv','scripts/guide_table.py','scripts/handoffs.py',
+              'references/data/engineering/assembly/Restraints.csv','references/data/engineering/assembly/Withdrawals.csv','references/data/engineering/assembly/Airframe.csv','scripts/restraint_check.py'}
     if not required<=set(data['inputs']) or any(normalized(k)!=v for k,v in data['inputs'].items()):
         raise ValueError('Recompile the installation guide and check its replay')
-    packet=read(ROOT/'references/assembly/Preparation.json')
+    packet=read(ROOT/'references/data/engineering/assembly/Preparation.json')
     if (packet['draft'] or packet['inputs'].get(path)!=normalized(path)
-            or not {'references/assembly/Access.csv','references/assembly/Preparation.csv'}<=set(packet['inputs'])
+            or not {'references/data/engineering/assembly/Access.csv','references/data/engineering/assembly/Preparation.csv'}<=set(packet['inputs'])
             or any(normalized(k)!=v for k,v in packet['inputs'].items())):
         raise ValueError('Rebuild the loose-piece preparations')
-    change=read(ROOT/'references/assembly/Changeover.json')
-    if (change['draft'] or not {path,'configs/guide_notes.json','references/assembly/Changeover.csv',
+    change=read(ROOT/'references/data/engineering/assembly/Changeover.json')
+    if (change['draft'] or not {path,'configs/guide_notes.json','references/data/engineering/assembly/Changeover.csv',
             'scripts/changeover.py','scripts/handoffs.py','manifests/assets.json'}<=set(change['inputs'])
             or any(normalized(k)!=v for k,v in change['inputs'].items())):
         raise ValueError('Rebuild the kit conversion routes')
-    with (ROOT/'references/assembly/GuideCheck.csv').open(encoding='utf-8-sig',newline='') as stream:
+    with (ROOT/'references/data/engineering/assembly/GuideCheck.csv').open(encoding='utf-8-sig',newline='') as stream:
         checks=list(csv.DictReader(stream))
     expected=[(m,s['id'],i+1) for m,book in data['modes'].items()
               for s in book['steps'] for i in range(len(s['actions']))]
-    with (ROOT/'references/assembly/Transfers.csv').open(encoding='utf-8-sig',newline='') as stream:
+    with (ROOT/'references/data/engineering/assembly/Transfers.csv').open(encoding='utf-8-sig',newline='') as stream:
         handoffs=list(csv.DictReader(stream))
     if ({r['mode'] for r in handoffs}!=set(data['modes']) or
             {r['guide_sha256'] for r in handoffs}!={normalized(path)}
             or any(int(r['crossing']) or not 0.<=float(r['rigid_error'])<=2.e-8 for r in handoffs)):
         raise ValueError('Check workbench transfers before packaging')
     from guide_table import action_table
-    with (ROOT/'references/assembly/Actions.csv').open(encoding='utf-8-sig',newline='') as stream:
+    with (ROOT/'references/data/engineering/assembly/Actions.csv').open(encoding='utf-8-sig',newline='') as stream:
         if list(csv.DictReader(stream))!=[{k:str(v) for k,v in r.items()} for r in action_table(data)]:
             raise ValueError('Rebuild the bilingual action table')
     if ([(r['mode'],r['step'],int(r['shot'])) for r in checks]!=expected
@@ -85,18 +85,18 @@ PITCH_TABLES=('Pitch','PitchCapture','PitchStops','PitchTravel','PitchSupport','
 
 
 def check_pitch():
-    data=read(ROOT/'references/assembly/Pitch.json')
+    data=read(ROOT/'references/data/engineering/assembly/Pitch.json')
     required={'manifests/assets.json','manifests/Parts.json','configs/mechanisms.json',
               'scripts/neck.py','scripts/neck_mill.py','scripts/neck_rig.py','scripts/neck_check.py',
-              *('references/assembly/'+table+'.csv' for table in PITCH_TABLES)}
+              *('references/data/engineering/assembly/'+table+'.csv' for table in PITCH_TABLES)}
     inputs=data['inputs']
     if (set(data['modes'])!={'Frame','Combined'} or not required<=set(inputs)
             or any(hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=stamp
                    for name,stamp in inputs.items())):
         raise ValueError('Run scripts/neck_check.py on the current geometry')
-    locks=read(ROOT/'references/assembly/PitchLocks.json')
+    locks=read(ROOT/'references/data/engineering/assembly/PitchLocks.json')
     if (set(locks['modes'])!=set(data['modes'])
-            or not {'references/assembly/Pitch.json','scripts/neck_retention.py'}<=set(locks['inputs'])
+            or not {'references/data/engineering/assembly/Pitch.json','scripts/neck_retention.py'}<=set(locks['inputs'])
             or any(hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=stamp
                    for name,stamp in locks['inputs'].items())):
         raise ValueError('Run scripts/neck_retention.py on the current pitch data')
@@ -120,7 +120,7 @@ def build(include_trials=False,include_viewer=False,review=False):
     check_pitch()
     import fit_sheet
     for name,body in fit_sheet.files().items():
-        if (ROOT/'references/print'/name).read_bytes().replace(b'\r\n',b'\n')!=body:
+        if (ROOT/'references/data/engineering/print'/name).read_bytes().replace(b'\r\n',b'\n')!=body:
             raise ValueError('Rebuild scripts/fit_sheet.py before packaging')
     library = ROOT/'assets/Parts.blend'
     lib = digest(library)
@@ -129,20 +129,20 @@ def build(include_trials=False,include_viewer=False,review=False):
     if lib != masters['sha256'] or {r['scene'] for r in entries} != {'Armor','Frame','Cockpit','Combined'}:
         raise ValueError('Unverified masters or scenes')
     names = ['assets/Parts.blend','manifests/assets.json','manifests/Parts.json',
-             'references/Parts_Index.png','LICENSE','scripts/guide_blender.py',
+             'references/data/archive/docs/Parts_Index.png','LICENSE','scripts/guide_blender.py',
              'configs/dimensions.json','configs/manufacturing.json','configs/mechanisms.json',
-             'references/assembly/Guide.json','references/assembly/GuideCheck.csv',
-             'references/assembly/Preparation.json','references/assembly/Preparation.csv',
-             'references/assembly/Access.csv','configs/guide_notes.json',
-             'references/assembly/Changeover.csv','references/assembly/Changeover.json',
-             'references/assembly/Steps.csv','references/assembly/Interfaces.csv','references/assembly/Transfers.csv',
-             'references/assembly/Actions.csv','references/assembly/Balance.csv','references/assembly/Supports.csv',
-             'references/assembly/Restraints.csv','references/assembly/Withdrawals.csv','references/assembly/Airframe.csv',
-             'references/assembly/Travel.csv','references/assembly/Flexures.csv','references/assembly/FlexTravel.csv',
-             'references/assembly/Retention.csv','references/assembly/Mates.json','references/assembly/Sections.json',
-             'references/print/Fits.csv','references/print/README.md','references/Mechanisms.md','references/NeckPitch.md',
-             'references/assembly/Pitch.json','references/assembly/PitchLocks.json']
-    names.extend('references/assembly/'+t+'.csv' for t in PITCH_TABLES)
+             'references/data/engineering/assembly/Guide.json','references/data/engineering/assembly/GuideCheck.csv',
+             'references/data/engineering/assembly/Preparation.json','references/data/engineering/assembly/Preparation.csv',
+             'references/data/engineering/assembly/Access.csv','configs/guide_notes.json',
+             'references/data/engineering/assembly/Changeover.csv','references/data/engineering/assembly/Changeover.json',
+             'references/data/engineering/assembly/Steps.csv','references/data/engineering/assembly/Interfaces.csv','references/data/engineering/assembly/Transfers.csv',
+             'references/data/engineering/assembly/Actions.csv','references/data/engineering/assembly/Balance.csv','references/data/engineering/assembly/Supports.csv',
+             'references/data/engineering/assembly/Restraints.csv','references/data/engineering/assembly/Withdrawals.csv','references/data/engineering/assembly/Airframe.csv',
+             'references/data/engineering/assembly/Travel.csv','references/data/engineering/assembly/Flexures.csv','references/data/engineering/assembly/FlexTravel.csv',
+             'references/data/engineering/assembly/Retention.csv','references/data/engineering/assembly/Mates.json','references/data/engineering/assembly/Sections.json',
+             'references/data/engineering/print/Fits.csv','references/data/engineering/print/README.md','references/data/archive/docs/Mechanisms.md','references/data/archive/docs/NeckPitch.md',
+             'references/data/engineering/assembly/Pitch.json','references/data/engineering/assembly/PitchLocks.json']
+    names.extend('references/data/engineering/assembly/'+t+'.csv' for t in PITCH_TABLES)
     for row in entries:
         mode = row['scene']
         checkpoint = f'checkpoints/{mode}.blend'
@@ -155,11 +155,11 @@ def build(include_trials=False,include_viewer=False,review=False):
     note=''
     if include_viewer or review:
         version=offline_guide(review)
-        names.append('references/Showcase.md')
+        names.append('references/data/archive/docs/Showcase.md')
         names.extend(f'previews/{version}/{mode}.png' for mode in ('Armor','Frame','Cockpit','Combined'))
         note=(f'{version}  ·  打开 release/index.html，点「安装说明」逐步装拆，或直接查看下列工程。\n'
               'Open release/index.html for the offline assembly guide. Select English in the header.\n'
-              '双语演示指南与图集 / Demo guide and plates   references/Showcase.md   previews/'+version+'/\n\n')
+              '双语演示指南与图集 / Demo guide and plates   references/data/archive/docs/Showcase.md   previews/'+version+'/\n\n')
     files={name: ROOT/name for name in names}
     target=ROOT/('cache/viewer/review' if review else 'exports')
     if include_viewer or review:
@@ -171,9 +171,9 @@ def build(include_trials=False,include_viewer=False,review=False):
 独立形态分别为 Armor、Frame、Cockpit。不要单独移动场景文件。
 四个场景通过相对路径使用同一份 assets/Parts.blend 母件库。
 按编号搜索对象。part_id 标识实例，geometry_id 标识共用的网格。
-查看图版请打开 references/Parts_Index.png。
+查看图版请打开 references/data/archive/docs/Parts_Index.png。
 内构与合体中选 Neck Pitch，在对象自定义属性拖动 Pitch (deg)，拆卸前回到 0°。
-俯仰和四杆联动不需要启用脚本。详见 references/NeckPitch.md。
+俯仰和四杆联动不需要启用脚本。详见 references/data/archive/docs/NeckPitch.md。
 查看静态工程无需执行脚本。若要展开与复位，可核对内置的 assembly.py 后在 Scripting 中运行。
 
 若要操作真实铰链、卡销和滑轨，可在解压目录另启 Blender 空白会话运行下列命令。
@@ -193,7 +193,7 @@ blender --factory-startup --disable-autoexec -P scripts/guide_blender.py -- --me
 blender --factory-startup --disable-autoexec -P scripts/guide_blender.py -- --split --step C06
 「查看另一侧」翻转剖面。「动作局部」恢复原状。检查用剖面只在临时视图中出现。
 这只会在内存中新建演示场景。无需保存或覆盖 checkpoints 下的工程。
-供查阅的几何检查和限制见 references/Mechanisms.md。
+供查阅的几何检查和限制见 references/data/archive/docs/Mechanisms.md。
 此包供浏览和检查装配，工艺公差、薄壁、保持力与实物反复拆装待验证。
 
 Extract the entire folder before opening a scene. Keep assets and checkpoints together.
@@ -245,9 +245,9 @@ Use Peak flex and Contact to compare the two positions. Flip side reveals the op
         if Path(name).name != name or row['file'] != name or digest(folder/name) != row['sha256']:
             raise ValueError('Invalid trial file '+name)
         files[name]=folder/name
-    files['Parts_Index.png']=ROOT/'references/Parts_Index.png'
-    files['Fits.csv']=ROOT/'references/print/Fits.csv'
-    files['Retention.csv']=ROOT/'references/assembly/Retention.csv'
+    files['Parts_Index.png']=ROOT/'references/data/archive/docs/Parts_Index.png'
+    files['Fits.csv']=ROOT/'references/data/engineering/print/Fits.csv'
+    files['Retention.csv']=ROOT/'references/data/engineering/assembly/Retention.csv'
     if any(r[key] not in files for r in fit_sheet.rows(files['Fits.csv']) for key in ('file_a','file_b')):
         raise ValueError('Unresolved STL name in the fit table')
     files['LICENSE']=ROOT/'LICENSE'

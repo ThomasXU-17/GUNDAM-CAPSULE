@@ -463,7 +463,7 @@ function display(p){
       </div>
     </div>
     <footer id="foot">源表
-      ${[["appearance/Pass.csv","外观验收"],["logic/Order.csv","顺序"],["logic/Delta.csv","改形"],["logic/Parts.csv","逐件索引"],["logic/Review.csv","复核数据"],["video/Frames.csv","实拍索引"],["assembly/Steps.csv","步骤表"]].map(([path,label])=>external(data.refs+path,label+" ↗")).join("")}
+      ${[["engineering/appearance/Pass.csv","外观验收"],["engineering/logic/Order.csv","顺序"],["engineering/logic/Delta.csv","改形"],["engineering/logic/Parts.csv","逐件索引"],["engineering/logic/Review.csv","复核数据"],["observations/video/Frames.csv","实拍索引"],["engineering/assembly/Steps.csv","步骤表"]].map(([path,label])=>external(data.refs+path,label+" ↗")).join("")}
     </footer>`;
   state.direct=data.frames.filter(f=>f.direct.includes(p.id));
   state.context=data.frames.filter(f=>!f.direct.includes(p.id)&&(p.context.includes(f.card)||p.focus.includes(f.id)));
@@ -473,7 +473,7 @@ function display(p){
   state.frame=0;
   gallery();
 }
-const imagePath=f=>data.refs+"video/"+f.file;
+const imagePath=f=>data.refs+"originals/videos/"+f.file;
 const shotCaption=f=>`${f.source} · ${f.author} · ${f.time} · ${f.caption}`;
 function gallery(){
   const scope=state.scope;

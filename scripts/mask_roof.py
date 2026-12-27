@@ -336,7 +336,7 @@ def summary(result):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    with (ROOT/'references/video/Frames.csv').open(encoding='utf-8-sig') as f:
+    with (ROOT/'references/data/observations/video/Frames.csv').open(encoding='utf-8-sig') as f:
         sources = [r['file'] for r in csv.DictReader(f) if r['card'] in ('K07','K08')]
     result = dict(test='T03 sensor and covers only', frames=sources,
                   manual=['A01 p3','F08 pp6-7','M24 pp24-25','M35-36 pp37-39'],

@@ -71,15 +71,15 @@ def links(records):
             '有锁止结构时可点「看剖面」。转动和拉出时沿用说明书的动作方向。','',
             '| 顺序 | 试装 | 对位 | 看哪里 |','| ---: | --- | --- | --- |']
     for n,(name,en,step,shots,note) in enumerate(TESTS,1):
-        refs=' · '.join(f"[{step}.{r['action']}](../../release/index.html{r['fragment']})"
+        refs=' · '.join(f"[{step}.{r['action']}](../../../../release/index.html{r['fragment']})"
                        for r in records if r['test']==n)
         lines.append(f'| {n} | {name} | {refs} | {note} |')
     lines+=['','## 加上周围件复测','',
-            '- [C12 双轮](../../release/index.html#install/C12/3)和[C13 起落架](../../release/index.html#install/C13/3)需要补底座和支座。',
-            '- [M16 底脚](../../release/index.html#install/M16/6)要装上躯干，检验大缸伸缩时底脚能否保持水平并落锁。',
-            '- [M23 肩盘](../../release/index.html#install/M23/1)装好长轴后，按[M36](../../release/index.html#play/rotor)复核旋转净空。',
-            '- [M08 座舱](../../release/index.html#play/rail)与[C03 机首](../../release/index.html#play/hooks)另取完整试件包中的相关零件，先照步骤核对方向。小样包未包含这两组。','',
-            '[接口表](Fits.md) · [试验记录](Trial.md) · [机构与拆装](../Mechanisms.md)']
+            '- [C12 双轮](../../../../release/index.html#install/C12/3)和[C13 起落架](../../../../release/index.html#install/C13/3)需要补底座和支座。',
+            '- [M16 底脚](../../../../release/index.html#install/M16/6)要装上躯干，检验大缸伸缩时底脚能否保持水平并落锁。',
+            '- [M23 肩盘](../../../../release/index.html#install/M23/1)装好长轴后，按[M36](../../../../release/index.html#play/rotor)复核旋转净空。',
+            '- [M08 座舱](../../../../release/index.html#play/rail)与[C03 机首](../../../../release/index.html#play/hooks)另取完整试件包中的相关零件，先照步骤核对方向。小样包未包含这两组。','',
+            '[接口表](Fits.md) · [试验记录](Trial.md) · [机构与拆装](../../archive/docs/Mechanisms.md)']
     return ('\n'.join(lines)+'\n').encode('utf8')
 
 

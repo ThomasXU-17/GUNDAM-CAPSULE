@@ -84,7 +84,7 @@ def rigid(rig,head,geom,scale,angle):
 
 
 def run():
-    path='references/assembly/Pitch.json'
+    path='references/data/engineering/assembly/Pitch.json'
     packet=json.loads((OUT/'Pitch.json').read_text(encoding='utf8'))
     if not stamp().items()<=packet['inputs'].items() or any(text_hash(k)!=v for k,v in packet['inputs'].items()):
         raise ValueError('Run neck_check.py first')

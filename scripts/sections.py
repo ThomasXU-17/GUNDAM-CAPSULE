@@ -342,9 +342,9 @@ def main():
             'manifests/assets.json','scripts/assembly_review.py','scripts/insertions.py',
             'scripts/actuators.py','scripts/hinges.py','scripts/retainers.py','scripts/saddle.py','scripts/carriage.py',
             'scripts/helmet_links.py','scripts/cradle.py','scripts/placements.py','scripts/lift_off.py',
-            'scripts/installation.py','scripts/dimensions.py','references/assembly/Steps.csv']
+            'scripts/installation.py','scripts/dimensions.py','references/data/engineering/assembly/Steps.csv']
     if not args.draft:
-        inputs+=['references/assembly/Travel.csv','references/assembly/Retention.csv']
+        inputs+=['references/data/engineering/assembly/Travel.csv','references/data/engineering/assembly/Retention.csv']
     data=dict(inputs={name:hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
                       for name in inputs},draft=args.draft,mm_per_bu=resolve().mm_per_bu,
               modes={mode:make(mode,read_table('Steps')) for mode in MODEL['modes']})

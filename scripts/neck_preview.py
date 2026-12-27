@@ -18,7 +18,7 @@ import render
 from neck_rig import ANGLE, CONTROL
 
 REVIEW=ROOT/'cache/viewer/review'
-TABLE=ROOT/'references/assembly'
+TABLE=ROOT/'references/data/engineering/assembly'
 W,H=2520,1780
 CW=W//3
 LEVELS=((207,775),(989,671))
@@ -128,7 +128,7 @@ def sheet(mode,angles,rows,folder,quick):
 if __name__=='__main__':
     quick='--quick' in sys.argv
     REVIEW.mkdir(parents=True,exist_ok=True)
-    data=board.read('references/assembly/Pitch.json')
+    data=board.read('references/data/engineering/assembly/Pitch.json')
     for name,expected in data['inputs'].items():
         if hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=expected:
             raise ValueError('Stale pitch proof for '+name)

@@ -45,7 +45,7 @@ def sha(path):
 def state():
     """Detect builds replacing inputs while the checks are running."""
     folders = ('manifests', 'assets', 'checkpoints', 'scripts', 'configs',
-               'references/assembly', 'references/print', 'cache/print_audit',
+               'references/data/engineering/assembly', 'references/data/engineering/print', 'cache/print_audit',
                'cache/print_audit/Armor', 'cache/print_audit/Combined')
     paths = [p for folder in folders for p in (ROOT/folder).glob('*') if p.is_file()]
     paths.append(ROOT/'viewer/teardown.js')
@@ -242,7 +242,7 @@ def teardown():
     script = """
     import {readFileSync} from 'node:fs';
     import {teardown} from './viewer/teardown.js';
-    const load = k => JSON.parse(readFileSync('references/assembly/'+k+'.json','utf8')).modes;
+    const load = k => JSON.parse(readFileSync('references/data/engineering/assembly/'+k+'.json','utf8')).modes;
     const guide=load('Guide'), mates=load('Mates'), result={};
     for (const mode of ['Armor','Combined']) {
       const steps=guide[mode].steps;
@@ -265,7 +265,7 @@ def sequences(mode, book, markers, removed):
     from solid_mesh import np
     from changeover import digest
 
-    tag = digest('references/assembly/Guide.json')
+    tag = digest('references/data/engineering/assembly/Guide.json')
     skip = read(ROOT/'configs/guide_notes.json')['bypass']
     replay = {(r['step'],int(r['shot'])):r for r in read_table('GuideCheck') if r['mode']==mode}
     forward = {(s['id'],n):a for s in book['steps'] for n,a in enumerate(s['actions'],1)

@@ -76,7 +76,7 @@ function setup(key=''){
   menu('tabs',tabs,tab,i=>{tab=i;setup()});
   const g=doc.geometry;
   $('proof').textContent=g?'已检查 '+g.closed_single_solids+' 个单一闭合实体，'+g.pairs_checked.toLocaleString('zh-CN')+' 对装入件。'+g.contact_pairs+' 对间距在 0.002 BU 内，整套形成 '+g.attachment_groups+' 组。最小净距 '+g.min_gap_bu.toFixed(7)+' BU，按场景比例约 '+(g.min_gap_bu*doc.mm_per_bu).toFixed(4)+' mm。工艺公差尚未标定。':'本次独立检查不含整套装配的严格几何验收。';
-  $('more').innerHTML=g?' · <a href="Contacts.csv" download>近邻与净距</a> · <a href="../Parts_Index.png">零件编号总览</a>':'';
+  $('more').innerHTML=g?' · <a href="Contacts.csv" download>近邻与净距</a> · <a href="../../archive/docs/Parts_Index.png">零件编号总览</a>':'';
   const stats=[['装入 / 对象总数',p.filter(x=>x.installed).length+' / '+p.length],['有开放边的对象',p.filter(x=>x.open_edges).length],
     ['有分离几何的对象',p.filter(x=>x.separate_groups>1).length],['体积干涉对',doc.pairs.length]];
   $('summary').innerHTML=stats.map(([k,v],i)=>'<div><small>'+k+'</small><b class="num '+(i&&v?'warn':'')+'">'+v+'</b></div>').join('');

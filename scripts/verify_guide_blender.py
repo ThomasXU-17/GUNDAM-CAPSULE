@@ -18,7 +18,7 @@ from saddle import bearings
 class Coverage:
     """Expected shots, fits and routes from the audit files, before UI filtering."""
     def __init__(self,draft):
-        folder='cache/' if draft else 'references/assembly/'
+        folder='cache/' if draft else 'references/data/engineering/assembly/'
         guide=gui.data(folder+'Guide.json')['modes']
         mates=gui.data(folder+'Mates.json')['modes']
         cuts=gui.data(folder+'Sections.json')['modes']
@@ -510,7 +510,7 @@ def test(draft):
     coverage=Coverage(draft)
     rows={}
     if not draft:
-        with (ROOT/'references/assembly/GuideCheck.csv').open(encoding='utf-8-sig',newline='') as fp:
+        with (ROOT/'references/data/engineering/assembly/GuideCheck.csv').open(encoding='utf-8-sig',newline='') as fp:
             rows={(r['step'],int(r['shot'])):r for r in csv.DictReader(fp)}
         if set(rows)!={(s['id'],i+1) for b in coverage.books.values() for s in b['steps']
                        for i in range(len(s['actions']))}:

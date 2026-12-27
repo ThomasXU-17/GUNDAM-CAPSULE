@@ -187,7 +187,7 @@ async function exercise(p, mode, sample) {
 // The 3D markers, the live cutting plane and the 2D sections use the same
 // part order and colors as the published interface index.
 async function fittingLinks(page) {
-  const doc=readFileSync(new URL('../references/print/Fits.md',import.meta.url),'utf8');
+  const doc=readFileSync(new URL('../references/data/engineering/print/Fits.md',import.meta.url),'utf8');
   const rows=doc.split('\n').filter(row=>row.includes('#align/'));
   assert.equal(rows.length,96);
   const seen=new Set();

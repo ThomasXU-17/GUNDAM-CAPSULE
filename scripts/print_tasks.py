@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PRINT = ROOT / 'references/print'
+PRINT = ROOT / 'references/data/engineering/print'
 SEARCH = 'https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22'
 
 
@@ -25,7 +25,7 @@ def render():
     if len(rows) != len(parts) or rows.keys() != {(m, p['id']) for m in modes for p in ids[m]}:
         raise ValueError('Refresh the reviewed print audit before indexing the manifests')
     steps = {}
-    for s in table(ROOT / 'references/assembly/Steps.csv'):
+    for s in table(ROOT / 'references/data/engineering/assembly/Steps.csv'):
         for key in s['parts'].split():
             pair = s['mode'], key
             if pair in steps:
@@ -46,7 +46,7 @@ def render():
         '未计入实体运算的岛数和涉及的体积干涉对数。横线表示该模式未装入，备件仍列几何数据。'
         '零值不代表实物验证通过。步骤是首次引入该件的位置，后续接口见[按步骤查干涉](../assembly/PairsByStep.csv)。',
         '',
-        '[打印构建](Build.md) · [装配说明](../Assembly.md) · [贡献指南](../../CONTRIBUTING.md)',
+        '[打印构建](Build.md) · [装配说明](../../archive/docs/Assembly.md) · [贡献指南](../../../../CONTRIBUTING.md)',
         '',
         '此表由 `python scripts/print_tasks.py` 根据仓库内的审计与步骤表生成。请勿手改认领状态。'
     ]

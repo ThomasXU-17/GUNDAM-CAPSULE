@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / 'cache/print_audit'
-OUT = ROOT / 'references/print'
+OUT = ROOT / 'references/data/engineering/print'
 VOLUME = 1.e-6  # BU^3. Numerical reporting threshold, not a fabrication clearance.
 LENGTH = 1.e-6  # BU. Inflate the candidate set for the disconnected-group check.
 sys.path.insert(0, str(CACHE / 'lib'))

@@ -11,7 +11,7 @@ from neck import LIMITS, TOOL, mount
 from placements import canonical
 
 ROOT = Path(__file__).resolve().parents[1]
-BOOK = ROOT/'references/assembly'
+BOOK = ROOT/'references/data/engineering/assembly'
 
 
 def rows(name):
@@ -65,7 +65,7 @@ class NeckTest(unittest.TestCase):
     def test_tilted_retention(self):
         locks=json.loads((BOOK/'PitchLocks.json').read_text(encoding='utf8'))
         self.assertEqual(set(locks['modes']),{'Frame','Combined'})
-        self.assertIn('references/assembly/Pitch.json',locks['inputs'])
+        self.assertIn('references/data/engineering/assembly/Pitch.json',locks['inputs'])
         self.assertIn('scripts/neck_retention.py',locks['inputs'])
         for path,expected in locks['inputs'].items():
             data=(ROOT/path).read_bytes().replace(b'\r\n',b'\n')

@@ -8,8 +8,8 @@ from logic_review import rows, load
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LOGIC = ROOT/'references/logic'
-REPORTS = ROOT/'references/appearance'
+LOGIC = ROOT/'references/data/engineering/logic'
+REPORTS = ROOT/'references/data/engineering/appearance'
 
 
 class AppearanceTests(unittest.TestCase):
@@ -55,7 +55,7 @@ class AppearanceTests(unittest.TestCase):
             self.assertEqual(trial['final_moving_poses'],row['poses_when_moving'])
 
     def test_evidence(self):
-        source=ROOT/'references/video'
+        source=ROOT/'references/data/observations/video'
         frames={Path(r['file']).stem:r for r in rows('Frames',source)}
         pages={r['part_id']:r['pages'] for r in rows('Parts',LOGIC)}
         for trial in self.results:
@@ -68,7 +68,7 @@ class AppearanceTests(unittest.TestCase):
             self.assertEqual(names,plan['frames'])
             self.assertEqual({frames[f]['source'] for f in names},{'V1','V2','V3','V4'})
             for f in names:
-                self.assertTrue((source/frames[f]['file']).is_file())
+                self.assertTrue((ROOT/'references/data/originals/videos'/frames[f]['file']).is_file())
                 self.assertIn(f+'@'+frames[f]['time_mm_ss_mmm'],trial['frames'])
 
 

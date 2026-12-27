@@ -28,13 +28,13 @@ from solid_build import save
 from logic_review import rows,load,require
 
 BASE=ROOT/'cache/appearance'
-RECORDS=ROOT/'references/appearance'
+RECORDS=ROOT/'references/data/engineering/appearance'
 OUT=BASE/'accepted'
 CONFIG=ROOT/'configs/appearance.json'
 
 
 def order():
-    queue=rows('Order',ROOT/'references/logic')
+    queue=rows('Order',ROOT/'references/data/engineering/logic')
     return sorted(queue,key=lambda r:(int(r['batch']),int(r['order'])))
 
 
@@ -60,12 +60,16 @@ class Bench:
         self.masters=load(reference/'manifests/Parts.json')['meshes']
         self.poses=layouts({k:x['group'] for k,x in self.masters.items()})
         self.required=defaultdict(set)
-        self.sources={Path(r['file']).stem:r for r in rows('Frames',ROOT/'references/video')}
-        for r in rows('Contacts',reference/'references/print'):
+        self.sources={Path(r['file']).stem:r for r in rows('Frames',ROOT/'references/data/observations/video')}
+        # A first-pass comparison may be an immutable pre-migration snapshot.
+        engineering = reference/'references/data/engineering'
+        if not engineering.is_dir() and reference.resolve() != ROOT:
+            engineering = reference/'references'
+        for r in rows('Contacts',engineering/'print'):
             self.required[r['mode'],r['a']].add(r['b'])
             self.required[r['mode'],r['b']].add(r['a'])
-        self.guide=load(reference/'references/assembly/Guide.json')['modes']
-        self.prep=load(reference/'references/assembly/Preparation.json')['modes']
+        self.guide=load(engineering/'assembly/Guide.json')['modes']
+        self.prep=load(engineering/'assembly/Preparation.json')['modes']
         self.ops={}
         self.flex=defaultdict(list)
         for m,book in self.guide.items():
@@ -221,7 +225,7 @@ class Bench:
         pal=finish_palette(stock,plan)
         for frame in plan['frames']:
             r=self.sources[frame]
-            require((ROOT/'references/video'/r['file']).is_file(),frame)
+            require((ROOT/'references/data/originals/videos'/r['file']).is_file(),frame)
         require({f[:2] for f in plan['frames']}=={'V1','V2','V3','V4'},'four views')
         require(plan['feature'] and plan['preserve'],key+' evidence')
         previous=solid(raw['v'],raw['f']).volume()
@@ -290,7 +294,7 @@ def reconcile():
 
 
 def certificate(write_result):
-    logic=ROOT/'references/logic'
+    logic=ROOT/'references/data/engineering/logic'
     evidence={r['part_id']:r for r in rows('Parts',logic)}
     audit={r['part_id']:r for r in rows('Review',logic)}
     changes={r['geometry_id']:r for r in rows('Delta',logic)}
@@ -298,7 +302,7 @@ def certificate(write_result):
     for r in rows('FlexTravel'):
         require(r['covered']=='True' and int(r['intervals'])>0,'incomplete deformation')
         flex[r['part']].append(r)
-    sources={Path(r['file']).stem:r for r in rows('Frames',ROOT/'references/video')}
+    sources={Path(r['file']).stem:r for r in rows('Frames',ROOT/'references/data/observations/video')}
     records=[]
     for seq,record,trial,plan in reconcile():
         k,m=record['part_id'],trial['master']

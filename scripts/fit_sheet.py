@@ -13,8 +13,8 @@ from pathlib import Path
 from dimensions import resolve
 
 ROOT = Path(__file__).resolve().parents[1]
-BOOK = ROOT/'references/assembly'
-OUT = ROOT/'references/print'
+BOOK = ROOT/'references/data/engineering/assembly'
+OUT = ROOT/'references/data/engineering/print'
 FAMILIES = {'split_pin':'pin', 'flat_key':'key', 'ball_socket':'cup',
             'rail_detent':'detent', 'stop':'detent', 'cross_pin':'gate', 'transverse_pin':'belly', 'L_hook':'hook'}
 NAMES = {'pin':'分叉卡销', 'key':'扁轴铰链', 'cup':'分瓣球窝', 'detent':'滑轨锁舌与端挡',
@@ -120,7 +120,7 @@ def index(records):
         '合体 M07、M08 准备时的舱盖复用 C01 的两处轴座。',
         '',
         '[小样试装](Samples.md) · [带 STL 文件名的表格](Fits.csv) · '
-        '[锁止对照](../assembly/Retention.csv) · [机构说明](../Mechanisms.md) · [实测记录](Trial.md)',
+        '[锁止对照](../assembly/Retention.csv) · [机构说明](../../archive/docs/Mechanisms.md) · [实测记录](Trial.md)',
         '',
         '下列数据来自默认尺寸下的设计几何。静止净距取装好后这两件全表面的最小值，可能发生在别处。'
         '不能将它直接当成孔轴间隙或打印补偿。数值仅用于定位和比较，实物验证均待完成。',
@@ -138,8 +138,8 @@ def index(records):
         for r in records:
             if r['mode']!=mode:
                 continue
-            link=(f"[{r['step']}.{r['action']}](../../release/index.html{r['fragment']}) · "
-                  f"[剖切](../../release/index.html{r['live_fragment']})")
+            link=(f"[{r['step']}.{r['action']}](../../../../release/index.html{r['fragment']}) · "
+                  f"[剖切](../../../../release/index.html{r['live_fragment']})")
             motion=[]
             if r['flex_reference_mm']:
                 motion.append(f"让位 {float(r['flex_reference_mm']):.3f} mm")

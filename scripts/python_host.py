@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def run(script, *args):
     interpreter=os.getenv('GUNDAM_PYTHON') or shutil.which('python')
     if not interpreter:
-        raise RuntimeError('Set GUNDAM_PYTHON to a CPython executable. See references/print/Build.md.')
+        raise RuntimeError('Set GUNDAM_PYTHON to a CPython executable. See references/data/engineering/print/Build.md.')
     env=os.environ.copy()
     env.pop('PYTHONHOME',None)
     env.pop('PYTHONPATH',None)

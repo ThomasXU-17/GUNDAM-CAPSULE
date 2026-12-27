@@ -2,19 +2,19 @@
 
 **一次修正一个可独立验收的问题，用 `part_id` 标明范围。** 同一处接口涉及的零件可以一起改。其他造型调整、脚本重构和渲染风格变更请分开提交。
 
-[按零件认领打印任务](references/print/Tasks.md) · [打印构建与实物验收](#打印构建与实物验收) · [网页与发行版](#网页与发行版) · [PR 说明模板](#pr-说明模板)
+[按零件认领打印任务](references/data/engineering/print/Tasks.md) · [打印构建与实物验收](#打印构建与实物验收) · [网页与发行版](#网页与发行版) · [PR 说明模板](#pr-说明模板)
 
 ## 先定位零件
 
-1. 在[零件编号图](references/Parts_Index.png)找到零件，再到[分件清单](manifests/)查 `id` 和对象名。编号图的缩略图各自缩放，比较比例时请看装配图。
+1. 在[零件编号图](references/data/archive/docs/Parts_Index.png)找到零件，再到[分件清单](manifests/)查 `id` 和对象名。编号图的缩略图各自缩放，比较比例时请看装配图。
 2. 用完整的 `part_id` 搜索已有 Issue 和拉取请求（PR）。有人在改同一零件时，先在原讨论里分工。新任务在 Issue 或草稿 PR 里写明零件、装配、参考图和预期变化，从最新的 `main` 开分支。
-3. 用[分册清单和装配步骤](references/README.md)核对编号、朝向和连接关系，合体取舍以[第 4 册](Official_Manual/04_合体方法.pdf)为准。区分图中可见的结构和按比例推定的细节。资料有冲突时，列出两处出处和判断理由，保留原图。
+3. 用[分册清单和装配步骤](references/script/README.md)核对编号、朝向和连接关系，合体取舍以[第 4 册](references/data/originals/manuals/04_合体方法.pdf)为准。区分图中可见的结构和按比例推定的细节。资料有冲突时，列出两处出处和判断理由，保留原图。
 
 **只想反馈或擅长手工建模？** 可以直接提 Issue，附上标出问题的截图、说明书页码或原图步骤，以及希望怎样改。手工试改请把工程另存到 `build/`，附同视角前后图和关键参数，方便其他作者用脚本复现。
 
 > **示例 · 核对天线根部**
 >
-> [外甲原图第 6 步](Official_Manual/原图/01_外甲/01_img_04.webp)展示了 15、16 号天线怎样插入 14 号红色基座。在 [armor_head.py](scripts/armor_head.py) 的 `crest()` 中搜索 `V_Fin`，两片天线共用一个循环。若调整共用截面，PR 应列出 `Armor_15` 和 `Armor_16`。在 Armor 和 Combined 中分别从正面看两侧张角，从背面看根部与 `Armor_14` 的衔接。
+> [外甲原图第 6 步](references/data/originals/manuals/原图/01_外甲/01_img_04.webp)展示了 15、16 号天线怎样插入 14 号红色基座。在 [armor_head.py](scripts/armor_head.py) 的 `crest()` 中搜索 `V_Fin`，两片天线共用一个循环。若调整共用截面，PR 应列出 `Armor_15` 和 `Armor_16`。在 Armor 和 Combined 中分别从正面看两侧张角，从背面看根部与 `Armor_14` 的衔接。
 
 ## 建模约定
 
@@ -28,7 +28,7 @@
 | Combined 合体 | [装配入口](scripts/main.py)依[刚体位姿](scripts/placements.py)放置同一套母件 | 沿用三套编号 | 113 / 113 |
 
 - **编号与命名**　用 [geometry.py](scripts/geometry.py) 的 `part(number, name, suffix='')` 定义零件。工程、对象和预览使用英文名。`part_id` 由分册名 `capsule`、两位编号 `manual_number` 和可选后缀 `instance` 组成。例如 `Armor_15_V_Fin` 的 ID 是 `Armor_15`，`Frame_17_Front_L_Ball_Rod` 的 ID 是 `Frame_17_Front_L`。合体沿用原 ID，保留现有左右、前后和子件后缀。
-- **分件与材质**　每个实例独占一个对象，装入后能单独选中、展开和复位。同一件在不同模式下以 `geometry_id` 链接 [Parts.blend](assets/Parts.blend) 中唯一的网格。固定螺钉和铭文与本体连为单一闭合实体。各模式共用同一套[母件规则](references/Solids.md)。复用 [materials.py](scripts/materials.py) 中的材质，改共享色值时要检查所有使用该材质的零件。
+- **分件与材质**　每个实例独占一个对象，装入后能单独选中、展开和复位。同一件在不同模式下以 `geometry_id` 链接 [Parts.blend](assets/Parts.blend) 中唯一的网格。固定螺钉和铭文与本体连为单一闭合实体。各模式共用同一套[母件规则](references/data/archive/docs/Solids.md)。复用 [materials.py](scripts/materials.py) 中的材质，改共享色值时要检查所有使用该材质的零件。
 - **坐标与复位**　Z 向上，负 Y 向前，使用相对单位。头部高度和俯角由 [model.json](configs/model.json) 与 `placements.py` 统一处理，避免在零件里重复旋转。完成装配变换后由 `main.py` 记录 `assembly_xyz`、`assembly_rot`（XYZ 欧拉角，弧度）和 `assembly_scale`。
 - **装配差异**　独立版保留本套形态。支撑、活塞和舱体换位写入 `placements.py`。独立活动件分开建模，销孔和滑道在母件坐标内统一加工。独立驾驶舱装入舱盖 `Cockpit_02_E`，隐藏备用瞄准镜 `Cockpit_02_F`。合体移除舱盖并装入瞄准镜。整号排除项见 `combined_omit`，其中 24 号包括左右两件。
 
@@ -36,24 +36,24 @@
 
 ## 活动件与安装说明
 
-先从[机构与拆装](references/Mechanisms.md)和[双向动作表](references/assembly/Actions.csv)确认配合对象。在 [mechanisms.json](configs/mechanisms.json) 维护几何参数。按母件局部坐标放置插销或槽口，核对所有复用实例的轴、插入方向和让位。更新分步运动、反向提示及网页玩法时保留原说明书的页码。补充测试说明哪个错误动作会被挡住，按什么顺序可以通过。
+先从[机构与拆装](references/data/archive/docs/Mechanisms.md)和[双向动作表](references/data/engineering/assembly/Actions.csv)确认配合对象。在 [mechanisms.json](configs/mechanisms.json) 维护几何参数。按母件局部坐标放置插销或槽口，核对所有复用实例的轴、插入方向和让位。更新分步运动、反向提示及网页玩法时保留原说明书的页码。补充测试说明哪个错误动作会被挡住，按什么顺序可以通过。
 
-改动装配、接口或共享网格后，按[完整验收命令](references/print/README.md#重跑)刷新各报告并核对浏览器和 Blender 回放。网页中的拆卸顺序保留步骤号，跳过的试玩动作必须在结束时回到原位。新增文字同时提供中文和英文。换位必须保持整个组件的相对姿态，离开前核对已经脱开，取件过程另行说明。
+改动装配、接口或共享网格后，按[完整验收命令](references/data/engineering/print/README.md#重跑)刷新各报告并核对浏览器和 Blender 回放。网页中的拆卸顺序保留步骤号，跳过的试玩动作必须在结束时回到原位。新增文字同时提供中文和英文。换位必须保持整个组件的相对姿态，离开前核对已经脱开，取件过程另行说明。
 
-说明书开包时已装好的组件，另用[预装程序](scripts/prepare_kit.py)从散件建立，不占用原册步骤号。检查首帧所有件都能分开，整个过程只沿声明的运动换位，末帧能按原件号和位姿交回说明书。改动装入方向时，同时复核[进出空间](references/assembly/Access.csv)。
+说明书开包时已装好的组件，另用[预装程序](scripts/prepare_kit.py)从散件建立，不占用原册步骤号。检查首帧所有件都能分开，整个过程只沿声明的运动换位，末帧能按原件号和位姿交回说明书。改动装入方向时，同时复核[进出空间](references/data/engineering/assembly/Access.csv)。
 
 ## 打印构建与实物验收
 
 **当前模型可以拆件查看，整套实物的打印、拼装和无损拆卸仍待验证。** 可以只认领一个零件、一个配合面或一次复测。没有打印机也可以提交几何修正，注明下一步需要谁验证。
 
-1. **认领。** 在 [125 件任务索引](references/print/Tasks.md)点编号查看现有 Issue。用[打印任务模板](.github/ISSUE_TEMPLATE/print-part.md)写出完整 ID、装配模式、说明书步骤和计划做到的阶段。接口任务把两侧 ID 都写进标题，两位作者分别改两侧时，共用一份尺寸约定和验收记录。
-2. **复现和修复。** 按[打印构建指南](references/print/Build.md)安装审计依赖，记录修改前的结果。修改建模源码，再用相同命令复测。下例检查起落架和左轮，导出毫米坐标的试切片 STL。只做检查时去掉 `--stl`。
+1. **认领。** 在 [125 件任务索引](references/data/engineering/print/Tasks.md)点编号查看现有 Issue。用[打印任务模板](.github/ISSUE_TEMPLATE/print-part.md)写出完整 ID、装配模式、说明书步骤和计划做到的阶段。接口任务把两侧 ID 都写进标题，两位作者分别改两侧时，共用一份尺寸约定和验收记录。
+2. **复现和修复。** 按[打印构建指南](references/data/engineering/print/Build.md)安装审计依赖，记录修改前的结果。修改建模源码，再用相同命令复测。下例检查起落架和左轮，导出毫米坐标的试切片 STL。只做检查时去掉 `--stl`。
 
    ```powershell
    python scripts/print_build.py --mode Cockpit --parts Cockpit_23 Cockpit_24_L --size original --process fdm --stl
    ```
 
-3. **验证和交接。** 在 `build/print/` 下对照两次报告中的开放边、排除的网格岛、干涉对和路径抽样。独立版和合体版都用的零件要在两种姿态下复核。用[试验记录](references/print/Trial.md)提交实际数据、失败照片及未解决的问题。换人时在原 Issue 写明最后验证的提交、参数和下一步。
+3. **验证和交接。** 在 `build/print/` 下对照两次报告中的开放边、排除的网格岛、干涉对和路径抽样。独立版和合体版都用的零件要在两种姿态下复核。用[试验记录](references/data/engineering/print/Trial.md)提交实际数据、失败照片及未解决的问题。换人时在原 Issue 写明最后验证的提交、参数和下一步。
 
 | 可以报告的进度 | 需要的证据 |
 | --- | --- |
@@ -67,7 +67,7 @@
 
 ## 展示模型的重建与验收
 
-使用 Blender 5.3.1，在仓库根目录的同一个 PowerShell 会话中运行。先按本机安装位置调整路径，按[打印构建流程](references/print/Build.md)准备外部 Python 和几何依赖。**正式构建会覆盖同名工程和清单**，请先另存手工改动。
+使用 Blender 5.3.1，在仓库根目录的同一个 PowerShell 会话中运行。先按本机安装位置调整路径，按[打印构建流程](references/data/engineering/print/Build.md)准备外部 Python 和几何依赖。**正式构建会覆盖同名工程和清单**，请先另存手工改动。
 
 ### 1. 从源码试渲
 
@@ -99,7 +99,7 @@ if ($LASTEXITCODE) { throw 'Verification failed' }
 if ($LASTEXITCODE) { throw 'Catalog failed' }
 ```
 
-`verify.py` 会打开四个工程，检查编号、母件几何与刚体变换、材质、清单、合体取舍、复位、拓扑、间隙和指定接口。通过后写入 `manifests/assets.json` 并输出 `OK - all checkpoint files, meshes and combined IDs verified`，随后由 `catalog.py` 更新编号图。**验证不会重建模型**，几何源码摘要与母件库不一致时须重建。按[检查说明](references/print/README.md#重跑)重建逐件报告和运动表。若检查失败，按报错定位装配和对象，修正源码后重建并重新验证。
+`verify.py` 会打开四个工程，检查编号、母件几何与刚体变换、材质、清单、合体取舍、复位、拓扑、间隙和指定接口。通过后写入 `manifests/assets.json` 并输出 `OK - all checkpoint files, meshes and combined IDs verified`，随后由 `catalog.py` 更新编号图。**验证不会重建模型**，几何源码摘要与母件库不一致时须重建。按[检查说明](references/data/engineering/print/README.md#重跑)重建逐件报告和运动表。若检查失败，按报错定位装配和对象，修正源码后重建并重新验证。
 
 ### 3. 人工复核
 
@@ -120,7 +120,7 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 | 提交 | 包含的内容 |
 | --- | --- |
 | 1 · 修正源码 | 相关脚本、配置、必要素材和说明。请阅读仓库 [LICENSE](LICENSE)。新增素材放入 `assets/` 或 `textures/`，使用相对路径，注明来源与许可，仅提交有权公开分享的内容。 |
-| 2 · 更新生成物 | `assets/Parts.blend` 与 `manifests/Parts.json`、受影响的 `checkpoints/<装配名>.blend` 和 `manifests/<装配名>.json`、`manifests/assets.json`、`references/Parts_Index.png` 及对应审计表。只提交有变化的文件。 |
+| 2 · 更新生成物 | `assets/Parts.blend` 与 `manifests/Parts.json`、受影响的 `checkpoints/<装配名>.blend` 和 `manifests/<装配名>.json`、`manifests/assets.json`、`references/data/archive/docs/Parts_Index.png` 及对应审计表。只提交有变化的文件。 |
 
 **遇到生成物冲突时**，例如两份 PR 都改到 `Combined.blend`，先合入其中一份。后一份从更新后的 `main` 新建分支，只移植源码提交，逐处解决脚本冲突。重新构建和验证，确认两份修正都保留后再提交生成物。不要直接选用任一方的旧 `.blend`、手拼清单或改写哈希。
 
@@ -142,7 +142,13 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 ## 网页与发行版
 
-**当前正式版 v0.3.6**　[打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [版本目录](README.md#版本与下载)
+**当前正式版 v0.3.6**　[版本目录](README.md#版本与下载) · [在线查看](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/) · [发行附件](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.6)
+
+**当前仓库快照 v0.3.7**　[协作指南](references/README.md)说明如何交接修改意见和验收记录。本次迁移参考资料与查询脚本，更新预览和离线网页，同时补录 [v0.3.1 历史快照](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/545a04f4ccfadf94400b9338edc76f6b869b1b24)。两个快照都保存在 Git 历史中，线上演示与下载维持 v0.3.6。
+
+### v0.3.6 发布核对
+
+**v0.3.6**　[打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [版本目录](README.md#版本与下载)
 
 2026-12-27（UTC+8）核对了 [v0.3.6 标签](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.3.6) 对应的提交 [`5436957`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/commit/5436957eb002d10a8aa1403e53a1803c55aa6a28)、[附件发布记录](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/actions/runs/52060150028)和 [Pages 部署记录](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/actions/runs/52061157573)。[正式发行页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.6) 的两个附件均已下载并校验。
 
@@ -153,7 +159,7 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 离线网页与标签文件逐字节一致。工程包的 60 个文件中，59 个与标签内对应文件逐字节一致，另一个是打包脚本生成的双语使用说明。解压后用 Blender 5.3.1 重新打开四个工程，确认按相对路径加载了同一份 `assets/Parts.blend`，共 113 份几何母件。外甲、内构、驾驶舱、合体分别装入 47、37、40、113 件。
 
-[首页](https://thomasxu-17.github.io/GUNDAM-CAPSULE/)默认进入 [v0.3.6](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/)。八个版本可通过左上角版本号切换。[Pages 归档](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/4e95aeb2b110b639697579861f2ff67f8dba4e10)中，正式版网页与 Release 附件仅相差版本菜单。v0.2.0 和 v0.3.2 至 v0.3.5 的工程快照以固定提交和 SHA-256 校验，原始记录保留在 `main` 历史中。v0.3.1 的颈部联动在本地开发，随 v0.3.6 发布。
+当时[首页](https://thomasxu-17.github.io/GUNDAM-CAPSULE/)默认进入 [v0.3.6](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/)。八个版本可通过左上角版本号切换。[Pages 归档](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/4e95aeb2b110b639697579861f2ff67f8dba4e10)中，正式版网页与 Release 附件仅相差版本菜单。v0.2.0 和 v0.3.2 至 v0.3.5 的工程快照以固定提交和 SHA-256 校验，原始记录保留在 `main` 历史中。v0.3.1 的颈部联动在本地开发，随 v0.3.6 发布。
 
 ### 历史核对
 
@@ -168,7 +174,7 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 | 入口 | 版本信息 |
 | --- | --- |
-| [v0.3.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.0) · [固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/) | [离线网页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.0/index.html) 包含外甲 47 件、内构 35 件、驾驶舱 40 件和合体 111 件。另见[装拆和换装](references/Mechanisms.md)及[四张七视图](previews/v0.3.0/)。 |
+| [v0.3.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.0) · [固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/) | [离线网页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.0/index.html) 包含外甲 47 件、内构 35 件、驾驶舱 40 件和合体 111 件。另见[装拆和换装](references/data/archive/docs/Mechanisms.md)及[四张七视图](previews/v0.3.0/)。 |
 | [v0.2.0 历史快照](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.2.0/) | [原始提交](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/cbf5f113a0d6c8212c98829b028a2762bd0d7c0c) 内的网页按固定 SHA-256 校验后加入版本菜单，未补发历史 Release。 |
 | [v0.1.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.1.0) · [下载 index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.1.0/index.html) | 标签 [`v0.1.0`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.1.0) 指向提交 [`6664f77`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/commit/6664f7746678a49257cc2f6250d7042c9cf20777)。下载的附件与标签内的网页逐字节一致，SHA-256 为 `093fed4a5606fa0cf6dc968e6cf7de3d2d83af8f704ba2c40598cfa6f3f80ee5`。 |
 | [GitHub Pages](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [v0.1.0 固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.1.0/) | 已验证匿名访问。根路径进入最新版，固定链接打开对应版本。可直接用「保存网页」下载离线副本。详见[部署说明](viewer/README.md#在线浏览)。 |
@@ -181,9 +187,9 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 | 环节 | 维护者的操作与验收 |
 | --- | --- |
-| 准备新版本 | 按[版本号约定](#版本号约定)确定标签。下例假设在 `v0.3.6` 后只改脸型，使用 `v0.3.7`。工程和清单只用装配名。验证四套工程后，在新的 `previews/v0.3.7/` 生成四张七视图。按[网页构建说明](viewer/README.md)用 `npm ci --prefix viewer` 安装依赖。 |
-| 试做网页 | 用 `npm run build --prefix viewer -- v0.3.7` 写入 `exports/index.html`，用 `npm test --prefix viewer` 检查交互与离线打开。 |
-| 核对附件 | 用 `npm run milestone --prefix viewer -- v0.3.7` 生成 `release/index.html`。用 `npm run verify --prefix viewer -- v0.3.7` 和 `npm test --prefix viewer -- --release` 检查实际附件。验证初始版时使用 `v0.1.0`。 |
+| 准备新版本 | 按[版本号约定](#版本号约定)确定标签。下例假设在 `v0.3.7` 后只改脸型，使用 `v0.3.8`。工程和清单只用装配名。验证四套工程后，在新的 `previews/v0.3.8/` 生成四张七视图。按[网页构建说明](viewer/README.md)用 `npm ci --prefix viewer` 安装依赖。 |
+| 试做网页 | 用 `npm run build --prefix viewer -- v0.3.8` 写入 `exports/index.html`，用 `npm test --prefix viewer` 检查交互与离线打开。 |
+| 核对附件 | 用 `npm run milestone --prefix viewer -- v0.3.8` 生成 `release/index.html`。用 `npm run verify --prefix viewer -- v0.3.8` 和 `npm test --prefix viewer -- --release` 检查实际附件。验证初始版时使用 `v0.1.0`。 |
 | 发布与回查 | 用同名标签指向包含模型、清单、图版和网页的提交。推送标签将触发[发布工作流](.github/workflows/viewer.yml)。从 Release 下载 `index.html`，离线打开并对照编号、零件数和哈希。更新上表的核对日期和链接。修订时发布新版本。 |
 
 日常模型 PR 不发标签。工作流核验附件后会更新 `gh-pages` 分支，并从 `main` 发起 Pages 部署。本仓库的 Pages 环境限制了标签部署。按[在线浏览说明](viewer/README.md#在线浏览)从 `main` 部署，再实际打开根路径和版本链接，确认匿名访问可用。

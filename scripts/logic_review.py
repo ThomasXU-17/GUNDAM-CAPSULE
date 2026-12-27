@@ -12,10 +12,10 @@ import io
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
-REF = ROOT / "references"
-BOOK = ROOT / "Official_Manual"
-ASSEMBLY = REF / "assembly"
-OUT = REF / "logic"
+REF = ROOT / "references/data"
+BOOK = REF / "originals/manuals"
+ASSEMBLY = REF / "engineering/assembly"
+OUT = REF / "engineering/logic"
 M = ROOT / "manifests"
 MODES = ("Armor", "Frame", "Cockpit", "Combined")
 OMIT = set("Armor_22 Frame_02 Cockpit_02_E Cockpit_10 Cockpit_15 Cockpit_16 Cockpit_18 "
@@ -157,7 +157,7 @@ def audit(write=False):
             and all(int(x["poses"])>=17 for x in checks),"shot evidence")
     skip = load(ROOT/"configs"/"guide_notes.json")["bypass"]
     conversion = load(ASSEMBLY/"Changeover.json")
-    require(not conversion["draft"] and conversion["inputs"]["references/assembly/Guide.json"]==digest,
+    require(not conversion["draft"] and conversion["inputs"]["references/data/engineering/assembly/Guide.json"]==digest,
             "stale changeover order")
     for s in steps:
         sid=s["step"]
@@ -176,11 +176,11 @@ def audit(write=False):
         for k,s in chapters.items():
             require(len(book[k]["shots"])==len(s["actions"]),k+" actions")
         sequence(group,mode,chapters,{x["id"] for x in inventory[mode] if x["installed"]},pages,state)
-    frames = rows("Frames",REF/"video")
-    details = {x["file"]:x for x in rows("Details",REF/"video")}
+    frames = rows("Frames",REF/"observations/video")
+    details = {x["file"]:x for x in rows("Details",REF/"observations/video")}
     require({x["file"] for x in frames} == set(details), "frame details")
     for f in frames:
-        require((REF/"video"/f["file"]).is_file(),f["file"])
+        require((REF/"originals/videos"/f["file"]).is_file(),f["file"])
     interfaces = rows("Interfaces")
     deltas = rows("Delta", OUT)
     by_master = {r["geometry_id"]:r for r in deltas if r["new_sha256"]}
@@ -189,7 +189,7 @@ def audit(write=False):
     supports = rows("Supports")
     placed = {(m,x["id"]) for m,items in inventory.items() for x in items if x["installed"]}
     require(Counter((x["mode"],x["part"]) for x in supports)==Counter(placed), "support coverage")
-    near_pairs = rows("Contacts", REF/"print")
+    near_pairs = rows("Contacts", REF/"engineering/print")
     motion = rows("Travel")
     checks_by_id = {(x["step"],x["shot"]):x for x in checks}
     cards, outcomes = [], []

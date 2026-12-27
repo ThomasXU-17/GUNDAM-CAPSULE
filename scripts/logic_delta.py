@@ -25,7 +25,7 @@ from solid_mesh import ROOT, np, solid
 from igl import point_mesh_squared_distance
 
 
-OUT = ROOT / "references/logic/Delta.csv"
+OUT = ROOT / "references/data/engineering/logic/Delta.csv"
 MODES = ("Armor", "Frame", "Cockpit", "Combined")
 SMALL_BU3 = 1.e-6
 SMALL_BU = 1.e-4
@@ -160,7 +160,7 @@ def compare(old, new):
     # Only attach a second-pass description to its exact pair of fingerprints.
     # The signed-off CSV is also sufficient to verify after the trial cache is gone.
     notes={}
-    cert=ROOT/'references/appearance/Pass.csv'
+    cert=ROOT/'references/data/engineering/appearance/Pass.csv'
     if cert.is_file():
         with cert.open(encoding='utf-8-sig',newline='') as stream:
             for item in csv.DictReader(stream):
@@ -194,7 +194,7 @@ def main():
     for side in ("old", "new"):
         p.add_argument("--" + side, type=Path, required=True, help="snapshot root")
         p.add_argument("--" + side + "-cache", type=Path, help="override print_audit directory")
-    p.add_argument("--write", action="store_true", help="replace references/logic/Delta.csv")
+    p.add_argument("--write", action="store_true", help="replace references/data/engineering/logic/Delta.csv")
     args = p.parse_args()
     old = read_library(args.old, args.old_cache)
     new = read_library(args.new, args.new_cache)

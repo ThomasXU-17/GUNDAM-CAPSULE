@@ -24,7 +24,7 @@ class Conversion(unittest.TestCase):
 
     def test_coverage(self):
         self.assertFalse(self.swap['draft'])
-        names={'references/assembly/Guide.json','references/assembly/Changeover.csv',
+        names={'references/data/engineering/assembly/Guide.json','references/data/engineering/assembly/Changeover.csv',
                'manifests/assets.json','scripts/changeover.py','scripts/handoffs.py','configs/guide_notes.json'}
         self.assertEqual({k:digest(k) for k in names},self.swap['inputs'])
         self.assertEqual({m:plan(b) for m,b in self.books.items()},self.swap['modes'])

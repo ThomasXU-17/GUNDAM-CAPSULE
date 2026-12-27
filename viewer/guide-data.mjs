@@ -39,9 +39,9 @@ function checkPitchLocks(mode,end) {
 }
 
 export function guideInputs({ json, read, digest, manifestDigest }, draft = false) {
-  const path = draft ? 'cache/Guide.json' : 'references/assembly/Guide.json';
+  const path = draft ? 'cache/Guide.json' : 'references/data/engineering/assembly/Guide.json';
   const guide = json(path);
-  const file = draft ? 'cache/Sections.json' : 'references/assembly/Sections.json';
+  const file = draft ? 'cache/Sections.json' : 'references/data/engineering/assembly/Sections.json';
   const sections = json(file);
   assert.equal(sections.draft,draft);
   for (const [input, hash] of Object.entries(sections.inputs)) {
@@ -60,17 +60,17 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
     sections.modes.Combined.push({...cut,paths,shared:'Cockpit'});
   }
   const cuts = json('viewer/manual.json');
-  const inventoryFile = 'Official_Manual/原图清单.csv';
+  const inventoryFile = 'references/data/originals/manuals/原图清单.csv';
   const files = new Map();
   for (const row of read(inventoryFile).toString().trim().split(/\r?\n/).slice(1)) {
     const [path, , , width, height, , hash] = row.split(',');
     const [, book, number] = path.match(/(\d\d)_img_(\d+)\./);
-    files.set(book + '-' + Number(number), { path: 'Official_Manual/' + path,
+    files.set(book + '-' + Number(number), { path: 'references/data/originals/manuals/' + path,
       width: Number(width), height: Number(height), hash });
   }
   if (!draft) {
     for (const name of ['Travel','FlexTravel','Supports','Balance','Restraints','Withdrawals','Airframe'])
-      assert.ok(guide.inputs['references/assembly/'+name+'.csv'], 'Recompile scripts/installation.py');
+      assert.ok(guide.inputs['references/data/engineering/assembly/'+name+'.csv'], 'Recompile scripts/installation.py');
     for (const [input, hash] of Object.entries(guide.inputs)) {
       assert.equal(manifestDigest(read(input)), hash, 'Recheck installation guide against ' + input);
     }
@@ -81,7 +81,7 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
   };
   // Surface pairs are derived after the unannotated guide has passed replay.
   // Preserve the guide digest as the reference used by every replay row.
-  const marks=draft?'cache/Mates.json':'references/assembly/Mates.json';
+  const marks=draft?'cache/Mates.json':'references/data/engineering/assembly/Mates.json';
   const mates=json(marks);
   assert.equal(mates.draft,draft);
   assert.equal(mates.inputs[path],source.instructions,'Rebuild scripts/mates.py');
@@ -115,7 +115,7 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
   }
   // Printed pieces arrive loose. The optional packets assemble them into
   // the exact state shown in the first frame of the corresponding booklet.
-  const prepPath=draft?'cache/Preparation.json':'references/assembly/Preparation.json';
+  const prepPath=draft?'cache/Preparation.json':'references/data/engineering/assembly/Preparation.json';
   const prep=json(prepPath);
   assert.equal(prep.draft,draft);
   assert.equal(prep.inputs[path],source.instructions);
@@ -123,7 +123,7 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
     assert.equal(manifestDigest(read(file)),hash,'Re-run scripts/prepare_kit.py for '+file);
   if (!draft) {
     for (const file of ['Access','Preparation'])
-      assert.ok(prep.inputs['references/assembly/'+file+'.csv']);
+      assert.ok(prep.inputs['references/data/engineering/assembly/'+file+'.csv']);
   }
   const starts={Armor:['A01','A02'],Frame:['F01'],Cockpit:['C01'],Combined:['M01','M07','M24','M25']};
   for (const [mode,book] of Object.entries(guide.modes)) {
@@ -160,7 +160,7 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
     }
   }
   source.preparation=manifestDigest(read(prepPath));
-  const changePath=draft?'cache/Changeover.json':'references/assembly/Changeover.json';
+  const changePath=draft?'cache/Changeover.json':'references/data/engineering/assembly/Changeover.json';
   const swap=json(changePath);
   assert.equal(swap.draft,draft);
   assert.equal(swap.inputs[path],source.instructions);
@@ -171,7 +171,7 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
   for (const id of ['Frame_07','Frame_08'])
     assert.deepEqual(swap.groups.find(g=>g.keys[0]===id)?.keys,[id,id+'_Rim']);
   assert.equal(swap.parked.length,11);
-  if (!draft) assert.ok(swap.inputs['references/assembly/Changeover.csv']);
+  if (!draft) assert.ok(swap.inputs['references/data/engineering/assembly/Changeover.csv']);
   for (const [mode,book] of Object.entries(guide.modes)) {
     book.change=swap.modes[mode];
     assert.deepEqual(Object.keys(book.change),book.steps.filter(s=>book.change[s.id]).map(s=>s.id));
@@ -185,7 +185,7 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
   source.changeover=manifestDigest(read(changePath));
   const probes = new Map();
   if (!draft) {
-    const transfers=read('references/assembly/Transfers.csv');
+    const transfers=read('references/data/engineering/assembly/Transfers.csv');
     source.transfers=manifestDigest(transfers);
     const [cols,...shifts]=transfers.toString().trim().split(/\r?\n/);
     const names=cols.split(',');
@@ -205,7 +205,7 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
       observed.add(r.mode);
     }
     assert.deepEqual([...observed].sort(),Object.keys(guide.modes).sort());
-    const replay = read('references/assembly/GuideCheck.csv');
+    const replay = read('references/data/engineering/assembly/GuideCheck.csv');
     source.replay = manifestDigest(replay);
     const [header, ...rows] = replay.toString().trim().split(/\r?\n/);
     const fields = header.split(',');
@@ -267,12 +267,12 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
   source.kit = digest(Buffer.from(JSON.stringify(stock)));
   // Only complete heads can pitch. Use the F11/M35 packing groups as the
   // independent source of membership and the same mm scale as the joints.
-  const filename = 'references/assembly/Pitch.json';
+  const filename = 'references/data/engineering/assembly/Pitch.json';
   const pitch = {};
   if (!draft) {
     const packet = json(filename);
     source.pitch = manifestDigest(read(filename));
-    const locks = 'references/assembly/PitchLocks.json';
+    const locks = 'references/data/engineering/assembly/PitchLocks.json';
     const held = json(locks);
     source.pitchLocks = manifestDigest(read(locks));
     assert.equal(held.inputs[filename],source.pitch);

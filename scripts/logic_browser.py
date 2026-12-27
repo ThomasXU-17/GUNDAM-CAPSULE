@@ -35,7 +35,7 @@ def require(condition, message):
 
 
 def rows(name):
-    path = ROOT / "references" / (name + ".csv")
+    path = ROOT / "references/data" / (name + ".csv")
     with path.open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
 
@@ -51,11 +51,11 @@ def links(root, dest):
     def relative(path):
         return quote(Path(os.path.relpath(path, dest.parent)).as_posix(), safe="/")
 
-    manuals = {k: root / "Official_Manual" / file for k, file in BOOKS.items()}
+    manuals = {k: root / "references/data/originals/manuals" / file for k, file in BOOKS.items()}
     for path in manuals.values():
         require(path.is_file(), str(path))
     return {"books": {k: relative(v) for k, v in manuals.items()},
-            "refs": relative(root / "references") + "/"}
+            "refs": relative(root / "references/data") + "/"}
 
 
 def supports(record, ids):
@@ -79,12 +79,12 @@ def supports(record, ids):
 
 
 def collect(output):
-    order = indexed("logic/Order", "part_id")
-    parts = indexed("logic/Parts", "part_id")
-    checks = indexed("logic/Review", "part_id")
-    delta = indexed("logic/Delta", "geometry_id")
-    steps = indexed("assembly/Steps", "step")
-    exterior = indexed("appearance/Pass", "part_id")
+    order = indexed("engineering/logic/Order", "part_id")
+    parts = indexed("engineering/logic/Parts", "part_id")
+    checks = indexed("engineering/logic/Review", "part_id")
+    delta = indexed("engineering/logic/Delta", "geometry_id")
+    steps = indexed("engineering/assembly/Steps", "step")
+    exterior = indexed("engineering/appearance/Pass", "part_id")
     require(set(order) == set(exterior), "Refresh exterior review")
     ids = set(order)
     require(ids == set(parts) == set(checks), "Refresh Parts.csv and Review.csv together")
@@ -98,9 +98,9 @@ def collect(output):
         require(row["mode"] in BOOKS, "Unknown manual " + key)
         data["steps"][key] = {k: row[k] for k in ("mode", "pages", "label")}
 
-    for row in rows("video/Frames"):
-        path = ROOT / "references" / "video" / row["file"]
-        require(path.is_file() and path.resolve().is_relative_to((ROOT / "references/video").resolve()),
+    for row in rows("observations/video/Frames"):
+        path = ROOT / "references/data/originals/videos" / row["file"]
+        require(path.is_file() and path.resolve().is_relative_to((ROOT / "references/data/originals/videos").resolve()),
                 str(path))
         data["frames"].append(dict(
             file=quote(Path(row["file"]).as_posix(), safe="/"),

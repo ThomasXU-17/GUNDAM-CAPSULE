@@ -9,9 +9,13 @@ __pycache__/
 /build/*
 /renders/*
 /exports/*
+/references/data/generated/
 !/cache/.gitkeep
 !/build/.gitkeep
 !/renders/.gitkeep
 !/exports/.gitkeep
 Thumbs.db
 .DS_Store
+# Third-party video stills are kept in the local review library.
+/references/data/originals/videos/
+/references/data/archive/docs/VideoMechanisms.pdf

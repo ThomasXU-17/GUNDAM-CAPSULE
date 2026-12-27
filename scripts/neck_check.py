@@ -27,7 +27,7 @@ def text_hash(path):
 
 def stamp():
     files=['manifests/assets.json','manifests/Parts.json','configs/mechanisms.json',
-           'configs/dimensions.json','references/assembly/Steps.csv',
+           'configs/dimensions.json','references/data/engineering/assembly/Steps.csv',
            'scripts/neck.py','scripts/neck_mill.py','scripts/neck_check.py','scripts/neck_rig.py',
            'scripts/actuators.py','scripts/saddle.py','scripts/placements.py',
            'scripts/guide_ranges.py','scripts/motion_check.py','scripts/support_check.py']
@@ -318,7 +318,7 @@ def run():
     inputs=stamp()
     for name,rows in tables.items():
         write_table(name+'.csv',rows)
-        file='references/assembly/'+name+'.csv'
+        file='references/data/engineering/assembly/'+name+'.csv'
         inputs[file]=text_hash(file)
     packet=dict(inputs=inputs,modes=info)
     (OUT/'Pitch.json').write_text(json.dumps(packet,allow_nan=False,separators=(',',':'))+'\n',

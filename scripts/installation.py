@@ -300,12 +300,12 @@ def fingerprint():
              'scripts/placements.py','scripts/insertions.py','scripts/actuators.py','scripts/cradle.py',
              'scripts/hinges.py','scripts/helmet_links.py','scripts/retainers.py','scripts/saddle.py',
              'scripts/carriage.py','scripts/lift_off.py',
-             'references/assembly/Steps.csv','references/assembly/Travel.csv',
-             'references/assembly/Retention.csv','references/assembly/Flexures.csv',
-             'references/assembly/FlexTravel.csv','scripts/flex_check.py',
-             'references/assembly/Supports.csv','references/assembly/Balance.csv','scripts/support_check.py',
-             'references/assembly/Restraints.csv','references/assembly/Withdrawals.csv',
-             'references/assembly/Airframe.csv','scripts/restraint_check.py',
+             'references/data/engineering/assembly/Steps.csv','references/data/engineering/assembly/Travel.csv',
+             'references/data/engineering/assembly/Retention.csv','references/data/engineering/assembly/Flexures.csv',
+             'references/data/engineering/assembly/FlexTravel.csv','scripts/flex_check.py',
+             'references/data/engineering/assembly/Supports.csv','references/data/engineering/assembly/Balance.csv','scripts/support_check.py',
+             'references/data/engineering/assembly/Restraints.csv','references/data/engineering/assembly/Withdrawals.csv',
+             'references/data/engineering/assembly/Airframe.csv','scripts/restraint_check.py',
              'scripts/installation.py','scripts/guide_table.py','scripts/guide_plan.py','scripts/removal.py','scripts/guide_check.py','scripts/guide_ranges.py','scripts/handoffs.py',
              'scripts/motion_check.py','scripts/mechanism_check.py','scripts/snap_motion.py']
     return {name:hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()

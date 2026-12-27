@@ -1,0 +1,190 @@
+{
+  "tests": 7,
+  "counts": {
+    "parts": 2,
+    "instances": 7,
+    "geometries": 7,
+    "media": 241,
+    "regions": 97,
+    "relevance": 961,
+    "steps": 23,
+    "actions": 137,
+    "batches": 38
+  },
+  "armor": {
+    "number": "Armor_26",
+    "label": "面柱",
+    "instances": [
+      {
+        "id": "Armor_26",
+        "number": "Armor_26",
+        "geometry": "Armor_26",
+        "label": "面柱",
+        "modes": "Armor → Combined"
+      }
+    ],
+    "steps": [
+      {
+        "step": "A01",
+        "mode": "Armor",
+        "label": "拆装头顶并夹入面部支柱",
+        "pages": "3"
+      },
+      {
+        "step": "A02",
+        "mode": "Armor",
+        "label": "接上后脑并复位后箍和后盖",
+        "pages": "4"
+      },
+      {
+        "step": "A03",
+        "mode": "Armor",
+        "label": "组颊板并接入下颚",
+        "pages": "5"
+      },
+      {
+        "step": "A04",
+        "mode": "Armor",
+        "label": "贴反光箔并合面罩",
+        "pages": "6"
+      },
+      {
+        "step": "A05",
+        "mode": "Armor",
+        "label": "装额架和两门头炮",
+        "pages": "7"
+      },
+      {
+        "step": "A17",
+        "mode": "Armor",
+        "label": "头部插入颈柱",
+        "pages": "14"
+      },
+      {
+        "step": "M24",
+        "mode": "Combined",
+        "label": "打开头顶夹装传感器和面柱，再复盖",
+        "pages": "24–25"
+      },
+      {
+        "step": "M25",
+        "mode": "Combined",
+        "label": "拆开后脑，接后中架并装下巴",
+        "pages": "25–26"
+      },
+      {
+        "step": "M26",
+        "mode": "Combined",
+        "label": "装颊板、颚架及面部内构",
+        "pages": "27–28"
+      },
+      {
+        "step": "M27",
+        "mode": "Combined",
+        "label": "贴箔，装眼罩，合拢面罩",
+        "pages": "28"
+      },
+      {
+        "step": "M29",
+        "mode": "Combined",
+        "label": "穿接两侧头架、内天线及眉框",
+        "pages": "29–30"
+      },
+      {
+        "step": "M36",
+        "mode": "Combined",
+        "label": "将头部装入颈座并复核全机",
+        "pages": "38–39"
+      }
+    ],
+    "visible_frames": 5,
+    "related_frames": 204,
+    "manuals": [
+      "MAN-ARMOR-002",
+      "MAN-ARMOR-003",
+      "MAN-ARMOR-004",
+      "MAN-ARMOR-006",
+      "MAN-COMBINED-002",
+      "MAN-COMBINED-017",
+      "MAN-COMBINED-018",
+      "MAN-COMBINED-019",
+      "MAN-COMBINED-023"
+    ],
+    "research": [
+      {
+        "role": "auxiliary",
+        "status": "archived",
+        "count": 2
+      },
+      {
+        "role": "gap",
+        "status": "unresolved",
+        "count": 1
+      },
+      {
+        "role": "independent",
+        "status": "archived",
+        "count": 2
+      },
+      {
+        "role": "review",
+        "status": "archived",
+        "count": 1
+      }
+    ]
+  },
+  "frame": {
+    "numbers": 1,
+    "covered": 1,
+    "missing": [],
+    "geometries": 6,
+    "covered_geometries": 4,
+    "review_totals": [
+      {
+        "review_status": "reviewed",
+        "count": 221
+      }
+    ],
+    "parts": [
+      {
+        "number": "Frame_03",
+        "label": "中座、第一摆臂、第二摆臂、左连杆、右连杆、颈部球座",
+        "visible_frames": 29,
+        "independent_reports": 0,
+        "modes": "Frame → Combined"
+      }
+    ],
+    "by_geometry": [
+      {
+        "geometry": "Frame_03_A",
+        "number": "Frame_03",
+        "frames": 15
+      },
+      {
+        "geometry": "Frame_03_B",
+        "number": "Frame_03",
+        "frames": 3
+      },
+      {
+        "geometry": "Frame_03_C",
+        "number": "Frame_03",
+        "frames": 3
+      },
+      {
+        "geometry": "Frame_03_Link_L",
+        "number": "Frame_03",
+        "frames": 0
+      },
+      {
+        "geometry": "Frame_03_Link_R",
+        "number": "Frame_03",
+        "frames": 0
+      },
+      {
+        "geometry": "Frame_03_Neck",
+        "number": "Frame_03",
+        "frames": 2
+      }
+    ]
+  }
+}

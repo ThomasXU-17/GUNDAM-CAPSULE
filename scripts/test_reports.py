@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def table(name):
-    with (ROOT/'references'/name).with_suffix('.csv').open(encoding='utf-8-sig', newline='') as f:
+    with (ROOT/'references/data/engineering'/name).with_suffix('.csv').open(encoding='utf-8-sig', newline='') as f:
         return list(csv.DictReader(f))
 
 
@@ -35,7 +35,7 @@ def sha(name):
 class ReportTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        html = (ROOT/'references/print/index.html').read_text(encoding='utf-8-sig')
+        html = (ROOT/'references/data/engineering/print/index.html').read_text(encoding='utf-8-sig')
         data = json.loads(html.split('id="source-data" type="application/json">')[1].split('</script>')[0])
         cls.report = {row['mode']:row for row in data}
         cls.assets = {row['scene']:row for row in read('manifests/assets.json')}
@@ -209,7 +209,7 @@ class ReportTests(unittest.TestCase):
 
     def test_action_labels_and_units(self):
         from installation import action_table
-        guide=read('references/assembly/Guide.json')
+        guide=read('references/data/engineering/assembly/Guide.json')
         actual=table('assembly/Actions')
         self.assertEqual(actual,[{k:str(v) for k,v in row.items()} for row in action_table(guide)])
         self.assertEqual(len(actual),len(table('assembly/GuideCheck')))
@@ -221,7 +221,7 @@ class ReportTests(unittest.TestCase):
         proof=table('assembly/Transfers')
         self.assertEqual(Counter(r['mode'] for r in proof),{'Armor':12,'Frame':11,'Cockpit':15,'Combined':33})
         self.assertEqual(sum(int(r['moved']) for r in proof),336)
-        book=read('references/assembly/Guide.json')
+        book=read('references/data/engineering/assembly/Guide.json')
         digest=table('assembly/GuideCheck')[0]['guide_sha256']
         visits=iter(proof)
         for m,chapter in book['modes'].items():

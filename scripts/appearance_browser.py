@@ -166,7 +166,7 @@ def collect(draft, baseline):
     else:
         from materials import finish_palette
 
-    with (ROOT / "references/logic/Order.csv").open(encoding="utf-8-sig", newline="") as f:
+    with (ROOT / "references/data/engineering/logic/Order.csv").open(encoding="utf-8-sig", newline="") as f:
         queue = sorted(csv.DictReader(f), key=lambda row: (int(row["batch"]), int(row["order"])))
     require(len(queue) == len({r["part_id"] for r in queue}) == COUNT, "Expected 125 distinct instances")
     plans = load(ROOT / "configs/appearance.json")

@@ -2,12 +2,13 @@
 *.py text eol=lf
 *.md text eol=lf
 *.json text eol=lf
+/references/data/**/*.jsonl text eol=lf
 *.csv text eol=lf
-/references/print/index.html text eol=lf
+/references/data/engineering/print/index.html text eol=lf
 /scripts/print_report.html text eol=lf
 /scripts/logic_browser.html text eol=lf
 /scripts/appearance_browser.html text eol=lf
-/references/video/index.html text eol=lf
+/references/data/observations/video/index.html text eol=lf
 *.blend binary
 *.png binary
 *.jpg binary
@@ -20,3 +21,9 @@
 /viewer/*.html text eol=lf
 /viewer/*.sh text eol=lf
 /.github/workflows/*.yml text eol=lf
+# These records have byte-level seals. Keep original line endings on every platform.
+/references/data/research/reports/**/*.md -text
+/references/data/research/batches/**/*.md -text
+/references/data/research/batches/**/*.json -text
+/references/data/originals/manuals/README.md -text
+/references/data/originals/manuals/*.csv -text

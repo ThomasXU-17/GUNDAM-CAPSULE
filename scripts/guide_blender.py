@@ -202,7 +202,7 @@ class InspectionCut:
 
 
 def add_inspection_data(guide,path,draft):
-    folder='cache/' if draft else 'references/assembly/'
+    folder='cache/' if draft else 'references/data/engineering/assembly/'
     links=data(folder+'Mates.json')
     cuts=data(folder+'Sections.json')
     preparation=data(folder+'Preparation.json')
@@ -254,7 +254,7 @@ def add_inspection_data(guide,path,draft):
 
 
 def read_sources(draft=False):
-    path='cache/Guide.json' if draft else 'references/assembly/Guide.json'
+    path='cache/Guide.json' if draft else 'references/data/engineering/assembly/Guide.json'
     guide=data(path)
     ass=data('manifests/assets.json')
     lib=digest('assets/Parts.blend')
@@ -262,15 +262,15 @@ def read_sources(draft=False):
         raise ValueError('Wrong master library')
     if not draft:
         for name in ('manifests/assets.json','manifests/Parts.json','configs/dimensions.json',
-                     'configs/mechanisms.json','references/assembly/Travel.csv',
-                     'references/assembly/Steps.csv','references/assembly/Retention.csv',
-                     'references/assembly/Flexures.csv','references/assembly/FlexTravel.csv',
-                     'references/assembly/Supports.csv',
-                     'references/assembly/Balance.csv','references/assembly/Restraints.csv',
-                     'references/assembly/Withdrawals.csv','references/assembly/Airframe.csv'):
+                     'configs/mechanisms.json','references/data/engineering/assembly/Travel.csv',
+                     'references/data/engineering/assembly/Steps.csv','references/data/engineering/assembly/Retention.csv',
+                     'references/data/engineering/assembly/Flexures.csv','references/data/engineering/assembly/FlexTravel.csv',
+                     'references/data/engineering/assembly/Supports.csv',
+                     'references/data/engineering/assembly/Balance.csv','references/data/engineering/assembly/Restraints.csv',
+                     'references/data/engineering/assembly/Withdrawals.csv','references/data/engineering/assembly/Airframe.csv'):
             if digest(name,True)!=guide['inputs'][name]:
                 raise ValueError('Guide differs from '+name)
-        with (ROOT/'references/assembly/GuideCheck.csv').open(encoding='utf-8-sig',newline='') as stream:
+        with (ROOT/'references/data/engineering/assembly/GuideCheck.csv').open(encoding='utf-8-sig',newline='') as stream:
             checks=list(csv.DictReader(stream))
         if (len(checks)!=sum(len(s['actions']) for m in guide['modes'].values() for s in m['steps'])
                 or {r['guide_sha256'] for r in checks}!={digest(path,True)}

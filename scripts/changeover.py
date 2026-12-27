@@ -180,7 +180,7 @@ def digest(path):
 
 
 def run(draft=False):
-    path='cache/Guide.json' if draft else 'references/assembly/Guide.json'
+    path='cache/Guide.json' if draft else 'references/data/engineering/assembly/Guide.json'
     guide=json.loads((ROOT/path).read_text(encoding='utf-8'))
     if not draft and guide['inputs']!=fingerprint():
         raise ValueError('Recompile Guide.json')
@@ -203,7 +203,7 @@ def run(draft=False):
     files=[path,'manifests/assets.json','configs/guide_notes.json','scripts/changeover.py','scripts/handoffs.py']
     if not draft:
         write_table('Changeover.csv',rows)
-        files.append('references/assembly/Changeover.csv')
+        files.append('references/data/engineering/assembly/Changeover.csv')
     summary['inputs']={k:digest(k) for k in files}
     target=ROOT/'cache' if draft else OUT
     (target/'Changeover.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8',newline='\n')

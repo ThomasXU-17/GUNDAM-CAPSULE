@@ -11,7 +11,7 @@ sys.dont_write_bytecode=True
 import render
 
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--output',type=Path,default=root/'references/Parts_Index.png')
+parser.add_argument('--output',type=Path,default=root/'references/data/archive/docs/Parts_Index.png')
 args=parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
 if args.output.suffix.lower()!='.png':
     parser.error('The parts index must be a PNG')

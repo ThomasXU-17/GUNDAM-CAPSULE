@@ -297,7 +297,7 @@ def main(draft=False):
         write_table('Access.csv',access)
         write_table('Preparation.csv',record)
         for name in ('Access.csv','Preparation.csv'):
-            stamp['references/assembly/'+name]=digest(OUT/name)
+            stamp['references/data/engineering/assembly/'+name]=digest(OUT/name)
     output=dict(draft=draft,inputs=stamp,modes=prepared,access=extensions)
     guide.with_name('Preparation.json').write_text(
         json.dumps(output,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n',

@@ -1,0 +1,222 @@
+﻿file,frame_id,card,mechanism,action,state,steps,basis
+video/frames/V1_02076.jpg,V1_02076,K07,传感器装入后还能升起,捏住头顶传感器,收纳,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_02090.jpg,V1_02090,K07,传感器装入后还能升起,向上提起传感器,上提,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_02126.jpg,V1_02126,K07,传感器装入后还能升起,松手观察传感器高位,升起,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_02141.jpg,V1_02141,K02,两种形态的后缸支点不同,捏住内构左后支撑盘,握持,F03 F04 F05 F06 F12 M16 M17 M18 M19,video/Frames.csv + video/Details.csv
+video/frames/V1_02149.jpg,V1_02149,K02,两种形态的后缸支点不同,单侧摆盘带动后缸,外摆,F03 F04 F05 F06 F12 M16 M17 M18 M19,video/Frames.csv + video/Details.csv
+video/frames/V1_02198.jpg,V1_02198,K02,两种形态的后缸支点不同,检查后杆外露段,局部特写,F03 F04 F05 F06 F12 M16 M17 M18 M19,video/Frames.csv + video/Details.csv
+video/frames/V1_02266.jpg,V1_02266,K03,俯仰时，跟踪下巴和前后杆,对照内构前后杆,起始,F06 F12 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_02279.jpg,V1_02279,K03,俯仰时，跟踪下巴和前后杆,抬起内构下巴,抬头,F06 F12 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_02299.jpg,V1_02299,K03,俯仰时，跟踪下巴和前后杆,压低内构下巴,低头,F06 F12 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_02327.jpg,V1_02327,K06,肩盘后方还有小翻片,定位金色圆饰下弧形片,收拢,F01 F03 M01 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V1_02356.jpg,V1_02356,K06,肩盘后方还有小翻片,拨下内构弧形片,过渡,F01 F03 M01 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V1_02371.jpg,V1_02371,K06,肩盘后方还有小翻片,露出内构侧板金色细节,展开,F01 F03 M01 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V1_04560.jpg,V1_04560,K12,独立机体能相对底座低头,对照机首和底座高度,近水平,C06 C10 C11 C12 C13,video/Frames.csv + video/Details.csv
+video/frames/V1_04584.jpg,V1_04584,K12,独立机体能相对底座低头,按低机首并抬高机尾,下压,C06 C10 C11 C12 C13,video/Frames.csv + video/Details.csv
+video/frames/V1_04596.jpg,V1_04596,K12,独立机体能相对底座低头,机首降至近桌面,低头,C06 C10 C11 C12 C13,video/Frames.csv + video/Details.csv
+video/frames/V1_04614.jpg,V1_04614,K13,透明舱盖越过竖直位置,捏住透明舱盖前缘,闭合,C01 C02 C13 M07 M08,video/Frames.csv + video/Details.csv
+video/frames/V1_04626.jpg,V1_04626,K13,透明舱盖越过竖直位置,舱盖前缘离开舱口,起开,C01 C02 C13 M07 M08,video/Frames.csv + video/Details.csv
+video/frames/V1_04632.jpg,V1_04632,K14,座椅留在舱内，驾驶员可取出,观察开盖后的驾驶员坐姿,就座,C01 C02 M07 M08,video/Frames.csv + video/Details.csv
+video/frames/V1_04642.jpg,V1_04642,K13,透明舱盖越过竖直位置,观察舱盖后缘和座后位置,开启,C01 C02 C13 M07 M08,video/Frames.csv + video/Details.csv
+video/frames/V1_04664.jpg,V1_04664,K14,座椅留在舱内，驾驶员可取出,捏住驾驶员上身向前倾,前倾,C01 C02 M07 M08,video/Frames.csv + video/Details.csv
+video/frames/V1_04671.jpg,V1_04671,K14,座椅留在舱内，驾驶员可取出,向上提出驾驶员并保留座椅,取出,C01 C02 M07 M08,video/Frames.csv + video/Details.csv
+video/frames/V1_04692.jpg,V1_04692,K14,座椅留在舱内，驾驶员可取出,单独展示驾驶员及手边小件,拆下,C01 C02 M07 M08,video/Frames.csv + video/Details.csv
+video/frames/V1_05368.jpg,V1_05368,K01,颈座扣入主球，再接四缸下销,核对主球朝向,外露,M16 M17 M18 M19 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V1_05375.jpg,V1_05375,K01,颈座扣入主球，再接四缸下销,颈座带悬杆下落,对位,M16 M17 M18 M19 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V1_05381.jpg,V1_05381,K01,颈座扣入主球，再接四缸下销,向下扣合颈座,压入,M16 M17 M18 M19 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V1_05391.jpg,V1_05391,K01,颈座扣入主球，再接四缸下销,侧向套入左后缸,套入,M16 M17 M18 M19 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V1_05403.jpg,V1_05403,K01,颈座扣入主球，再接四缸下销,从下方套接侧撑,对位,M16 M17 M18 M19 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V1_05421.jpg,V1_05421,K01,颈座扣入主球，再接四缸下销,从右侧靠近黄色领框,对位,M16 M17 M18 M19 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V1_05427.jpg,V1_05427,K01,颈座扣入主球，再接四缸下销,从左肩外侧送入圆盘,对位,M16 M17 M18 M19 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V1_05865.jpg,V1_05865,K03,俯仰时，跟踪下巴和前后杆,对照合体下巴和领口,低头,F06 F12 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_05877.jpg,V1_05877,K03,俯仰时，跟踪下巴和前后杆,抬高下巴露出金色双杆,抬头,F06 F12 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_05895.jpg,V1_05895,K03,俯仰时，跟踪下巴和前后杆,下巴重新靠近前领,低头,F06 F12 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_05901.jpg,V1_05901,K04,侧倾和转头要分开验证,比较炮口连线左低右高,侧倾,M15 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_05924.jpg,V1_05924,K04,侧倾和转头要分开验证,比较炮口连线左高右低,反向侧倾,M15 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_05937.jpg,V1_05937,K04,侧倾和转头要分开验证,反向回摆后仍见倾斜,过渡,M15 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_05944.jpg,V1_05944,K04,侧倾和转头要分开验证,下巴偏画面右侧,转头,M15 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_05965.jpg,V1_05965,K04,侧倾和转头要分开验证,下巴偏画面左侧,反向转头,M15 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_05985.jpg,V1_05985,K04,侧倾和转头要分开验证,下巴再次偏画面右侧,转头,M15 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_05995.jpg,V1_05995,K04,侧倾和转头要分开验证,对照下巴和双杆中线,近中位,M15 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06005.jpg,V1_06005,K15,先掀胸门，再沿导轨抽出座舱,握住胸门下沿,闭合,M07 M08 M09 M10 M11 M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06013.jpg,V1_06013,K15,先掀胸门，再沿导轨抽出座舱,抬起胸门下沿,上翻,M07 M08 M09 M10 M11 M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06026.jpg,V1_06026,K15,先掀胸门，再沿导轨抽出座舱,胸门已开且座舱尚未抽出,开启,M07 M08 M09 M10 M11 M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06036.jpg,V1_06036,K15,先掀胸门，再沿导轨抽出座舱,开门后抓住蓝色座部,握持,M07 M08 M09 M10 M11 M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06056.jpg,V1_06056,K15,先掀胸门，再沿导轨抽出座舱,沿胸口中线拉出座舱,抽出,M07 M08 M09 M10 M11 M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06077.jpg,V1_06077,K15,先掀胸门，再沿导轨抽出座舱,对照瞄准镜与留在胸内的双格架,展开,M07 M08 M09 M10 M11 M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06108.jpg,V1_06108,K08,分开处理顶盖、前额盖和传感器,抬起白色顶盖前唇,起开,A01 F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06126.jpg,V1_06126,K08,分开处理顶盖、前额盖和传感器,向后翻开白色顶盖,后翻,A01 F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06135.jpg,V1_06135,K09,外天线与炮罩各有操作位置,捏住额心和外翼根部,握持,A07 A08 A09 M28 M29 M30 M33 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V1_06149.jpg,V1_06149,K09,外天线与炮罩各有操作位置,分开白色外翼与黑色内翼,错开,A07 A08 A09 M28 M29 M30 M33 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V1_06171.jpg,V1_06171,K09,外天线与炮罩各有操作位置,触碰机体左炮罩后缘,起开,A07 A08 A09 M28 M29 M30 M33 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V1_06185.jpg,V1_06185,K09,外天线与炮罩各有操作位置,拨起左炮罩露出内框,展开,A07 A08 A09 M28 M29 M30 M33 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V1_06213.jpg,V1_06213,K10,后盖下翻，侧甲向外让位,拉开白色后盖接缝,起开,A02 A06 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06258.jpg,V1_06258,K10,后盖下翻，侧甲向外让位,放低后盖露出后脑内框,下翻,A02 A06 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06273.jpg,V1_06273,K10,后盖下翻，侧甲向外让位,拨动机体左侧甲前缘,起开,A02 A06 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06318.jpg,V1_06318,K10,后盖下翻，侧甲向外让位,向外摆开左侧甲,外摆,A02 A06 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06348.jpg,V1_06348,K11,颊板外摆，下巴翻离面部,拨开机体右颊板露出面部侧缘,起开,A03 A04 M25 M26 M27 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06378.jpg,V1_06378,K11,颊板外摆，下巴翻离面部,打开另一侧颊板并掀离面罩上缘,过渡,A03 A04 M25 M26 M27 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06408.jpg,V1_06408,K11,颊板外摆，下巴翻离面部,下翻面罩和红下巴,下翻,A03 A04 M25 M26 M27 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06430.jpg,V1_06430,K08,分开处理顶盖、前额盖和传感器,触碰前额白色小盖,对位,A01 F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06457.jpg,V1_06457,K08,分开处理顶盖、前额盖和传感器,向前压低额盖露出红管,下压,A01 F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06471.jpg,V1_06471,K08,分开处理顶盖、前额盖和传感器,捏住黑红传感器上提,上提,A01 F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06499.jpg,V1_06499,K08,分开处理顶盖、前额盖和传感器,对照顶盖额盖与传感器三层位置,展开,A01 F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06510.jpg,V1_06510,K06,肩盘后方还有小翻片,定位合体右肩盘后翻片,收拢,F01 F03 M01 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V1_06537.jpg,V1_06537,K06,肩盘后方还有小翻片,从圆饰下缘拨开翻片,过渡,F01 F03 M01 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V1_06550.jpg,V1_06550,K06,肩盘后方还有小翻片,观察翻片离开侧板,展开,F01 F03 M01 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V1_06702.jpg,V1_06702,K10,后盖下翻，侧甲向外让位,查看右侧甲后缘合缝,局部特写,A02 A06 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06726.jpg,V1_06726,K10,后盖下翻，侧甲向外让位,按压右侧甲后缘接缝,压合,A02 A06 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V1_06735.jpg,V1_06735,K10,后盖下翻，侧甲向外让位,减压后接缝再次张开,回弹,A02 A06 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V2_05106.jpg,V2_05106,K14,座椅留在舱内，驾驶员可取出,并排对照空座与驾驶员,分离,C01 C02 M07 M08,video/Frames.csv + video/Details.csv
+video/frames/V2_05214.jpg,V2_05214,K14,座椅留在舱内，驾驶员可取出,翻看驾驶员背部矩形凹位,局部特写,C01 C02 M07 M08,video/Frames.csv + video/Details.csv
+video/frames/V2_05919.jpg,V2_05919,K13,透明舱盖越过竖直位置,从上方握住透明盖,闭合,C01 C02 C13 M07 M08,video/Frames.csv + video/Details.csv
+video/frames/V2_05931.jpg,V2_05931,K13,透明舱盖越过竖直位置,把舱盖掀至近竖直,近竖直,C01 C02 C13 M07 M08,video/Frames.csv + video/Details.csv
+video/frames/V2_05949.jpg,V2_05949,K13,透明舱盖越过竖直位置,越过竖直位置向机背后翻,后翻,C01 C02 C13 M07 M08,video/Frames.csv + video/Details.csv
+video/frames/V2_05967.jpg,V2_05967,K13,透明舱盖越过竖直位置,松手观察舱盖贴近机背,展开,C01 C02 C13 M07 M08,video/Frames.csv + video/Details.csv
+video/frames/V2_05994.jpg,V2_05994,K12,独立机体能相对底座低头,从机腹观察轮架上接头,局部特写,C06 C10 C11 C12 C13,video/Frames.csv + video/Details.csv
+video/frames/V2_06014.jpg,V2_06014,K12,独立机体能相对底座低头,对照支柱双轮与底座,局部特写,C06 C10 C11 C12 C13,video/Frames.csv + video/Details.csv
+video/frames/V2_08109.jpg,V2_08109,K07,传感器装入后还能升起,查看传感器下方细柱,局部特写,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V2_08228.jpg,V2_08228,K07,传感器装入后还能升起,对照高位轮廓和头架,升起,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V2_08474.jpg,V2_08474,K02,两种形态的后缸支点不同,比较前中后银杆伸出量,局部特写,F03 F04 F05 F06 F12 M16 M17 M18 M19,video/Frames.csv + video/Details.csv
+video/frames/V2_08538.jpg,V2_08538,K02,两种形态的后缸支点不同,调整杆缸并提示易脱出,调整,F03 F04 F05 F06 F12 M16 M17 M18 M19,video/Frames.csv + video/Details.csv
+video/frames/V2_10350.jpg,V2_10350,K05,半成品能摆动，合体后再查约束,抬起外甲头部露出红柱,外露,A10 A11 A12 M01 M02 M03 M04 M05 M06 M09,video/Frames.csv + video/Details.csv
+video/frames/V2_10576.jpg,V2_10576,K05,半成品能摆动，合体后再查约束,作者称红柱活塞为造型,局部特写,A10 A11 A12 M01 M02 M03 M04 M05 M06 M09,video/Frames.csv + video/Details.csv
+sources/Armor_26/frames/V2_10920.png,V2_10920,,面罩、颊架与下巴,闭合面罩的遮挡对照,闭合,,analysis/Armor_26/B001/Review.md · 补查 V2 原视频
+sources/Armor_26/frames/V2_11040.png,V2_11040,,面罩、颊架与下巴,斜前方查看面罩展开后的眼下支架,展开,,analysis/Armor_26/B001/Review.md · 补查 V2 原视频
+sources/Armor_26/frames/V2_11160.png,V2_11160,,面罩、颊架与下巴,偏侧方查看条身与下巴红叉的位置,展开,,analysis/Armor_26/B001/Review.md · 补查 V2 原视频
+sources/Armor_26/frames/V2_11220.png,V2_11220,,面罩、颊架与下巴,仰斜方查看眼下槽列,展开,,analysis/Armor_26/B001/Review.md · 补查 V2 原视频
+video/frames/V2_11340.jpg,V2_11340,K11,颊板外摆，下巴翻离面部,查看独立外甲打开后的面柱,展开,A03 A04 M25 M26 M27 M36,video/Frames.csv + video/Details.csv
+sources/Armor_26/frames/V2_11430.png,V2_11430,,面罩、颊架与下巴,左右对照分开的机械内脸和外甲组件,展开,,analysis/Armor_26/B001/Review.md · 补查 V2 原视频
+video/frames/V2_11824.jpg,V2_11824,K05,半成品能摆动，合体后再查约束,对照斜架三角孔与下臂,半装,A10 A11 A12 M01 M02 M03 M04 M05 M06 M09,video/Frames.csv + video/Details.csv
+video/frames/V2_11839.jpg,V2_11839,K05,半成品能摆动，合体后再查约束,改变半装框架夹角,摆动,A10 A11 A12 M01 M02 M03 M04 M05 M06 M09,video/Frames.csv + video/Details.csv
+video/frames/V2_11919.jpg,V2_11919,K05,半成品能摆动，合体后再查约束,对照摆臂端孔和横销,分离,A10 A11 A12 M01 M02 M03 M04 M05 M06 M09,video/Frames.csv + video/Details.csv
+video/frames/V2_11955.jpg,V2_11955,K05,半成品能摆动，合体后再查约束,核对异形孔及销端,局部特写,A10 A11 A12 M01 M02 M03 M04 M05 M06 M09,video/Frames.csv + video/Details.csv
+video/frames/V2_13443.jpg,V2_13443,K16,透明盖与轮架属于可选换装,把带轮支架接近胸门,试装,C11 C12 C13 M08 M13 M36,video/Frames.csv + video/Details.csv
+video/frames/V2_13521.jpg,V2_13521,K16,透明盖与轮架属于可选换装,将透明罩移至带轮胸门下方,试装,C11 C12 C13 M08 M13 M36,video/Frames.csv + video/Details.csv
+video/frames/V2_13560.jpg,V2_13560,K16,透明盖与轮架属于可选换装,单独拿出实体门板,拆下,C11 C12 C13 M08 M13 M36,video/Frames.csv + video/Details.csv
+video/frames/V2_13618.jpg,V2_13618,K16,透明盖与轮架属于可选换装,正面查看透明罩替代实体胸门,闭合,C11 C12 C13 M08 M13 M36,video/Frames.csv + video/Details.csv
+video/frames/V2_13677.jpg,V2_13677,K16,透明盖与轮架属于可选换装,掀起换装透明罩,上翻,C11 C12 C13 M08 M13 M36,video/Frames.csv + video/Details.csv
+video/frames/V2_13774.jpg,V2_13774,K16,透明盖与轮架属于可选换装,透明罩开启后拉出座舱,抽出,C11 C12 C13 M08 M13 M36,video/Frames.csv + video/Details.csv
+video/frames/V2_13850.jpg,V2_13850,K09,外天线与炮罩各有操作位置,侧看内外天线层次,展开,A07 A08 A09 M28 M29 M30 M33 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V2_13888.jpg,V2_13888,K09,外天线与炮罩各有操作位置,侧看炮罩和炮管间隙,展开,A07 A08 A09 M28 M29 M30 M33 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V2_13966.jpg,V2_13966,K11,颊板外摆，下巴翻离面部,对照合体金属色面部内构,展开,A03 A04 M25 M26 M27 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_01080.jpg,V3_01080,K22,换透明盖时核对瞄准镜去向,选装透明盖与瞄准镜 · 透明盖位于胸前,闭合,C01 M07 M08 M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_02592.jpg,V3_02592,K22,换透明盖时核对瞄准镜去向,选装透明盖与瞄准镜 · 从下沿抬起透明盖,过渡,C01 M07 M08 M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_02790.jpg,V3_02790,K22,换透明盖时核对瞄准镜去向,选装透明盖与瞄准镜 · 盖已打开，驾驶员露出,展开,C01 M07 M08 M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_03096.jpg,V3_03096,K17,保留半边外甲的展示姿态,半边展开 · 正面看两侧展开差异,半开,M24 M26 M27 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_03312.jpg,V3_03312,K17,保留半边外甲的展示姿态,半边展开 · 俯看顶盖与红管,展开,M24 M26 M27 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_03528.jpg,V3_03528,K17,保留半边外甲的展示姿态,半边展开 · 面罩下翻露出内构,展开,M24 M26 M27 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_03672.jpg,V3_03672,K17,保留半边外甲的展示姿态,半边展开 · 侧甲内面与颊板分层,半开,M24 M26 M27 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_03888.jpg,V3_03888,K17,保留半边外甲的展示姿态,半边展开 · 从背面看外甲间隙,半开,M24 M26 M27 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_04032.jpg,V3_04032,K17,保留半边外甲的展示姿态,半边展开 · 留半边的展示角度,半开,M24 M26 M27 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_05400.jpg,V3_05400,K22,换透明盖时核对瞄准镜去向,选装透明盖与瞄准镜 · 单独展示瞄准镜侧形,拆下,C01 M07 M08 M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_05490.jpg,V3_05490,K22,换透明盖时核对瞄准镜去向,选装透明盖与瞄准镜 · 对照瞄准镜与座位,特写,C01 M07 M08 M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_05570.jpg,V3_05570,K18,归位时先收侧甲，再关后盖,侧甲先收后盖再合 · 侧甲与上边留有楔形缝,展开,M25 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_05590.jpg,V3_05590,K18,归位时先收侧甲，再关后盖,侧甲先收后盖再合 · 先把侧甲向内送,过渡,M25 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_05610.jpg,V3_05610,K18,归位时先收侧甲，再关后盖,侧甲先收后盖再合 · 压平侧甲上沿,对位,M25 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_05649.jpg,V3_05649,K18,归位时先收侧甲，再关后盖,侧甲先收后盖再合 · 后盖仍离开侧甲,复位,M25 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_05682.jpg,V3_05682,K18,归位时先收侧甲，再关后盖,侧甲先收后盖再合 · 后盖沿接缝靠拢,过渡,M25 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_05728.jpg,V3_05728,K18,归位时先收侧甲，再关后盖,侧甲先收后盖再合 · 检查竖缝和横缝,闭合,M25 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_05770.jpg,V3_05770,K19,顶盖错台先查传感器后端,顶盖复位查后端落槽 · 白盖开启，红管外露,展开,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_05868.jpg,V3_05868,K19,顶盖错台先查传感器后端,顶盖复位查后端落槽 · 盖前端与前额交界,复位,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_06048.jpg,V3_06048,K19,顶盖错台先查传感器后端,顶盖复位查后端落槽 · 从侧面看盖面高差,错台,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_06198.jpg,V3_06198,K19,顶盖错台先查传感器后端,顶盖复位查后端落槽 · 重新翻开查看内部,重开,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_06324.jpg,V3_06324,K19,顶盖错台先查传感器后端,顶盖复位查后端落槽 · 金属色零件边缘凸起,特写,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_06450.jpg,V3_06450,K19,顶盖错台先查传感器后端,顶盖复位查后端落槽 · 后轴前方的承接区域,特写,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_06672.jpg,V3_06672,K20,颈杆脱出先定位失效端,颈杆球关节脱出 · 扶住灰色颈座,去头,F04 F05 F06 M17 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_06732.jpg,V3_06732,K20,颈杆脱出先定位失效端,颈杆球关节脱出 · 银杆与红色套筒,外露,F04 F05 F06 M17 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_06864.jpg,V3_06864,K20,颈杆脱出先定位失效端,颈杆球关节脱出 · 观察颈座与筒口间距,过渡,F04 F05 F06 M17 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_06993.jpg,V3_06993,K20,颈杆脱出先定位失效端,颈杆球关节脱出 · 俯看四角与中间双杆,外露,F04 F05 F06 M17 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_07104.jpg,V3_07104,K20,颈杆脱出先定位失效端,颈杆球关节脱出 · 侧视颈座下方,特写,F04 F05 F06 M17 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_07248.jpg,V3_07248,K20,颈杆脱出先定位失效端,颈杆球关节脱出 · 作者说明仅其中一根,外露,F04 F05 F06 M17 M18 M19 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_07350.jpg,V3_07350,K21,整头脱落与颈杆脱球分开查,整头对接颈座 · 头与身架分离,拆下,F12 M18 M29 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_07470.jpg,V3_07470,K21,整头脱落与颈杆脱球分开查,整头对接颈座 · 颈座朝上，观察两侧凸缘,特写,F12 M18 M29 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_07560.jpg,V3_07560,K21,整头脱落与颈杆脱球分开查,整头对接颈座 · 头架靠近颈座,对位,F12 M18 M29 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_07670.jpg,V3_07670,K21,整头脱落与颈杆脱球分开查,整头对接颈座 · 接合面仍可见,分离,F12 M18 M29 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_07740.jpg,V3_07740,K21,整头脱落与颈杆脱球分开查,整头对接颈座 · 托住头部沿座接入,接入,F12 M18 M29 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_07860.jpg,V3_07860,K21,整头脱落与颈杆脱球分开查,整头对接颈座 · 装回后检查居中,装好,F12 M18 M29 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V3_08280.jpg,V3_08280,K22,换透明盖时核对瞄准镜去向,选装透明盖与瞄准镜 · 左为透明盖，右为实体门,对照,C01 M07 M08 M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00029.jpg,V4_00029,K23,从胸门下沿起手，绕上沿掀开,胸门上翻 · 胸门直立，蓝色前缘在上,闭合,M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00060.jpg,V4_00060,K23,从胸门下沿起手，绕上沿掀开,胸门上翻 · 扶住肩部，捏住门底,起手,M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00077.jpg,V4_00077,K23,从胸门下沿起手，绕上沿掀开,胸门上翻 · 门下沿先离开胸口,过渡,M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00089.jpg,V4_00089,K23,从胸门下沿起手，绕上沿掀开,胸门上翻 · 门板斜展,过渡,M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00106.jpg,V4_00106,K23,从胸门下沿起手，绕上沿掀开,胸门上翻 · 门板接近水平,展开,M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00115.jpg,V4_00115,K23,从胸门下沿起手，绕上沿掀开,胸门上翻 · 舱仍在后方,展开,M13 M14 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00125.jpg,V4_00125,K24,手换到座部，滑舱沿中线前移,滑舱前拉 · 门下方换手,后位,M07 M08 M09 M10 M11 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00134.jpg,V4_00134,K24,手换到座部，滑舱沿中线前移,滑舱前拉 · 指尖接触座部前端,起手,M07 M08 M09 M10 M11 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00142.jpg,V4_00142,K24,手换到座部，滑舱沿中线前移,滑舱前拉 · 座部开始离开格架,过渡,M07 M08 M09 M10 M11 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00150.jpg,V4_00150,K24,手换到座部，滑舱沿中线前移,滑舱前拉 · 前端伸出量增大,过渡,M07 M08 M09 M10 M11 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00161.jpg,V4_00161,K24,手换到座部，滑舱沿中线前移,滑舱前拉 · 露出滑动部下沿,过渡,M07 M08 M09 M10 M11 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00178.jpg,V4_00178,K24,手换到座部，滑舱沿中线前移,滑舱前拉 · 手移开后保持前位,前位,M07 M08 M09 M10 M11 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00192.jpg,V4_00192,K25,背部先拨下方长片,背部长片下翻 · 对照两侧灰色长片,闭合,F01 M01 M03 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V4_00201.jpg,V4_00201,K25,背部先拨下方长片,背部长片下翻 · 指尖伸到金色圆饰下,起手,F01 M01 M03 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V4_00211.jpg,V4_00211,K25,背部先拨下方长片,背部长片下翻 · 从内缘向外拨,过渡,F01 M01 M03 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V4_00219.jpg,V4_00219,K25,背部先拨下方长片,背部长片下翻 · 长片下端已离开红柱,过渡,F01 M01 M03 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V4_00229.jpg,V4_00229,K25,背部先拨下方长片,背部长片下翻 · 长片呈托板状,展开,F01 M01 M03 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V4_00244.jpg,V4_00244,K25,背部先拨下方长片,背部长片下翻 · 上方弧罩仍闭合,展开,F01 M01 M03 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V4_00246.jpg,V4_00246,K26,背部再翻弧罩，露出带纹圆筒,背部弧罩翻开 · 下片打开，上罩未动,闭合,F01 M01 M03 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V4_00258.jpg,V4_00258,K26,背部再翻弧罩，露出带纹圆筒,背部弧罩翻开 · 手指从上沿接近,起手,F01 M01 M03 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V4_00267.jpg,V4_00267,K26,背部再翻弧罩，露出带纹圆筒,背部弧罩翻开 · 接触弧罩顶边,起手,F01 M01 M03 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V4_00273.jpg,V4_00273,K26,背部再翻弧罩，露出带纹圆筒,背部弧罩翻开 · 罩体向下翻离圆柱,过渡,F01 M01 M03 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V4_00282.jpg,V4_00282,K26,背部再翻弧罩，露出带纹圆筒,背部弧罩翻开 · 圆筒竖纹露出,展开,F01 M01 M03 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V4_00291.jpg,V4_00291,K26,背部再翻弧罩，露出带纹圆筒,背部弧罩翻开 · 对侧外罩保持闭合,展开,F01 M01 M03 M20 M21 M22 M23,video/Frames.csv + video/Details.csv
+video/frames/V4_00298.jpg,V4_00298,K27,后脑白盖下翻，内部双框留位,后脑盖下翻 · 后盖合起，观察中央竖线,闭合,A02 M25 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00305.jpg,V4_00305,K27,后脑白盖下翻，内部双框留位,后脑盖下翻 · 上缘离开后箍,起手,A02 M25 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00312.jpg,V4_00312,K27,后脑白盖下翻，内部双框留位,后脑盖下翻 · 露出左右金属纹面,过渡,A02 M25 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00318.jpg,V4_00318,K27,后脑白盖下翻，内部双框留位,后脑盖下翻 · 白盖经过斜开位,过渡,A02 M25 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00326.jpg,V4_00326,K27,后脑白盖下翻，内部双框留位,后脑盖下翻 · 盖内表面转向上方,展开,A02 M25 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00337.jpg,V4_00337,K27,后脑白盖下翻，内部双框留位,后脑盖下翻 · 下翻后停在黄领上方,展开,A02 M25 M31 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00346.jpg,V4_00346,K28,侧甲前缘先离开，耳部逐步露出,百叶侧甲外摆 · 手握有百叶孔的白侧甲,闭合,A06 M25 M31 M32 M33 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00358.jpg,V4_00358,K28,侧甲前缘先离开，耳部逐步露出,百叶侧甲外摆 · 前缘开始离开颊板,起手,A06 M25 M31 M32 M33 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00370.jpg,V4_00370,K28,侧甲前缘先离开，耳部逐步露出,百叶侧甲外摆 · 炮罩下方形成开缝,过渡,A06 M25 M31 M32 M33 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00383.jpg,V4_00383,K28,侧甲前缘先离开，耳部逐步露出,百叶侧甲外摆 · 露出耳部圆件与金属层,过渡,A06 M25 M31 M32 M33 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00404.jpg,V4_00404,K28,侧甲前缘先离开，耳部逐步露出,百叶侧甲外摆 · 侧甲移至耳部外侧,展开,A06 M25 M31 M32 M33 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00421.jpg,V4_00421,K28,侧甲前缘先离开，耳部逐步露出,百叶侧甲外摆 · 后端连接仍在头后方,展开,A06 M25 M31 M32 M33 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00426.jpg,V4_00426,K29,额部起手时，先看眉檐下方的缝,外天线起手托眉檐 · 侧甲已开，手伸向眉檐,闭合,A08 A09 M27 M28 M29 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00439.jpg,V4_00439,K29,额部起手时，先看眉檐下方的缝,外天线起手托眉檐 · 一手稳住炮罩一侧,起手,A08 A09 M27 M28 M29 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00452.jpg,V4_00452,K29,额部起手时，先看眉檐下方的缝,外天线起手托眉檐 · 从红色额心下方托住,起手,A08 A09 M27 M28 M29 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00462.jpg,V4_00462,K29,额部起手时，先看眉檐下方的缝,外天线起手托眉檐 · 眉檐下出现空隙,过渡,A08 A09 M27 M28 M29 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00472.jpg,V4_00472,K29,额部起手时，先看眉檐下方的缝,外天线起手托眉檐 · 手移开看眼窗下沿,开缝,A08 A09 M27 M28 M29 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00479.jpg,V4_00479,K29,额部起手时，先看眉檐下方的缝,外天线起手托眉檐 · 金属细节仍露在面罩上方,开缝,A08 A09 M27 M28 M29 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00489.jpg,V4_00489,K30,外天线前移后露出内层双翼,外天线前移 · 再捏住红色额心,起手,A08 A09 M28 M29 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00533.jpg,V4_00533,K30,外天线前移后露出内层双翼,外天线前移 · 另一手固定白色头架,过渡,A08 A09 M28 M29 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00584.jpg,V4_00584,K30,外天线前移后露出内层双翼,外天线前移 · 额心被手遮住,过渡,A08 A09 M28 M29 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00610.jpg,V4_00610,K30,外天线前移后露出内层双翼,外天线前移 · 外翼根部与内翼错开,过渡,A08 A09 M28 M29 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00633.jpg,V4_00633,K30,外天线前移后露出内层双翼,外天线前移 · 外翼向前，内层尖端露出,前位,A08 A09 M28 M29 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00662.jpg,V4_00662,K30,外天线前移后露出内层双翼,外天线前移 · 额心后方可见灰色双孔,前位,A08 A09 M28 M29 M34 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00677.jpg,V4_00677,K31,顶盖后翻后，前窗再向前放低,顶盖上掀与前额窗放低 · 外天线已前移，手到顶盖,起手,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00686.jpg,V4_00686,K31,顶盖后翻后，前窗再向前放低,顶盖上掀与前额窗放低 · 后方白盖向上抬,过渡,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00700.jpg,V4_00700,K31,顶盖后翻后，前窗再向前放低,顶盖上掀与前额窗放低 · 顶盖竖起，红色前窗仍朝前,展开,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00730.jpg,V4_00730,K31,顶盖后翻后，前窗再向前放低,顶盖上掀与前额窗放低 · 指尖转到前窗上沿,起手,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00758.jpg,V4_00758,K31,顶盖后翻后，前窗再向前放低,顶盖上掀与前额窗放低 · 前窗倾斜，背后红管显露,过渡,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00769.jpg,V4_00769,K32,白炮罩翻起，炮管仍留在头架,头炮罩展开 · 白罩仍包住金属炮口,闭合,A05 A07 M30 M33 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00776.jpg,V4_00776,K31,顶盖后翻后，前窗再向前放低,顶盖上掀与前额窗放低 · 前窗放低，后盖仍立起,低位,F08 M24 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00782.jpg,V4_00782,K32,白炮罩翻起，炮管仍留在头架,头炮罩展开 · 手指接近两侧外罩,起手,A05 A07 M30 M33 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00790.jpg,V4_00790,K32,白炮罩翻起，炮管仍留在头架,头炮罩展开 · 白罩抬离炮管,过渡,A05 A07 M30 M33 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00797.jpg,V4_00797,K32,白炮罩翻起，炮管仍留在头架,头炮罩展开 · 圆孔与炮口错开,过渡,A05 A07 M30 M33 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00808.jpg,V4_00808,K32,白炮罩翻起，炮管仍留在头架,头炮罩展开 · 两只罩抬起，内侧露出,展开,A05 A07 M30 M33 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00842.jpg,V4_00842,K32,白炮罩翻起，炮管仍留在头架,头炮罩展开 · 松手后对照炮罩内面和炮管,展开,A05 A07 M30 M33 M35,video/Frames.csv + video/Details.csv
+video/frames/V4_00858.jpg,V4_00858,K33,侧甲已让开，再展开面颊窄板,窄颊板外摆 · 大侧甲已开，中央面罩仍合,闭合,A03 A04 M26 M27 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00863.jpg,V4_00863,K33,侧甲已让开，再展开面颊窄板,窄颊板外摆 · 指尖靠近眼窗下侧,起手,A03 A04 M26 M27 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00869.jpg,V4_00869,K33,侧甲已让开，再展开面颊窄板,窄颊板外摆 · 窄颊板边缘出现黑缝,过渡,A03 A04 M26 M27 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00876.jpg,V4_00876,K33,侧甲已让开，再展开面颊窄板,窄颊板外摆 · 颊板向外移开,过渡,A03 A04 M26 M27 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00887.jpg,V4_00887,K33,侧甲已让开，再展开面颊窄板,窄颊板外摆 · 金属肋纹显露,展开,A03 A04 M26 M27 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00900.jpg,V4_00900,K33,侧甲已让开，再展开面颊窄板,窄颊板外摆 · 正视确认两颊与中央分离,展开,A03 A04 M26 M27 M32 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00903.jpg,V4_00903,K34,白面罩随红下巴翻到颈前,中央面罩和红下巴下翻 · 面罩居中，两颊已开,闭合,A03 A04 M25 M26 M27 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00914.jpg,V4_00914,K34,白面罩随红下巴翻到颈前,中央面罩和红下巴下翻 · 手指从面罩上沿施力,起手,A03 A04 M25 M26 M27 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00921.jpg,V4_00921,K34,白面罩随红下巴翻到颈前,中央面罩和红下巴下翻 · 面罩上端离开眼窗,过渡,A03 A04 M25 M26 M27 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00930.jpg,V4_00930,K34,白面罩随红下巴翻到颈前,中央面罩和红下巴下翻 · 中央金属格栅逐步露出,过渡,A03 A04 M25 M26 M27 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00946.jpg,V4_00946,K34,白面罩随红下巴翻到颈前,中央面罩和红下巴下翻 · 白壳内面朝上,展开,A03 A04 M25 M26 M27 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00964.jpg,V4_00964,K35,全开近景核对面部前后层次,全开面部层次 · 松手前看红色下颌连接,全开,M25 M26 M27 M28 M29 M30 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00974.jpg,V4_00974,K34,白面罩随红下巴翻到颈前,中央面罩和红下巴下翻 · 下巴悬在双杆前方,展开,A03 A04 M25 M26 M27 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00982.jpg,V4_00982,K35,全开近景核对面部前后层次,全开面部层次 · 正面比较两侧露出宽度,全开,M25 M26 M27 M28 M29 M30 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_00997.jpg,V4_00997,K35,全开近景核对面部前后层次,全开面部层次 · 正面确认眼窗与内构中线,全开,M25 M26 M27 M28 M29 M30 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_01007.jpg,V4_01007,K35,全开近景核对面部前后层次,全开面部层次 · 斜面看颊板和炮管,全开,M25 M26 M27 M28 M29 M30 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_01045.jpg,V4_01045,K35,全开近景核对面部前后层次,全开面部层次 · 从侧前方看耳部空隙,全开,M25 M26 M27 M28 M29 M30 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_01088.jpg,V4_01088,K35,全开近景核对面部前后层次,全开面部层次 · 比较下翻面罩与黄领距离,全开,M25 M26 M27 M28 M29 M30 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_01110.jpg,V4_01110,K36,全开转台检查门、头甲与底座,全开转台 · 斜前方看胸门与座舱,全开,M08 M13 M14 M19 M21 M22 M23 M24 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_01175.jpg,V4_01175,K36,全开转台检查门、头甲与底座,全开转台 · 前方看侧甲宽度,全开,M08 M13 M14 M19 M21 M22 M23 M24 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_01220.jpg,V4_01220,K36,全开转台检查门、头甲与底座,全开转台 · 正面看头胸中线,全开,M08 M13 M14 M19 M21 M22 M23 M24 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_01304.jpg,V4_01304,K36,全开转台检查门、头甲与底座,全开转台 · 另一斜向看门板突出量,全开,M08 M13 M14 M19 M21 M22 M23 M24 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_01420.jpg,V4_01420,K36,全开转台检查门、头甲与底座,全开转台 · 侧面看前门和后脑盖,全开,M08 M13 M14 M19 M21 M22 M23 M24 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv
+video/frames/V4_01511.jpg,V4_01511,K36,全开转台检查门、头甲与底座,全开转台 · 侧后方看领框后缘与后盖,全开,M08 M13 M14 M19 M21 M22 M23 M24 M32 M33 M34 M35 M36,video/Frames.csv + video/Details.csv

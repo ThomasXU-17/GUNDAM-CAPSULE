@@ -1,7 +1,7 @@
 """Map the print audit to the manual's subassemblies and sample rigid motions.
 
 Run verify.py in Blender first. Only the generated CSVs in
-references/assembly and the ignored print_audit cache are written.
+references/data/engineering/assembly and the ignored print_audit cache are written.
 """
 import sys
 
@@ -26,7 +26,7 @@ from print_audit import np
 from solid_check import clusters, required_interfaces
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'references/assembly'
+OUT = ROOT / 'references/data/engineering/assembly'
 
 
 def write_table(filename, rows):
@@ -614,7 +614,7 @@ def main():
     print(len(steps), 'steps,', len(pairs), 'records,', len(paths), 'samples,', len(gaps), 'gap tests')
     if (pairs or any(not s['passed'] for s in stages) or any(not g['near'] for g in gaps)
             or any(p['hit_count'] for p in paths)):
-        raise SystemExit('Assembly checks failed. See references/assembly/*.csv.')
+        raise SystemExit('Assembly checks failed. See references/data/engineering/assembly/*.csv.')
 
 
 if __name__ == '__main__':
