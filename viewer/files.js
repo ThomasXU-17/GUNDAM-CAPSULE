@@ -52,6 +52,7 @@ export function savePage(state, name, local) {
     local ? json('record', {}) : byId('record').outerHTML, json('start', state),
     local ? json('library', null) : byId('library').outerHTML,
     local ? json('models', { Local: local }) : byId('models').outerHTML,
+    local ? '' : byId('referencePhotos')?.outerHTML || '',
     byId('runtime').outerHTML, byId('licenses').outerHTML, '</body></html>'
   ];
   download(new Blob(page, { type: 'text/html;charset=utf-8' }), name + '.html');

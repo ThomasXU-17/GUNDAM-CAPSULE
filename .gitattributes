@@ -22,6 +22,7 @@
 /viewer/*.sh text eol=lf
 /.github/workflows/*.yml text eol=lf
 # These records have byte-level seals. Keep original line endings on every platform.
+/references/data/research/corrections/**/.gitkeep text eol=lf
 /references/data/research/reports/**/*.md -text
 /references/data/research/batches/**/*.md -text
 /references/data/research/batches/**/*.json -text

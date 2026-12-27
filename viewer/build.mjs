@@ -13,13 +13,16 @@ const args = process.argv.slice(2);
 const version = args.find(a => !a.startsWith('--'));
 const freeze = args.includes('--milestone');
 const draft = args.includes('--draft-guide');
+const review = args.includes('--review');
+const localPhotos = args.includes('--local-photos');
+assert.ok(!localPhotos || !(freeze || review || draft), 'Local photos require a separate private build');
 assert.ok(!(draft && freeze), 'A draft cannot replace the release');
 const data = instructions(draft);
 const inputs = sources(version, data);
 const cache = join(root, 'cache/viewer');
-const review = args.includes('--review');
 assert.ok(!review || !(freeze || draft), 'A review requires the checked guide and a separate output');
-const directory = freeze ? 'release' : review ? 'cache/viewer/review' : 'exports';
+const directory = localPhotos ? 'cache/viewer/local-photos'
+  : freeze ? 'release' : review ? 'cache/viewer/review' : 'exports';
 const output = join(root, directory, 'index.html');
 if (freeze || existsSync(join(root, '.git'))) checkHistory(version);
 if (freeze && existsSync(output)) {
@@ -104,6 +107,15 @@ async function makeData() {
   return output;
 }
 
+// Keep private originals out of the shared model cache and public builds.
+function packReferences() {
+  const photos = execFileSync(process.env.PYTHON || 'python', ['-B', '-X', 'utf8', '-m', 'references.script.export.viewer'], {
+    cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, windowsHide: true
+  });
+  return '<script type="application/json" id="referencePhotos">' + photos.replace(/</g, '\\u003c') + '</script>';
+}
+
+const references = localPhotos ? packReferences() : '';
 const { record, models, packed } = await makeData();
 const bundle = await build({
   entryPoints: [join(root, 'viewer/main.js')], bundle: true, write: false, format: 'iife',
@@ -118,6 +130,7 @@ const css = read('viewer/style.css').toString().replace(/__FONT_(\d)__/g, (_, in
 });
 const blocks = {
   TITLE: 'RX-78-2 · GUNDAM CAPSULE · ' + version,
+  REFERENCES: references,
   CSS: css, JS: bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script'),
   LIBRARY: JSON.stringify(packed), RECORD: JSON.stringify(record), MODELS: JSON.stringify(models), START: '{}',
   LICENSES: licenses.map(f => f + '\n' + modules(f).toString()).join('\n\n')

@@ -6,6 +6,7 @@ import { showPartActions } from './part-actions.js';
 import { destination } from './guide-link.js';
 import { download, encode, savePage, unpack } from './files.js';
 import { gallery } from './plate.js';
+import { photoPanel } from './photos.js';
 import { label } from './labels.js';
 import { language, setLanguage, t, ViewerError } from './i18n.js';
 import { isReleaseTag } from './version.mjs';
@@ -24,6 +25,7 @@ guide.routes=new Changeover(guide,models,async({mode:target,cursor})=>{
   guide.select(cursor.step,cursor);
 });
 const plate = gallery($('sheet'), $('plate'));
+const photos = $('referencePhotos') && photoPanel($('referencePhotos'));
 const coarse = matchMedia('(pointer: coarse)');
 const standalone = !!models.Local;
 let viewer, mode, local, light = 'soft', still = false, busy = false, noGL = false, notice;
@@ -68,6 +70,7 @@ for (const key of Object.keys(record.sources || {})) {
 
 function updateText() {
   if (!mode) return;
+  $('save').title = t(photos && !local ? 'savePhotos' : 'saveTitle');
   $('kitName').textContent = t(local ? 'local' : mode);
   $('count').textContent = local ? '' : t('count', { n: current().ids.length });
   document.title = local ? local.name + ' · ' + t('live') : 'RX-78-2 · ' + t(mode) + ' · ' + record.version;
@@ -266,6 +269,7 @@ function split(value) {
 function reflectParts() {
   const part = viewer?.parts.get(viewer.selected);
   $('selected').hidden = still || guide.open || !part;
+  photos?.select(!local && !$('selected').hidden && viewer.isolated ? part : null);
   $('amount').disabled = !!viewer?.isolated;
   for (const el of all('#neck button,#pitch')) el.disabled=!!viewer?.isolated;
   if (part) {
@@ -361,6 +365,7 @@ function restoreParts() {
 }
 
 function reset() {
+  if (photos?.isOpen()) return setView('hero');
   if (guide.open) return guide.stage?.fit();
   if (still) return plate.reset();
   if (!viewer?.group) return;
@@ -418,6 +423,7 @@ async function load(key, custom = null, state = {}) {
       markAngle(state.manualView ? null : state.pose?.angle || 'hero');
     }
     renderMode(state.still || noGL, state.walk, state.cursor);
+    if (state.photo) photos?.open(state.photo);
     if (state.spin && !still && !guide.open) spin(true);
     note(noGL && !guide.open ? 'fallback' : '', 6000);
   } catch (error) {
@@ -451,12 +457,13 @@ $('save').onclick = () => {
   const live = guide.stage?.live;
   const state = { mode, language, light, still, walk:!!guide.open,
     cursor:guide.open ? guide.snapshot() : undefined,
+    photo:photos?.snapshot(),
     pose: live?.pose || viewer?.pose(), amount: Number($('amount').value),
     pitch:current()?.pitch ? Number($('pitch').value) : undefined, linkage:!!viewer?.linkage,
     hidden: [...(viewer?.hidden || [])], selected: live?.selected || viewer?.selected, isolated: !!viewer?.isolated,
     spin: viewer?.orbit.autoRotate, manualView: !document.querySelector('#presets [aria-pressed=true]') };
   savePage(state, filename(), local);
-  note('saved');
+  note(photos && !local ? 'savedPhotos' : 'saved');
 };
 $('getPlate').onclick = async () => {
   const bytes = await unpack(current().plate, false);
@@ -490,7 +497,7 @@ function zoom(factor) {
 }
 
 function fullState() {
-  const isFull = !!document.fullscreenElement || $('stage').classList.contains('enlarged');
+  const isFull = !!document.fullscreenElement || $('workbench').classList.contains('enlarged');
   icon($('full'), isFull ? 'compress' : 'expand');
   $('full').title = t(isFull ? 'exitFullscreen' : 'fullscreen');
   $('full').setAttribute('aria-label', $('full').title);
@@ -498,9 +505,9 @@ function fullState() {
 $('full').onclick = async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
-    else if ($('stage').classList.contains('enlarged')) $('stage').classList.remove('enlarged');
-    else await $('stage').requestFullscreen();
-  } catch { $('stage').classList.toggle('enlarged'); }
+    else if ($('workbench').classList.contains('enlarged')) $('workbench').classList.remove('enlarged');
+    else await $('workbench').requestFullscreen();
+  } catch { $('workbench').classList.toggle('enlarged'); }
   fullState();
 };
 document.addEventListener('fullscreenchange', fullState);
@@ -521,8 +528,9 @@ $('view').onkeydown = e => {
 };
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
-  if ($('stage').classList.contains('enlarged')) {
-    $('stage').classList.remove('enlarged');
+  if (photos?.isOpen()) return photos.close();
+  if ($('workbench').classList.contains('enlarged')) {
+    $('workbench').classList.remove('enlarged');
     fullState();
   } else if (!$('catalog').hidden) showCatalog(false);
   else select(null);

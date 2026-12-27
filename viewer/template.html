@@ -72,6 +72,7 @@
     </div>
   </header>
   <main>
+    <div id="workbench">
     <section id="stage" data-aria="stage" data-light="soft">
       <canvas id="view" tabindex="0" data-aria="canvas"></canvas>
       <div id="heading">
@@ -137,6 +138,7 @@
         <button id="clear" class="icon" data-aria="clear" data-title="clear"><svg><use href="#close"/></svg></button>
         <div class="part-actions">
           <button id="isolate"><svg><use href="#focus"/></svg><span data-text="isolate"></span></button>
+          <button id="partPhotos" hidden aria-controls="photos" aria-expanded="false"><svg><use href="#photo"/></svg><span></span></button>
           <button id="partGuide" aria-haspopup="dialog" data-title="partSteps" data-aria="partSteps"><svg><use href="#book"/></svg><span data-text="partNav"></span></button>
           <button id="hidePart"><svg><use href="#hidden"/></svg><span data-text="hide"></span></button>
         </div>
@@ -155,6 +157,31 @@
       </div>
       <button id="reveal" class="btn" hidden></button>
     </section>
+    <div id="photoDivider" hidden tabindex="0" role="separator" aria-controls="stage photos" data-aria="adjustSplit" data-title="adjustSplit"></div>
+    <section id="photos" hidden data-aria="photos">
+      <div class="photoHead">
+        <h3 data-text="photos"></h3>
+        <output id="photoCount"></output>
+        <button id="photoBoxes" aria-pressed="true" data-text="boxes"></button>
+        <button class="icon" id="photoClose" data-aria="closePhotos" data-title="closePhotos"><svg><use href="#close"/></svg></button>
+      </div>
+      <div id="photoViewport" tabindex="0" data-aria="photoControls">
+        <div id="photoPaper" hidden></div>
+        <p id="photoError" hidden role="status" data-text="photoError"></p>
+      </div>
+      <div class="photoBar">
+        <button class="icon" id="photoPrev" data-aria="prevPhoto" data-title="prevPhoto"><svg class="flip"><use href="#arrow"/></svg></button>
+        <div id="photoCredit" aria-live="polite"><strong></strong><span></span></div>
+        <button class="icon" id="photoNext" data-aria="nextPhoto" data-title="nextPhoto"><svg><use href="#arrow"/></svg></button>
+        <div class="photoZoom">
+          <button class="icon" id="photoMinus" data-aria="zoomOut" data-title="zoomOut"><svg><use href="#minus"/></svg></button>
+          <button id="photoFit" data-aria="fitPhoto" data-title="fitPhoto">1×</button>
+          <button class="icon" id="photoPlus" data-aria="zoomIn" data-title="zoomIn"><svg><use href="#plus"/></svg></button>
+        </div>
+      </div>
+      <div id="photoStrip" role="group" data-aria="photoStrip"></div>
+    </section>
+    </div>
     <section id="gPaperDock" data-aria="sideBySide" hidden>
       <div class="paperTools">
         <button class="icon" id="dockPrev" data-aria="prevStep" data-title="prevStep"><svg class="flip"><use href="#arrow"/></svg></button>
@@ -409,6 +436,7 @@
 <script type="application/json" id="published">[]</script>
 <script type="application/json" id="library">__LIBRARY__</script>
 <script type="application/json" id="models">__MODELS__</script>
+__REFERENCES__
 <script id="runtime">__JS__</script>
 <script type="text/plain" id="licenses">__LICENSES__</script>
 </body>
