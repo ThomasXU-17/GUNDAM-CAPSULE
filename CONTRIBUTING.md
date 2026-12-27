@@ -144,7 +144,16 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 **当前正式版 v0.3.6**　[打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [版本目录](README.md#版本与下载)
 
-[v0.3.6 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.6) 提供单文件网页和完整 Blender 工程包。核对时按 [v0.3.6 标签](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.3.6) 比较，工程包内四个检查点共用同一个 `assets/Parts.blend`。
+2026-12-27（UTC+8）核对了 [v0.3.6 标签](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.3.6) 对应的提交 [`5436957`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/commit/5436957eb002d10a8aa1403e53a1803c55aa6a28)、[附件发布记录](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/actions/runs/52060150028)和 [Pages 部署记录](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/actions/runs/52061157573)。[正式发行页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.6) 的两个附件均已下载并校验。
+
+| Release 附件 | 下载字节数 | SHA-256 |
+| --- | ---: | --- |
+| [index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.6/index.html) | 32,697,342 | `8b5611148c721f2dfa1af25da75a5375c486534a7d549c1d16550274355737dc` |
+| [Blender.zip](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.6/Blender.zip) | 102,814,783 | `e786f538a3924c365e8649dc1c7d99c79c440ce31732166a37c7e584d958ab34` |
+
+离线网页与标签文件逐字节一致。工程包的 60 个文件中，59 个与标签内对应文件逐字节一致，另一个是打包脚本生成的双语使用说明。解压后用 Blender 5.3.1 重新打开四个工程，确认按相对路径加载了同一份 `assets/Parts.blend`，共 113 份几何母件。外甲、内构、驾驶舱、合体分别装入 47、37、40、113 件。
+
+[首页](https://thomasxu-17.github.io/GUNDAM-CAPSULE/)默认进入 [v0.3.6](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/)。八个版本可通过左上角版本号切换。[Pages 归档](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/4e95aeb2b110b639697579861f2ff67f8dba4e10)中，正式版网页与 Release 附件仅相差版本菜单。v0.2.0 和 v0.3.2 至 v0.3.5 的工程快照以固定提交和 SHA-256 校验，原始记录保留在 `main` 历史中。v0.3.1 的颈部联动在本地开发，随 v0.3.6 发布。
 
 ### 历史核对
 
