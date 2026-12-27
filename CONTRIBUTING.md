@@ -142,7 +142,11 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 ## 网页与发行版
 
-**当前正式版 v0.3.0**　[打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [版本目录](README.md#版本与下载)
+**当前正式版 v0.3.6**　[打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [版本目录](README.md#版本与下载)
+
+[v0.3.6 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.6) 提供单文件网页和完整 Blender 工程包。核对时按 [v0.3.6 标签](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.3.6) 比较，工程包内四个检查点共用同一个 `assets/Parts.blend`。
+
+### 历史核对
 
 2026-12-26（UTC+8）完成核对。[v0.3.0 标签](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.3.0) 对应 [`91e48d1`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/commit/91e48d1dfe6f215a769d48b2a5100880f41a8b2c)。[附件发布记录](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/actions/runs/51924143709)和 [Pages 部署记录](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/actions/runs/51925149475)均已通过。从首页切换至三个版本，合体装入数按新到旧分别为 111、108 和 98。
 
@@ -155,10 +159,12 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 | 入口 | 版本信息 |
 | --- | --- |
-| [v0.3.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.0) · [固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/) | [离线网页](release/index.html) 包含外甲 47 件、内构 35 件、驾驶舱 40 件和合体 111 件。另见[装拆和换装](references/Mechanisms.md)及[四张七视图](previews/v0.3.0/)。 |
+| [v0.3.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.0) · [固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/) | [离线网页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.0/index.html) 包含外甲 47 件、内构 35 件、驾驶舱 40 件和合体 111 件。另见[装拆和换装](references/Mechanisms.md)及[四张七视图](previews/v0.3.0/)。 |
 | [v0.2.0 历史快照](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.2.0/) | [原始提交](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/cbf5f113a0d6c8212c98829b028a2762bd0d7c0c) 内的网页按固定 SHA-256 校验后加入版本菜单，未补发历史 Release。 |
 | [v0.1.0 Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.1.0) · [下载 index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.1.0/index.html) | 标签 [`v0.1.0`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.1.0) 指向提交 [`6664f77`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/commit/6664f7746678a49257cc2f6250d7042c9cf20777)。下载的附件与标签内的网页逐字节一致，SHA-256 为 `093fed4a5606fa0cf6dc968e6cf7de3d2d83af8f704ba2c40598cfa6f3f80ee5`。 |
 | [GitHub Pages](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [v0.1.0 固定链接](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.1.0/) | 已验证匿名访问。根路径进入最新版，固定链接打开对应版本。可直接用「保存网页」下载离线副本。详见[部署说明](viewer/README.md#在线浏览)。 |
+
+### 发行流程
 
 用浏览器离线打开 `index.html`，可按 ID 查询零件、单独查看、展开装配或对照七视图。反馈问题时附上左上角显示的版本、工程哈希前缀和视角截图。网页只装入可见件，驾驶舱备用瞄准镜请切到 Combined 查看。网页网格经过压缩，测量与打印请回到建模源码。
 
@@ -166,9 +172,9 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 | 环节 | 维护者的操作与验收 |
 | --- | --- |
-| 准备新版本 | 按[版本号约定](#版本号约定)确定标签。下例假设在 `v0.3.0` 后只改脸型，使用 `v0.3.1`。工程和清单只用装配名。验证四套工程后，在新的 `previews/v0.3.1/` 生成四张七视图。按[网页构建说明](viewer/README.md)用 `npm ci --prefix viewer` 安装依赖。 |
-| 试做网页 | 用 `npm run build --prefix viewer -- v0.3.1` 写入 `exports/index.html`，用 `npm test --prefix viewer` 检查交互与离线打开。 |
-| 核对附件 | 用 `npm run milestone --prefix viewer -- v0.3.1` 生成 `release/index.html`。用 `npm run verify --prefix viewer -- v0.3.1` 和 `npm test --prefix viewer -- --release` 检查实际附件。验证初始版时使用 `v0.1.0`。 |
+| 准备新版本 | 按[版本号约定](#版本号约定)确定标签。下例假设在 `v0.3.6` 后只改脸型，使用 `v0.3.7`。工程和清单只用装配名。验证四套工程后，在新的 `previews/v0.3.7/` 生成四张七视图。按[网页构建说明](viewer/README.md)用 `npm ci --prefix viewer` 安装依赖。 |
+| 试做网页 | 用 `npm run build --prefix viewer -- v0.3.7` 写入 `exports/index.html`，用 `npm test --prefix viewer` 检查交互与离线打开。 |
+| 核对附件 | 用 `npm run milestone --prefix viewer -- v0.3.7` 生成 `release/index.html`。用 `npm run verify --prefix viewer -- v0.3.7` 和 `npm test --prefix viewer -- --release` 检查实际附件。验证初始版时使用 `v0.1.0`。 |
 | 发布与回查 | 用同名标签指向包含模型、清单、图版和网页的提交。推送标签将触发[发布工作流](.github/workflows/viewer.yml)。从 Release 下载 `index.html`，离线打开并对照编号、零件数和哈希。更新上表的核对日期和链接。修订时发布新版本。 |
 
 日常模型 PR 不发标签。工作流核验附件后会更新 `gh-pages` 分支，并从 `main` 发起 Pages 部署。本仓库的 Pages 环境限制了标签部署。按[在线浏览说明](viewer/README.md#在线浏览)从 `main` 部署，再实际打开根路径和版本链接，确认匿名访问可用。
