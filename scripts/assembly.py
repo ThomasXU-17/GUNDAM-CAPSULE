@@ -3,6 +3,9 @@ import bpy
 from mathutils import Vector
 from bpy.props import EnumProperty
 
+def pitch_control(scene):
+    return scene.objects.get('Neck Pitch') if scene.get('AssemblyMode') in ('Frame','Combined') else None
+
 def pieces(scene):
     return [o for o in scene.objects if 'part_id' in o and not o.hide_render]
 
@@ -36,6 +39,12 @@ class RX78_OT_arrange(bpy.types.Operator):
         return context.mode=='OBJECT' and 'AssemblyMode' in context.scene
     def execute(self,context):
         source=pieces(context.scene)
+        control=pitch_control(context.scene)
+        if control is not None:
+            # The manual removal paths are defined in the neutral pose.
+            control['Pitch (deg)']=0.
+            control.update_tag()
+            context.view_layer.update()
         if self.action=='EXPAND':spread(context.scene)
         else:
             for ob in source:
@@ -57,6 +66,13 @@ class RX78_PT_parts(bpy.types.Panel):
         if o and 'part_id' in o:
             l.label(text=o['part_id'],icon='MESH_DATA')
             l.label(text=o['item'].replace('_',' '))
+        control=pitch_control(context.scene)
+        if control is not None:
+            box=l.box()
+            box.label(text='Neck pitch  /  F15 + 4 struts')
+            box.prop(control,'["Pitch (deg)"]',text='Pitch (deg)',slider=True)
+            box.label(text='Up (–)      Centre (0)      Down (+)')
+            box.label(text='Centre before disassembly.')
         c=l.column(align=True)
         c.operator('rx78.arrange_parts',text='Spread parts',icon='PIVOT_INDIVIDUAL_ORIGINS').action='EXPAND'
         c.operator('rx78.arrange_parts',text='Fit selected',icon='RESTRICT_SELECT_OFF').action='SELECTED'

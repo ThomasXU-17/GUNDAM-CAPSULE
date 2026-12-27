@@ -2,7 +2,7 @@
 
 **[装配顺序与设计检查](Assembly.md)** 收录 78 个装配步骤、按步骤整理的干涉件对、装入路径抽样和漏接检查。修改时可从下列分册的步骤号追到 PDF 原图和工程实例。
 
-[两分钟演示](Showcase.md) · [成品间换装](Mechanisms.md#一套零件换装) · [安装说明与玩法](../release/index.html#install/M01) · [从散件预装](Mechanisms.md#从散件装到开包状态) · [P1 机构和操作要点](Mechanisms.md) · [安装和拆卸动作表](assembly/Actions.csv) · [配合面、锁止与试件](print/Fits.md) · [小样试装](print/Samples.md)
+[两分钟演示](Showcase.md) · [颈部俯仰与四杆](NeckPitch.md) · [成品间换装](Mechanisms.md#一套零件换装) · [安装说明与玩法](../release/index.html#install/M01) · [从散件预装](Mechanisms.md#从散件装到开包状态) · [P1 机构和操作要点](Mechanisms.md) · [安装和拆卸动作表](assembly/Actions.csv) · [配合面、锁止与试件](print/Fits.md) · [小样试装](print/Samples.md)
 
 [独立外甲](assembly/Armor.md) · [独立内构](assembly/Frame.md) · [独立驾驶舱](assembly/Cockpit.md) · [三套合体](assembly/Combined.md) · [步骤与分件表](assembly/Steps.csv)
 

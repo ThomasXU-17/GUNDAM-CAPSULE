@@ -234,10 +234,46 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
     ({ id, geometry_id }) => [id,masters[geometry_id].item]));
   const stock = Object.fromEntries(modes.map((m,i)=>[m,i===3?byKit.flat():byKit[i]]));
   source.kit = digest(Buffer.from(JSON.stringify(stock)));
-  return { guide, sections, source, originals, probes, stock };
+  // Only complete heads can pitch. Use the F11/M35 packing groups as the
+  // independent source of membership and the same mm scale as the joints.
+  const filename = 'references/assembly/Pitch.json';
+  const pitch = {};
+  if (!draft) {
+    const packet = json(filename);
+    source.pitch = manifestDigest(read(filename));
+    const locks = 'references/assembly/PitchLocks.json';
+    const held = json(locks);
+    source.pitchLocks = manifestDigest(read(locks));
+    assert.equal(held.inputs[filename],source.pitch);
+    for (const [input,hash] of Object.entries(held.inputs)) {
+      assert.equal(manifestDigest(read(input)),hash,'Re-run scripts/neck_retention.py for '+input);
+    }
+    for (const [input,hash] of Object.entries(packet.inputs)) {
+      assert.equal(manifestDigest(read(input)),hash,'Re-run scripts/neck_check.py for '+input);
+    }
+    for (const [mode,step] of [['Frame','F11'],['Combined','M35']]) {
+      const rig = packet.modes[mode];
+      const steps = guide.modes[mode].steps;
+      assert.deepEqual(rig.head,[...steps.find(s=>s.id===step).done].sort());
+      assert.equal(rig.step,steps.at(-1).id);
+      assert.equal(rig.links.length,4);
+      const ends=held.modes[mode].endpoints;
+      assert.deepEqual(ends.map(r=>r.angle_deg),rig.limits);
+      assert.ok(ends.every(r=>r.axes.length===6 && r.axes.every(a=>a.rigidly_held)));
+      assert.equal(rig.mm_per_bu,sections.mm_per_bu);
+      assert.equal(Object.keys(rig.probes).length,13);
+      assert.deepEqual(rig.limits,json('configs/mechanisms.json').neck_pitch.work_deg);
+      // The Python source can encode -0.0 in a pin axis. Use the exact JSON
+      // value that survives packing into the page. Keep the source hash above.
+      pitch[mode]=JSON.parse(JSON.stringify(rig));
+    }
+  }
+  return { guide, sections, source, originals, probes, stock, pitch };
 }
 
 export function checkGuide(mode, model, data) {
+  assert.deepEqual(model.pitch,data.pitch[mode],'Incorrect pitch linkage in '+mode);
+  if (model.pitch) assert.deepEqual(model.pitch.shown,[...model.ids].sort());
   const pages = model.guide.steps;
   const intro = inventory(mode);
   assert.deepEqual(model.stock, data.stock[mode]);

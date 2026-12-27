@@ -1,4 +1,5 @@
 import { Viewer } from './scene.js';
+import { applyPitch, mechanism, showSeats } from './pitch.js';
 import { Changeover, removing } from './changeover.js';
 import { Guide } from './guide.js';
 import { showPartActions } from './part-actions.js';
@@ -116,6 +117,8 @@ function showCatalog(show) {
 
 function renderMode(usePlate, walk = false, cursor) {
   walk = !!walk && !local;
+  if (walk && !guide.open) parkNeck();
+  if (usePlate) pausePitch();
   if (guide.open && !walk) guide.end();
   still = !!usePlate && !local && !walk;
   if (viewer) viewer.paused = still;
@@ -171,7 +174,89 @@ function setView(angle) {
   markAngle(angle);
 }
 
+// In the live view the mating faces are engaged. The booklet and exploded
+// view always take over from a neutral head, including after a saved pose.
+let pitchFrame = 0;
+function pausePitch() {
+  cancelAnimationFrame(pitchFrame);
+  pitchFrame = 0;
+  pressed($('playPitch'),false);
+  icon($('playPitch'),'play');
+}
+
+function showPitch(degrees) {
+  const rig=current()?.pitch;
+  if (!rig || !viewer?.group || guide.open || viewer.amount) return;
+  const {angle,strokes}=applyPitch(viewer,rig,degrees);
+  $('pitch').value=angle.toFixed(1);
+  const [lo,hi]=rig.limits;
+  const centre=100*(-lo)/(hi-lo), cursor=100*(angle-lo)/(hi-lo);
+  $('pitch').style.setProperty('--lo', Math.min(centre,cursor)+'%');
+  $('pitch').style.setProperty('--hi', Math.max(centre,cursor)+'%');
+  $('degrees').textContent=Number(angle.toFixed(1))+'°';
+  const display=n=>(n>=.005?'+':'')+(Math.abs(n)<.005?0:n).toFixed(2)+' mm';
+  $('frontStroke').textContent=display(strokes[0]);
+  $('rearStroke').textContent=display(strokes[2]);
+}
+
+function detail(on) {
+  if (!viewer || !!viewer.linkage===on) return;
+  viewer.linkage=on ? mechanism(current().pitch) : null;
+  // Restore any selected transparent seat before releasing its inspection material.
+  const selected=on ? null : viewer.selected;
+  viewer.highlight(null);
+  showSeats(viewer,on ? current().pitch : null);
+  if (selected) viewer.highlight(selected);
+  pressed($('linkage'),on);
+  viewer.showParts();
+  viewer.setView('hero');
+  markAngle('hero');
+  reflectParts();
+}
+
+function parkNeck() {
+  pausePitch();
+  if (!current()?.pitch || !viewer || guide.open) return;
+  detail(false);
+  showPitch(0);
+}
+
+function movePitch(degrees) {
+  if (!current()?.pitch || busy || guide.open || viewer.isolated) return;
+  pausePitch();
+  if (viewer.amount) split(0);
+  showPitch(degrees);
+}
+
+$('pitch').oninput=e=>movePitch(Number(e.target.value));
+$('lookUp').onclick=()=>movePitch(current().pitch.limits[0]);
+$('lookDown').onclick=()=>movePitch(current().pitch.limits[1]);
+$('centerPitch').onclick=()=>movePitch(0);
+$('linkage').onclick=()=>{
+  if (busy || !viewer || viewer.isolated) return;
+  if (viewer.amount) split(0);
+  detail(!viewer.linkage);
+};
+$('playPitch').onclick=()=>{
+  if (pitchFrame) return pausePitch();
+  if (busy || !current()?.pitch || guide.open || viewer.isolated) return;
+  if (viewer.amount) split(0);
+  const [min,max]=current().pitch.limits;
+  const amplitude=(max-min)/2, centre=(max+min)/2;
+  const phase=Math.acos(Math.max(-1,Math.min(1,(Number($('pitch').value)-centre)/amplitude)));
+  const start=performance.now();
+  const tick=now=>{
+    if (busy || still || guide.open || viewer.isolated) return pausePitch();
+    showPitch(centre+amplitude*Math.cos(phase+(now-start)*Math.PI/3200));
+    pitchFrame=requestAnimationFrame(tick);
+  };
+  pressed($('playPitch'),true);
+  icon($('playPitch'),'pause');
+  pitchFrame=requestAnimationFrame(tick);
+};
+
 function split(value) {
+  if (value && !guide.open) parkNeck();
   $('amount').value = value;
   $('amount').style.setProperty('--value', value + '%');
   $('percent').textContent = value + '%';
@@ -182,6 +267,7 @@ function reflectParts() {
   const part = viewer?.parts.get(viewer.selected);
   $('selected').hidden = still || guide.open || !part;
   $('amount').disabled = !!viewer?.isolated;
+  for (const el of all('#neck button,#pitch')) el.disabled=!!viewer?.isolated;
   if (part) {
     $('partCode').textContent = part.id;
     $('partName').textContent = label(part);
@@ -216,6 +302,7 @@ function select(id) {
 }
 
 function togglePart(id) {
+  detail(false);
   if (!id) return;
   if (viewer.hidden.has(id)) viewer.hidden.delete(id);
   else {
@@ -277,6 +364,7 @@ function reset() {
   if (guide.open) return guide.stage?.fit();
   if (still) return plate.reset();
   if (!viewer?.group) return;
+  parkNeck();
   restoreParts();
   split(0);
   setView('hero');
@@ -284,6 +372,7 @@ function reset() {
 
 async function load(key, custom = null, state = {}) {
   if (busy) return;
+  pausePitch();
   const item = custom || models[key];
   setBusy(true);
   guide.pause();
@@ -310,7 +399,14 @@ async function load(key, custom = null, state = {}) {
     mode = key;
     updateKit();
     chooseLight(state.light || light);
+    $('neck').hidden = !item.pitch || noGL;
+    pressed($('linkage'),false);
+    if (item.pitch && viewer) [$('pitch').min,$('pitch').max]=item.pitch.limits;
     split(state.amount || 0);
+    if (item.pitch && viewer && !state.amount) {
+      showPitch(state.walk ? 0 : (state.pitch || 0));
+      if (state.linkage && !state.walk && !state.isolated) detail(true);
+    }
     if (viewer) {
       for (const id of state.hidden || []) if (viewer.parts.has(id)) viewer.hidden.add(id);
       viewer.showParts();
@@ -356,6 +452,7 @@ $('save').onclick = () => {
   const state = { mode, language, light, still, walk:!!guide.open,
     cursor:guide.open ? guide.snapshot() : undefined,
     pose: live?.pose || viewer?.pose(), amount: Number($('amount').value),
+    pitch:current()?.pitch ? Number($('pitch').value) : undefined, linkage:!!viewer?.linkage,
     hidden: [...(viewer?.hidden || [])], selected: live?.selected || viewer?.selected, isolated: !!viewer?.isolated,
     spin: viewer?.orbit.autoRotate, manualView: !document.querySelector('#presets [aria-pressed=true]') };
   savePage(state, filename(), local);
@@ -440,11 +537,13 @@ $('home').onclick = $('view').ondblclick = reset;
 all('#presets button').forEach(b => { b.onclick = () => setView(b.dataset.angle); });
 all('#lights button').forEach(b => { b.onclick = () => chooseLight(b.dataset.light); });
 $('amount').oninput = e => split(Number(e.target.value));
-$('browse').onclick = () => { if (viewer?.group) showCatalog(true); };
+$('browse').onclick = () => { if (viewer?.group) { pausePitch(); detail(false); showCatalog(true); } };
 $('back').onclick = () => showCatalog(false);
 $('filter').oninput = listParts;
 $('clear').onclick = () => select(null);
 $('isolate').onclick = () => {
+  pausePitch();
+  detail(false);
   viewer.isolate(viewer.isolated ? null : viewer.selected);
   markAngle('hero');
   reflectParts();
@@ -503,6 +602,15 @@ changeLanguage(start.language);
 let queued;
 async function navigate(initial=false) {
   const here=location.hash;
+  const pitchLink=/^#pitch\/(Frame|Combined)(\/struts)?$/.exec(here);
+  if (pitchLink && !models.Local && models[pitchLink[1]]?.pitch) {
+    if (busy) { queued=here; return; }
+    queued=undefined;
+    for (const d of document.querySelectorAll('dialog[open]')) d.close();
+    await load(pitchLink[1],null,{linkage:!!pitchLink[2]});
+    if (location.hash===here && !noGL && !matchMedia('(prefers-reduced-motion: reduce)').matches) $('playPitch').click();
+    return;
+  }
   const address=destination(here,models);
   if (!address && !initial) return;
   if (busy) { queued=location.hash; return; }

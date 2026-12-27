@@ -18,6 +18,7 @@
     "stud": {"radius": 0.061, "crest": 0.164, "end": 0.222, "lip": 0.007,
              "half_slot": 0.025, "press": 0.0095}
   },
+  "neck_pitch": {"work_deg": [-6.0, 6.0], "pocket_deg": [-6.55, 6.55]},
   "nose": {"drop": 0.116, "roll_lift": 0.112},
   "intake": {"withdrawal": 1.5},
   "fork_register": {

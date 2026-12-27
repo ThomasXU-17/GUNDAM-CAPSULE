@@ -582,6 +582,29 @@ def fit(groups,blanks,dest):
               f'{time.time()-start:.2f}s',' '.join(samples),flush=True)
 
 
+    # Mill the working neck only after the four static fits. This is a final
+    # subtractive operation. Enlarging a bore cannot grow another part or
+    # accidentally introduce a new key by using that bore as a negative.
+    from neck_mill import finish_milling
+    poses=layouts(groups)
+    for key,part in prepared.items():
+        arc=finish_milling(key,prepared,poses)
+        if arc is None:
+            continue
+        body,ch,vo=main_shell(key,arc,'neck sweep')
+        v,f,t,pivot,ch2,vo2,filled=finish(key,body)
+        record=records[key]
+        more=100*(1.-solid(v,f).volume()/part.volume())
+        record['pitch_relief_pct']=more
+        record['removed_pct']+=more*(1.-record['removed_pct']/100.)
+        record['offcut_pct']+=ch+ch2
+        record['void_pct']+=vo+vo2
+        record['filled_pocket_pct']+=filled
+        if (more<-.001 or more>7. or record['removed_pct']>36. or
+                record['offcut_pct']>1. or record['void_pct']>.001):
+            raise ValueError(f'{key} review pitch pocket {record}')
+        save(dest/(key+'.npz'),v=v,f=f,t=t,pivot=pivot)
+        print(code(key),'pitch relief',f'{more:.3f}%',len(f),'faces',flush=True)
     (dest/'machining.json').write_text(json.dumps(records,indent=2),encoding='utf-8')
 
 

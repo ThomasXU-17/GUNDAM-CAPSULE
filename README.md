@@ -8,6 +8,8 @@
 
 **先试三个动作**　[掀开胸门拉出座舱](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#play/hatch) · [剖开颈座看双销锁止](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#slice/M36/1/2) · [三套成品换装成合体](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.0/#merge)
 
+**v0.3.1 本地开发版**　[颈部俯仰和四杆联动](references/NeckPitch.md) 已接入内构和合体工程。在 Blender 里选 `Neck Pitch`，拖动自定义属性 `Pitch (deg)`。拆头前回到 0°。上方公开下载仍为 v0.3.0。
+
 **v0.3.0** 增加了 78 步安装说明、357 个安装动作和 32 组玩法。可以拖动行程、放大原图，或切换到剖面观察弹片、铰链和止挡。111 份共享母件对应 123 个零件实例。已完成数字几何与指定运动检查，实物配合、打印补偿和拆装寿命仍待验证。
 
 [两分钟演示](references/Showcase.md) · [机构与拆装](references/Mechanisms.md) · [几何验收](references/Solids.md) · [装配步骤](references/Assembly.md) · [修正一个零件](CONTRIBUTING.md)

@@ -81,19 +81,43 @@ def check_guide():
         raise ValueError('Guide replay records are missing or stale')
 
 
-def offline_guide():
+PITCH_TABLES=('Pitch','PitchCapture','PitchStops','PitchTravel','PitchSupport','PitchBall','PitchShields')
+
+
+def check_pitch():
+    data=read(ROOT/'references/assembly/Pitch.json')
+    required={'manifests/assets.json','manifests/Parts.json','configs/mechanisms.json',
+              'scripts/neck.py','scripts/neck_mill.py','scripts/neck_rig.py','scripts/neck_check.py',
+              *('references/assembly/'+table+'.csv' for table in PITCH_TABLES)}
+    inputs=data['inputs']
+    if (set(data['modes'])!={'Frame','Combined'} or not required<=set(inputs)
+            or any(hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=stamp
+                   for name,stamp in inputs.items())):
+        raise ValueError('Run scripts/neck_check.py on the current geometry')
+    locks=read(ROOT/'references/assembly/PitchLocks.json')
+    if (set(locks['modes'])!=set(data['modes'])
+            or not {'references/assembly/Pitch.json','scripts/neck_retention.py'}<=set(locks['inputs'])
+            or any(hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=stamp
+                   for name,stamp in locks['inputs'].items())):
+        raise ValueError('Run scripts/neck_retention.py on the current pitch data')
+
+
+def offline_guide(review=False):
     """Check the real release, including its guide, without accepting a draft."""
-    html=(ROOT/'release/index.html').read_text(encoding='utf8')
+    directory='cache/viewer/review' if review else 'release'
+    html=(ROOT/directory/'index.html').read_text(encoding='utf8')
     record=html.split('<script type="application/json" id="record">',1)
     if len(record)!=2:
         raise ValueError('Missing viewer snapshot')
     version=json.loads(record[1].split('</script>',1)[0])['version']
-    subprocess.run(['node','viewer/snapshot.mjs',version],cwd=ROOT,check=True)
+    args=['node','viewer/snapshot.mjs',version]
+    subprocess.run(args+(['--review'] if review else []),cwd=ROOT,check=True)
     return version
 
 
-def build(include_trials=False,include_viewer=False):
+def build(include_trials=False,include_viewer=False,review=False):
     check_guide()
+    check_pitch()
     import fit_sheet
     for name,body in fit_sheet.files().items():
         if (ROOT/'references/print'/name).read_bytes().replace(b'\r\n',b'\n')!=body:
@@ -116,7 +140,9 @@ def build(include_trials=False,include_viewer=False):
              'references/assembly/Restraints.csv','references/assembly/Withdrawals.csv','references/assembly/Airframe.csv',
              'references/assembly/Travel.csv','references/assembly/Flexures.csv','references/assembly/FlexTravel.csv',
              'references/assembly/Retention.csv','references/assembly/Mates.json','references/assembly/Sections.json',
-             'references/print/Fits.csv','references/Mechanisms.md']
+             'references/print/Fits.csv','references/print/README.md','references/Mechanisms.md','references/NeckPitch.md',
+             'references/assembly/Pitch.json','references/assembly/PitchLocks.json']
+    names.extend('references/assembly/'+t+'.csv' for t in PITCH_TABLES)
     for row in entries:
         mode = row['scene']
         checkpoint = f'checkpoints/{mode}.blend'
@@ -127,14 +153,18 @@ def build(include_trials=False,include_viewer=False):
             raise ValueError(f'{mode}: run verify.py before packaging')
         names.extend([checkpoint, manifest])
     note=''
-    if include_viewer:
-        version=offline_guide()
-        names.extend(('release/index.html','references/Showcase.md'))
+    if include_viewer or review:
+        version=offline_guide(review)
+        names.append('references/Showcase.md')
         names.extend(f'previews/{version}/{mode}.png' for mode in ('Armor','Frame','Cockpit','Combined'))
         note=(f'{version}  ·  打开 release/index.html，点「安装说明」逐步装拆，或直接查看下列工程。\n'
               'Open release/index.html for the offline assembly guide. Select English in the header.\n'
               '双语演示指南与图集 / Demo guide and plates   references/Showcase.md   previews/'+version+'/\n\n')
-    pack(ROOT/'exports/Blender.zip', 'GUNDAM-CAPSULE', {name: ROOT/name for name in names},
+    files={name: ROOT/name for name in names}
+    target=ROOT/('cache/viewer/review' if review else 'exports')
+    if include_viewer or review:
+        files['release/index.html']=target/'index.html' if review else ROOT/'release/index.html'
+    pack(target/'Blender.zip', 'GUNDAM-CAPSULE', files,
          f"""RX-78-2  |  EXCEED MODEL TRINITY  |  Blender 5.3.1
 
 {note}请先完整解压，打开 checkpoints/Combined.blend 查看合体。
@@ -142,6 +172,8 @@ def build(include_trials=False,include_viewer=False):
 四个场景通过相对路径使用同一份 assets/Parts.blend 母件库。
 按编号搜索对象。part_id 标识实例，geometry_id 标识共用的网格。
 查看图版请打开 references/Parts_Index.png。
+内构与合体中选 Neck Pitch，在对象自定义属性拖动 Pitch (deg)，拆卸前回到 0°。
+俯仰和四杆联动不需要启用脚本。详见 references/NeckPitch.md。
 查看静态工程无需执行脚本。若要展开与复位，可核对内置的 assembly.py 后在 Scripting 中运行。
 
 若要操作真实铰链、卡销和滑轨，可在解压目录另启 Blender 空白会话运行下列命令。
@@ -165,6 +197,8 @@ blender --factory-startup --disable-autoexec -P scripts/guide_blender.py -- --sp
 此包供浏览和检查装配，工艺公差、薄壁、保持力与实物反复拆装待验证。
 
 Extract the entire folder before opening a scene. Keep assets and checkpoints together.
+In Frame and Combined, select Neck Pitch and edit Pitch (deg) in Object Properties.
+Return to zero before removing the head. No auto-execution is needed.
 Local mesh coordinates use Blender units. The scene displays millimetres.
 For the optional player, inspect the script and run the command above from the unpacked folder.
 In the 3D viewport press N, open RX-78-2 and choose English. The inspection scene is temporary.
@@ -242,5 +276,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--trials', action='store_true', help='Also pack the nominal STL set and the reusable fit samples')
     parser.add_argument('--viewer', action='store_true', help='Include the checked offline release in Blender.zip')
+    parser.add_argument('--review', action='store_true', help='Pack the checked local review in cache/viewer/review')
     args=parser.parse_args()
-    build(args.trials,args.viewer)
+    if args.review and (args.viewer or args.trials):
+        parser.error('--review uses its own viewer and leaves exports alone')
+    build(args.trials,args.viewer,args.review)

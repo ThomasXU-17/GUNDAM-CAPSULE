@@ -5,6 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer/meshopt_decoder.module.js';
+import { solvePitch, applyPitch } from './pitch.js';
 import { displacement, frame, travel, Flexures } from './kinematics.js';
 import { activities, fullPath } from './activities.js';
 import { jointSection, sectionFrame } from './cutaway.js';
@@ -75,6 +76,42 @@ function addParts(parts,scene,masters,meshes) {
     }
     parts.set(id,{node,rest:node.matrix.clone()});
   });
+}
+
+function checkPitch(mode,model,parts) {
+  const rig=model.pitch;
+  if (!rig) return;
+  assert.ok(['Frame','Combined'].includes(mode));
+  assert.equal(rig.links.length,4);
+  assert.equal(new Set(rig.links.map(l=>l.sleeve)).size,4);
+  assert.deepEqual(rig.links.map(l=>l.rod),['Frame_17_Front_L','Frame_17_Front_R','Frame_17_Rear_L','Frame_17_Rear_R']);
+  assert.ok(rig.limits[0]<0 && rig.limits[1]>0);
+  for (const link of rig.links) {
+    assert.ok(parts.has(link.rod) && parts.has(link.sleeve));
+    assert.equal(parts.get(link.rod).node.userData.geometry_id,'Frame_17_Front_L');
+  }
+  for (const [id,part] of parts) {
+    part.home=part.node.position.clone();
+    part.restRotation=part.node.quaternion.clone();
+  }
+  const fake={parts,group:{updateMatrixWorld(){}},renderer:{shadowMap:{}},redraw(){}};
+  for (const [key,probe] of Object.entries(rig.probes)) {
+    const {poses,strokes}=applyPitch(fake,rig,Number(key));
+    assert.equal(poses.size,rig.head.length+9);
+    assert.ok(Math.abs(strokes[0]-strokes[1])<1e-8 && Math.abs(strokes[2]-strokes[3])<1e-8);
+    if (+key) assert.ok(+key*strokes[0]<0 && +key*strokes[2]>0,'Opposing strokes');
+    for (const [id,part] of parts) {
+      const ref=rig.head.includes(id)?probe.Frame_15:probe[id];
+      const goal=frame(ref).multiply(part.rest);
+      assert.ok(goal.elements.every((x,i)=>Math.abs(x-part.node.matrix.elements[i])<1e-7),
+        'Neck pose '+mode+' '+id+' '+key);
+      assert.ok(Math.abs(part.node.matrix.determinant()-1)<1e-5);
+    }
+  }
+  for (const limit of rig.limits) assert.equal(solvePitch(rig,2*limit).angle,limit);
+  applyPitch(fake,rig,0);
+  for (const p of parts.values()) assert.ok(p.node.matrix.equals(p.rest),'Unchanged rest pose');
+  console.log('PASS '+mode+' pitch, four working struts, head, limits and neutral return');
 }
 
 function checkSpring(parts,joint) {
@@ -368,6 +405,7 @@ export async function kinematicTest(models,probes,packed,meshes) {
     const parts=new Map();
     addParts(parts,data.scenes.find(scene=>scene.name===mode),masters,meshes);
     assert.equal(parts.size,model.ids.length+Number(!!model.extra));
+    checkPitch(mode,model,parts);
     cameras.push(...occlusion(parts,model.guide));
     for (const j of Object.values(model.guide.springs)) {
       checkSpring(parts,j);

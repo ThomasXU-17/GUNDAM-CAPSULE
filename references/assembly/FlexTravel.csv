@@ -34,10 +34,10 @@ Cockpit,C09,compress duct_L Cockpit_16,Cockpit_16,1,596,5699,1843,2934,922,6453,
 Cockpit,C09,compress duct_R Cockpit_15,Cockpit_15,1,596,5699,1843,2934,922,6453,5,True
 Cockpit,C03,compress canopy_lock Cockpit_02_E,Cockpit_02_E,1,530,5236,1820,2596,820,5782,2,True
 Cockpit,C03,compress hook_L Cockpit_02_D,Cockpit_02_D,1,538,5402,1973,2597,832,5956,2,True
-Cockpit,C07,compress shield_L Cockpit_06,Cockpit_06,1,538,6319,2817,2670,832,6873,2,True
+Cockpit,C07,compress shield_L Cockpit_06,Cockpit_06,1,538,5816,2325,2659,832,6370,2,True
 Cockpit,C11,compress axle_left Cockpit_23,Cockpit_23,1,546,5416,1876,2696,844,6002,3,True
 Cockpit,C03,compress hook_R Cockpit_02_C,Cockpit_02_C,1,538,5392,1961,2599,832,5946,2,True
-Cockpit,C08,compress shield_R Cockpit_05,Cockpit_05,1,538,6220,2719,2669,832,6774,2,True
+Cockpit,C08,compress shield_R Cockpit_05,Cockpit_05,1,538,5684,2194,2658,832,6238,2,True
 Cockpit,C11,compress axle_right Cockpit_23,Cockpit_23,1,546,5404,1861,2699,844,5994,3,True
 Combined,M08,release seat lock,Cockpit_02_A,1,68,742,290,346,106,898,5,True
 Combined,M17,spread Frame_17_Front_L,Frame_15,1,2419,25026,8046,13294,3686,27446,1,True

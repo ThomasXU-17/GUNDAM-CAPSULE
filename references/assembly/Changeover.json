@@ -571,9 +571,9 @@
     "Frame_02"
   ],
   "inputs": {
-    "references/assembly/Guide.json": "71863e65c802bc31a894662a09f86f3804471cb45687a4d816a6b9a160295fe6",
-    "manifests/assets.json": "c4d93a22d2c9b212dfdc46bc799382fad0ed272d45533f20b3ad7ffdf0835955",
-    "configs/guide_notes.json": "bac69a7aea6833a50090c2c24959da0e0438b09e7b33427174a821fdc6a84575",
+    "references/assembly/Guide.json": "fd41f6e63831b73fe57aa9d0b0b521a26c0c6cc5e1e8c4cb0de69e6215c48db0",
+    "manifests/assets.json": "edc96cefbdb327e872ce66e3b7191f005691e1fee16a30cdfdeaa59c486b9e44",
+    "configs/guide_notes.json": "063111f40c9d24ede2d0a15fc158a30c23105dca27816628cba2c5beef7f2699",
     "scripts/changeover.py": "fee47ceaeafecbaf3052010f8010a8e6a6bd3f627cc170ca6aa352e4301b9301",
     "scripts/handoffs.py": "0062a70f59e2ae0b3a71c5b21173f31f1327834739be942fe725237b7f6d62a4",
     "references/assembly/Changeover.csv": "e285d6683d6b8a2c749cfbd408b7137d6f315c72834a7443af5c7a07bb42c0b6"

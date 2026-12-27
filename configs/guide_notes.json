@@ -80,7 +80,7 @@
     "M01": ["分开机首，恢复折叠中座","Split the nose frames and reset the folded cradle"]
   },
   "tips": {
-    "M36": ["先收回座舱，关好胸门。扶住颈座，沿双导槽提起头部，让两支分叉销同时让位。","Retract the seat and close the hatch. Hold the saddle steady and lift along both guides to release the pins together."],
+    "M36": ["先收回座舱，关好胸门。将颈座回正至 0°，沿双导槽提起头部，让两支分叉销同时让位。","Retract the seat, close the hatch and centre the neck at 0°. Lift along both guides to release both pins."],
     "M32": ["让后盖的槽口对正扁轴再取下。两侧头甲转开 68° 后沿各自的方肩抽出，活动臂留在后架上。","Align the rear slot with the flats. Open each side 68° and slide it off its keyed boss. Leave the arms on the frame."],
     "M30": ["逐侧操作，另一半留在原位。先连炮管取下内框，再把空框装回。","Work on one side at a time. Remove the barrel with its frame, then return the empty frame."],
     "M21": ["左领甲与内衬一起移开。让右侧销完全脱离轴套后再取出半框。","Move the left rail with its liner. Clear the right pin completely before lifting the half frame."],
@@ -99,7 +99,7 @@
     "A16": ["前梁 31 的两支卡销同时让位，向正前方抽出前梁。左侧领甲与内衬一起退出。右销脱开后，向上取框。","Release both catches on 31 and pull the bridge straight forward. Withdraw the left rail with its liner. Clear the right pin and lift."],
     "A06": ["只需向两侧打开头甲。若要单独分离侧甲和活动臂，在玩法演示中查看侧甲卡销拆装。","Swing the panels out and keep them on their links. For separate servicing, use the side-panel catch demo."],
     "A17": ["沿插入方向的反向提起头部，等卡销回弹后再换手。","Lift along the original insertion axis. Let the pins recover before changing your grip."],
-    "F12": ["沿插入方向的反向提起头部，等卡销回弹后再换手。","Lift along the original insertion axis. Let the pins recover before changing your grip."],
+    "F12": ["托住 15，将颈座回正至 0°。沿双导槽提起头部，等卡销回弹后再换手。","Support 15 and centre the neck at 0°. Lift along both guides. Let the pins recover before changing your grip."],
     "A04": ["反光箔在模型中单独演示。换装时可把已贴好的薄片留在眼罩背面。","The digital model separates the foils. Leave applied foils on the visor when changing layouts."],
     "M27": ["反光箔在模型中单独演示。换装时可把已贴好的薄片留在眼罩背面。","The digital model separates the foils. Leave applied foils on the visor when changing layouts."],
     "C02": ["透明片和仪表贴在模型中分别演示。实物换装可保留已贴好的仪表贴。","The lens and decal are shown separately. Leave the applied instrument decal on its lens when changing layouts."],

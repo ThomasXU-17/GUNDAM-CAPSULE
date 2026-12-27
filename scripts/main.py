@@ -81,6 +81,9 @@ def build(name,quick=False,rear=False,*,spec=None,output=ROOT):
         return
     for sub in ['checkpoints','renders','manifests']:
         (output/sub).mkdir(exist_ok=True,parents=True)
+    import neck_rig
+    masters=json.loads((output/'manifests/Parts.json').read_text(encoding='utf-8'))['meshes']
+    neck_rig.install(scene,g.OBJECTS,masters)
     workspace.prepare()
     scene.render.filepath='//../renders/'+name+'.png'
     info=[]

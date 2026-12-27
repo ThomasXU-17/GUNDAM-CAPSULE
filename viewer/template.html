@@ -175,6 +175,20 @@
           <div id="choices"></div>
         </section>
         <div id="controls">
+          <section class="group" id="neck" hidden>
+            <h2><svg><use href="#turn"/></svg><label for="pitch" data-text="pitch"></label><output id="degrees" for="pitch">0°</output></h2>
+            <div class="pitchRange">
+              <button id="lookUp" data-text="lookUp"></button>
+              <input type="range" id="pitch" step="0.1" value="0">
+              <button id="lookDown" data-text="lookDown"></button>
+            </div>
+            <div class="stroke"><span data-text="rodsFront"></span><output id="frontStroke"></output><span data-text="rodsRear"></span><output id="rearStroke"></output></div>
+            <div class="row">
+              <button id="playPitch" aria-pressed="false"><svg><use href="#play"/></svg><span data-text="nod"></span></button>
+              <button id="centerPitch" data-text="neutral"></button>
+              <button id="linkage" aria-pressed="false" data-text="rodsOnly"></button>
+            </div>
+          </section>
           <section class="group">
             <h2><svg><use href="#eye"/></svg><span data-text="presets"></span></h2>
             <div id="presets" class="row">

@@ -1,7 +1,7 @@
 {
   "library": "assets/Parts.blend",
-  "sha256": "af93580d0239063ed7df7e3d9e45c2faec56a6ce47a7ae14142d21ec53c2ce86",
-  "source_sha256": "f35712fb6655a260c70773bf6fb281fde4b1f24eb4217a919fa6a4f67d34f570",
+  "sha256": "0e54bba730332756d1351d9b99998ed8ce7ed230277e39109158b295367c3dd0",
+  "source_sha256": "864151daa49916080bd3e7c9daff991ccbebae47302e4294d37f7f16e4d00406",
   "meshes": {
     "Armor_01_Arm_L": {
       "item": "Swivel_Link",
@@ -515,9 +515,9 @@
         -1.1345000267028809,
         0.9208561033010483
       ],
-      "vertices": 4180,
-      "faces": 8368,
-      "sha256": "fdf8b0799f026ca55bf7ea6aff2d38fc4e659a9845945e88f7f6af6fbf633d83"
+      "vertices": 4059,
+      "faces": 8126,
+      "sha256": "9e62f631512fcae4d21966b147ab22a4c09dee81444ac5435d6fca433f76d252"
     },
     "Armor_33": {
       "item": "Collar_Insert",
@@ -527,9 +527,9 @@
         -1.1345001459121704,
         0.9208561033010483
       ],
-      "vertices": 4169,
-      "faces": 8346,
-      "sha256": "b5de8cdc8ec9f25c9eb031464a9eb8a1e3036f0c6c788df1b9d17cd6a0065f7e"
+      "vertices": 4045,
+      "faces": 8098,
+      "sha256": "399d2eaf1ba9ace74902feb4033c4da440d36dad7824afdbc46c6e57f3e4e682"
     },
     "Armor_34": {
       "item": "Chest_Blue_Spoiler",
@@ -671,9 +671,9 @@
         2.3403714299201965,
         2.3612499237060547
       ],
-      "vertices": 2052,
-      "faces": 4100,
-      "sha256": "92e7409e8904300d02c5ed97e7f8fa6c64b94b45d4193b25381cbefbb1d1d702"
+      "vertices": 2135,
+      "faces": 4266,
+      "sha256": "898367b9843465450733446d8bb18b0cd7feb761b1f2938abc565cf9b743c560"
     },
     "Cockpit_06": {
       "item": "Neck_Shield",
@@ -683,33 +683,33 @@
         2.3403714299201965,
         2.3612499237060547
       ],
-      "vertices": 2053,
-      "faces": 4102,
-      "sha256": "8c4c963a6811e93923a059d31fdf3e0f982bfb992274d3cec26a56d50a5b559d"
+      "vertices": 2127,
+      "faces": 4250,
+      "sha256": "cd58c61fdbdf693e65289e0afcf17de0d979ae4ec01bc94fa44f4806f7d49ce6"
     },
     "Cockpit_07": {
       "item": "Main_Longeron",
       "group": "Airframe",
       "pivot": [
-        -0.6127499957084656,
+        -0.6127499957084654,
         1.0619271337270648,
         2.6619884959368605
       ],
-      "vertices": 8650,
-      "faces": 17332,
-      "sha256": "a8a619bb8f2597e6cb3e5dee337ba44fb1c9cef1fc5ae24cf117b42756c09f81"
+      "vertices": 8895,
+      "faces": 17822,
+      "sha256": "e2727bbaf6b85ba16f3b52392f6499f076f6852ba266ffd52146a48f3410a0ca"
     },
     "Cockpit_08": {
       "item": "Main_Longeron",
       "group": "Airframe",
       "pivot": [
-        0.6127499957084656,
+        0.6127499957084654,
         1.061924262133917,
         2.661988495936861
       ],
-      "vertices": 8658,
-      "faces": 17348,
-      "sha256": "978a574b4d412a03afd91c7822884834be4389283e74b30ba28329b03d2ca75c"
+      "vertices": 8905,
+      "faces": 17842,
+      "sha256": "08458dc595521acec8834151d0b44bdbca857643fb223a50ba1457c414dea733"
     },
     "Cockpit_09": {
       "item": "Instrument_Decal",
@@ -1055,9 +1055,9 @@
         -0.3980000168085098,
         0.4691599905490875
       ],
-      "vertices": 8346,
-      "faces": 16704,
-      "sha256": "f2f1a871538c4a0409b6c2544bffc6bb9280f34a8211c13640e69c862ad98197"
+      "vertices": 8463,
+      "faces": 16938,
+      "sha256": "3786e9b6e3f0920030b4299aecb8d54f484ca658f8daf94687155e022ed5862a"
     },
     "Frame_03_C": {
       "item": "Swing_Arm",
@@ -1067,9 +1067,9 @@
         -0.398000031709671,
         0.4691599905490875
       ],
-      "vertices": 8315,
-      "faces": 16642,
-      "sha256": "513d53820b08d3dd1aeb2b6d478dc400155dce00499ef11b89694a664d892798"
+      "vertices": 8446,
+      "faces": 16904,
+      "sha256": "5677a115f44deea2e36ff821714661d396abf875088669e4af9397a6f1951324"
     },
     "Frame_03_Link_L": {
       "item": "Swing_Link",
@@ -1079,9 +1079,9 @@
         -0.3714999854564667,
         0.8854999095201492
       ],
-      "vertices": 2421,
-      "faces": 4838,
-      "sha256": "4eeba51429edc099e3c83d59b63c72963738fc17c27cf261dcd46fd1b9a788bf"
+      "vertices": 2392,
+      "faces": 4780,
+      "sha256": "ec371763ff72de094e89156e3c4b2ded931e56f17304ed44e606e5e28d2303df"
     },
     "Frame_03_Link_R": {
       "item": "Swing_Link",
@@ -1091,9 +1091,9 @@
         -0.37150001525878906,
         0.8854999095201492
       ],
-      "vertices": 2421,
-      "faces": 4838,
-      "sha256": "6add880754309be70f746fe5cbc2aa4cc89f91b8c4fd844414a2c91f80240fe6"
+      "vertices": 2392,
+      "faces": 4780,
+      "sha256": "7211c1a742df1590c93589f1cb885d4a0521bc0651d80cffb9dc5fd784fe46cb"
     },
     "Frame_03_Neck": {
       "item": "Swivel_Housing",
@@ -1103,9 +1103,9 @@
         0.21021568775177002,
         1.5069999918937684
       ],
-      "vertices": 6783,
-      "faces": 13562,
-      "sha256": "e08dee48aaa3253351454c8bf1cb84fc3e37718f6134d829091371d6258fad7e"
+      "vertices": 7199,
+      "faces": 14394,
+      "sha256": "1813687051ee9498b6e98559eccff66a7f43c41ac796dd2388f99c47d52bdabe"
     },
     "Frame_04": {
       "item": "Occipital_Rail",
@@ -1139,9 +1139,9 @@
         -0.6926533281803131,
         1.5848674774169922
       ],
-      "vertices": 2383,
-      "faces": 4762,
-      "sha256": "f58c92b98da9996e73c3ee9358eeb7e0d295785797ac9b6b2498b7d968c2640b"
+      "vertices": 2431,
+      "faces": 4858,
+      "sha256": "dcb8dbf7e0c723b8589a9f246aa586f9c699587939e1de654d80911410b89278"
     },
     "Frame_07": {
       "item": "Cranial_Chassis",

@@ -16,7 +16,22 @@ The release opens in Chinese. Select **English** in the header to switch languag
 - **保存分享页**　选择装配、视角、光照和拆解程度后点「保存网页」。打开副本就能回到该状态。相机按钮只保存当前模型视图的 PNG。
 - **临时看其他模型**　「导入 GLB」在本机读取内嵌资源的 GLB 2.0 文件。支持普通网格和 Meshopt，不包含 Draco 或 KTX2 解码器。保存导入模型时，分享页仅包含该模型，不带工程的发布数据。发布前请确认可以分享其中的几何与贴图。
 
-实时画面由 Three.js 渲染。内置 GLB 中四个场景共用 111 份网格，顶点坐标保留 Blender 导出的单精度值，法线与索引经 Meshopt 压缩，七视图由原始 PNG 转为 WebP。模型共用同一场景比例，相机按装配范围自动取景，屏幕上的大小不能用于测量。交互模型的滑杆遵循 [assembly.py](../scripts/assembly.py) 的展示性展开规则。驾驶舱的完成形态显示 40 件，备用瞄准镜 C02_F 会出现在安装说明和合体形态中。共用网格的零件会显示母件编号。搜索 `Frame_17_Front_L` 可查同一母件的四根杆，点其中之一只选中该实例。
+实时画面由 Three.js 渲染。内置 GLB 中四个场景共用 111 份网格，顶点坐标保留 Blender 导出的单精度值，法线与索引经 Meshopt 压缩，七视图由原始 PNG 转为 WebP。模型共用同一场景比例，相机按装配范围自动取景，屏幕上的大小不能用于测量。交互模型的零件展开滑杆遵循 [assembly.py](../scripts/assembly.py) 的展示性展开规则。驾驶舱的完成形态显示 40 件，备用瞄准镜 C02_F 会出现在安装说明和合体形态中。共用网格的零件会显示母件编号。搜索 `Frame_17_Front_L` 可查同一母件的四根杆，点其中之一只选中该实例。
+
+## 观察颈座和四杆
+
+从 v0.3.1 的本地构建开始，在合体或内构的「交互模型」里选「四杆特写」。拖动「颈部俯仰」，或点「往复」。前后两对杆按各自的球心和横销位置伸缩，显示相对中位的毫米行程。开「安装说明」或展开零件会回正，保存网页可保留角度和特写。独立外甲、驾驶舱及导入的模型没有该控件。详见[结构、止挡和检查](../references/NeckPitch.md)。
+
+- `#pitch/Combined` 和 `#pitch/Frame` 打开整机，末尾加 `/struts` 直接查看四杆。系统偏好减少动态效果时，打开后保持静止。
+- 经核对的本地预览可独立构建，无需覆盖正式的 `release/` 和 `exports/`。按下文准备依赖和四张多视图后，在仓库根目录依次运行以下命令。页面和便携工程包会写入 `cache/viewer/review/`。此目录可以重建，不作为长期归档位置。
+
+```powershell
+node viewer/build.mjs v0.3.1 --review
+node viewer/snapshot.mjs v0.3.1 --review
+node viewer/test.mjs --review
+node viewer/test.mjs --review --hosted
+python scripts/bundle.py --review
+```
 
 ## 照着说明书安装和拆卸
 

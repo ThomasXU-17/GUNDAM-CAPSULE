@@ -352,8 +352,8 @@ def head_frame(g, combined):
 
 def head_lock(g, combined):
     g.begin('M36' if combined else 'F12','Lock the head'+(' and operate the cockpit' if combined else ' on the saddle'),
-            '双导槽对准 15 的两支卡销。拆卸时先同时释放两销。'+('打开胸门后再拉座舱，推回锁定才能关门。' if combined else '检查后支脚和前端的支撑位置。'),
-            'Align both guides with the split pins on 15. Release both to remove the head. '+(
+            '先回正颈座，对准 15 的双销。扣紧后可在交互模型试俯仰，拆卸前回到 0° 再同时释放双销。'+('打开胸门后再拉座舱，推回锁定才能关门。' if combined else '检查后支脚和前端的支撑位置。'),
+            'Centre 15 and engage both pins. Try neck pitch in the 3D view. Return to 0° before releasing both pins. '+(
             'Open the hatch before pulling out the seat. Relatch the seat before closing.' if combined else 'Check the support points at the front and rear.'))
     g.play('head +Z','沿双导槽下压，让两只卡销入槽','Lower the head along both guides and let both pins engage')
 

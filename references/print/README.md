@@ -81,7 +81,7 @@ if ($LASTEXITCODE) { throw 'Step or motion sample failed' }
 # 多核机器也可用 python scripts/motion_check.py --jobs 3
 python scripts/motion_check.py
 if ($LASTEXITCODE) { throw 'Travel check failed' }
-foreach ($test in @('mechanism_check','flex_check','support_check','restraint_check','installation','handoffs','changeover','guide_check','sections','mates','prepare_kit','fit_sheet','fit_samples')) {
+foreach ($test in @('mechanism_check','flex_check','neck_check','neck_retention','support_check','restraint_check','installation','handoffs','changeover','guide_check','sections','mates','prepare_kit','fit_sheet','fit_samples')) {
     python "scripts/$test.py"
     if ($LASTEXITCODE) { throw "$test failed" }
 }

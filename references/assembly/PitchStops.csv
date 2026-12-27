@@ -1,0 +1,5 @@
+﻿mode,part,stop,nominal_deg,overdrive_deg,contact_probe_deg,gap_at_limit_BU,forced_overlap_BU3
+Frame,Frame_15,Frame_03_Neck,-6.0,-6.45,-6.237469482,0.0009400986221,6.833381268e-06
+Frame,Frame_15,Frame_06,6.0,6.45,6.237442017,0.0009400945418,6.289974734e-06
+Combined,Frame_15,Frame_03_Neck,-6.0,-6.45,-6.237387085,0.0009398596811,6.836741381e-06
+Combined,Frame_15,Frame_06,6.0,6.45,6.237387085,0.0009398556007,6.292600944e-06

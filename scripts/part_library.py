@@ -26,7 +26,7 @@ def sha256(path):
 
 SOURCE_FILES = ('configs/model.json','configs/mechanisms.json') + tuple('scripts/'+name+'.py' for name in (
     'armor_head', 'armor_body', 'frame', 'cockpit', 'head_joints', 'helmet_links', 'geometry', 'materials',
-    'surfaces', 'placements', 'seats', 'retainers', 'carriage', 'lift_off', 'saddle', 'hinges', 'actuators', 'part_blanks', 'part_library', 'solid_mesh', 'solid_build'))
+    'surfaces', 'placements', 'seats', 'retainers', 'carriage', 'lift_off', 'saddle', 'hinges', 'actuators', 'neck', 'neck_mill', 'part_blanks', 'part_library', 'solid_mesh', 'solid_build'))
 
 
 def source_key():
