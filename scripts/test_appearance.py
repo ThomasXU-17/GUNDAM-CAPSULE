@@ -70,21 +70,46 @@ class AppearanceTests(unittest.TestCase):
             for field in ('change','old_sha256','new_sha256'):
                 self.assertEqual(delta[key][field],row[field])
 
-    def test_rebuilt_masters(self):
+    def test_frozen_v0310_masters(self):
         before={r['geometry_id']:r['new_sha256'] for r in rows('Pass-v0.3.9',REPORTS)}
-        delta={r['geometry_id']:r for r in rows('Delta',LOGIC)}
-        reviews={r['part_id']:r for r in rows('Review',LOGIC)}
+        delta={r['geometry_id']:r for r in rows('Delta-v0.3.10',LOGIC)}
         scope=rows('Scope',REPORTS.parent/'revision0310')
         changed={r['geometry_id']:r for r in scope}
         self.assertEqual(len(scope),len(changed))
         self.assertEqual(len(changed),21)
+        self.assertEqual(set(before),set(delta))
+        trials=rows('Pass-v0.3.10',REPORTS)
+        after={r['geometry_id']:r['new_sha256'] for r in trials}
+        self.assertEqual(set(delta),set(after))
+        self.assertEqual({k for k,h in after.items() if before[k]!=h},set(changed))
+        for k,r in changed.items():
+            self.assertEqual((r['old_sha256'],r['new_sha256']),(before[k],after[k]))
+            self.assertEqual(r['operation'],delta[k]['detail'])
+            self.assertIn('REC-',r['recommendations'])
+        for trial in trials:
+            key=trial['geometry_id']
+            self.assertEqual(delta[key]['change'],'仅微差' if key in {'Frame_04','Frame_05'} else
+                             '实体改形' if key in changed else '未变',key)
+            self.assertEqual(delta[key]['detail'],trial['operations'])
+            for field in ('change','old_sha256','new_sha256'):
+                self.assertEqual(delta[key][field],trial[field])
+
+    def test_rebuilt_masters(self):
+        before={r['geometry_id']:r['new_sha256'] for r in rows('Pass-v0.3.10',REPORTS)}
+        delta={r['geometry_id']:r for r in rows('Delta',LOGIC)}
+        reviews={r['part_id']:r for r in rows('Review',LOGIC)}
+        scope=rows('Scope',REPORTS.parent/'revision0311')
+        changed={r['geometry_id']:r for r in scope}
+        self.assertEqual(len(scope),len(changed))
+        self.assertEqual(set(changed),{'Frame_10','Frame_11'})
         self.assertEqual(set(before),set(delta))
         self.assertEqual(set(delta),set(self.library))
         self.assertEqual({k for k,t in self.library.items() if before[k]!=t['sha256']},set(changed))
         for k,r in changed.items():
             self.assertEqual((r['old_sha256'],r['new_sha256']),(before[k],self.library[k]['sha256']))
             self.assertEqual(r['operation'],delta[k]['detail'])
-            self.assertIn('REC-',r['recommendations'])
+            issue=ROOT/'references/data/research/corrections/issues'/r['issue']/'Issue.md'
+            self.assertTrue(issue.is_file())
         for trial in self.results:
             key=trial['geometry_id']
             plan=self.plans[key]
@@ -93,8 +118,7 @@ class AppearanceTests(unittest.TestCase):
             self.assertEqual(before.get(key,''),trial['old_sha256'])
             self.assertEqual(self.library[key]['sha256'],trial['new_sha256'])
             self.assertEqual(trial['operations'],changed.get(key,{}).get('operation',''))
-            self.assertEqual(delta[key]['change'],'仅微差' if key in {'Frame_04','Frame_05'} else
-                             '实体改形' if key in changed else '未变',key)
+            self.assertEqual(delta[key]['change'],'实体改形' if key in changed else '未变',key)
             self.assertEqual(delta[key]['detail'],trial['operations'])
             for name in ('change','old_sha256','new_sha256'):
                 self.assertEqual(delta[key][name],trial[name])

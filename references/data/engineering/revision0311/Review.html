@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天线叠合复核 · v0.3.11</title>
+<style>
+*{box-sizing:border-box}
+body{background:#eff3f6;color:#172d40;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1260px;padding:clamp(16px,3vw,38px);margin:auto}
+header,nav,.controls,.labels,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{border-color:#c7d4df;border-style:solid;border-width:0 0 1px;padding-bottom:15px}
+a{font-weight:600;color:#095c65;text-decoration:none}
+a:hover{text-decoration:underline}
+h1{margin:0;font-size:clamp(22px,3vw,32px);letter-spacing:.02em;font-weight:650}
+small{font:600 12px/1.7 Consolas,monospace;letter-spacing:.12em;color:#476779}
+nav{margin:17px 0;gap:6px;justify-content:flex-start}
+button{padding:7px 15px;border-radius:6px;border:1px solid #c1cfd8;color:#294156;background:#fff;font:inherit;font-weight:600;cursor:pointer}
+button:hover{border-color:#11676e}
+button[aria-pressed=true]{background:#095c65;border-color:#095c65;color:white}
+nav :last-child{margin-left:auto}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #da7211;outline-offset:3px}
+section{box-shadow:0 10px 28px #2d476212;border-radius:12px;overflow:hidden;background:white}
+.labels{gap:0;background:#2b4054;color:#f5fbfe;font-weight:600}
+.labels span{padding:10px 18px;width:50%}
+.labels span+span{background:#095c65;text-align:right}
+#pictures{--pic:url('side.webp');--ratio:918/903;--split:50%;background:linear-gradient(#93aac0,#d6e0ea);position:relative;display:flex;justify-content:center}
+.view{background-image:var(--pic);width:50%;aspect-ratio:var(--ratio);background-size:200% 100%;background-repeat:no-repeat}
+#next{background-position:right}
+#old{background-position:left;box-shadow:3px 0 0 #ffffffc0;z-index:1}
+#pictures.slide{width:100%;max-width:var(--width);margin:auto;aspect-ratio:var(--ratio)}
+.slide .view{position:absolute;width:100%;inset:0}
+.slide #old{clip-path:inset(0 calc(100% - var(--split)) 0 0);box-shadow:none}
+.slide::after{content:"";position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#fff;box-shadow:0 0 3px #173040;z-index:2}
+input{width:100%;cursor:ew-resize;accent-color:#095c65}
+.controls{padding:15px 19px;flex-wrap:nowrap;gap:20px}
+.controls p{margin:0;flex:1;min-width:15ch}
+.controls button{flex:none}
+#swipe{background:#eff3f6;padding:3px 22px}
+footer{border-width:1px 0 0;margin:22px 0 0;padding-top:13px;color:#526579;font-size:14px}
+@media(max-width:690px){
+ main{padding:13px}nav{margin:13px 0}button{padding:7px 11px;font-size:14px}nav :last-child{margin:0}
+ .controls{flex-wrap:wrap;gap:8px;padding:13px}.controls p{flex-basis:100%}.labels span{font-size:13px;padding:9px}
+}
+</style>
+<main>
+<header><div><small>RX-78-2　/　GUNDAM-CAPSULE　/　v0.3.11</small>
+<h1>合体天线叠合复核</h1></div>
+<a href="../../../../release/index.html#install/M35/1">查看合体第 37 页装入步骤 ↗</a></header>
+<nav aria-label="选择对照视角"></nav>
+<section>
+<div class="labels"><span id="left"></span><span id="right"></span></div>
+<div id="pictures"><div id="old" class="view" role="img"></div><div id="next" class="view" role="img"></div></div>
+<div id="swipe" hidden><input type="range" min="0" max="100" value="50" aria-label="调整两张图的分界"></div>
+<div class="controls"><p id="caption" aria-live="polite"></p><button id="toggle">滑动对照</button></div>
+</section>
+<footer><span>机右 F10 与 A15 叠合　·　机左 F11 与 A16 叠合</span>
+<a href="Compare.png">两视图对照</a><a href="../../../../release/index.html">打开完整模型 ↗</a></footer>
+</main>
+<script>
+const views=[
+ ['side','来图角度','按来图近似还原相机。两片黑翼贴着白翼背面，斜看时仍可辨认齿缘。'],
+ ['front','正面','定位键插到底后，从正面检查左右两侧。白翼外段应遮住黑翼，形成一个 V。'],
+ ['angle','斜前方','对照合体册第 37 页完成图。检查白翼、红色额心与眉檐的相对位置。'],
+ ['reverse','另一侧','换到另一侧观察，两侧都不应出现分叉的翼尖。'],
+ ['frame','独立内构','对照内构册第 6 页和合体册第 29 页。内翼装在 09 号座上，两翼不随白翼的装拆改变角度。'],
+ ['move','装拆对照','两图均为 v0.3.11。左图沿装拆路径向前抽出 0.62 BU，定位键已经离座。右图已装到底。该位移只用于展示层次。']
+];
+const get=id=>document.getElementById(id);
+const pane=get('pictures'), range=document.querySelector('input');
+function change(item){
+ const [id,name,note]=item,portrait=id==='side'||id==='reverse',move=id==='move';
+ pane.style.setProperty('--pic','url("'+id+'.webp")');
+ pane.style.setProperty('--ratio',portrait?'918/903':'1100/590');
+ pane.style.setProperty('--width',portrait?'min(100%, 62vh)':'min(100%, 117vh)');
+ get('caption').textContent=note;
+ get('left').textContent=move?'外翼抽出 · 0.62 BU':'v0.3.10　修改前';
+ get('right').textContent=move?'正常就位 · 0 BU':'v0.3.11　修改后';
+ for(const [id,label] of [['old','left'],['next','right']])get(id).setAttribute('aria-label',name+' '+get(label).textContent);
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.textContent===name);
+}
+for(const item of views){
+ const b=document.createElement('button');b.textContent=item[1];b.onclick=()=>change(item);
+ document.querySelector('nav').append(b);
+}
+range.oninput=()=>pane.style.setProperty('--split',range.value+'%');
+get('toggle').onclick=()=>{
+ const slide=pane.classList.toggle('slide');get('swipe').hidden=!slide;
+ get('toggle').textContent=slide?'并排对照':'滑动对照';
+ range.value=50;range.oninput();
+};
+change(views[0]);
+if(matchMedia('(max-width:690px)').matches)get('toggle').click();
+</script>
+</html>

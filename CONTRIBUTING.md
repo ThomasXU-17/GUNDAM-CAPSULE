@@ -142,9 +142,9 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 ## 网页与发行版
 
-**当前正式版 v0.3.6**　[版本目录](README.md#版本与下载) · [在线查看](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/) · [发行附件](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.6)
+**当前正式版 v0.3.11**　[版本目录](README.md#版本与下载) · [在线查看](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/) · [发行附件](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.11)
 
-**当前仓库快照 v0.3.10**　[逐件复核与验收记录](references/data/engineering/revision0310/README.md)包括头甲开合、跨件联动、整机复测和未完成意见。[实拍对照](viewer/README.md#在本地对照零件实拍)按已核验的可见区域检索同款零件。GitHub 保留标注与[不含实拍的离线网页](release/index.html)。含实拍的页面在本地单独构建。仓库快照只推送分支，推送版本标签会触发正式发布。
+[合体天线纠正与复测](references/data/engineering/revision0311/README.md)列出定位、叠合和整组逆拆结果。另见[头甲开合与跨件验收](references/data/engineering/revision0310/README.md)。GitHub 保留标注、时间码与不含实拍的网页。含实拍的页面在[本地单独构建](viewer/README.md#在本地对照零件实拍)。推送版本标签会触发正式发布。
 
 ### v0.3.6 发布核对
 

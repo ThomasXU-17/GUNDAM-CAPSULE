@@ -81,6 +81,11 @@ def head(mode):
     return at((0,.04,.49), (0,.04,z+.49), turn(0, pitch))
 
 
+def crest_mount():
+    """F09, F10 and F11 as one assembly in the unpitched Combined head."""
+    return at((0,-1.45,1.93),(0,-1.878,2.376),turn(0,.061))
+
+
 def armor(part, group, mode):
     combined = mode == 'Combined'
     if group == 'Helmet':
@@ -165,8 +170,7 @@ def frame(mode):
     for n in (2,4,5,7,8,9,10,11,12,13,14):
         m = head(mode)
         if n in (9,10,11) and combined:
-            # Tip the internal spars back into the white V without reshaping them.
-            m = m @ at((0,-1.45,1.93),(0,-1.878,2.376),turn(0,.061))
+            m = m @ crest_mount()
         if n==12 and combined:
             # M29: the inner brow sits above the red optical visor, just
             # below the raised internal V, instead of behind the lenses.

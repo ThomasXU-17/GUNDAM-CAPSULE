@@ -1,7 +1,7 @@
 {
   "library": "assets/Parts.blend",
-  "sha256": "9925ce1348b3eedc1a5cf74cad770bec598a8df6c3475f5e99d510bd2840fa89",
-  "source_sha256": "6f8e44fc0d881d22ef41fdafeaf4c1835d6225fe50017d0ae7f632d8665b2afb",
+  "sha256": "ee1270f97cdb7d13ed366dc989d4a025226b29d038930a9611f28dbbc81ddeca",
+  "source_sha256": "8366202c55bd37003287abd51d138ad19322f7c588f744018103627f6f4332c6",
   "meshes": {
     "Armor_01_Arm_L": {
       "item": "Swivel_Link",
@@ -1219,25 +1219,25 @@
       "item": "Antenna_Core",
       "group": "Frame",
       "pivot": [
-        -1.280727273926816,
+        -1.151851957093465,
         -1.4490114514574763,
-        2.3978817050780625
+        2.7090390109406606
       ],
-      "vertices": 1619,
-      "faces": 3234,
-      "sha256": "dc1ba071e245fda636f61d5b1c82e9648e6f9e84a0fdde34952996902b8da226"
+      "vertices": 1679,
+      "faces": 3354,
+      "sha256": "26554661a006f25b9530c0e0fede88a46040d60c47a62b0c614374fb0d451d1a"
     },
     "Frame_11": {
       "item": "Antenna_Core",
       "group": "Frame",
       "pivot": [
-        1.302982269995253,
+        1.1518614203695028,
         -1.449011570666766,
-        2.338461613794359
+        2.709071014097292
       ],
-      "vertices": 1643,
-      "faces": 3282,
-      "sha256": "29b03e0ffab1ebc029d280b0ebbcbd8c1d3599302f7e85d0ab493f2dba775711"
+      "vertices": 1686,
+      "faces": 3368,
+      "sha256": "827c2aea603325d29a8b8f67ee7164002f27f6087e5c117ad9459c70db0d1849"
     },
     "Frame_12": {
       "item": "Frontal_Visor",

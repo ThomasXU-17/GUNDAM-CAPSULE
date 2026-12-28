@@ -63,8 +63,8 @@ Frame,Frame_07_Rim,Frame_07_Rim_Cannon_Surround,Frame_07_Rim,True,2083,4170,0,0,
 Frame,Frame_08,Frame_08_Cranial_Chassis,Frame_08,True,36196,72800,0,0,0,0,0,0,0,0,1,1,0,0,0,0,5.488787502,2.614908598,0,0,
 Frame,Frame_08_Rim,Frame_08_Rim_Cannon_Surround,Frame_08_Rim,True,2074,4152,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.3779644081,0.03117998808,0,0,
 Frame,Frame_09,Frame_09_Antenna_Hinge,Frame_09,True,1300,2596,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.050421328,0.03124246986,0,0,
-Frame,Frame_10,Frame_10_Antenna_Core,Frame_10,True,1619,3234,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.0308563747,0.01012546806,0,0,
-Frame,Frame_11,Frame_11_Antenna_Core,Frame_11,True,1643,3282,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.0314189444,0.01013342622,0,0,
+Frame,Frame_10,Frame_10_Antenna_Core,Frame_10,True,1679,3354,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.02873370393,0.009943486841,0,0,
+Frame,Frame_11,Frame_11_Antenna_Core,Frame_11,True,1686,3368,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.02840413303,0.009861248989,0,0,
 Frame,Frame_12,Frame_12_Frontal_Visor,Frame_12,True,4443,8898,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.4830860269,0.1409812344,0,0,
 Frame,Frame_13,Frame_13_Optical_Spine,Frame_13,True,12440,24940,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.045412026,0.5761840488,0,0,
 Frame,Frame_14,Frame_14_Face_Optics,Frame_14,True,22482,45112,0,0,0,0,0,0,0,0,1,1,0,0,0,0,2.039565236,0.9783886529,0,0,
@@ -219,8 +219,8 @@ Combined,Frame_07_Rim,Frame_07_Rim_Cannon_Surround,Frame_07_Rim,True,2083,4170,0
 Combined,Frame_08,Frame_08_Cranial_Chassis,Frame_08,True,36196,72800,0,0,0,0,0,0,0,0,1,1,0,0,0,0,5.488787504,2.614908598,0,0,2.596531878e-08
 Combined,Frame_08_Rim,Frame_08_Rim_Cannon_Surround,Frame_08_Rim,True,2074,4152,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.3779644082,0.03117998809,0,0,2.596542981e-08
 Combined,Frame_09,Frame_09_Antenna_Hinge,Frame_09,True,1300,2596,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.05042132828,0.03124247004,0,0,5.542579062e-07
-Combined,Frame_10,Frame_10_Antenna_Core,Frame_10,True,1619,3234,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.03085637487,0.01012546812,0,0,5.54257662e-07
-Combined,Frame_11,Frame_11_Antenna_Core,Frame_11,True,1643,3282,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.03141894458,0.01013342628,0,0,5.54257773e-07
+Combined,Frame_10,Frame_10_Antenna_Core,Frame_10,True,1679,3354,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.02873370409,0.009943486896,0,0,5.542575732e-07
+Combined,Frame_11,Frame_11_Antenna_Core,Frame_11,True,1686,3368,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.02840413319,0.009861249044,0,0,5.54257662e-07
 Combined,Frame_12,Frame_12_Frontal_Visor,Frame_12,True,4443,8898,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0.483086027,0.1409812345,0,0,2.59653854e-08
 Combined,Frame_13,Frame_13_Optical_Spine,Frame_13,True,12440,24940,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1.045412026,0.5761840489,0,0,2.596522997e-08
 Combined,Frame_14,Frame_14_Face_Optics,Frame_14,True,22482,45112,0,0,0,0,0,0,0,0,1,1,0,0,0,0,2.039565236,0.9783886531,0,0,2.596534099e-08

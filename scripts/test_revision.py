@@ -6,6 +6,11 @@ from revision_report import compile_rows, action_links
 from revision_usage import ROOT, OUT, ASSEMBLY, read, table
 
 
+# The dated handover remains bound to d1483bb. The crest comparison records
+# both library identities. test_crest ties its current side to the rebuilt kit.
+BASELINE = read(OUT.parent/'revision0311/Fit.json')['baseline']
+
+
 class Handover(unittest.TestCase):
     def test_replies(self):
         receipts=[{k:str(v) for k,v in row.items()} for row,_ in compile_rows()]
@@ -75,10 +80,9 @@ class Handover(unittest.TestCase):
                     self.assertNotIn(sid+'.'+str(index),r['reverse_in_forward_numbers'].split())
 
     def test_pilot_clearance(self):
-        from revision_usage import digest
         row=read(OUT/'Pilot.json')
-        self.assertEqual(row['library'],read(ROOT/'manifests/Parts.json')['sha256'])
-        self.assertEqual(row['preparation_sha256'],digest(ASSEMBLY/'Preparation.json'))
+        self.assertEqual(row['library'],BASELINE['library'])
+        self.assertEqual(row['preparation_sha256'],BASELINE['preparation'])
         pilot=row['samples']
         self.assertEqual(len(pilot),17)
         self.assertEqual((pilot[0]['lift_BU'],pilot[-1]['lift_BU']),(1.98,0.))
@@ -100,12 +104,12 @@ class Handover(unittest.TestCase):
 
     def test_alternate_face_paths(self):
         from hashlib import sha256
-        library=read(ROOT/'manifests/Parts.json')['sha256']
+        library=BASELINE['library']
         modes={r['scene']:r for r in read(ROOT/'manifests/assets.json')}
         for mode in ('Armor','Combined'):
             obj=read(OUT/(mode+'Paths.json'))
             self.assertEqual(obj['masters_sha256'],library)
-            self.assertEqual(obj['scene_sha256'],modes[mode]['sha256'])
+            self.assertEqual(obj['scene_sha256'],BASELINE['scenes'][mode])
             self.assertEqual(obj['installed'],modes[mode]['installed'])
             self.assertEqual(obj['script_sha256'],sha256((ROOT/'scripts/mask_paths.py').read_bytes()).hexdigest())
             self.assertTrue(obj['full_cheek_path_with_crest_parked'])
@@ -162,7 +166,7 @@ class Handover(unittest.TestCase):
                         self.assertAlmostEqual(z,value,delta=1.e-6)
 
     def test_counterexamples(self):
-        sha=read(ROOT/'manifests/Parts.json')['sha256']
+        sha=BASELINE['library']
         for name in ('Witness','Roof','Gauges'):
             self.assertEqual(read(OUT/(name+'.json'))['library'],sha)
         hits=table('FirstHits',OUT.parent/'revision039')
@@ -298,7 +302,7 @@ class Handover(unittest.TestCase):
 
     def test_open_machine(self):
         pose=read(OUT/'Installed.json')
-        self.assertEqual(pose['library'],read(ROOT/'manifests/Parts.json')['sha256'])
+        self.assertEqual(pose['library'],BASELINE['library'])
         self.assertEqual(pose['installed'],114)
         self.assertEqual(len(pose['changed_chest']),9)
         for section in ('sensor_with_open_helmet','extended_detent'):
@@ -325,7 +329,7 @@ class Handover(unittest.TestCase):
 
     def test_cowl_controls(self):
         data=read(OUT/'Cowls.json')
-        self.assertEqual(data['library'],read(ROOT/'manifests/Parts.json')['sha256'])
+        self.assertEqual(data['library'],BASELINE['library'])
         self.assertEqual(len(data['cases']),4)
         self.assertEqual(sum(len(r['attempts']) for r in data['cases']),24)
         for row in data['cases']:
@@ -345,7 +349,7 @@ class Handover(unittest.TestCase):
 
     def test_brace_stations(self):
         data=read(OUT/'Braces.json')
-        self.assertEqual(data['library'],read(ROOT/'manifests/Parts.json')['sha256'])
+        self.assertEqual(data['library'],BASELINE['library'])
         for mode in ('Armor','Combined'):
             case=data[mode]
             self.assertGreater(case['ram_angle_to_release_deg'],110.)

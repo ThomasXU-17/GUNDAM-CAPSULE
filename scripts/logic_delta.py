@@ -1,6 +1,6 @@
 """Compare two reopened libraries, once per geometry_id, in the drawing datum.
 
-    python -B scripts/logic_delta.py --old cache/review_v0310/old --new . --write
+    python -B scripts/logic_delta.py --old cache/review_v0311/old --new . --write
 
 The cache arguments default to <corresponding root>/cache/print_audit. Omit
 --write to verify the CSV. Each scan must belong to its own library and
@@ -33,6 +33,8 @@ SMALL_BU = 1.e-4
 # Human descriptions of this particular revision, keyed by *both* mesh
 # fingerprints so a later change to the same ID won't inherit its caption.
 DETAIL = {
+    ("dc1ba071e245", "26554661a006"): "机右内翼保留底托与双销，转接到白翼 15 背面的长刃轮廓",
+    ("29b03e0ffab1", "827c2aea6033"): "机左内翼保留底托与双销，转接到白翼 16 背面的长刃轮廓",
     ("6df5b7093918", "1b9eb9200ce5"): "后盖下缘增加连接耳和开口轴套",
     ("e66f1808f560", "3b9ad6cafca6"): "后架中心增设下伸支承，降低横轴并改成双扁轴端",
     ("d45f0e62bb81", "cc49f11e250e"): "额窗增加分层红色梯形窗面和内缘",

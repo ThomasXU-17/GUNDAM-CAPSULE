@@ -1,28 +1,29 @@
 # RX-78-2 GUNDAM · EXCEED MODEL TRINITY
 
-**[打开 v0.3.6 在线演示 · Open viewer](https://thomasxu-17.github.io/GUNDAM-CAPSULE/)**　｜　[下载离线网页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.6/index.html)　｜　[下载 Blender 工程](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.6/Blender.zip)　｜　[发行说明](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.6)　｜　[历史版本](#版本与下载)
+**[打开 v0.3.11 在线演示 · Open viewer](https://thomasxu-17.github.io/GUNDAM-CAPSULE/)**　｜　[下载离线网页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.11/index.html)　｜　[下载 Blender 工程](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.11/Blender.zip)　｜　[发行说明](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.11)　｜　[历史版本](#版本与下载)
 
-**当前仓库快照 v0.3.10**　[9 条续办意见与回执](references/data/engineering/revision0310/README.md) · [中英装配导览](references/data/engineering/revision0310/Showcase.md) · [本地实拍对照](viewer/README.md#在本地对照零件实拍) · [离线网页（不含实拍）](release/index.html) · [四套预览](previews/v0.3.10/)。线上演示和下载附件沿用正式版 v0.3.6。
+**v0.3.11**　[天线叠合对照](references/data/engineering/revision0311/Compare.png) · [合体头甲全开](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/helmet/10) · [整机展开](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/display/11) · [模型复测](references/data/engineering/revision0311/README.md) · [四套预览](previews/v0.3.11/)
 
 用同一套零件组出外甲、内构、核心战机驾驶舱和合体胸像。点选零件查说明书编号，跟随 **安装说明** 逐步装配、拆卸和换装。网页支持中英文，浏览无需安装 Blender。
 
-[![v0.3.6 合体胸像、四套装配和颈部俯仰控制](references/data/archive/docs/Viewer.png)](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/)
+[![v0.3.11 合体天线叠合，左列为修改前，右列为就位后](references/data/engineering/revision0311/Compare.png)](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#remove/M35/1)
 
-**试试四杆联动**　打开[内构特写](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#pitch/Frame/struts)，拖动「颈部俯仰」观察前后两对液压杆的伸缩。切到[合体](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#pitch/Combined)观察头部姿态。也可以[拉出座舱](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#play/hatch)、[剖开颈座看双销锁止](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#slice/M36/1/2)，或[将三套成品换装成合体](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#merge)。
+**试试四杆联动**　打开[内构特写](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#pitch/Frame/struts)，拖动「颈部俯仰」观察前后两对液压杆的伸缩。切到[合体](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#pitch/Combined)观察头部姿态。也可以[拉出座舱](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/hatch)、[剖开颈座看双销锁止](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#slice/M36/1/2)，或[将三套成品换装成合体](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#merge)。
 
-**English**　[Open the v0.3.6 viewer](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/) and choose **English**. Explore four builds, move the neck and its four struts, and follow the illustrated assembly guide. [Quick tour](references/data/archive/docs/Showcase.md#english-walkthrough) · [Offline HTML](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.6/index.html) · [Blender projects](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.6/Blender.zip)
+**English**　[Open the v0.3.11 viewer](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/) and choose **English**. Explore four builds, move the neck and its four struts, and follow the illustrated assembly guide. [Quick tour](references/data/engineering/revision0310/Showcase.md#english) · [Offline HTML](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.11/index.html) · [Blender projects](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.11/Blender.zip)
 
 ## 版本与下载
 
-[站点首页](https://thomasxu-17.github.io/GUNDAM-CAPSULE/)默认打开最新正式版。点网页左上角的版本号可以切换历史版本。v0.3.1、v0.3.7、v0.3.8、v0.3.9 和 v0.3.10 以仓库快照保存，可下载对应提交中的 `release/index.html` 在本地打开。v0.3.8 及以前的工程快照按原提交保存在 `main` 历史中，点击「工程与离线网页」即可查看当时的完整目录。
+[站点首页](https://thomasxu-17.github.io/GUNDAM-CAPSULE/)默认打开 v0.3.11。点网页左上角的版本号可切换正式版与站内历史快照。v0.3.1 和 v0.3.7 至 v0.3.10 保存在 `main` 历史中，可从对应提交下载 `release/index.html`。
 
 | 版本 | 演示与快照 | 工程与说明 |
 | --- | --- | --- |
-| **v0.3.10 · 仓库快照** | [合体头甲](release/index.html#play/helmet) · [整机展开](release/index.html#play/display/11) | [逐件复核与开合验收](references/data/engineering/revision0310/README.md) · [七视图](previews/v0.3.10/) |
-| v0.3.9 · 仓库快照 | 本地提交 `9a9bf26` | [逐件改模与复测](references/data/engineering/revision039/README.md) · [七视图](previews/v0.3.9/) |
+| **v0.3.11 · 最新正式版** | [合体天线装入](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#install/M35/1) · [逆拆](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#remove/M35/1) · [头甲开合](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/helmet) | [发行说明和附件](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.11) · [源码](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.3.11) · [七视图](previews/v0.3.11/) |
+| v0.3.10 · 仓库快照 | [工程与离线网页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/1b923655a2815872216737a4e5d8c5745452c8fc) | [逐件复核与开合验收](references/data/engineering/revision0310/README.md) · [七视图](previews/v0.3.10/) |
+| v0.3.9 · 仓库快照 | [工程与离线网页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/a3024343ef3d16724910b13f70cfd1e45fb227be) | [逐件改模与复测](references/data/engineering/revision039/README.md) · [七视图](previews/v0.3.9/) |
 | v0.3.8 · 仓库快照 | [原提交](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/96cca647e2fd5ca18f01d26ae7502e87963666a2) | [实拍对照构建说明](viewer/README.md#在本地对照零件实拍) · [抽查记录](viewer/REFERENCE_CHECK.md) · [七视图](previews/v0.3.8/) |
 | v0.3.7 · 仓库快照 | [离线网页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/blob/015272b2be9c8e6527e416643dd55bf390f7b379/release/index.html) | [查询系统与协作指南](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/015272b2be9c8e6527e416643dd55bf390f7b379/references) · [七视图](previews/v0.3.7/) |
-| **v0.3.6 · 最新正式版** | [四杆联动与逐件精修](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/) | [发行说明和附件](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.6) · [源码](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.3.6) · [七视图](previews/v0.3.6/) |
+| v0.3.6 · 正式版 | [四杆联动与逐件精修](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/) | [发行说明和附件](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.6) · [源码](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.3.6) · [七视图](previews/v0.3.6/) |
 | v0.3.5 · 工程快照 | [缸杆、领甲与肩盘](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.5/) | [工程与离线网页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/27ae4ea9c911f165da61a3b6b9b1e4bb244b6959) · [七视图](previews/v0.3.5/) |
 | v0.3.4 · 工程快照 | [驾驶舱、格架与胸门](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.4/) | [工程与离线网页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/485c60acf72461bf3d683e6284eafc93ffcd5687) · [七视图](previews/v0.3.4/) |
 | v0.3.3 · 工程快照 | [颈座、支撑与纵梁](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.3/) | [工程与离线网页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/072f0ba7fda6082e2d40360b38dc2d20d8f80b86) · [七视图](previews/v0.3.3/) |
@@ -34,11 +35,15 @@
 
 下载后直接用浏览器打开 `index.html`。完整仓库中的网页在 [release/index.html](release/index.html)，[逐件查询与净距](references/data/engineering/print/index.html) 也可离线查阅。版本规则见[贡献指南](CONTRIBUTING.md#版本号约定)。
 
+## v0.3.11 · 合体天线叠合
+
+按合体说明书第 29、36–37 页校正两片黑色内翼。Frame_10 对应 Armor_15，Frame_11 对应 Armor_16。白色外翼随眉檐和额心一起装入，正面看只有一对翼尖。沿定位键抽出外翼时，两层逐渐分开。见[同机位对照](references/data/engineering/revision0311/Compare.png)、[纠正单和复测](references/data/engineering/revision0311/README.md)。
+
 ## v0.3.10 · 合体头甲开合
 
 沿用 v0.3.9 的 114 份母件和 126 个实例，复核上版 7 条部分完成、2 条受阻的意见。19 份母件改形，2 份后窗框随配合面重算，仅有数值微差。其余 93 份网格保持不变。查[改动清单](references/data/engineering/revision0310/Scope.csv)、[实拍判读](references/data/engineering/revision0310/Review.md)和[验收记录](references/data/engineering/revision0310/Checks.md)。
 
-[合体头甲试动](release/index.html#play/helmet)保留额角、炮罩和眼罩。打开顶盖，额窗绕销前倾。传感器可提起 0.60 BU，高位需手扶。翻下后盖，摆开侧甲至 68°，双颊可各转 90°，面罩可单独下翻 90°。收回时先合颊板再收侧甲，先降传感器再合顶盖。角度为模型试位。直接看全开姿态可选[合体头甲](release/index.html#play/helmet/10)、[独立外甲](release/index.html#play/shells/9)或[胸门、滑舱与头甲组合展示](release/index.html#play/display/11)。白色炮罩单独翻起仍受阻。
+[合体头甲试动](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/helmet)保留额角、炮罩和眼罩。打开顶盖，额窗绕销前倾。传感器可提起 0.60 BU，高位需手扶。翻下后盖，摆开侧甲至 68°，双颊可各转 90°，面罩可单独下翻 90°。收回时先合颊板再收侧甲，先降传感器再合顶盖。角度为模型试位。直接看全开姿态可选[合体头甲](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/helmet/10)、[独立外甲](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/shells/9)或[胸门、滑舱与头甲组合展示](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/display/11)。白色炮罩单独翻起仍受阻。
 
 [![闭合、开顶、打开面部的同机位对照](references/data/engineering/revision0310/Playback.png)](references/data/engineering/revision0310/Showcase.md)
 
@@ -46,7 +51,7 @@
 
 从 [v0.3.8 的逐件评估](references/data/research/REVIEW-v0.3.8-20261227.md)取回 31 条有效意见，逐条核对原图、母件和装配。改形 40 份母件，另把驾驶员从座椅拆为独立的 `Cockpit_02_H`。其余 73 份母件保持原网格。[回执目录](references/data/engineering/revision039/README.md)可查改前、改后和保留理由，包括面柱、颈侧护板的干涉反例。
 
-在离线网页中可直接查看[取放驾驶员](release/index.html#play/pilot)、[内构传感器](release/index.html#play/sensor)和[合盖前的导槽](release/index.html#play/optics)。后窗框已闭合，后架保留现用的底部中央翻盖轴。v0.3.9 颊板大角度展开曾受头架限制，[首碰剖面](references/data/engineering/revision039/Stops.svg)标出中途干涉处。模型试动与实物试装分别记录。
+在离线网页中可直接查看[取放驾驶员](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/pilot)、[内构传感器](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/sensor)和[合盖前的导槽](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/optics)。后窗框已闭合，后架保留现用的底部中央翻盖轴。v0.3.9 颊板大角度展开曾受头架限制，[首碰剖面](references/data/engineering/revision039/Stops.svg)标出中途干涉处。模型试动与实物试装分别记录。
 
 ## v0.3.8 · 零件与实拍同屏对照
 
@@ -54,7 +59,7 @@
 
 网页只选取已核验且完整或局部可见的同款零件，同一张图只列一次。[抽查修订](viewer/REFERENCE_CHECK.md)后，218 张原图共有 2,854 个可定位区域，覆盖 93 款母件、103 个实例。仅能确认编号或仅与装配步骤相关的画面不计入。GitHub 保存查询代码、标注、时间码索引与不含实拍的网页。含原图的网页及另存副本仅供本地使用。
 
-本次沿用 v0.3.7 的四套工程及共享母件。正式版下载和站点保持 v0.3.6。
+本次沿用 v0.3.7 的四套工程及共享母件。当时的正式版为 v0.3.6。
 
 ## v0.3.7 · 按零件查询和交接修改意见
 
@@ -108,7 +113,7 @@ python -B references/script/ref.py research Armor_26 --history --json
 
 ## 一起装一遍
 
-[从散件装头甲](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#prep/M25) · [头颈卡销动态剖切](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#slice/M36/1/2) · [机腹底板横销](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#slice/C09/1/2) · [颊架进出全程](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#path/M26/3) · [机首双钩对照](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#compare/C03/5) · [底门扁轴剖面](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#cut/C06/1) · [侧缸伸缩](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#play/brace) · [开胸门拉座舱](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#play/hatch) · [从合体拆回](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#remove/M36)
+[v0.3.6 从散件装头甲](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#prep/M25) · [头颈卡销动态剖切](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#slice/M36/1/2) · [机腹底板横销](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#slice/C09/1/2) · [颊架进出全程](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#path/M26/3) · [机首双钩对照](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#compare/C03/5) · [底门扁轴剖面](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#cut/C06/1) · [侧缸伸缩](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#play/brace) · [开胸门拉座舱](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#play/hatch) · [从合体拆回](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#remove/M36)
 
 1. 在浏览器打开本地 [release/index.html](release/index.html)，点页顶的 **安装说明**。选一种装配，用 **步骤目录** 跳到说明书中的一页。点击动作可以单独播放，拖动进度条逐段检查。有 **进出全程** 的动作可以连看移近与对接两段。打开 **原图对照** 可让图示随动作定位。**清点零件** 可以按编号找到取件和装回的位置。
 2. 如果手上是散件，可从 **步骤目录 → 散件预装** 进入。按当前组清点 4 到 7 个零件，装到说明书开包的状态，再点 **开始 M25** 等按钮接着安装。**拆回散件** 可以把这一组拆开。手上已有预装件时可跳过。
@@ -120,16 +125,16 @@ python -B references/script/ref.py research Armor_26 --history --json
 
 本版从说明书到模型的 78 步包含 [410 个正向动作及各自的反向说明](references/data/engineering/assembly/Actions.csv)。按拆卸顺序查看时跳过 80 个返回原位的演示动作，共 330 个拆卸动作。网页提供 38 组连续玩法、559 组对位标记和 [100 个接口剖面](references/data/engineering/print/Fits.md)，其中 215 处可跟随三维动作剖切。[8 组散件预装](references/data/engineering/assembly/Preparation.csv)补充 52 个动作，可按需要单独查看。预装沿用原说明书编号，原图展示的是开包状态。图中看不到的配合面、卡扣截面及角度均为推定设计。
 
-先试配可用[小样说明](references/data/engineering/print/Samples.md)。完成[整套 STL 导出](references/data/engineering/print/Build.md#按母件导出整套试件)后运行 `python scripts/bundle.py --trials`。在 `exports/` 中，`FitSamples.zip` 包含 10 份 STL，对应 11 个试件和 7 组试装。`TrialParts.zip` 按各版母件清单打包，另附用量、复装位姿和接口表。v0.3.10 的 114 份母件在 Blender 共享库中。两包都未做工艺补偿。
+先试配可用[小样说明](references/data/engineering/print/Samples.md)。完成[整套 STL 导出](references/data/engineering/print/Build.md#按母件导出整套试件)后运行 `python scripts/bundle.py --trials`。在 `exports/` 中，`FitSamples.zip` 包含 10 份 STL，对应 11 个试件和 7 组试装。`TrialParts.zip` 按各版母件清单打包，另附用量、复装位姿和接口表。v0.3.11 的 114 份母件在 Blender 共享库中。两包都未做工艺补偿。
 
 ## 四种装配
 
 | 工程 | 装配内容 | 网格对象 | 分件清单 | 本版图版 |
 | --- | --- | ---: | --- | --- |
-| [Armor](checkpoints/Armor.blend) | 头部外甲、领甲和独立支架 | 47 | [清单](manifests/Armor.json) | [七视图](previews/v0.3.10/Armor.png) |
-| [Frame](checkpoints/Frame.blend) | 头部内构、传感器和独立支撑 | 37 | [清单](manifests/Frame.json) | [七视图](previews/v0.3.10/Frame.png) |
-| [Cockpit](checkpoints/Cockpit.blend) | 核心战机驾驶舱、起落架、底座和备用瞄准镜 | 42 | [清单](manifests/Cockpit.json) | [七视图](previews/v0.3.10/Cockpit.png) |
-| [Combined](checkpoints/Combined.blend) | 三套零件按合体说明书装配的胸像 | 114 | [清单](manifests/Combined.json) | [七视图](previews/v0.3.10/Combined.png) |
+| [Armor](checkpoints/Armor.blend) | 头部外甲、领甲和独立支架 | 47 | [清单](manifests/Armor.json) | [七视图](previews/v0.3.11/Armor.png) |
+| [Frame](checkpoints/Frame.blend) | 头部内构、传感器和独立支撑 | 37 | [清单](manifests/Frame.json) | [七视图](previews/v0.3.11/Frame.png) |
+| [Cockpit](checkpoints/Cockpit.blend) | 核心战机驾驶舱、起落架、底座和备用瞄准镜 | 42 | [清单](manifests/Cockpit.json) | [七视图](previews/v0.3.11/Cockpit.png) |
+| [Combined](checkpoints/Combined.blend) | 三套零件按合体说明书装配的胸像 | 114 | [清单](manifests/Combined.json) | [七视图](previews/v0.3.11/Combined.png) |
 
 每张图为 4200 × 2700 像素，含前方斜视、正面、侧面、背面、俯视、局部特写和后方斜视。正面、侧面和背面使用相同的正交比例。四张图分别放大外甲面罩、内构光学机构、驾驶员和合体头盔。
 
@@ -155,7 +160,7 @@ Z 向上，负 Y 为正面，尺寸使用相对单位。说明书未提供零件
 ## 目录和版本
 
 - `checkpoints/` 中只有四个装配工程。`manifests/Parts.json` 记录母件、几何哈希和重复实例。清单记录零件号、名称、装配状态、原点、XYZ 欧拉角（弧度）、尺寸和面数。`manifests/assets.json` 记录四个工程、母件库的 SHA-256 和各模式验收数据。
-- `previews/v0.1.0/` 存放初始版图像，[v0.2.0](previews/v0.2.0/) 保留 P0 预览，[v0.3.0](previews/v0.3.0/) 存放已发布的图像。[当前仓库快照](previews/v0.3.10/)的图版与[各历史版本](previews/)分开保存。每次发布按[版本号约定](CONTRIBUTING.md#版本号约定)使用独立目录。`a.b.c` 的三位分别表示大版本里程碑、功能变化和模型变化。每个目录都包含 `Armor.png`、`Frame.png`、`Cockpit.png` 和 `Combined.png`。常规建模和试渲不写入这些目录。
+- `previews/v0.1.0/` 存放初始版图像，[v0.2.0](previews/v0.2.0/) 保留 P0 预览，[v0.3.0](previews/v0.3.0/) 存放已发布的图像。[当前仓库快照](previews/v0.3.11/)的图版与[各历史版本](previews/)分开保存。每次发布按[版本号约定](CONTRIBUTING.md#版本号约定)使用独立目录。`a.b.c` 的三位分别表示大版本里程碑、功能变化和模型变化。每个目录都包含 `Armor.png`、`Frame.png`、`Cockpit.png` 和 `Combined.png`。常规建模和试渲不写入这些目录。
 - `scripts/` 包含建模、材质、相机、灯光、预览、装配辅助和验证脚本。`configs/` 设置装配模式、编号范围、头部俯角和渲染参数。
 - `references/data/originals/manuals/` 保存原图和 PDF。查原图、逐件记录和零件编号图，请看[资料查询与管理](references/script/README.md)。`assets/` 存放共享母件库，`textures/` 存放贴图。
 - `build/`、`renders/`、`exports/`、`cache/` 分别用于临时工程、单帧渲染、导出和缓存。Git 忽略这些目录的临时内容。
@@ -190,10 +195,10 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 确定发布版本后，使用一个尚未占用的版本号生成四张多视图。下例仅演示如何从 `0.3.9` 生成后续造型快照，实际使用时替换为该次版本号。脚本先核对四个工程和母件库的哈希，全部图像渲染完毕后才会发布新目录。若同名目录已存在，脚本会退出并保留原图。字体优先使用 Windows 中的 Agency FB、Arial 和 Consolas。
 
 ```powershell
-& $blender @flags scripts/preview.py -- --milestone v0.3.10
+& $blender @flags scripts/preview.py -- --milestone v0.3.11
 ```
 
-每个版本同时保留一份可交互网页。生成七视图后，按[网页构建与发布说明](viewer/README.md)运行 `npm run milestone --prefix viewer -- v0.3.10`，把 `release/index.html` 和对应模型一起提交。v0.3.1 至 v0.3.8 的工程提交均保存在 [`main` 历史](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/commits/main/)中。正式发布时，推送同名标签后，[发布工作流](.github/workflows/viewer.yml)校验版本并将网页附到对应 Release。旧网页由各自的标签和 Release 保留。
+每个版本同时保留一份可交互网页。生成七视图后，按[网页构建与发布说明](viewer/README.md)运行 `npm run milestone --prefix viewer -- v0.3.11`，把 `release/index.html` 和对应模型一起提交。v0.3.1 至 v0.3.8 的工程提交均保存在 [`main` 历史](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/commits/main/)中。正式发布时，推送同名标签后，[发布工作流](.github/workflows/viewer.yml)校验版本并将网页附到对应 Release。旧网页由各自的标签和 Release 保留。
 
 Git 跟踪源文件、说明书、工程、清单、编号图和版本预览。ModelScope 的整目录镜像是独立的备份步骤。备份前检查未跟踪文件、缓存和凭据，确保临时文件清理完毕。
 

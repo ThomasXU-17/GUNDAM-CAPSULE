@@ -1,0 +1,174 @@
+{
+  "version": "v0.3.11",
+  "html_sha256": "d6c3fe943767001e521923d219e93bfc1522a6b870f9ec7b10c937f76de1d463",
+  "packed_library_sha256": "3dc2022a724d69414137f7855826535aedba2d0f17d50761b2ca3935ca296438",
+  "parts_sha256": "ee1270f97cdb7d13ed366dc989d4a025226b29d038930a9611f28dbbc81ddeca",
+  "comparison": {
+    "Combined": {
+      "installed": 114,
+      "oriented_triangles": 1214164,
+      "max_vertex_error_BU": 3.552852837806867e-07,
+      "part": "Armor_25"
+    },
+    "Armor": {
+      "installed": 47,
+      "oriented_triangles": 392824,
+      "max_vertex_error_BU": 5.047263845970425e-08,
+      "part": "Armor_01_Frame"
+    },
+    "Frame": {
+      "installed": 37,
+      "oriented_triangles": 490500,
+      "max_vertex_error_BU": 1.3333262916156875e-07,
+      "part": "Frame_17_Rear_R"
+    },
+    "Cockpit": {
+      "installed": 41,
+      "oriented_triangles": 472620,
+      "max_vertex_error_BU": 1.3116872126557685e-07,
+      "part": "Cockpit_17_Door_L"
+    }
+  },
+  "poses": {
+    "Combined-rest": {
+      "pairs_checked": 6441,
+      "near_boxes": 554,
+      "contact_pairs": 236,
+      "min_gap_bu": 0.000605861746206058,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "nearest": [
+        "Armor_28",
+        "Cockpit_08"
+      ],
+      "gap_mm": 0.01249846942879775,
+      "moving": 0,
+      "wdh_mm": [
+        93.62266009555829,
+        107.02585020604049,
+        199.99963989479306
+      ]
+    },
+    "Combined-helmet": {
+      "pairs_checked": 6441,
+      "near_boxes": 510,
+      "contact_pairs": 222,
+      "min_gap_bu": 0.00039773259642132165,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "nearest": [
+        "Armor_02_A",
+        "Armor_02_C"
+      ],
+      "gap_mm": 0.008204922539403161,
+      "moving": 11,
+      "wdh_mm": [
+        151.79218494480656,
+        135.48915304048487,
+        228.80636814958285
+      ]
+    },
+    "Combined-display": {
+      "pairs_checked": 6441,
+      "near_boxes": 497,
+      "contact_pairs": 216,
+      "min_gap_bu": 0.00039773259642132165,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "nearest": [
+        "Armor_02_A",
+        "Armor_02_C"
+      ],
+      "gap_mm": 0.008204922539403161,
+      "moving": 19,
+      "wdh_mm": [
+        151.79218494480656,
+        184.6899005960803,
+        228.80636814958285
+      ]
+    },
+    "Armor-rest": {
+      "pairs_checked": 1081,
+      "near_boxes": 156,
+      "contact_pairs": 91,
+      "min_gap_bu": 0.0006104481931119505,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "nearest": [
+        "Armor_29",
+        "Armor_32"
+      ],
+      "gap_mm": 0.012593084358357282,
+      "moving": 0,
+      "wdh_mm": [
+        93.62266009555829,
+        107.16006005897688,
+        116.23693926022055
+      ]
+    },
+    "Armor-shells": {
+      "pairs_checked": 1081,
+      "near_boxes": 127,
+      "contact_pairs": 76,
+      "min_gap_bu": 0.00039790015230826807,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "nearest": [
+        "Armor_02_A",
+        "Armor_02_C"
+      ],
+      "gap_mm": 0.00820837909057796,
+      "moving": 10,
+      "wdh_mm": [
+        151.79218564281487,
+        135.19453879436574,
+        142.3624261475756
+      ]
+    },
+    "Frame-rest": {
+      "pairs_checked": 666,
+      "near_boxes": 107,
+      "contact_pairs": 54,
+      "min_gap_bu": 0.0006288388975750659,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "nearest": [
+        "Frame_04",
+        "Frame_08"
+      ],
+      "gap_mm": 0.01297247067701112,
+      "moving": 0,
+      "wdh_mm": [
+        91.26460697786447,
+        73.79300522621358,
+        119.85277027079492
+      ]
+    },
+    "Cockpit-rest": {
+      "pairs_checked": 820,
+      "near_boxes": 126,
+      "contact_pairs": 77,
+      "min_gap_bu": 0.0006073536522156408,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "nearest": [
+        "Cockpit_07",
+        "Cockpit_15"
+      ],
+      "gap_mm": 0.012529246320998283,
+      "moving": 0,
+      "wdh_mm": [
+        98.48400899151666,
+        161.0967105974991,
+        86.6853108149929
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 """Sequential exterior trials on first-pass stock or newly reopened assemblies.
 
-Use --assembled with --through, --repeat, --write or --check for v0.3.10.
+Use --assembled with --through, --repeat, --write or --check for the current revision.
 
 Use the first-pass drawing and stock produced by part_blanks.collect and
 solid_build.compile_solids without the exterior pass. The first-pass index

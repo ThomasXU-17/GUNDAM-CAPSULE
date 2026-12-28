@@ -67,7 +67,7 @@ jobs:
         with:
           node-version: 24
       - name: Package the linked projects and the verified offline viewer
-        if: env.MILESTONE == 'v0.3.0' || env.MILESTONE == 'v0.3.6'
+        if: env.MILESTONE == 'v0.3.0' || env.MILESTONE == 'v0.3.6' || env.MILESTONE == 'v0.3.11'
         run: python3 scripts/bundle.py --viewer
       - name: Publish and verify the standalone attachment
         id: asset
@@ -76,10 +76,12 @@ jobs:
         run: |
           set -euo pipefail
           tag="$MILESTONE"
-          if [[ "$tag" == v0.3.0 || "$tag" == v0.3.6 ]]; then
+          if [[ "$tag" == v0.3.0 || "$tag" == v0.3.6 || "$tag" == v0.3.11 ]]; then
             title="RX-78-2 · $tag · 装拆与换装 / Assembly Guide"
             if [[ "$tag" == v0.3.6 ]]; then
               title="RX-78-2 · $tag · 逐件精修与四杆联动 / Refined parts and neck articulation"
+            elif [[ "$tag" == v0.3.11 ]]; then
+              title="RX-78-2 · $tag · 合体天线与头甲开合 / Aligned fins and opening helmet"
             fi
             test -s exports/Blender.zip
             test -s release/NOTES.md

@@ -2,13 +2,13 @@
 
 ## 只想看模型
 
-仓库中的 [v0.3.10 离线网页（不含实拍）](../release/index.html)与[补录的 v0.3.1 快照](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/545a04f4ccfadf94400b9338edc76f6b869b1b24)可下载后本地打开。当前正式版是 v0.3.6。
+仓库中的 [v0.3.11 离线网页（不含实拍）](../release/index.html)与[补录的 v0.3.1 快照](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/545a04f4ccfadf94400b9338edc76f6b869b1b24)可下载后本地打开。当前正式版是 v0.3.11。
 
-[打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [v0.3.6 安装说明](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#install/M01) · [v0.2.0 历史快照](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.2.0/) · [v0.1.0 初始版](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.1.0/) · [Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.6)
+[打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [v0.3.11 安装说明](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#install/M01) · [v0.2.0 历史快照](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.2.0/) · [v0.1.0 初始版](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.1.0/) · [Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.11)
 
-在线查看无需登录。点「保存网页」即可保留离线副本。也可从 Release 下载原版 [index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.6/index.html)，或在本机打开下载的文件。每个版本只需要这一个文件，模型、图片、字体和渲染代码都在里面。网页不依赖 CDN。左上角的版本号可以查看工程哈希前缀和装入件数。
+在线查看无需登录。点「保存网页」即可保留离线副本。也可从 Release 下载原版 [index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.11/index.html)，或在本机打开下载的文件。每个版本只需要这一个文件，模型、图片、字体和渲染代码都在里面。网页不依赖 CDN。左上角的版本号可以查看工程哈希前缀和装入件数。
 
-[v0.3.10 装配导览](../references/data/engineering/revision0310/Showcase.md) · [Assembly tour](../references/data/engineering/revision0310/Showcase.md#english)
+[v0.3.11 内外天线对照](../references/data/engineering/revision0311/Compare.png) · [装入白翼](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#install/M35/1) · [v0.3.10 装配导览](../references/data/engineering/revision0310/Showcase.md) · [Assembly tour](../references/data/engineering/revision0310/Showcase.md#english)
 
 **中文 / English**　发行版默认中文。用页眉的「中文 / English」切换语言，视角、拆解程度、选中件和搜索内容保持不变。两种界面都支持按中英文名称和编号查找零件。「保存网页」生成的副本会保留保存时的语言。
 
@@ -35,7 +35,7 @@ The release opens in Chinese. Select **English** in the header to switch languag
 
 ```powershell
 python -B references/script/ref.py check
-node viewer/build.mjs v0.3.10 --local-photos
+node viewer/build.mjs v0.3.11 --local-photos
 ```
 
 用浏览器打开 `cache/viewer/local-photos/index.html`。原图只嵌入一次，离线打开无需资料目录、Python 或数据库。「保存网页」会保留原图、定位数据、当前模型视角、选中的实拍与分栏比例。保存外部 GLB 时不携带本项目的资料。**含实拍的网页与副本仅供本地使用**，请勿放入公开站点、发行包或 Git。普通构建不读取实拍。`--local-photos` 与 `--review`、`--draft-guide`、`--milestone` 互斥。
@@ -55,8 +55,8 @@ python -B -X utf8 references/script/export/check_viewer.py cache/viewer/local-ph
 - 经核对的本地预览可独立构建，无需覆盖正式的 `release/` 和 `exports/`。按下文准备依赖和四张多视图后，在仓库根目录依次运行以下命令。页面和便携工程包会写入 `cache/viewer/review/`。此目录可以重建，不作为长期归档位置。
 
 ```powershell
-node viewer/build.mjs v0.3.10 --review
-node viewer/snapshot.mjs v0.3.10 --review
+node viewer/build.mjs v0.3.11 --review
+node viewer/snapshot.mjs v0.3.11 --review
 node viewer/test.mjs --review
 node viewer/test.mjs --review --hosted
 python scripts/bundle.py --review
@@ -107,7 +107,7 @@ python scripts/bundle.py --review
 | `#install/M29/1` | 先装左半架，再装内天线、右半架和眉框。两侧炮座薄框已预装。合体时内天线位置较高，靠面柱定位。 |
 | `#install/M30/1` | 只取下左炮座薄框 `Frame_08_Rim`，插入 A10 再装回薄框。右侧 `Frame_07_Rim` 与 A09 同理。两侧头架始终留在原位。 |
 
-在本地或同版静态网页地址后添加入口片段。动作和对位组都从 1 开始计数。A、F、C 和 M 分别对应 Armor、Frame、Cockpit、Combined。步骤号由本项目按装配顺序编排，日文原图保留书中的编号。下表链接指向正式版 v0.3.6，动作号以该版为准。
+在本地或同版静态网页地址后添加入口片段。动作和对位组都从 1 开始计数。A、F、C 和 M 分别对应 Armor、Frame、Cockpit、Combined。步骤号由本项目按装配顺序编排，日文原图保留书中的编号。下表保留 v0.3.6 的历史示例，动作号以该版为准。
 
 | 入口 | 打开的位置 |
 | --- | --- |
@@ -136,40 +136,40 @@ python scripts/bundle.py --review
 
 维护者需要 Git、Node.js 24、Blender 5.3.1 和 Chrome。默认查找 Windows 或 macOS 上的标准安装位置，也可设置 `BLENDER` 和 `CHROME` 为完整可执行文件路径。以下命令在仓库根目录运行。
 
-按[版本号约定](../CONTRIBUTING.md#版本号约定)选择标签。初始版本是 `0.1.0`。下例假设从本地 `v0.3.9` 开始迭代模型，因此使用 `v0.3.10`。实际发布时需把所有命令中的示例标签替换成同一个目标标签。
+按[版本号约定](../CONTRIBUTING.md#版本号约定)选择标签。初始版本是 `0.1.0`。下例假设从本地 `v0.3.10` 开始迭代模型，因此使用 `v0.3.11`。实际发布时需把所有命令中的示例标签替换成同一个目标标签。
 
-1. 按[重建说明](../README.md#使用-powershell-重建)更新工程和清单，完成[运动、支撑、拆卸和逐动作回放验证](../references/data/engineering/print/README.md#重跑)后，用 `scripts/preview.py -- --milestone v0.3.10` 生成新目录。四张 PNG 和对应工程应来自同一次建模结果。已有图版会按 Git 首次提交时的工程和清单进行核对。JSON 清单按 Git 的 LF 换行规则计算哈希，工程、母件库与 PNG 按文件原始字节计算。
+1. 按[重建说明](../README.md#使用-powershell-重建)更新工程和清单，完成[运动、支撑、拆卸和逐动作回放验证](../references/data/engineering/print/README.md#重跑)后，用 `scripts/preview.py -- --milestone v0.3.11` 生成新目录。四张 PNG 和对应工程应来自同一次建模结果。已有图版会按 Git 首次提交时的工程和清单进行核对。JSON 清单按 Git 的 LF 换行规则计算哈希，工程、母件库与 PNG 按文件原始字节计算。
 2. 请保留 `references/data/originals/manuals/` 中的原始图和清单。首次使用或依赖变化后安装锁定版本。试构建写入 `exports/index.html`，不会替换发布文件。
 
 ```powershell
 npm ci --prefix viewer
-npm run build --prefix viewer -- v0.3.10
+npm run build --prefix viewer -- v0.3.11
 npm test --prefix viewer
 ```
 
 3. 在浏览器中检查试构建。确认后用相同编号生成正式单文件，再验证实际附件。
 
 ```powershell
-npm run milestone --prefix viewer -- v0.3.10
-npm run verify --prefix viewer -- v0.3.10
+npm run milestone --prefix viewer -- v0.3.11
+npm run verify --prefix viewer -- v0.3.11
 npm test --prefix viewer -- --release
 npm test --prefix viewer -- --release --hosted
 ```
 
-正式构建会重新读取四个检查点及共享母件库，校验 SHA-256、母件映射、已装入的零件 ID 和预览图。仅在旧网页已提交且新版本号更大时才替换 `release/index.html`。同一版本的日常页面调试可以用 `npm run build --prefix viewer -- v0.3.10 --ui-only` 复用上次导出的缓存。模型、预览、安装数据、原图或版本变化后应完整构建。只测安装模块可以用 `node viewer/test.mjs --guide-only`。
+正式构建会重新读取四个检查点及共享母件库，校验 SHA-256、母件映射、已装入的零件 ID 和预览图。仅在旧网页已提交且新版本号更大时才替换 `release/index.html`。同一版本的日常页面调试可以用 `npm run build --prefix viewer -- v0.3.11 --ui-only` 复用上次导出的缓存。模型、预览、安装数据、原图或版本变化后应完整构建。只测安装模块可以用 `node viewer/test.mjs --guide-only`。
 
-4. 把已核对的工程、清单、预览、网页及相关代码随同一版本纳入 Git。标签指向包含全部文件的提交。本地 [release/index.html](../release/index.html) 对应 v0.3.10，可用 `npm run verify --prefix viewer -- v0.3.10` 验证。旧版 v0.3.6 的源路径和指纹请在原标签下核对。以下推送命令会触发对外发布，只在确定发布时执行。
+4. 把已核对的工程、清单、预览、网页及相关代码随同一版本纳入 Git。标签指向包含全部文件的提交。本地 [release/index.html](../release/index.html) 对应 v0.3.11，可用 `npm run verify --prefix viewer -- v0.3.11` 验证。旧版 v0.3.6 的源路径和指纹请在原标签下核对。以下推送命令会触发对外发布，只在确定发布时执行。
 
 ```powershell
-git tag -a v0.3.10 -m "RX-78-2 v0.3.10"
-git push origin v0.3.10
+git tag -a v0.3.11 -m "RX-78-2 v0.3.11"
+git push origin v0.3.11
 ```
 
-[发布工作流](../.github/workflows/viewer.yml)按标签检查版本、四个工程、清单、图版及内嵌数据。GitHub 托管环境用 `npm test --prefix viewer -- --release --hosted` 在离线 Chrome 中验证实际 3D 加载、触屏语言切换、四张图版、无 WebGL 降级和版本链接。拖动过程截图、选件、保存与重开等完整交互按第 3 步在本机验收，避免在无显卡的机器上反复渲染运动中的场景。通过后用 [GitHub CLI](https://cli.github.com/manual/gh_release_create) 新建 Release 或给已有 Release 补上标签中的 `index.html`。v0.3.6 同时打包并回读 `Blender.zip`。工作流不会覆盖已有附件，网页按原始字节核验，工程包按解压后的路径和文件内容核验。此后继续更新主分支时，历史网页仍在对应标签和 Release 中。
+[发布工作流](../.github/workflows/viewer.yml)按标签检查版本、四个工程、清单、图版及内嵌数据。GitHub 托管环境用 `npm test --prefix viewer -- --release --hosted` 在离线 Chrome 中验证实际 3D 加载、触屏语言切换、四张图版、无 WebGL 降级和版本链接。拖动过程截图、选件、保存与重开等完整交互按第 3 步在本机验收，避免在无显卡的机器上反复渲染运动中的场景。通过后用 [GitHub CLI](https://cli.github.com/manual/gh_release_create) 新建 Release 或给已有 Release 补上标签中的 `index.html`。v0.3.0、v0.3.6 与 v0.3.11 同时打包并回读 `Blender.zip`。工作流不会覆盖已有附件，网页按原始字节核验，工程包按解压后的路径和文件内容核验。此后继续更新主分支时，历史网页仍在对应标签和 Release 中。
 
 ## 调试安装动作
 
-调试前准备好与当前模型一致的扫描缓存和分步表。用 `python scripts/installation.py --draft`、`python scripts/sections.py --draft`、`python scripts/mates.py --draft`、`python scripts/prepare_kit.py --draft`、`python scripts/changeover.py --draft` 在缓存中生成草稿。首次构建运行 `node viewer/build.mjs v0.3.10 --draft-guide`。调试界面时可加 `--ui-only` 复用同一版本的模型导出。用 `node viewer/test.mjs --draft-guide --guide-only` 检查交互。示例版本号须与本版目录一致。
+调试前准备好与当前模型一致的扫描缓存和分步表。用 `python scripts/installation.py --draft`、`python scripts/sections.py --draft`、`python scripts/mates.py --draft`、`python scripts/prepare_kit.py --draft`、`python scripts/changeover.py --draft` 在缓存中生成草稿。首次构建运行 `node viewer/build.mjs v0.3.11 --draft-guide`。调试界面时可加 `--ui-only` 复用同一版本的模型导出。用 `node viewer/test.mjs --draft-guide --guide-only` 检查交互。示例版本号须与本版目录一致。
 
 正式网页校验安装数据、复核表、原图、配合标记、剖面、预装、进出空间记录及其输入哈希。草稿不能覆盖正式网页。修改几何、动作或解锁路径后要重跑受影响的检查。维护图示时同步更新 [manual.json](manual.json) 的原图裁剪位置和 [manual-focus.js](manual-focus.js) 的动作定位。原图坐标按同一步内图片从上到下拼接后的高度百分比表示。
 

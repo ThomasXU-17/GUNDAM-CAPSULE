@@ -77,16 +77,54 @@ def blade(body,sign,degrees):
     u=(sign*v[:,0]-.220)*ex+(v[:,2]-2.015)*ez
     v[:,1]=-1.4525+(v[:,1]+1.4525)*(1.-.78*np.clip((u-.576)/1.862,0.,1.))
     shape=solid(v,f,t)
-    return stick+shape
+    return stick+nested_blade(shape,sign,ex,ez)
 
 
+def nested_blade(shape,sign,ex,ez):
+    """Carry the seated sleeve into the V on Combined p.37.
 
-# These are drawing angles on a fixed, keyed mounting. There is no
-# demonstrated independent rotation about the root after the parts seat.
-DEPLOYED={'Frame_10':22., 'Frame_11':19.}
+    Work in the head datum of A15/A16, then return to the single F10/F11
+    drawing. Both builds use this same blade. The old angles apply only
+    to the handed feet. Neither the feet nor the sockets turn in service.
+    """
+    from placements import crest_mount, point
+
+    # Centre line of the long facet in armor_head.crest. The toothed
+    # inside edge needs more room at the shoulder than the plain tip.
+    def line(x):
+        return 2.737+(x-.704)*(4.036-2.737)/(2.264-.704)
+
+    origin=np.array([sign*.220,-1.4525,2.015])
+    axis=np.array([sign*ex,0.,ez])
+    first=.165  # beyond the second boss on the insertion shoe
+    inverse=np.linalg.inv(crest_mount())
+    stations=[
+        (first,origin+first*axis),
+        (.584,point(inverse,(sign*.710,-1.903,line(.710)-.015))),
+        (.743,point(inverse,(sign*.840,-1.924,line(.840)-.018))),
+        (2.435,point(inverse,(sign*2.219,-1.961,line(2.219)-.002))),
+    ]
+
+    # Section the solid first so no long triangle bridges a bend. Adjacent
+    # sections share an identical end profile, including the groove.
+    rest,foot=shape.split_by_plane(axis,axis@origin+first)
+    parts=[foot]
+    for i,((u,p),(v,q)) in enumerate(zip(stations,stations[1:])):
+        if i==len(stations)-2:
+            section=rest
+        else:
+            rest,section=rest.split_by_plane(axis,axis@origin+v)
+        matrix=np.eye(3)+np.outer((q-p)/(v-u)-axis,axis)
+        offset=p-matrix@(origin+u*axis)
+        parts.append(section.transform(np.c_[matrix,offset]))
+    return sum(parts[1:],parts[0])
+
+
+# Drawing angles at the two fixed mounting shoes, in degrees.
+SHOE_ANGLE={'Frame_10':22., 'Frame_11':19.}
 
 
 def profiles(read):
     yield 'Frame_09',hub(read('Frame_09')),(.031,.032),0
     for key,sign in [('Frame_10',-1),('Frame_11',1)]:
-        yield key,blade(read(key),sign,DEPLOYED[key]),(.009,.011),0
+        yield key,blade(read(key),sign,SHOE_ANGLE[key]),(.009,.011),0

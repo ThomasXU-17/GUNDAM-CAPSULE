@@ -181,8 +181,8 @@ def crest(g, combined):
     g.play('outer crest','将双天线接到白色眉檐','Join the V-fin to the brow',base='A13',view='front',cut=True)
     g.play('key local +Z','从上方插入定位键 12','Insert key 12 from above',view='over')
     if combined:
-        g.begin('M35','Nest the two crests','确认 A12 定位键进入孔内，白色外天线位于内天线前方。',
-                'Check that the key enters its hole and the white blades sit ahead of the dark antennae.')
+        g.begin('M35','Nest the two crests','将白翼叠在同侧黑翼前，整组推入，直到 A12 定位键插入深处的孔。正面应只看到一对翼尖。',
+                'Align each white fin over the dark fin behind it. Slide the unit in until key A12 seats in the rear hole. Check for a single V from the front.')
     g.play('crest local -Y','沿额架定位孔推入整组','Slide the crest into the forehead mount',view='left',cut=True)
 
 

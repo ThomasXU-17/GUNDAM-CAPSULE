@@ -82,8 +82,8 @@ Frame,F01,arm_links,Frame_03_B,Frame_03_Link_R,0.0006434246898,0.01327336453
 Frame,F01,arm_links,Frame_03_C,Frame_03_Link_L,0.0006364298447,0.01312906617
 Frame,F01,neck_housing,Frame_03_A,Frame_03_Neck,0.0006487107406,0.01338241176
 Frame,F02,neck_housing,Frame_03_Neck,Frame_06,0.000649958849,0.01340815929
-Frame,F07,inner_aerial,Frame_09,Frame_10,0.0006468609915,0.01334425284
-Frame,F07,inner_aerial,Frame_09,Frame_11,0.0006466891005,0.01334070686
+Frame,F07,inner_aerial,Frame_09,Frame_10,0.0006467954071,0.01334289988
+Frame,F07,inner_aerial,Frame_09,Frame_11,0.0006468004602,0.01334300412
 Frame,F08,face_frame,Frame_07,Frame_13,0.0006498411863,0.013405732
 Frame,F08,face_frame,Frame_08,Frame_13,0.000649833394,0.01340557125
 Frame,F08,face_frame,Frame_07,Frame_14,0.0006439405964,0.0132840073
@@ -245,8 +245,8 @@ Combined,M01,arm_links,Frame_03_B,Frame_03_Link_R,0.0006434246898,0.01327336453
 Combined,M01,arm_links,Frame_03_C,Frame_03_Link_L,0.0006364374983,0.01312922406
 Combined,M01,neck_housing,Frame_03_A,Frame_03_Neck,0.0006499274888,0.01340751236
 Combined,M12,neck_housing,Frame_03_Neck,Frame_06,0.000649958849,0.01340815929
-Combined,M28,inner_aerial,Frame_09,Frame_10,0.0006464176761,0.01333510758
-Combined,M28,inner_aerial,Frame_09,Frame_11,0.0006461757168,0.01333011614
+Combined,M28,inner_aerial,Frame_09,Frame_10,0.0006462772217,0.01333221011
+Combined,M28,inner_aerial,Frame_09,Frame_11,0.0006465335635,0.01333749825
 Combined,M29,face_frame,Frame_07,Frame_13,0.0006499662995,0.01340831299
 Combined,M29,face_frame,Frame_08,Frame_13,0.0006499957811,0.01340892118
 Combined,M29,face_frame,Frame_07,Frame_14,0.0006439418956,0.0132840341

@@ -178,6 +178,23 @@ def build(include_trials=False,include_viewer=False,review=False):
                                                    'Openings.svg','Receipts.csv'))
                 names.extend(revision+part+'.png' for part in
                              ('A01','A11','A19','A24','A26','C06','C15','F09','F13'))
+        if version=='v0.3.11':
+            revision='references/data/engineering/revision0311/'
+            tour=revision+'README.md'
+            fit=read(ROOT/revision/'Fit.json')
+            current=fit['current']
+            prep=ROOT/'references/data/engineering/assembly/Preparation.json'
+            if (current['library']!=lib or current['scenes']!={e['scene']:e['sha256'] for e in entries}
+                    or current['preparation']!=hashlib.sha256(prep.read_bytes().replace(b'\r\n',b'\n')).hexdigest()):
+                raise ValueError('Recheck the antenna pair against the packaged scenes')
+            if not review:
+                viewer=read(ROOT/revision/'Viewer.json')
+                if viewer['parts_sha256']!=lib or viewer['html_sha256']!=digest(ROOT/'release/index.html'):
+                    raise ValueError('Recheck the offline viewer against the packaged scenes')
+                names.append(revision+'Viewer.json')
+            names.extend(revision+n for n in ('Fit.json','Scope.csv','Compare.png','Review.html',
+                                              'front.webp','side.webp','reverse.webp',
+                                              'angle.webp','frame.webp','move.webp'))
         names.append(tour)
         names.extend(f'previews/{version}/{mode}.png' for mode in ('Armor','Frame','Cockpit','Combined'))
         note=(f'{version}  ·  打开 release/index.html，点「安装说明」逐步装拆，或直接查看下列工程。\n'
@@ -188,7 +205,7 @@ def build(include_trials=False,include_viewer=False,review=False):
     if include_viewer or review:
         files['release/index.html']=target/'index.html' if review else ROOT/'release/index.html'
     helmet_demo=''
-    if (include_viewer or review) and version=='v0.3.10':
+    if (include_viewer or review) and version in ('v0.3.10','v0.3.11'):
         helmet_demo=('合体头甲完整开合见 M36 第 7 至 24 镜。先展侧甲再展颊板，压回传感器后再合盖。\n'
                      'Use M36 shots 7 to 24 for the fitted helmet. Fold in the cheeks before the shells. Seat the sensor before closing the roof.\n')
     pack(target/'Blender.zip', 'GUNDAM-CAPSULE', files,

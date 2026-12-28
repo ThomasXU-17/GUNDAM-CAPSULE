@@ -1,18 +1,17 @@
-**[在线打开 v0.3.6 · Open viewer](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/)**　·　[下载离线网页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.6/index.html)　·　[下载 Blender 工程](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.6/Blender.zip)
+[打开 v0.3.11 交互模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/) · [合体头甲全开](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/helmet/10) · [天线逆拆](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#remove/M35/1) · [装配与换装](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#merge)
 
-同一套零件可以装成外甲、内构、核心战机驾驶舱和合体胸像。建议先打开[内构四杆特写](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#pitch/Frame/struts)，拖动「颈部俯仰」，观察前后两对液压杆怎样随颈座伸缩。再试试[开胸门拉出座舱](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#play/hatch)、[剖开头颈卡销](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#slice/M36/1/2)和[三套换装成合体](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#merge)。
+### 这一版可以看什么
 
-### 从 v0.3.0 到 v0.3.6
+- **合体天线**　按合体册第 37 页，白翼装到底后与同侧黑翼叠合，正面只看到一对翼尖。沿定位键向前抽出眉檐和白翼，黑翼仍留在头架上。[同视角对照图](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/blob/v0.3.11/references/data/engineering/revision0311/Compare.png)
+- **头甲与座舱**　保留前额、炮罩和眼罩，展开侧甲后可将双颊打开至 90°。也可查看[胸门、滑舱和头甲一起展开](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/display/11)，或[单独取放驾驶员](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/pilot)。
+- **逐件复测**　四套装配共用 114 份母件。安装说明覆盖 78 步、410 个动作。核对了 9,008 对静置零件，并回放 6,970 个姿态。检验覆盖数字模型和指定动作。传感器升到高位时需手扶，白色炮罩单独翻起的支点仍待确认。实物打印公差、保持力与耐久性未测。[复测记录](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/blob/v0.3.11/references/data/engineering/revision0311/README.md)
 
-- 依照四册说明书逐件复核 85 个编号，细化头甲曲面、眼窗、肩盘、缸杆、驾驶舱和机首等部位。两侧炮座薄框可独立拆下。全套 125 个零件实例共用 113 份几何母件。[八组同视角对比](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/blob/v0.3.6/references/appearance/Details.png)
-- 内构和合体支持 −6° 至 +6° 的颈部俯仰。Blender 中选 `Neck Pitch` 调整 `Pitch (deg)`，拆头前回到 0°。
-- 安装说明覆盖 78 步、364 个安装动作和 330 个拆卸动作。换装可保留 18 组组件，支持[逆序拆回三套](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#split)。中英文界面均可离线使用。
-- 对四种装配核对了 8,855 对装入件，回放 6,188 个姿态，未检出未解决的干涉。独立内构两片炮座薄框可沿轴向退出，独立机可向上离架。验证限于数字模型和指定动作，隐藏配合面有推定，打印公差、保持力与耐久性仍待实测。[验收范围](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/blob/v0.3.6/references/appearance/Aircraft.md)
+### 下载与打开
 
-### 打开文件
+用浏览器打开 **index.html**，可离线查看四套装配、七视图和中英文安装说明。使用 Blender 5.3.1 时请完整解压 **Blender.zip**，打开 `checkpoints/Combined.blend`，保留 `assets/` 与 `checkpoints/` 的相对位置。压缩包内含同版网页和天线对照页 `references/data/engineering/revision0311/Review.html`。
 
-用浏览器打开 **index.html** 即可离线查看交互模型、七视图与安装说明。使用 Blender 5.3.1 时请完整解压 **Blender.zip**，打开 `checkpoints/Combined.blend`，保留旁边的 `assets/` 目录。压缩包内也含离线网页。
+### English
 
-**English**　[Inspect the four moving struts](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#pitch/Frame/struts), follow the [assembly guide](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#install/M01), or [convert three builds into one bust](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#merge). Choose **English** in the header. Download **index.html** for offline use, or extract **Blender.zip** in full for the four linked Blender projects. The checks cover digital geometry and specified movements. Printed fit, retention and durability remain untested.
+[Open the viewer](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/) and choose **English** in the header. The white fins now align with the inner fins when seated. Try [removing the outer assembly](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#remove/M35/1), [opening the helmet](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/helmet) or [moving the separate pilot](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/pilot). Download **index.html** for offline use. Extract **Blender.zip** in full to keep the four Blender projects linked to their shared library. Digital checks cover the specified poses and motions. Physical fit and durability remain untested.
 
-[版本与下载](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/blob/v0.3.6/README.md#版本与下载) · [上一正式版 v0.3.0](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.0) · [完整变更](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/compare/v0.3.0...v0.3.6) · [参与建模](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/blob/v0.3.6/CONTRIBUTING.md)
+[上一正式版 v0.3.6](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.6) · [完整变更](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/compare/v0.3.6...v0.3.11) · [版本与下载](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/blob/v0.3.11/README.md#版本与下载)

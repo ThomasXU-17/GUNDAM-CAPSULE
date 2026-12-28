@@ -1,0 +1,270 @@
+{
+  "baseline": {
+    "library": "9925ce1348b3eedc1a5cf74cad770bec598a8df6c3475f5e99d510bd2840fa89",
+    "scenes": {
+      "Armor": "a94f8fa1b29d05b3259b83347205877ce5d5187c431052f3326ce6f41aaeaec3",
+      "Frame": "cbb901de543d5729aac6673f16dfeb89ec2f8798079840e04e2378efd084a6d2",
+      "Cockpit": "21f083f7ae671e593c17eb4b9cf8da3d7dfb8c81b0f43287ae896fc2f8e1457e",
+      "Combined": "570f6025d408b0ca8173883cf977c90d3842e684cf6ac6bb53883b0da6cbbdf5"
+    },
+    "preparation": "30695d7fec0554da768ebc1086f5d6649543dab0977ed56f35977ec09ed7fdfb"
+  },
+  "current": {
+    "library": "ee1270f97cdb7d13ed366dc989d4a025226b29d038930a9611f28dbbc81ddeca",
+    "scenes": {
+      "Armor": "4b8f51d7af90f7f267679ac455f220b24f7e0a95ae3567daa8254c3aaeeba5e6",
+      "Frame": "7a3ffbdfd22d83b43b38540ef444a448620aabce213e5e656134363af85fa5be",
+      "Cockpit": "b8441cc0baf263e80d513b567e6aead21c72cf73d013531c46d5731cc10c93a2",
+      "Combined": "c8c7927426e415b7a1828655fa75f8a1103221785543be501abedcde29101831"
+    },
+    "preparation": "85be4e00a965c97842bc104dfc172ae74acb876ea22f436b51bf90d8c3e2b4fe"
+  },
+  "mm_per_BU": 20.629243399280288,
+  "withdrawal": {
+    "travel_BU": 1.5,
+    "stationary": 109,
+    "reserve_BU": 1e-06,
+    "counts": {
+      "Armor_12": {
+        "intervals": 927,
+        "queries": 1227
+      },
+      "Armor_13": {
+        "intervals": 561,
+        "queries": 2376
+      },
+      "Armor_14": {
+        "intervals": 197,
+        "queries": 244
+      },
+      "Armor_15": {
+        "intervals": 195,
+        "queries": 213
+      },
+      "Armor_16": {
+        "intervals": 195,
+        "queries": 213
+      }
+    },
+    "return_error_BU": 0.0,
+    "key_gaps_BU": [
+      {
+        "shift_BU": 0.0,
+        "Frame_09": 0.00064997,
+        "Frame_12": 0.0006413
+      },
+      {
+        "shift_BU": 0.06,
+        "Frame_09": 0.00064997,
+        "Frame_12": 0.0006413
+      },
+      {
+        "shift_BU": 0.15,
+        "Frame_09": 0.00064997,
+        "Frame_12": 0.04346099
+      },
+      {
+        "shift_BU": 0.62,
+        "Frame_09": 0.16338048,
+        "Frame_12": 0.45485318
+      },
+      {
+        "shift_BU": 1.5,
+        "Frame_09": 1.00370288,
+        "Frame_12": 1.31518624
+      }
+    ]
+  },
+  "versions": [
+    "v0.3.10",
+    "v0.3.11"
+  ],
+  "cameras": {
+    "front": [
+      0.0,
+      0.0
+    ],
+    "head": [
+      0.0,
+      -9.5
+    ],
+    "oblique": [
+      62.33,
+      2.76
+    ],
+    "opposite": [
+      -62.33,
+      2.76
+    ]
+  },
+  "blades": [
+    {
+      "before": {
+        "inner": "Frame_10",
+        "outer": "Armor_15",
+        "inner_tip_xz_BU": [
+          -2.469761,
+          3.371476
+        ],
+        "outer_tip_xz_BU": [
+          -2.269173,
+          4.044071
+        ],
+        "rest": {
+          "front": {
+            "uncovered_percent": 56.8848,
+            "cover_radius_BU": 0.607121
+          },
+          "head": {
+            "uncovered_percent": 60.599,
+            "cover_radius_BU": 0.618015
+          },
+          "oblique": {
+            "uncovered_percent": 30.5658,
+            "cover_radius_BU": 0.270081
+          },
+          "opposite": {
+            "uncovered_percent": 78.9446,
+            "cover_radius_BU": 0.438629
+          }
+        },
+        "withdrawn_062": {
+          "uncovered_percent": 100.0,
+          "cover_radius_BU": 0.562683
+        },
+        "paired_gap_BU": 0.000649989,
+        "blade_gap_BU": 0.008774159
+      },
+      "after": {
+        "inner": "Frame_10",
+        "outer": "Armor_15",
+        "inner_tip_xz_BU": [
+          -2.212011,
+          3.993746
+        ],
+        "outer_tip_xz_BU": [
+          -2.269173,
+          4.044071
+        ],
+        "rest": {
+          "front": {
+            "uncovered_percent": 0.0,
+            "cover_radius_BU": 0.0
+          },
+          "head": {
+            "uncovered_percent": 0.0,
+            "cover_radius_BU": 0.0
+          },
+          "oblique": {
+            "uncovered_percent": 22.97,
+            "cover_radius_BU": 0.062634
+          },
+          "opposite": {
+            "uncovered_percent": 21.1189,
+            "cover_radius_BU": 0.030499
+          }
+        },
+        "withdrawn_062": {
+          "uncovered_percent": 100.0,
+          "cover_radius_BU": 0.57074
+        },
+        "paired_gap_BU": 0.000649929,
+        "blade_gap_BU": 0.001956091
+      },
+      "seats": {
+        "Frame": {
+          "foot_change_BU3": 2.171e-08,
+          "seat_gap_BU": 0.000646795
+        },
+        "Combined": {
+          "foot_change_BU3": 2.623e-08,
+          "seat_gap_BU": 0.000646277
+        }
+      }
+    },
+    {
+      "before": {
+        "inner": "Frame_11",
+        "outer": "Armor_16",
+        "inner_tip_xz_BU": [
+          2.514271,
+          3.252856
+        ],
+        "outer_tip_xz_BU": [
+          2.269174,
+          4.04407
+        ],
+        "rest": {
+          "front": {
+            "uncovered_percent": 62.4815,
+            "cover_radius_BU": 0.721939
+          },
+          "head": {
+            "uncovered_percent": 66.1898,
+            "cover_radius_BU": 0.734882
+          },
+          "oblique": {
+            "uncovered_percent": 82.8172,
+            "cover_radius_BU": 0.521702
+          },
+          "opposite": {
+            "uncovered_percent": 33.3198,
+            "cover_radius_BU": 0.321819
+          }
+        },
+        "withdrawn_062": {
+          "uncovered_percent": 100.0,
+          "cover_radius_BU": 0.986149
+        },
+        "paired_gap_BU": 0.000650048,
+        "blade_gap_BU": 0.006757447
+      },
+      "after": {
+        "inner": "Frame_11",
+        "outer": "Armor_16",
+        "inner_tip_xz_BU": [
+          2.21203,
+          3.99381
+        ],
+        "outer_tip_xz_BU": [
+          2.269174,
+          4.04407
+        ],
+        "rest": {
+          "front": {
+            "uncovered_percent": 0.0,
+            "cover_radius_BU": 0.0
+          },
+          "head": {
+            "uncovered_percent": 0.0,
+            "cover_radius_BU": 0.0
+          },
+          "oblique": {
+            "uncovered_percent": 21.2473,
+            "cover_radius_BU": 0.031952
+          },
+          "opposite": {
+            "uncovered_percent": 22.4615,
+            "cover_radius_BU": 0.059601
+          }
+        },
+        "withdrawn_062": {
+          "uncovered_percent": 100.0,
+          "cover_radius_BU": 0.541374
+        },
+        "paired_gap_BU": 0.000649989,
+        "blade_gap_BU": 0.001952904
+      },
+      "seats": {
+        "Frame": {
+          "foot_change_BU3": 1.89e-08,
+          "seat_gap_BU": 0.0006468
+        },
+        "Combined": {
+          "foot_change_BU3": 3.534e-08,
+          "seat_gap_BU": 0.000646534
+        }
+      }
+    }
+  ]
+}
