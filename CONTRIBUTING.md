@@ -146,6 +146,21 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 [合体天线纠正与复测](references/data/engineering/revision0311/README.md)列出定位、叠合和整组逆拆结果。另见[头甲开合与跨件验收](references/data/engineering/revision0310/README.md)。GitHub 保留标注、时间码与不含实拍的网页。含实拍的页面在[本地单独构建](viewer/README.md#在本地对照零件实拍)。推送版本标签会触发正式发布。
 
+### v0.3.11 发布核对
+
+2026-12-28（UTC+8）核对了 [v0.3.11 标签](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/v0.3.11)对应的提交 [`f165086`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/commit/f165086a8c7c03c0a9640f0669b7ccd1379b949e)、[附件发布记录](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/actions/runs/52249020950/job/161579111957)和 [Pages 部署记录](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/actions/runs/52249020950/job/161580265339)。从[正式发行页](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.11)下载两个附件并校验。
+
+| Release 附件 | 下载字节数 | SHA-256 |
+| --- | ---: | --- |
+| [Blender.zip](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.11/Blender.zip) | 103,864,694 | `edcd4e63887b1a7cb6f2c046e097e643c2d912cfb934e9b18b4d76420928d39b` |
+| [index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.11/index.html) | 32,821,270 | `d6c3fe943767001e521923d219e93bfc1522a6b870f9ec7b10c937f76de1d463` |
+
+[首次测试](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/actions/runs/52247865205)沿用旧版 M36 的固定进度值，在云端逆播时超时。[主分支复测](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/actions/runs/52249020950)从实际终点检查逆向移动，验证了全部发布步骤。模型、清单、预览和离线网页均保留原标签内容。
+
+离线网页与标签逐字节一致。工程包 71 个文件中，70 个与标签中的文件逐字节一致，另一个是打包时生成的双语说明。用 Blender 5.3.1 重开解压后的四套工程，均按相对路径引用同一份母件库，共 114 份母件。外甲、内构、驾驶舱、合体各装入 47、37、41、114 件。
+
+[首页](https://thomasxu-17.github.io/GUNDAM-CAPSULE/)默认进入 [v0.3.11](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/)。匿名访问首页和九个版本的网页并核对 [`gh-pages` 归档](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/7448513cc0ef520dfab0e5c59eb1f8c1ead3798a)。在线版只在离线网页中填入版本列表。用浏览器检查了桌面和手机宽度、往返切换 v0.3.6、[天线逆拆](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#remove/M35/1)和[合体头甲全开](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.11/#play/helmet/10)。
+
 ### v0.3.6 发布核对
 
 **v0.3.6**　[打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [版本目录](README.md#版本与下载)
