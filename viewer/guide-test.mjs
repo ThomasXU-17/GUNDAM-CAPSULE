@@ -390,8 +390,16 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   await p.click('#gSpeed');
   assert.equal(await p.textContent('#gSpeed'),'2×');
   await p.click('#gComplete');
+  // M36 grew from six actions to 24. Check reverse playback at the actual
+  // endpoint without waiting for a software renderer to replay 18 actions.
+  const end = await p.evaluate(() => {
+    const steps = JSON.parse(document.getElementById('models').textContent).Combined.guide.steps;
+    return steps.find(s => s.id === 'M36').actions.length * 1000;
+  });
+  assert.equal(await p.getAttribute('#gProgress', 'max'), String(end));
+  assert.equal(await p.inputValue('#gProgress'), String(end));
   await p.click('#gReverse');
-  await p.waitForFunction(()=>Number(document.getElementById('gProgress').value)<5980);
+  await p.waitForFunction(limit => Number(document.getElementById('gProgress').value) < limit, end - 20);
   await scrub(p,2380);
   assert.equal(await pressed(p,'#gReverse'),'true');
   const expected = await p.evaluate(()=>JSON.parse(document.getElementById('models').textContent).Combined.guide.steps.at(-1).actions[2].reverse);
