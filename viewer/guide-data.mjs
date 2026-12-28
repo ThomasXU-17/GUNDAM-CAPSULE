@@ -34,7 +34,7 @@ function checkPitchLocks(mode,end) {
         assert.ok(p.blocker!==id && !p.members.split(' ').includes(id));
   } else {
     assert.equal(mode,'Combined');
-    inspect(end,113,new Map());
+    inspect(end,114,new Map());
   }
 }
 
@@ -137,7 +137,13 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
         assert.deepEqual(a.shown,p.done,p.id+' hidden part in preparation');
         assert.ok(a.runs.length && book.views[a.view] && a.reverse.length===2 && a.label.length===2);
         assert.ok(a.runs.every(r=>r.moving.every(k=>p.done.includes(k))));
-        assert.ok(a.mates.length || a.runs[0].path==='centre pivot');
+        const free = ['centre pivot','pilot lift','clearance C01.2'].includes(a.runs[0].path);
+        assert.equal(a.mates.length===0,free,p.id+' unexpected preparation contact');
+        if (a.runs[0].path==='clearance C01.2') {
+          const [r]=prep.access.Cockpit['C01.2'].leg.runs;
+          assert.equal(p.id,'C01');
+          assert.deepEqual(a.runs,[{...r,start:r.stop,stop:r.start}]);
+        }
         for (const {a:x,b:y,gap} of a.mates) {
           assert.ok(p.done.includes(x) && p.done.includes(y) && gap>0 && gap<=.002001);
         }
@@ -145,7 +151,7 @@ export function guideInputs({ json, read, digest, manifestDigest }, draft = fals
     }
     book.packets=packets;
     const paths=prep.access[mode];
-    assert.equal(Object.keys(paths).length,{Armor:19,Frame:13,Cockpit:11,Combined:59}[mode]);
+    assert.equal(Object.keys(paths).length,{Armor:19,Frame:12,Cockpit:11,Combined:58}[mode]);
     for (const [code,entry] of Object.entries(paths)) {
       const [id,n]=code.split('.');
       const a=book.steps.find(s=>s.id===id).actions[+n-1];

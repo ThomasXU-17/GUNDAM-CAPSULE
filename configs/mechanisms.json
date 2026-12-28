@@ -1,6 +1,44 @@
 {
-  "cannon_rim": {"root_x": 0.760, "thickness": 0.052, "outer": 0.180, "clearance": 0.001},
+  "cannon_rim_gauge": {"root_x": 0.760, "thickness": 0.052, "outer": 0.180, "clearance": 0.001},
+  "cannon_rim": {
+    "pins_y_z_r": [[-0.718,2.118,0.043],[-0.541,2.594,0.033]],
+    "thickness": 0.040,
+    "clearance": 0.0014,
+    "lip_depth": 0.013
+  },
   "units": "BU",
+  "sensor_slide": {
+    "Frame": {"lift": 0.300, "stop": "Frame_08", "plane_y": -0.109, "plane_z": 2.325},
+    "Combined": {"lift": 0.180, "stop": "Armor_02_A", "plane_y": -0.462, "plane_z": 3.130},
+    "overtravel": 0.016
+  },
+  "removable_pilot": {
+    "seat_origin": [0.0, -1.089, 2.170],
+    "tilt_center_in_seat": [0.0, -0.916, 0.604],
+    "tilt_deg": 29,
+    "lift": 1.98,
+    "key_size": [0.178, 0.180, 0.152],
+    "key_center_in_seat": [0.0, 0.353, 1.067],
+    "socket_width": 0.181
+  },
+  "side_link": {
+    "rod_angle": 0.832,
+    "tab_root_yz": [0.22485, 0.02491],
+    "tab_size": [0.176, 0.112],
+    "window_yz": [1.032, -0.803],
+    "rear_register_yz": [2.63, 2.83],
+    "register_radius": 0.049,
+    "register_clearance": 0.0016
+  },
+  "support_truss": {
+    "shoulder_yz": [0.14, 1.67],
+    "foot_yz": [-0.711, 0.178],
+    "tube_y": -0.383,
+    "ear_yz": [-0.055, 1.877],
+    "ear_bore": 0.047,
+    "peg_radius": 0.072,
+    "foot_socket_x": [0.225, 0.3585]
+  },
   "fit": {
     "bearing": 0.00155,
     "recess": 0.0019,
@@ -161,27 +199,27 @@
     },
     "saddle_L": {
       "master": "Frame_15",
-      "root": [0.669, 0, 2.894],
+      "root": [0.678, -0.053, 2.336],
       "axis": [0, 0, 1],
       "bend": [1, 0, 0],
-      "radius": 0.067,
-      "crest": 0.161,
-      "end": 0.212,
-      "lip": 0.008,
-      "half_slot": 0.027,
-      "press": 0.0105
+      "radius": 0.055,
+      "crest": 0.087,
+      "end": 0.133,
+      "lip": 0.006,
+      "half_slot": 0.019,
+      "press": 0.0087
     },
     "saddle_R": {
       "master": "Frame_15",
-      "root": [-0.669, 0, 2.894],
+      "root": [-0.678, -0.053, 2.336],
       "axis": [0, 0, 1],
       "bend": [1, 0, 0],
-      "radius": 0.067,
-      "crest": 0.161,
-      "end": 0.212,
-      "lip": 0.008,
-      "half_slot": 0.027,
-      "press": 0.0105
+      "radius": 0.055,
+      "crest": 0.087,
+      "end": 0.133,
+      "lip": 0.006,
+      "half_slot": 0.019,
+      "press": 0.0087
     },
     "shoulder_tip": {
       "master": "Armor_07_L",

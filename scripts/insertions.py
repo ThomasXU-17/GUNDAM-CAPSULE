@@ -31,7 +31,7 @@ def straight_samples(mode,g):
         yield 'A13','grill',parts('A28 A34'),g['A12'],Z,.50,None
     if mode=='Combined':
         yield 'M24','top sensor',parts('F13'),parts('A02_A A26'),(-1,0,0),.96,None
-        yield 'M07','console out',parts('C02_B C02_G C09'),parts('C02_A C02_F'),fwd,1.25,None
+        yield 'M07','console out',parts('C02_B C02_G C09'),parts('C02_A C02_H C02_F'),fwd,1.25,None
         for k in ['C13_L','C13_R','C19']:
             yield 'M05','plinth '+k,parts(k),g['M05']-parts(k),Z,.55,None
         yield 'M12','deck out',parts('A23'),g['M11'],(0,-1,.15),2.30,None
@@ -86,6 +86,14 @@ def manual_routes(mode,g,arc,samples):
         return Slide(tuple(sign*head[:3,axis]),**kwargs)
     def pivot(point,axis,sign):
         return Joint(tuple(placements.point(head,point)),tuple(sign*head[:3,axis]))
+    if mode in ('Frame','Combined'):
+        # In the helmet the vertical stroke is tested while the two
+        # cheek webs are held together, before inserting the white roof.
+        sensor=parts('F13')
+        step='M24' if combined else 'F11'
+        rest=g[step]-sensor-(parts('A02_B A02_C') if combined else set())
+        yield line(step,'sensor rise',sensor,rest,along(2),
+                   placements.MECHANISMS['sensor_slide'][mode]['lift'])
     if mode in ('Armor','Combined'):
         step='M02' if combined else 'A10'
         ram=parts('A11_Ram')
@@ -223,6 +231,26 @@ def cabin_routes(mode,g,samples):
     back=Slide((0,1,0))
     down=Slide((0,0,-1))
     flight=mode=='Cockpit'
+    # The pilot clears the seat by tipping forward before lifting vertically.
+    # The canopy is raised and the sight is off. M07 is the bench operation
+    # before the two sidewalls turn. M36 only moves the entire cabin.
+    pilot=placements.MECHANISMS['removable_pilot']
+    center=np.add(pilot['seat_origin'],pilot['tilt_center_in_seat'])
+    who=parts('02_H')
+    if flight:
+        page='C13'
+        fixed=g[page]-who
+        held=(('Cockpit_02_E',),Hinge((0,-.246,3.981),sign=-1),90.)
+    else:
+        page='M07'
+        center=placements.point(placements.cockpit(mode)['Cockpit_02_A'],center)
+        fixed=parts('02_A')
+        held=()
+    tilt=Joint(tuple(center),(1.,0.,0.),stationary=held)
+    angle=pilot['tilt_deg']
+    yield page,'pilot tilt','deg',who,fixed,range(angle+1),tilt
+    lift=Slide((0,0,1),initial=(tilt,angle),fixtures=(held,) if held else ())
+    yield line(page,'pilot lift',who,fixed,lift,pilot['lift'])
     step='C02' if flight else 'M07'
     yield line(step,'apply display',parts('09'),parts('02_G'),Slide((0,-1,0)),.42)
     yield line(step,'instrument panel',parts('09 02_G'),parts('02_B'),back,.5)
@@ -257,7 +285,7 @@ def cabin_routes(mode,g,samples):
         lifted=angled+((across,up,rise+drop),)
         yield line('C03','clear hooks',g['C02'],nose|cover,Slide((0,1,0),setup=lifted),1.3)
     else:
-        yield line('M07','sight',parts('02_F'),parts('02_A'),up,.45)
+        yield line('M07','sight',parts('02_F'),parts('02_A 02_H'),up,.45)
         yield line('M08','rear pipe',parts('14'),g['M08']-parts('14'),back,.7)
         # A short initial engagement steadies the cabin. Leave the rest
         # of the first post projecting until both pin axes line up.
@@ -277,7 +305,7 @@ def cabin_routes(mode,g,samples):
         yield line('C04' if flight else 'M10','vane extension '+side,
                    parts(leg),parts(cage),down if flight else back,1.25)
         if flight:
-            yield line('C01','pilot wall '+side,parts(wall),parts('02_A'),out,.82)
+            yield line('C01','pilot wall '+side,parts(wall),parts('02_A 02_H'),out,.82)
             yield line('C04','inner lattice '+side,lattice,parts(beam),out,.76)
             module=lattice|parts(beam)
             yield line('C05','side frame '+side,module,g['C05']-module,out,1.06)

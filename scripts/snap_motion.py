@@ -35,8 +35,6 @@ def ramp(joint):
             end,free=.248,.289
         if joint.step=='F05':
             start, crest = .023, .038
-        if joint.pin.startswith('saddle_'):
-            end, free = .199, .224  # second guide collar on each head rail
         if joint.pin=='head_post':
             end, free = .135, .165
         points = [(start,0.),(crest,.87),(end,.87),(free,0.)]

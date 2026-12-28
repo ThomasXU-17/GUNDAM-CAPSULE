@@ -11,6 +11,7 @@ import time
 from solid_mesh import ROOT, np, patches, exposed, self_hits, solid, arrays, union, Manifold, OpType
 from placements import armor, canonical, head, installed, layouts
 from seats import mill, RELIEF
+import pilot_fit
 from retainers import DESIGN
 
 NOSE_CLEARANCE = DESIGN['nose']['drop']+DESIGN['nose']['roll_lift']
@@ -512,6 +513,7 @@ def fit(groups,blanks,dest,raw=None,drawings=None):
         samples=[]
         from actuators import collar_tools, link_tools
         cutters=[*collar_tools(key),*link_tools(key)]
+        new_tools={}
         for (src,_),(rel,forced) in mates[key].items():
             # The M30 surrounds seat on a measured hub. A stock cutter here
             # would destroy the lip. Reject a conflict at verification instead.
@@ -526,6 +528,11 @@ def fit(groups,blanks,dest,raw=None,drawings=None):
                 # of the broad roll cutter or it will remove the undercut.
                 stud=src in ('Cockpit_02_C','Cockpit_02_D') and key.startswith('Cockpit_22_')
                 duct=src in ('Cockpit_07','Cockpit_08') and key in ('Cockpit_15','Cockpit_16')
+                # Only the vane shares the revised link key. The stock
+                # flight yoke and intake retain their original hex guides.
+                heel=(src,key) in (('Cockpit_29','Cockpit_27'),('Cockpit_30','Cockpit_28'))
+                if heel and src in redrawn:
+                    new_tools[len(cutters)]=cutter(redrawn[src],travel).transform(rel[:3])
                 tool=src,travel,stud,duct
                 if tool not in tools:
                     shape=prepared[src]
@@ -574,11 +581,16 @@ def fit(groups,blanks,dest,raw=None,drawings=None):
         # physical cutters for each revised drawing and its original.
         if drawings and key in drawings:
             body=drawings[key]
+            for index,tool in new_tools.items():
+                cutters[index]=tool
             begin=body.volume()
             fitted=Manifold.batch_boolean([body,*cutters],OpType.Subtract) if cutters else body
             b,chip,void=main_shell(key,fitted,'mates')
             v,f,t,pivot,ch2,vo2,filled=finish(key,b)
             redrawn[key]=solid(v,f)
+            if key==pilot_fit.SEAT and pilot_fit.PILOT in drawings:
+                pilot_fit.fit_occupant(drawings[pilot_fit.PILOT],redrawn[key],cutters,
+                                       dest,records,samples)
         loss=100*(1-solid(v,f).volume()/begin)
         # Offcuts are a consequence of milling positive stock. A large
         # offcut, a sealed pocket, or a missing structural section needs review.
@@ -592,7 +604,7 @@ def fit(groups,blanks,dest,raw=None,drawings=None):
         if key=='Armor_31':
             v,f,t=bridge_loops(v,f,t,pivot)
         save(dest/(key+'.npz'),v=v,f=f,t=t,pivot=pivot)
-        print(c,len(f),f'{100*(1-prepared[key].volume()/begin):.3f} {chip+ch2:.4f} {void+vo2:.4f}',
+        print(c,len(f),f'{loss:.3f} {chip+ch2:.4f} {void+vo2:.4f}',
               f'{time.time()-start:.2f}s',' '.join(samples),flush=True)
 
 
@@ -655,7 +667,14 @@ def fit(groups,blanks,dest,raw=None,drawings=None):
                 original=solid(old['v'],old['f']).volume()
             v,f,t,pivot,chip,void,filled=finish(key,body)
             change=100*(1-solid(v,f).volume()/original)
-            if (max(chip,void,filled)>1e-6 or not limits[0]<change<limits[1] or
+            # The lower crossbar is added to the lighter carrier only
+            # after the obsolete twin posts have been left off the blank.
+            lo,hi=(-10.5,-9.) if operation==finish_nape and key=='Armor_01_Frame' else limits
+            if operation==finish_shoulder and key=='Armor_07_L':
+                # Two .011-deep annular grooves remove more material than
+                # the orientation key adds. The disk itself is unaltered.
+                lo,hi=.45,.52
+            if (max(chip,void,filled)>1e-6 or not lo<change<hi or
                     len(body.decompose())!=1 or len(self_hits(v-pivot,f))):
                 raise ValueError((key,operation.__name__,change,chip,void,filled))
             record=records[key]
@@ -666,6 +685,10 @@ def fit(groups,blanks,dest,raw=None,drawings=None):
     if raw is not None:
         from appearance import apply_all
         apply_all(dest,raw,records)
+        from end_profiles import machine
+        machine(dest,records)
+        from fitted_forms import machine as retool
+        retool(dest,records)
     (dest/'machining.json').write_text(json.dumps(records,indent=2),encoding='utf-8')
 
 
@@ -714,9 +737,10 @@ def compile_solids(folder, dest, exterior=True):
     print(f'Checked and united {len(groups)} blanks in {time.time()-start:.1f}s',flush=True)
     fixtures=folder/'fixtures'
     drawings={}
-    for key in ('Frame_03_A','Frame_19','Frame_20','Armor_29','Armor_30','Armor_32','Armor_33',
-                'Cockpit_10','Cockpit_15','Cockpit_16','Cockpit_23'):
-        prefix='Frame_03' if key=='Frame_03_A' else key
+    for key in ('Frame_03_A','Frame_07','Frame_08','Frame_19','Frame_20','Armor_01_Frame','Armor_19','Armor_20','Armor_21','Armor_24','Armor_25','Armor_29','Armor_30','Armor_32','Armor_33',
+                'Cockpit_02_A','Cockpit_10','Cockpit_14','Cockpit_15','Cockpit_16','Cockpit_23',
+                'Cockpit_27','Cockpit_28','Cockpit_29','Cockpit_30'):
+        prefix={'Frame_03_A':'Frame_03','Armor_01_Frame':'Armor_01'}.get(key,key)
         gauge=fixtures/(prefix+'_Gauge.npz')
         if not gauge.is_file():
             continue
@@ -725,6 +749,14 @@ def compile_solids(folder, dest, exterior=True):
         if chip>.001 or void>.001:
             raise ValueError(f'{key} invalid gauge')
         blanks[key]=clean(body)
+    # H has its own library entry, but shares the seat's neighbour gauges.
+    # Always machine it at the seat station, never as a second cutter.
+    if pilot_fit.PILOT in groups:
+        if pilot_fit.SEAT not in drawings:
+            raise ValueError('Missing occupied seat gauge')
+        groups.pop(pilot_fit.PILOT)
+        drawings[pilot_fit.PILOT]=blanks.pop(pilot_fit.PILOT)
+        drawings[pilot_fit.SEAT]=clean(pilot_fit.footwells(drawings[pilot_fit.SEAT]))
     fit(groups,blanks,dest,folder if exterior else None,drawings)
     print(f'Fitted all four layouts in {time.time()-start:.1f}s',flush=True)
 

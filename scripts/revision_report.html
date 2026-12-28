@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; connect-src 'none'">
+<title>逐件复核 · v0.3.9</title>
+<style>
+:root{--ink:#152e3f;--quiet:#526979;--line:#d5e1e5;--paper:#fff;--tint:#edf6f5;--teal:#006c66;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,figure{margin:0}
+body{background:#f2f5f6;color:var(--ink);font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+a,button,input,select{color:inherit;font:inherit;touch-action:manipulation}
+button,a,summary,select{cursor:pointer}
+a{color:var(--teal);text-underline-offset:3px}
+button,a.nav,select{display:inline-flex;align-items:center;gap:6px;justify-content:center;line-height:1.5;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px;text-decoration:none}
+button:hover,a.nav:hover,summary:hover{background:var(--tint)}
+button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:3px solid #409cad;outline-offset:2px}
+code,.mono{font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+header{display:flex;align-items:center;gap:16px;padding:12px 24px;background:#102738;color:white}
+header svg{width:33px;height:38px;display:block;fill:none;stroke:#95e4d1;stroke-width:1.6}
+header h1{font-size:18px;letter-spacing:.07em;line-height:1.4}
+header small{display:block;font:11px/1.4 var(--mono);color:#94cfc9;letter-spacing:.08em}
+.spacer{flex:1}
+header .nav,header button{color:white;background:transparent!important;border-color:#4a6575!important;font-size:13px}
+header a.nav:hover,header button:hover{background:#264155!important}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.layout{display:grid;grid-template-columns:347px minmax(0,1fr);flex:1;min-height:0}
+aside{display:flex;flex-direction:column;background:white;border-right:1px solid var(--line);min-height:0;min-width:0}
+#filters{padding:16px 15px 10px;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:8px}
+.row.wrap{flex-wrap:wrap}
+#filters input{width:100%;min-width:0;background:#f9fbfb;border:1px solid #b9cbd4;padding:8px 10px;border-radius:6px}
+#counts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+#counts button{justify-content:flex-start;font-size:13px;padding:6px 10px}
+#counts strong{margin-left:auto;font:600 16px var(--mono)}
+#counts [aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:var(--tint)}
+#counter{font:13px var(--mono);color:var(--quiet)}
+#list,main{overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#list{flex:1;min-height:0}
+.item{display:block;text-align:left;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 15px}
+.item[aria-current=true]{background:var(--tint);box-shadow:inset 4px 0 var(--teal)}
+.item .title{display:block;font-size:13px;margin-top:5px;line-height:1.5}
+.item code{font-weight:600}
+.rank{color:var(--quiet);font:12px var(--mono)}
+.tag{display:inline-flex;font-size:12px;line-height:1.5;align-items:center;gap:6px;white-space:nowrap;color:var(--tone)}
+.tag:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tone)}
+.verified{--tone:#067164}.partial{--tone:#965b0c}.blocked{--tone:#b53424}.declined{--tone:#51637d}
+#all{color:var(--teal);border:0;font-size:13px}
+main{padding:22px clamp(20px,3.3vw,68px) 65px}
+article{max-width:1130px;margin:auto;overflow-wrap:anywhere}
+#head{gap:12px;margin-bottom:12px}
+h2{font-size:clamp(20px,1.8vw,27px);line-height:1.45;letter-spacing:.01em}
+#result{margin:12px 0;color:var(--ink);font-size:15px}
+#number{font-size:16px;font-weight:600}
+#matches{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+#matches a{font:13px var(--mono);padding:8px 10px}
+#matches a:after{content:"↗";font-size:14px}
+figure,details,.notice{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:14px 0}
+#zoom{position:relative;display:block;overflow:hidden;background:#f2f4f8}
+#pair{position:absolute;top:0;left:0;display:block;width:100%;height:auto}
+#figures{border-top:1px solid var(--line);padding:10px 14px;gap:6px}
+#figures button{padding:4px;min-width:31px;font:13px var(--mono);border-radius:5px;height:30px}
+#figures button[aria-pressed=true]{background:#006c66;color:white;border-color:#006c66}
+#figures span{margin-right:4px;font-size:13px}
+#source{border-color:var(--line);font-size:13px;padding:4px 8px;color:var(--teal)}
+#source[aria-pressed=true]{background:var(--tint);border-color:var(--teal)}
+#photo{white-space:nowrap}
+figure a{display:block;cursor:zoom-in}
+figcaption{padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);font-size:13px}
+figcaption a{cursor:pointer!important}
+summary{padding:13px 17px;font-size:15px;font-weight:600}
+summary code{font-weight:400;margin-left:9px;color:var(--quiet)}
+details[open] summary{border-bottom:1px solid var(--line)}
+.body,.notice{padding:14px 20px;line-height:1.8}
+.uses{padding:6px 15px 13px}
+.use{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.use:last-of-type{border-bottom:0}
+.use b{min-width:122px;font:600 13px var(--mono)}
+.use .quiet{flex:1;min-width:145px}
+.use a{font-size:13px;padding:5px 9px}
+.use .actions{flex:1 0 100%;min-width:0;display:flex;align-items:center;gap:8px}
+.use select{flex:1;min-width:0;max-width:100%;border:1px solid var(--line);padding:7px 5px;border-radius:5px;font-size:13px;font-family:inherit;background:#fff;color:inherit;text-overflow:ellipsis}
+.use .actions a{flex:none;white-space:nowrap}
+.use .selection{display:none}
+@media(max-width:610px){
+.use .actions{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.use select{width:100%}
+.use .selection{grid-column:1/-1;display:block;font-size:13px;line-height:1.5}
+}
+.body h4{margin:16px 0 6px;font-size:15px}
+.body :first-child{margin-top:0}
+.body p{margin:6px 0}
+.body code{background:#eef2f4;border-radius:3px;padding:1px 4px}
+.body a{margin:0 3px}
+.quiet{color:var(--quiet);font-size:13px}
+#open,#close,#veil{display:none}
+@media(max-width:940px){
+.layout{display:block;overflow:hidden}
+main{height:100%}
+aside{position:fixed;inset:0 auto 0 0;z-index:4;width:min(370px,95%);display:none}
+#open,#close,.open aside{display:flex}
+.open #veil{display:block;position:fixed;inset:0;background:#10273877;z-index:3}
+header{padding:10px 14px;gap:8px}
+header svg{display:none}
+}
+@media(max-width:630px){
+header{flex-wrap:wrap;gap:7px}
+header .nav{font-size:12px;padding:5px 8px}
+header h1{font-size:16px}
+header button{padding:5px 9px}
+header small{font-size:10px}
+header .nav:not(#viewer){display:none}
+main{padding:14px 13px 52px}
+#head{gap:8px}
+#number{font-size:14px}
+#head button{padding:5px 8px}
+.tag{font-size:12px}
+summary{padding:11px 13px}
+summary code{display:block;margin:5px 0 0;font-size:12px}
+.body,.notice{padding:12px 14px}
+#matches a{padding:7px 8px}
+}
+@media print{
+.app,.layout,main,article{display:block;height:auto;overflow:visible;padding:0}
+header,aside,#veil,#head button,#matches{display:none}
+details,figure{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<button id="open" aria-expanded="false" aria-controls="aside" data-t="目录|List"></button>
+<svg aria-hidden="true" viewBox="0 0 32 36"><path d="M3 8 16 1 29 8 16 15Z M3 14 16 21 29 14M3 20 16 27 29 20M3 26 16 33 29 26"/></svg>
+<div><h1 data-t="逐件复核|Review"></h1><small>v0.3.8 → v0.3.9</small></div>
+<span class="spacer"></span>
+<a class="nav" href="Compare.html" data-t="母件对照|Compare"></a>
+<a id="viewer" class="nav" href="../../release/index.html" data-t="装配演示|Viewer"></a>
+<button id="language" lang="en">English</button>
+</header>
+<div class="layout">
+<div id="veil"></div>
+<aside id="aside">
+<section id="filters">
+<div class="row" style="margin-bottom:10px"><b data-t="有效意见|Recommendations"></b><span class="spacer"></span><span id="counter"></span><button id="all" data-t="重置|Reset"></button><button id="close" data-t="关闭|Close"></button></div>
+<div id="counts"></div>
+<div class="row"><input type="search" id="q" autocomplete="off"><select id="priority"></select></div>
+</section>
+<nav id="list"></nav>
+</aside>
+<main>
+<article>
+<div id="notice" hidden class="notice"></div>
+<div id="detail">
+<div id="head" class="row wrap">
+<span class="mono" id="number"></span><span id="state"></span><span class="spacer"></span>
+<button id="prev" data-t="上一条|Prev"></button><button id="next" data-t="下一条|Next"></button>
+</div>
+<h2 id="title"></h2>
+<p id="result"></p>
+<div id="matches"></div>
+<figure>
+<figcaption><span id="legend"></span><span class="spacer"></span><button id="source" data-t="并排看原图|Show source"></button><a id="photo" target="_blank" rel="noopener" data-t="原图对照全页 ↗|Full sheet ↗"></a></figcaption>
+<a id="zoom" target="_blank" rel="noopener"><img id="pair"></a>
+<div class="row wrap" id="figures"></div>
+</figure>
+<div id="records"></div>
+</div>
+<p class="quiet" data-t="按最新回执统计，已排除 4 条评估更正。实物试打、受力和循环寿命均未测。|Counts use the latest reply and exclude four review corrections. Original records are in Chinese. Printing, loads and cycle life remain untested."></p>
+</article>
+</main>
+</div>
+</div>
+<script type="application/json" id="data"><!--RECORDS--></script>
+<script>
+'use strict';
+const el=k=>document.getElementById(k);
+const {items,status,placements,directory,labels:actionTitles}=JSON.parse(el('data').textContent);
+const enStatus={verified:'Verified',partial:'Partial',blocked:'Blocked',declined:'Declined'};
+const t=(zh,en)=>english?en:zh;
+const clear=node=>node.replaceChildren();
+const make=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n};
+const clean=s=>s.toLowerCase().replace(/[\s_\-]/g,'');
+let english=false,filter='',shown=[],active=null,missing='';
+const position=item=>item.priority==='核实'?t('核实','Check'):item.priority;
+function tag(k){return make('span','tag '+k,t(status[k],enStatus[k]))}
+function drawer(open){
+  document.body.classList.toggle('open',open);
+  el('open').setAttribute('aria-expanded',String(open));
+  if(open)el('q').focus();
+}
+function pick(item){
+  if(!item)return;
+  drawer(false);
+  if(location.hash.slice(1)===item.recommendation)navigate();
+  else location.hash=item.recommendation;
+}
+function counts(){
+  clear(el('counts'));
+  for(const k of Object.keys(status)){
+    const btn=make('button');
+    btn.dataset.key=k;
+    btn.setAttribute('aria-pressed',String(k===filter));
+    btn.append(tag(k),make('strong','',items.filter(i=>i.status===k).length));
+    btn.onclick=()=>{filter=filter===k?'':k;list(true)};
+    el('counts').append(btn);
+  }
+}
+function list(change=false){
+  const query=clean(el('q').value),priority=el('priority').value;
+  shown=items.filter(i=>(!filter||filter===i.status)&&(!priority||priority===i.priority)
+    &&clean([i.parts,i.recommendation,...i.reports.map(r=>r.id),i.title,i.summary,i.request].join(' ')).includes(query));
+  counts();
+  el('counter').textContent=shown.length+' / '+items.length;
+  const nav=el('list');
+  clear(nav);
+  if(change&&!shown.includes(active)){
+    active=shown[0]||null;missing='';
+    history.replaceState(null,'',active?'#'+active.recommendation:location.href.split('#')[0]);
+    show();
+  }
+  for(const i of shown){
+    const b=make('button','item'),meta=make('div','row');
+    b.dataset.id=i.recommendation;
+    b.setAttribute('aria-current',String(active===i));
+    const num=String(i.sequence).padStart(2,'0');
+    meta.append(make('span','rank',num+' · '+position(i)),make('code','',i.number),make('span','spacer'),tag(i.status));
+    b.append(meta,make('span','title',i.title));
+    b.onclick=()=>pick(i);
+    nav.append(b);
+  }
+  if(!shown.length)nav.append(make('p','body',t('没有匹配的意见。','No matches.')));
+  const j=shown.indexOf(active);
+  el('prev').disabled=j<1;
+  el('next').disabled=j<0||j===shown.length-1;
+  const selected=nav.querySelector('[aria-current=true]');
+  if(selected)selected.scrollIntoView({block:'nearest'});
+}
+function record(label,id,html,open=false){
+  const d=make('details'),s=make('summary','',label);
+  s.append(make('code','',id));d.open=open;
+  const text=make('div','body');text.innerHTML=html;
+  d.append(s,text);el('records').append(d);
+}
+function inspection(key,label){
+  const link=make('a','',label);
+  link.href='Instances.html#'+encodeURIComponent(key);
+  link.title=t('查看该件验收表','Instance inspection')+' · '+key;
+  link.target='_blank';link.rel='noopener';
+  return link;
+}
+function uses(a){
+  const places=placements.filter(p=>a.parts.split(' ').includes(p.part_id));
+  if(!places.length)return;
+  const box=make('details'),body=make('div','uses');
+  const names={install:t('正装','Installation'),remove:t('逆拆','Removal'),
+    prep:t('散件预装','Preparation'),unpack:t('还原散件','Unpack'),
+    merge:t('换装合体','Merge'),split:t('还原三套','Split')};
+  box.append(make('summary','',t('装配与静态净距','Placement and static clearance')+' · '+places.length),body);
+  const modes={Armor:'外甲',Frame:'内构',Cockpit:'驾驶舱',Combined:'合体'};
+  for(const r of places){
+    const row=make('div','use');
+    const name=make('b');
+    name.append(directory.includes(r.part_id)?inspection(r.part_id,r.part_id+' ↗'):r.part_id);
+    row.append(name,make('span','',t(modes[r.mode],r.mode)),
+      make('span','quiet',t('最近件 ','Nearest ')+r.closest_at_rest+' · '+Number(r.nominal_gap_mm).toFixed(5)+' mm'));
+    const controls=make('div','actions'),select=make('select');
+    select.setAttribute('aria-label',r.mode+' · '+r.part_id+' · '+t('装配动作','Action'));
+    const manual=make('option','',t('说明书','Manual')+'  '+r.step+'  ·  '+t('第 ','p. ')+r.pages+t(' 页',''));
+    manual.value='manual/'+r.step;
+    for(const [kind,label] of Object.entries(names)){
+      const list=r.links[kind];
+      if(!list?.length)continue;
+      const group=make('optgroup');
+      group.label=label+'  ·  '+list.length;
+      for(const addr of list){
+        const [,step,shot]=addr.split('/');
+        const opt=make('option','',label+'  '+step+'.'+shot+'  ·  '+t(...actionTitles[addr]));
+        opt.value=addr;group.append(opt);
+      }
+      select.append(group);
+    }
+    select.append(manual);
+    const link=make('a','nav',t('查看动作 ↗','View ↗'));
+    const caption=make('span','selection quiet');
+    caption.setAttribute('aria-live','polite');
+    link.target='_blank';link.rel='noopener';
+    const update=()=>{
+      link.href='../../release/index.html#'+select.value;
+      link.textContent=select.value.startsWith('manual/')?t('查看原册 ↗','Manual ↗'):t('查看动作 ↗','View ↗');
+      link.title=select.title=select.selectedOptions[0].textContent;
+      caption.textContent=actionTitles[select.value]?t(...actionTitles[select.value]):select.title;
+    };
+    select.onchange=update;update();
+    controls.append(select,link,caption);row.append(controls);
+    body.append(row);
+  }
+  body.append(make('p','quiet',t('各形态装完后的最近表面距离，按合体名义高度 200 mm 换算。动作中的首碰和例外见回执。','Nearest surfaces at rest at the nominal 200 mm scale. Motion limits are in the responses.')));
+  el('records').append(box);
+}
+let withSource=!matchMedia('(max-width:700px)').matches;
+function plate(a,line){
+  const src=a.photo&&a.withSource&&withSource;
+  el('source').hidden=!a.photo||!a.withSource;
+  el('source').setAttribute('aria-pressed',String(!!src));
+  el('legend').textContent=!a.withSource?t('抬高横销的干涉试验','Raised pin test'):
+    (src?t('原图 · ','Source · '):'')+'v0.3.8 · v0.3.9';
+  el('pair').src=el('zoom').href=src?a.photo:a.image;
+  el('pair').style.transform='translateY('+(-(line-1)*100/a.lines)+'%)';
+  el('zoom').style.aspectRatio=[a.width*(src?1.5:1),a.width/2+34].join(' / ');
+  el('source').onclick=()=>{withSource=!withSource;plate(a,line)};
+  const bar=el('figures');
+  bar.replaceChildren(make('span','quiet',t('视图','View')));
+  for(let n=1;n<=a.lines;n++){
+    const b=make('button','',String(n));b.setAttribute('aria-pressed',String(n===line));
+    b.onclick=()=>plate(a,n);bar.append(b);
+  }
+}
+function show(){
+  const a=active;
+  document.querySelector('main').scrollTop=0;
+  el('detail').hidden=!a;el('notice').hidden=!!a;
+  if(!a){
+    const note=el('notice');clear(note);
+    note.append(make('p','',missing?missing+t(' 没有单独的有效意见。',' has no active recommendation.'):t('没有符合筛选条件的意见。','No matching recommendations.')));
+    if(directory.includes(missing))note.append(inspection(missing,t('查看该件验收表 ↗','Instance inspection ↗')),make('br'));
+    const b=make('button','',t('浏览全部意见','Show all'));b.onclick=reset;note.append(b);
+    return;
+  }
+  document.title=a.number+' · '+t('逐件复核','Review')+' · v0.3.9';
+  el('number').textContent=position(a)+' · '+a.number;
+  el('state').replaceChildren(tag(a.status));
+  el('title').textContent=a.title;el('result').textContent=a.summary;
+  clear(el('matches'));
+  for(const k of a.parts.split(' ')){
+    const link=make('a','nav',k);
+    link.href='Compare.html#'+k;
+    link.title=t('打开两版母件对照','Compare both libraries')+' · '+k;
+    el('matches').append(link);
+  }
+  const pilot=a.number==='Cockpit_02';
+  if(pilot||['Armor_01','Armor_02','Armor_19'].includes(a.number)){
+    const link=make('a','nav',pilot?t('驾驶员预装剖面 ↗','Pilot sections ↗'):t('合体首碰剖面 ↗','Contact sections ↗'));
+    link.href='../../references/data/engineering/revision039/'+(pilot?'Pilot':'Stops')+'.svg';
+    link.target='_blank';link.rel='noopener';
+    el('matches').append(link);
+  }
+  el('pair').alt=a.title;plate(a,a.start);
+  el('photo').hidden=!a.photo;el('photo').href=a.photo;
+  clear(el('records'));
+  uses(a);
+  const [last,...earlier]=a.reports;
+  record(t('最新回执','Latest response'),last.id,last.body,true);
+  for(const r of earlier)record(t('先前回执','Prior response'),r.id,r.body);
+  record(t('原意见','Recommendation'),a.recommendation,a.proposal);
+  record(t('逐件评估','Assessment'),'EVAL-'+a.number+'-20261227',a.appraisal);
+}
+function unfilter(){filter='';el('q').value='';el('priority').value=''}
+function reset(){unfilter();list(true);if(!active)pick(items[0])}
+function navigate(){
+  const key=location.hash.slice(1);
+  const related=items.filter(i=>i.parts.split(' ').includes(key));
+  active=!key?items[0]:items.find(i=>i.recommendation===key||i.reports.some(r=>r.id===key)||
+         i.number===key)||related.sort((a,b)=>a.parts.length-b.parts.length)[0]||null;
+  missing=active?'':key;
+  if(!shown.includes(active))unfilter();
+  list();show();
+}
+function labels(){
+  document.documentElement.lang=english?'en':'zh-CN';
+  for(const n of document.querySelectorAll('[data-t]'))n.textContent=t(...n.dataset.t.split('|'));
+  el('language').textContent=t('English','中文');el('language').lang=t('en','zh-CN');
+  el('q').placeholder=t('搜编号、意见、关键词','Find ID or text');
+  el('q').setAttribute('aria-label',el('q').placeholder);
+  const box=el('priority'),old=box.value;
+  box.setAttribute('aria-label',t('优先级','Priority'));clear(box);
+  for(const p of ['',...new Set(items.map(i=>i.priority))]){
+    const o=make('option','',p?position({priority:p}):t('全部','All'));
+    o.value=p;box.append(o);
+  }
+  box.value=old;
+}
+el('language').onclick=()=>{english=!english;labels();list();show()};
+el('prev').onclick=()=>pick(shown[shown.indexOf(active)-1]);
+el('next').onclick=()=>pick(shown[shown.indexOf(active)+1]);
+el('open').onclick=()=>drawer(true);
+el('close').onclick=el('veil').onclick=()=>drawer(false);
+el('q').oninput=el('priority').onchange=()=>list(true);
+el('q').onkeydown=e=>{if(e.key==='Enter'&&shown.length)pick(shown[0])};
+el('all').onclick=reset;
+addEventListener('hashchange',navigate);
+addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
+labels();navigate();
+</script>
+</body>
+</html>

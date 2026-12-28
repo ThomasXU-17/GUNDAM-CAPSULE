@@ -51,6 +51,8 @@ class CrossCut:
     cycle: tuple = ()
 
     def positions(self):
+        if self.family=='sensorStop':
+            return [(0.,i*self.travel/40) for i in range(41)]
         if not self.cycle:
             return [(min(i/16,1.),max(0,i-16)*self.travel/24) for i in range(41)]
         # Slow down at the edges of the bead. Show the height of the lip
@@ -115,6 +117,11 @@ class CrossCut:
             a,b=state(0.,t)
             cross=a^b
             blocks.append((cross.area(),i,a,b,cross))
+        if self.family=='sensorStop':
+            # This is a rigid stop. The negative control carries the sensor
+            # past the end of its path, not through a supposed elastic latch.
+            a,b=state(0.,self.travel+self.sweep)
+            blocks.append(((a^b).area(),40,a,b,a^b))
         area,i,a,b,cross=max(blocks,key=lambda entry:entry[0])
         if area<1.e-10:
             raise ValueError((self.mode,self.paths[0],self.keys,'no visible retaining feature'))
@@ -235,6 +242,27 @@ def pivots(mode,entries):
 
 def interlocks(mode, entries):
     """Rigid captures. The gate must move clear before the second withdrawal."""
+    if mode in ('Frame','Combined'):
+        from placements import MECHANISMS, head, point
+        spec=MECHANISMS['sensor_slide']
+        q=spec[mode]
+        base=head(mode)
+        origin=point(base,(.19,q['plane_y'],q['plane_z']))
+        yield CrossCut(mode,['sensor rise'],'sensorStop',
+                       ('Frame_13',q['stop']),'Frame_13',1.09,
+                       view(origin,base[:3,0],base[:3,2]),spec['overtravel'],0.,q['lift'],
+                       lambda b,t:b,entries['sensor rise'][-1])
+    if mode in ('Cockpit','Combined'):
+        from placements import MECHANISMS, cockpit, point
+        spec=MECHANISMS['removable_pilot']
+        seat=EYE if mode=='Cockpit' else cockpit(mode)['Cockpit_02_A']
+        key=np.add(spec['seat_origin'],spec['key_center_in_seat'])
+        origin=point(seat,key)-np.array([0.,spec['key_size'][1]*.39,0.])
+        joint,angle=entries['pilot lift'][-1].initial
+        yield CrossCut(mode,['pilot lift','pilot tilt'],'seatTab',
+                       ('Cockpit_02_H','Cockpit_02_A'),'Cockpit_02_H',1.16,
+                       view(origin,(0,1,0),(0,0,1)),angle,0.,.38,
+                       lambda b,q,t=joint,d=angle:t(b,d*q),Slide((0.,0.,1.)))
     if mode=='Combined':
         # The post can only pass when the two opposed arms have been pulled
         # apart. Use the real axial distance and slope from the checked path.

@@ -59,18 +59,33 @@ def collect(folder, sections=None):
             frame.cradle(2.40,True,fixture=True)
             for casing,s in ((19,1),(20,-1)):
                 frame.barrel_blank(casing,1.479,s,True,fixture=True)
-        collect_gauges(folder,'Frame',gauges,3)
+            for s in (-1,1):
+                frame.side_case(s,True,fixture=True)
+        collect_gauges(folder,'Frame',gauges,5)
     if not sections or 'Armor' in sections or 'Support' in sections:
-        collect_gauges(folder,'Armor',lambda: armor_body._shoulder_rails(-4.12,True,fixture=True),4)
+        def support():
+            armor_body._shoulder_rails(-4.12,True,fixture=True)
+            armor_body._link_pair(0,True,fixture=True)
+        collect_gauges(folder,'Armor',support,6)
 
 
+    if not sections or 'Armor' in sections or 'Helmet' in sections:
+        def helmet():
+            armor_head.yoke(fixture=True)
+            armor_head.face(fixture=True)
+            armor_head.rear_carrier(fixture=True)
+        collect_gauges(folder,'Armor',helmet,4)
     if not sections or 'Cockpit' in sections or 'Airframe' in sections:
         def airframe():
             cockpit.aft_bulkhead(fixture=True)
+            cockpit.return_elbow(fixture=True)
+            cockpit.seat_blank(cockpit.Pose((0,-1.089,2.17)),True,fixture=True)
             for s,_ in cockpit.SIDES:
                 cockpit.intake(s,fixture=True)
+                cockpit.vane(s,fixture=True)
+                cockpit.side_link(s,fixture=True)
             cockpit.landing(fixture=True)
-        collect_gauges(folder,'Cockpit',airframe,4)
+        collect_gauges(folder,'Cockpit',airframe,10)
 
 
 def collect_gauges(folder,capsule,draw,count):

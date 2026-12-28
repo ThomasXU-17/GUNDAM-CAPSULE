@@ -312,3 +312,5 @@
 {"alias":"颈座","number":"Frame_15"}
 {"alias":"颈部球座","number":"Frame_03"}
 {"alias":"颚架","number":"Armor_21"}
+{"alias":"驾驶员","number":"Cockpit_02"}
+{"alias":"独立驾驶员","number":"Cockpit_02"}

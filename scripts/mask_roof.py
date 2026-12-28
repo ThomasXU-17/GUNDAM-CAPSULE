@@ -16,7 +16,7 @@ if __name__ == '__main__':
 
 from solid_mesh import ROOT, Manifold, np, solid
 from motion_check import CACHE, checked_scan, digest, gap_box, RESERVE
-from placements import at, head, translate, turn
+from placements import at, head, translate, turn, MECHANISMS
 from hinges import CROWN
 from guide_ranges import interval_check, frozen
 
@@ -218,51 +218,34 @@ def reclose(scene):
     return result
 
 
-def test_insert(scene):
-    """Temporary central slider from scanned F13. Keep the side pins fixed."""
-    original = scene[SENSOR]
-    # Limit width at the inner faces of the paired 0.161-radius bearings.
-    # Keep a narrow, single-sided running gap. No latch or spring is assumed.
-    span = (-1.14, 1.10)
-    cap = original ^ block(.115, span, (2.603, 3.20))
-    stem = block(.066, (-.127,.038), (2.130, 2.700))
-    socket = block(.069, (-.130,.041), (2.120, 2.655))
-    fixed = original - block(.118, span, (2.600, 3.60)) - socket
-    mover = cap + stem
-    if any(len(p.decompose()) != 1 or p.volume() <= 0 for p in (mover, fixed)):
-        raise ValueError('The temporary split no longer has two single solids')
-    # Verify a complete surrounding land along the retained length, not
-    # simply the intersection of the Z ranges of the post and socket.
-    land = block(.072, (-.133,.044), (2.130+RISE, 2.600)) - socket
-    uncovered = (land - fixed).volume()
-    # Entire stroke enclosed by this upper prism and a prismatic post.
-    upper = block(.115, span, (2.603, 3.20+RISE))
-    column = block(.066, (-.127,.038), (2.130, 2.700+RISE))
-    envelope = upper + column
-    near = {}
-    for k, other in scene.items():
-        obj = fixed if k == SENSOR else other
-        gap = separation(envelope, obj, .012)
-        if k in BEARINGS or gap < .012:
-            near['socket' if k == SENSOR else k] = measured(envelope, obj)
-    probe = {**scene, SENSOR:mover, 'temporary_socket':fixed}
-    trial = sweep(probe, SENSOR, raise_sensor, RISE, .03, 'BU',
-                  focus=(*BEARINGS,'temporary_socket'))
-    result = dict(upper_box_BU=upper.bounding_box(), stem_sweep_BU=column.bounding_box(),
-                  socket_box_BU=socket.bounding_box(), near_sweep_gaps_BU=near,
-                  moving_volume_BU3=mover.volume(), fixed_volume_BU3=fixed.volume(),
-                  guide_length_raised_BU=2.600-2.130-RISE, uncovered_land_BU3=uncovered,
-                  envelope_clear=min(near.values()) > RESERVE and abs(uncovered)<1.e-10,
-                  trial=trial)
-    if LEFT in scene:
-        # Find the inner X limit for a full rectangular corridor at these Y,Z.
-        clip = block(.5, span, (2.603, 3.20+RISE))
-        result['arch_inner_x_BU'] = [(scene[LEFT] ^ clip).bounding_box()[0],
-                                     (scene[RIGHT] ^ clip).bounding_box()[3]]
-        closed_lid = moved(scene[LID], np.linalg.inv(lid(OPEN)))
-        result['closed_lid_gap_lowered_BU'] = measured(closed_lid, mover)
-        result['closed_lid_gap_raised_BU'] = measured(closed_lid, moved(mover,raise_sensor(RISE)))
-    return result
+def installed_sensor(scene, mode):
+    """Check the full reopened part with all installed neighbours at rest.
+
+    In Combined this tests geometric clearance under the closed lid, not
+    access for fingers. The two-handed assembly exercise is on M24, before
+    inserting the roof. The design stroke precedes the physical hard stop.
+    """
+    from assembly_review import Slide
+    from motion_check import certify
+    rule=MECHANISMS['sensor_slide']
+    length=rule[mode]['lift']
+    sensor=scene[SENSOR]
+    points=sensor.to_mesh64().vert_properties[:,:3]
+    others={k:v for k,v in scene.items() if k!=SENSOR}
+    stats=certify(SENSOR,sensor,points,others,Slide((0,0,1)),0.,length)
+    focus=(*BEARINGS,'Frame_07','Frame_08')
+    out=sweep(scene,SENSOR,raise_sensor,length,.015,'BU',focus=focus)
+    end=length+rule['overtravel']
+    stop=rule[mode]['stop']
+    if not out['sampled_pairs_clear'] or out['reverse_transform_error_BU']>1.e-8:
+        raise ValueError((mode,'interference within sensor travel'))
+    past=moved(sensor,raise_sensor(end))
+    if (past^others[stop]).volume()<=1.e-10:
+        raise ValueError((mode,'missing sensor limit'))
+    out.update(intervals_with_all_neighbours=dict(stats), neighbours=len(others),
+               upper_stop=transition(lambda q:moved(sensor,raise_sensor(q)),others,
+                                     stop,(length,end),end))
+    return out
 
 
 def cap_candidate(opened):
@@ -287,6 +270,8 @@ def cap_candidate(opened):
 def mode_report(mode):
     objects, info = read_scene(mode)
     out = dict(scene=info)
+    if SENSOR in objects:
+        out['installed_sensor']=installed_sensor(objects,mode)
     if LID in objects:
         out['open_lid'] = sweep(objects, LID, lid, OPEN, 3., 'deg')
         out['temporary_lid_relief'] = lid_relief(objects)
@@ -298,7 +283,6 @@ def mode_report(mode):
     if SENSOR in objects:
         out['whole_sensor'] = sweep(objects, SENSOR, raise_sensor, RISE, .015, 'BU',
                                     focus=(*BEARINGS,'Frame_07','Frame_08'))
-        out['central_slider'] = test_insert(objects)
     return out
 
 
@@ -321,8 +305,8 @@ def summary(result):
                        ('Cap slide',rec['pull_then_press']['slide']),
                        ('Press after slide',rec['pull_then_press']['press'])]
         if 'whole_sensor' in rec:
-            phases += [('Whole sensor',rec['whole_sensor']),
-                       ('Temporary insert',rec['central_slider']['trial'])]
+            phases += [('Design stroke in closed assembly',rec['installed_sensor']),
+                       ('0.30 BU trial with covers cleared',rec['whole_sensor'])]
         for label, row in phases:
             hit = row['first_refined']
             first = ('None sampled' if not hit else
@@ -330,6 +314,10 @@ def summary(result):
             gaps = row['near_minimum_BU_and_pose']
             values = [f'{gaps[k][0]:.8f}' if k in gaps else '—' for k in BEARINGS]
             lines.append('| '+' | '.join([label, first, *values])+' |')
+        if 'installed_sensor' in rec:
+            check=rec['installed_sensor']
+            lines += ['',f"Installed stroke {check['range'][1]} BU against {check['neighbours']} neighbours.",
+                      f"Beyond the travel limit, {check['upper_stop']['obstacle']} contacts at {check['upper_stop']['bracket']} BU."]
         lines.append('')
     return '\n'.join(lines)
 
@@ -349,7 +337,7 @@ def main():
                          'The return follows the exact reverse pose grid. No measured springback.',
                          'Contacts use sampled poses plus local bisection, not certified limits.',
                          'Other neighbors are listed below 0.002 BU. Protected minima are uncapped.',
-                         'The slider envelope is conditional on cleared covers in Combined.'])
+                         'Installed sensor stroke is checked with covers closed, manual operation is shown at M24 before the roof is installed.'])
     for mode in ('Combined','Frame','Armor'):
         result[mode] = mode_report(mode)
         (OUT/(mode+'.json')).write_text(json.dumps(result[mode], indent=2, allow_nan=False)

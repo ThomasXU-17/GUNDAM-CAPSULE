@@ -53,6 +53,14 @@ def seats(key):
     if key == 'Cockpit_01':
         # C12. The wheel support enters upright and tips around the axle.
         yield Manifold.batch_hull([pin((0,y,.408),(0,y,.59),.0909) for y in (.48,.702)])
+        # Open the bottoms only. Leave the original shoulders and the two
+        # catches for the feet intact. The narrow slot follows the tilt path.
+        yield Manifold.batch_hull([pin((0,y,-.02),(0,y,.437),.069) for y in (.48,.702)])
+        for sign in (-1,1):
+            for x,y,r in ((.575,-1.51,.055),(.575,-1.80,.055),
+                          (1.34,.48,.093),(1.34,-1.88,.093),(1.635,-1.25,.052),
+                          (1.537,-.034,.040),(1.776,-1.312,.040)):
+                yield pin((sign*x,y,-.02),(sign*x,y,.423),r)
     if key == 'Frame_14':
         # Lead-in for the front edge of the saddle during vertical head travel.
         yield pocket((0,-.731,.147),(.503,.359,.139))

@@ -91,6 +91,8 @@ class AssemblyRestraints(unittest.TestCase):
         steps=read_table('Steps')
         plane={key for r in steps if r['mode']=='Cockpit' and r['step']<='C09'
                for key in r['parts'].split()}
+        self.assertEqual(len(plane),32)
+        self.assertTrue({'Cockpit_02_A','Cockpit_02_H'}<=plane)
         self.assertEqual(set(exits['Cockpit','+Z']),plane)
         self.assertEqual(sum(int(r['group_exits'])+int(r['single_exits'])
                              for r in read_table('Restraints')),4)
@@ -103,9 +105,9 @@ class AssemblyRestraints(unittest.TestCase):
             self.assertEqual({r['axis'] for r in selected},{s+a for s in '+-' for a in 'XYZ'})
             for r in selected:
                 self.assertEqual(r['doors'],doors)
-                self.assertEqual(int(r['installed']),31)
+                self.assertEqual(int(r['installed']),32)
                 self.assertEqual(r['rigidly_held'],'True')
-                self.assertEqual(int(r['pairs_checked']),465)
+                self.assertEqual(int(r['pairs_checked']),32*31//2)
                 self.assertEqual(int(r['volume_overlaps'])+int(r['surface_crossings']),0)
 
     def test_sloped_fork_and_external_catches(self):

@@ -1,0 +1,12 @@
+Armor 47 installed; Counter()
+90 deg preassembly. Finished diagnostic uses parked sides and open chin. Armor
+A04 Armor_20 assembly clear 90 Counter({'queries': 2156, 'intervals': 2047}) closed eye gap BU 0.04492309649338915 bearing gap at 90 BU 0.0013999938964840896
+A04 Armor_20 parked clear 90 Counter({'queries': 2195, 'intervals': 2047}) closed eye gap BU 0.04492309649338915 bearing gap at 90 BU 0.0013999938964840896
+A04 Armor_19 assembly clear 90 Counter({'queries': 2156, 'intervals': 2047}) closed eye gap BU 0.044919623111327446 bearing gap at 90 BU 0.0013999938964840896
+A04 Armor_19 parked clear 90 Counter({'queries': 2195, 'intervals': 2047}) closed eye gap BU 0.044919623111327446 bearing gap at 90 BU 0.0013999938964840896
+Combined 113 installed; Counter()
+90 deg preassembly. Finished diagnostic uses parked sides and open chin. Combined
+M27 Armor_20 assembly clear 90 Counter({'queries': 6117, 'intervals': 4095}) closed eye gap BU 0.04492309649338945 bearing gap at 90 BU 0.0013999938964822686
+M27 Armor_20 parked blocked Armor_20 vs Frame_08: unresolved [0, 0.703125], gap 0 BU, overlap 1.4188555e-05 BU^3 bracket_deg 0.1544464111328125 0.15445556640625 ['Frame_08']
+M27 Armor_19 assembly clear 90 Counter({'queries': 6117, 'intervals': 4095}) closed eye gap BU 0.04491962311132648 bearing gap at 90 BU 0.001399993896482232
+M27 Armor_19 parked blocked Armor_19 vs Frame_07: unresolved [0, 0.703125], gap 0 BU, overlap 1.4163941e-05 BU^3 bracket_deg 0.15460205078125 0.1546112060546875 ['Frame_07']

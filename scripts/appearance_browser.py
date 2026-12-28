@@ -34,7 +34,7 @@ DEFAULT = ROOT.parent / "Reviews" / "Appearance" / "Compare.html"
 DRAFT = CACHE / "compare" / "Compare.html"
 TEMPLATE = Path(__file__).with_suffix(".html")
 VIEWER = ROOT / "viewer"
-COUNT = 125
+COUNT = 126
 DIRECTIONS = {
     "f": (0, -1, 0), "b": (0, 1, 0), "s": (1, 0, 0),
     "l": (-1, 0, 0), "t": (0, 0, 1), "u": (0, 0, -1),
@@ -79,6 +79,11 @@ def mesh_bytes(path, palette):
         local = (d["v"] - pivot).astype("<f4")
         faces = d["f"].astype("<i4")
         tags = np.maximum(0, d["t"] - 1).astype("<i4")
+    return pack_arrays(path,local,pivot,faces,tags,palette)
+
+
+def pack_arrays(path,local,pivot,faces,tags,palette):
+    """Pack indexed coordinates with the same digest as part_library.mesh_digest."""
     require(local.shape == (len(local), 3) and np.isfinite(local).all()
             and faces.shape == (len(tags), 3) and tags.shape == (len(faces),)
             and 0 <= faces.min() <= faces.max() < len(local)
@@ -141,7 +146,7 @@ def targets(key, ops, pivot):
             direction /= np.linalg.norm(direction)
             center = np.asarray(origin) + direction * ((lo + hi) / 2)
             size, project = max(hi - lo, 2 * radius) * 2, False
-            if key == "Cockpit_02_A":
+            if key == "Cockpit_02_H":
                 direction = np.array([np.sign(origin[0]) * .42, -1, .16])
             elif key in ("Armor_32", "Armor_33"):
                 direction = np.array([np.sign(pivot[0]), .22, .2])
@@ -168,7 +173,7 @@ def collect(draft, baseline):
 
     with (ROOT / "references/data/engineering/logic/Order.csv").open(encoding="utf-8-sig", newline="") as f:
         queue = sorted(csv.DictReader(f), key=lambda row: (int(row["batch"]), int(row["order"])))
-    require(len(queue) == len({r["part_id"] for r in queue}) == COUNT, "Expected 125 distinct instances")
+    require(len(queue) == len({r["part_id"] for r in queue}) == COUNT, "Expected 126 distinct instances")
     plans = load(ROOT / "configs/appearance.json")
     library = load(ROOT / "manifests/Parts.json")
     previous = load(baseline / "manifests/Parts.json")["meshes"] if baseline else None

@@ -229,7 +229,7 @@ def registry():
     for sign,side in placements.SIDES:
         for mode,step in (('Frame','F12'),('Combined','M36')):
             yield Catch(mode,step,'saddle_'+side,'Frame_15',
-                        'Frame_08' if sign>0 else 'Frame_07',-.012,.2136)
+                        'Frame_08' if sign>0 else 'Frame_07',.008,.1350)
         for mode,step in (('Armor','A06'),('Combined','M32')):
             name='shell_'+side
             yield Catch(mode,step,name,PINS[name].master,'Armor_01_'+side,
@@ -265,6 +265,20 @@ def registry():
 
 
 CATCHES=tuple(registry())
+
+
+def _saddle_gauge(name):
+    # Preserve the reference tooling used for the cockpit shields and
+    # face. It has no entry in the motion registry or the parts library.
+    x=.669 if name.endswith('_L') else -.669
+    return SplitPin('Frame_15',(x,0.,2.894),(0.,0.,1.),(1.,0.,0.),
+                    .067,.161,.212,.008,.027,.0105)
+
+
+class _ToolingCatch(Catch):
+    @property
+    def shape(self):
+        return _saddle_gauge(self.pin)
 
 
 def cut(key,blank):
@@ -304,6 +318,9 @@ def cut(key,blank):
         if pin.master!=key:
             continue
         if name.startswith('saddle_'):
+            # Low side sockets and their mating catches are cut together
+            # from the finished head and cup registers in saddle.py.
+            pin=_saddle_gauge(name)
             neck=profile([(-.18,.075),(-.045,.075),(-.026,.067),(.004,.067)])
             blank+=stock(neck.transform(pin.frame[:3]))
         if name.startswith('longeron_'):
@@ -326,6 +343,8 @@ def cut(key,blank):
     for joint in CATCHES:
         if placements.canonical(joint.female)!=key:
             continue
+        if joint.pin.startswith('saddle_'):
+            joint=_ToolingCatch(joint.mode,joint.step,joint.pin,joint.male,joint.female,-.012,.2136)
         if joint.female!=key:
             # Repeated wheels and disks are bored in their original left hand.
             continue

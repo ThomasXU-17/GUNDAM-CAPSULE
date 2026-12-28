@@ -539,33 +539,33 @@ export async function kinematicTest(models,probes,packed,meshes) {
   }
   const main=cameras.filter(c=>!c.loop && !c.packet && !c.approach);
   const extra=cameras.filter(c=>c.packet);
-  assert.equal(extra.length,47);
-  assert.equal(approach,102);
-  assert.equal(exitRoutes,102);
+  assert.equal(extra.length,52);
+  assert.equal(approach,100);
+  assert.equal(exitRoutes,100);
   assert.equal(cameras.filter(c=>c.approach).length,approach);
-  assert.equal(cameras.length,623);
+  assert.equal(cameras.length,648);
   console.log('PASS',approach,'approaches and',exitRoutes,'withdrawals joined to their exact pose');
-  assert.equal(prepActions,45);
-  assert.equal(prepPairs,63);
-  assert.equal(prepCuts,32);
-  assert.equal(prepPlanes.size,18);
+  assert.equal(prepActions,47);
+  assert.equal(prepPairs,65);
+  assert.equal(prepCuts,34);
+  assert.equal(prepPlanes.size,20);
   assert.ok([...prepPlanes].every(c=>planes.has(c)));
   console.log('PASS',extra.length,'reversible preparation actions,',prepPairs,'surface pairs and',prepCuts,'live cuts');
   const weakest=main.reduce((a,b)=>a.average<b.average?a:b);
-  assert.equal(main.length,364);
+  assert.equal(main.length,376);
   console.log('PASS',cameras.length,'camera checks including activity loops, minimum guide shot mean',
     weakest.id,(100*weakest.average).toFixed(1)+'% of moving group visible');
   assert.equal(masters.size,Object.keys(meshes).length);
   console.log('PASS',masters.size,'shared meshes, exact counts, closed edges, no degenerate triangles');
   assert.equal(planes.size,Object.values(models).reduce((n,m)=>n+m.sections.length,0));
-  assert.equal(slices,181);
+  assert.equal(slices,189);
   console.log('PASS',slices,'live cuts using all',planes.size,'bearing planes');
-  assert.equal(matches,487);
-  assert.equal(paired,359);
+  assert.equal(matches,503);
+  assert.equal(paired,367);
   console.log('PASS',matches,'matching surface points across',paired,'actions');
   assert.equal(removed,330);
   console.log('PASS',removed,'teardown operations with matching spring position and reversible travel');
-  assert.equal(loops,32);
+  assert.equal(loops,35);
   console.log('PASS',loops,'cycles with continuous motion at every transition');
   console.log('PASS motion laws',laws,probes.size?'cross-checked with Blender coordinates':'(draft)',
     'and',springs,'GLB flexures including recovery');

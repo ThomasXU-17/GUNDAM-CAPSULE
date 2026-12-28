@@ -105,3 +105,75 @@ def cut(key,blank):
         for socket in bearings('Frame'):
             blank=socket.shape.add_to(blank,socket.center)
     return blank
+
+
+def flat_cap(body):
+    """Low relief above the five working cups. All heights from head_bottom."""
+    from manifold3d import CrossSection
+    from end_profiles import polygon, transverse
+    from appearance import rounded, stamped
+    from retainers import PINS, make_pin
+    z=MODEL['head_bottom']['Frame']
+    def raised(profile,lo,hi,tag):
+        return stamped(profile.extrude(hi-lo).translate((0.,0.,lo)),tag)
+    def pad(x,y,w,h,r,lo,hi,tag):
+        return raised(rounded(w,h,r).translate((x,y)),lo,hi,tag)
+    body=body.translate((0.,0.,-z)).trim_by_plane((0.,0.,-1.),-.066)
+    # Leave the countersunk crowns of the four underside cups below the
+    # main deck. Don't machine the free skirts or close their radial slots.
+    for s in (-1,1):
+        for y in (-.546,.424):
+            body-=stock(ring(-.061,.204,.157).translate((s*.664,y,0.)),1)
+        # Side flange with two separate raised lands, hiding the root of
+        # the sprung stud in a transverse recess.
+        body-=pad(.685*s,-.053,.291,.259,.018,-.14,.160,1)
+        body+=pad(.684*s,-.053,.158,.401,.019,-.105,-.064,1)
+        for y in (-.211,.105):
+            body+=pad(.625*s,y,.276,.085,.014,-.113,.023,1)
+        for x,y,r in ((.391,-.173,.041),(.391,-.296,.026),(.327,-.218,.019),
+                      (.391,.169,.025),(.311,.132,.019)):
+            body-=stock(ring(.026,.089,r).translate((s*x,y,0.)),2)
+    # Low dial and inset ring above the central cup. The shoulder is
+    # continuous, with no ball, lateral shaft or pillars above this plane.
+    body+=stock(ring(.055,.081,.273,.255),1)
+    body+=stock(ring(.077,.093,.240,.229),1)
+    body+=stock(ring(.077,.096,.183,.176),1)
+    shield=polygon([(-.169,-.797),(.169,-.797),(.216,-.607),(.22,-.401),
+                    (.147,-.249),(-.147,-.249),(-.22,-.401),(-.216,-.607)],.035)
+    body+=raised(shield,.045,.072,1)
+    body+=raised(shield.offset(-.033),.070,.0758,1)
+    # Four aft vanes stop short of the back guard during downward insertion.
+    fin=polygon([(.476,-.116),(.694,-.119),(.732,-.081),(.732,.003),
+                 (.578,.065),(.476,.065)],.014)
+    for x in (-.146,-.049,.049,.146):
+        body+=transverse(fin,x-.026,x+.026,1)
+    base=body.translate((0.,0.,z))
+    saddle=base
+    for side in ('L','R'):
+        saddle=make_pin(saddle,PINS['saddle_'+side])
+    return saddle,base
+
+
+def guide(body,sign,base):
+    """A low shoulder entering the side recess at both head inclinations."""
+    from end_profiles import polygon,transverse
+    from retainers import CATCHES, pose
+    from solid_build import cutter
+    key='Frame_08' if sign>0 else 'Frame_07'
+    side=polygon([(-.225,-.102),(-.006,-.102),(.038,.074),(.116,.218),
+                  (.123,.521),(.048,.590),(-.194,.589),(-.226,.364)],.020)
+    foot=transverse(side,*sorted((sign*.597,sign*.808)),1)
+    # At F12 and M36 the head slides down over the saddle. The two socket
+    # axes differ by the working tilt of the fitted head, not by side.
+    tool=cutter(base,(0.,0.,-.36))
+    for joint in CATCHES:
+        if not joint.pin.startswith('saddle_') or joint.female!=key:
+            continue
+        t=np.linalg.inv(pose(joint.mode,key)) @ pose(joint.mode,'Frame_15')
+        foot-=tool.transform(t[:3])
+        foot-=stock(joint.bore(),1)
+    # The old tall fork was a pitch gauge. Restore its two intersecting
+    # blind sockets to solid stock inside the existing guide web so they
+    # cannot leave a trapped cavity above the lower lock.
+    web=stock(block((sign*.669,.020,.632),(.172,.190,.214)),1)
+    return body+foot+web

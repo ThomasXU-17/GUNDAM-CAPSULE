@@ -30,6 +30,31 @@ class Collection(unittest.TestCase):
         for image in db.images(instance="Frame_21_R"):
             self.assertTrue(all(r["instance"] == "Frame_21_R" for r in image["matches"]))
 
+    def test_revision039_entries(self):
+        active = {r["id"]: (r["role"], r["status"]) for r in self.db.research("A26")}
+        self.assertEqual(active["EVAL-Armor_26-20261227"], ("auxiliary", "recorded"))
+        for end, status in (("01-R001", "blocked"), ("01-R002", "blocked"), ("02-R001", "verified")):
+            rec = "REC-Armor_26-20261227-" + end
+            self.assertEqual(active[rec[:-5]], ("recommendation", "proposed"))
+            self.assertEqual(active[rec], ("implementation", status))
+
+    def test_pilot_and_empty_seat(self):
+        bucket, pilot = "Cockpit_02_A", "Cockpit_02_H"
+        frames = {row["id"]: row["matches"] for row in self.db.images(instance=pilot)}
+        seat = {row["id"]: row["matches"] for row in self.db.images(instance=bucket)}
+        self.assertEqual(len(frames), 29)
+        self.assertEqual(set(frames), {row["id"] for row in self.db.images(geometry=pilot)})
+        self.assertFalse(self.db.images(instance=pilot, origin="legacy"))
+        for frame in ("VID-V1-004692", "VID-V2-005214"):
+            self.assertIn(frame, frames)
+            self.assertNotIn(frame, seat)
+        same = "VID-V2-005106"
+        sitting, = frames[same]
+        empty, = seat[same]
+        self.assertEqual((sitting["status"], empty["status"]), ("full", "partial"))
+        self.assertLess(empty["x"] + empty["width"], sitting["x"])
+        self.assertEqual(empty["id"], "REG-000969")
+
     def test_every_part_resolves(self):
         db = self.db
         for row in db.parts():

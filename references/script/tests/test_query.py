@@ -29,7 +29,14 @@ class Pilot(unittest.TestCase):
             sorted(r["role"] for r in history if r["status"] == "archived"),
             ["auxiliary", "auxiliary", "independent", "independent", "review"],
         )
-        self.assertEqual([r["role"] for r in db.research("A26")], ["gap"])
+        # The original B001 batch still has one live gap. New assessments,
+        # proposals and replies must remain visible alongside it.
+        current = db.research("A26")
+        self.assertEqual(current, [r for r in history if r["status"] != "archived"])
+        self.assertEqual(
+            [(r["id"], r["role"], r["status"]) for r in current if r["id"].startswith("Armor_26/B001/")],
+            [("Armor_26/B001/gap", "gap", "unresolved")],
+        )
 
     def test_frame(self):
         db = self.db

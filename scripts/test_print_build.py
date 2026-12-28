@@ -52,6 +52,34 @@ class TrialTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'record count'):
             read_stl('part', data[:-1], len(faces))
 
+    def test_quantized_corner_frame(self):
+        # A V tip just clears the sloping bottom before the coordinates
+        # are rounded to float32 millimetres. All 14 vertices stay distinct.
+        from manifold3d import CrossSection
+        from solid_mesh import self_hits
+        from trial_set import nominal_stl
+        np=audit.np
+        outline=np.float32([(1,1),(2,1.311),(2,2),(1.75,2),
+                           (1.40366792678833,1.1255407333374023),(1.25,2),(1,2)])
+        mesh=CrossSection([outline.tolist()]).extrude(.5).to_mesh64()
+        v=mesh.vert_properties.astype('f').astype(float)
+        f=mesh.tri_verts
+        scale=20.629243399280288
+        bad=(v*scale).astype('f').astype(float)
+        self.assertFalse(len(self_hits(v,f)))
+        self.assertTrue(len(self_hits(bad,f)))
+        data,_,origin,_=nominal_stl('tip',v,f,scale)
+        np.testing.assert_array_equal(origin,[1.,1.,0.])
+        _,xyz,faces=read_stl('tip',data,len(f))
+        idx=correspondence('tip',v-origin,f,xyz,faces,scale)
+        pose=np.array([[0.,-1.,0.,7.],[1.,0.,0.,2.],[0.,0.,1.,3.],[0.,0.,0.,1.]])
+        matrix=placed_matrix(pose,origin,scale)
+        restored=xyz[idx]@matrix[:3,:3].T+matrix[:3,3]
+        np.testing.assert_allclose(restored,(v@pose[:3,:3].T+pose[:3,3])*scale,atol=2.e-6,rtol=0.)
+        # A real crossing must not be cured by changing coordinates.
+        with self.assertRaises(ValueError):
+            nominal_stl('crossed',bad,f,1.)
+
     def test_millimetre_pose_does_not_scale_rotated_parts(self):
         np = audit.np
         pose = np.array([[0., -1., 0., 7.], [1., 0., 0., 2.],

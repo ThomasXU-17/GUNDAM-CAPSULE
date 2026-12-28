@@ -382,7 +382,13 @@ def shell(refined):
     badge(back,0,.916,.016,1.459,'gray',.004,.005)
 
 
-    part(1,'Rear_Carrier','Frame')
+    rear_carrier()
+    for s,side in ((1,'L'),(-1,'R')):
+        helmet_links.draw_arm(s,side)
+
+
+def rear_carrier(fixture=False):
+    part(1,'Rear_Carrier','Gauge' if fixture else 'Frame')
     box((0,1.454,1.386),(.77,.166,.672),'dark',.029)
     box((0,1.396,1.812),(.493,.156,.462),'gunmetal',.018)
     rod((0,1.487,1.286),(0,.186,1.244),.304,'gunmetal',.037)
@@ -390,24 +396,42 @@ def shell(refined):
     torus((0,.186,1.026),(0,0,1),.215,.04,'gunmetal')
     for s in (-1,1):
         box((s*.393,1.426,1.458),(.355,.182,.272),'gunmetal',.024)
-        box((s*.306,1.44,.676),(.092,.15,1.027),'dark',.022)
-        cyl((s*.258,*NAPE[1:]),(s*.423,*NAPE[1:]),.131,'dark',48,.009)
-        cyl((s*.379,*NAPE[1:]),(s*.672,*NAPE[1:]),.069,'steel',48,.003)
-        box((s*.315,1.39,.268),(.14,.128,.205),'dark',.012)
+        # The lateral journals were superseded by the centre spine. Only
+        # the machining fixture keeps their envelope for earlier mates.
+        if fixture:
+            box((s*.306,1.44,.676),(.092,.15,1.027),'dark',.022)
+            cyl((s*.258,*NAPE[1:]),(s*.423,*NAPE[1:]),.131,'dark',48,.009)
+            cyl((s*.379,*NAPE[1:]),(s*.672,*NAPE[1:]),.069,'steel',48,.003)
+            box((s*.315,1.39,.268),(.14,.128,.205),'dark',.012)
         helmet_links.carrier(s)
-    for s,side in ((1,'L'),(-1,'R')):
-        helmet_links.draw_arm(s,side)
 
 
-def face():
-    part(21,'Mandible_Yoke')
+def yoke(fixture=False):
+    part(21,'Mandible_Yoke','Gauge' if fixture else '')
     for s in (-1,1):
         # Recessed yoke avoids the visible heat exchangers on the inner jaw.
         x,y,z=CHEEK
         rod((0,-1.223,.57),(.522*s,-.722,.615),.115,'dark')
-        rod((.522*s,-.722,.615),(x*s,y,.771),.119,'dark')
+        if fixture:
+            rod((.522*s,-.722,.615),(x*s,y,.771),.119,'dark')
+        else:
+            # Hook the thin bridge up, then out to the vertical journal.
+            # The return passes between the F14 cheek and the side casing.
+            profile=[(.477,.584),(.52,.553),(.573,.58),(.626,.69),
+                     (.691,.705),(.771,.724),(.815,.733),(.812,.778),
+                     (.746,.77),(.677,.765),(.601,.771),(.563,.741),(.508,.667)]
+            poly([(s*u,-.734+.323*(u-.477),h) for u,h in profile],
+                 (0,.083,0),'dark',.009)
         cyl((s*x,y,.713),(s*x,y,.829),.108,'gunmetal',44,.007)
         cyl((s*x,y,.771),(s*x,y,1.029),.060,'steel',44,.004)
+    if not fixture:
+        # This high register stands proud behind the A26 keyway.
+        box((0,-1.114,.624),(.11,.103,.146),'dark',.009)
+
+
+def face(fixture=False):
+    if not fixture:
+        yoke()
     sections=[(.248,.348,-1.732),(.455,.50,-1.864),(.865,.682,-2.094),
               (1.049,.735,-2.108),(1.244,.74,-2.079),(1.401,.704,-2.04)]
     def chin(u,z,d=0):
@@ -415,7 +439,7 @@ def face():
         x=w*u
         return Vector((x,y+w*(.43*abs(u)+.224*u*u)-d,z-.178*abs(x)-.029*max(0.,(z-1.21)/.191)))
     for s,num in [(-1,19),(1,20)]:
-        part(num,'Cheek_Plate')
+        part(num,'Cheek_Plate','Gauge' if fixture else '')
         def cheek(u,z):
             # Match the perimeter of the respirator before rolling into the side lip.
             x,y,h=chin(s,z)
@@ -423,8 +447,31 @@ def face():
             locations=[(0,x*s+.003,y+.037,h),(.43,.904-.052*t,y*.3-.983,h+.068*t-.018),
                        (1,.894+.086*t,-.845,.25+1.09*t)]
             x,y,h=spline(locations,u)
+            if not fixture:
+                # Carry the original double curvature into the lower arc,
+                # stopping short of the landing of the forward helmet lip.
+                a=max(0.,1.-t/.117)**2
+                b=max(0.,1.-(1.-t)/.09)**2
+                lip=spline([(0,0.),(1,.055),(2,.091),(4,.124),(5,.115),
+                            (6,.075),(7,0.),(7.3,0.),(23,0.)],u*23)[0]
+                # Only the end of the shoulder rises above the visor line.
+                shoulder=spline([(0,0.),(15,0.),(16,.169),(17,.203),
+                                 (17.6,.200),(18,.188),(19,.143),(20,.044),
+                                 (21,0.),(23,0.)],u*23)[0]
+                h+=shoulder*b-lip*a
+                x+=.162*shoulder*b
+                y+=.065*lip*a+.006*a*max(0.,1.-abs(u*23-7.75)/1.6)
+                y+=b*spline([(0,0.),(15,0.),(16,.034),(17,.001),
+                             (18,-.013),(19,-.020),(20,0.),(23,0.)],u*23)[0]
             return (s*x,y,h)
-        sheet(cheek,span(0,1,23),span(.248,1.401,26),'pearl',(-.072*s,.078,0),.009)
+        def backing(u,z,p):
+            taper=max(0.,min(1.,(p[2]-1.314)/.148))
+            end=max(0.,min(1.,(u-.87)/.11))*max(0.,1.-abs(p[2]-1.21)/.19)
+            return (s*(-.072+.020*taper),.078-.064*taper-.018*end,0)
+        sheet(cheek,span(0,1,23),span(.248,1.401,26),'pearl',
+              (-.072*s,.078,0) if fixture else backing,.009)
+        if not fixture:
+            box((s*.604,-1.408,.043),(.112,.066,.078),'pearl',.015)
         x,y,z=CHEEK
         cyl((x*s,y,.8304),(x*s,y,1.004),.102,'gray',48,.007)
         rod((s*.850,-.961,.91),(x*s,y,.91),.093,'gray',.013)
@@ -433,6 +480,8 @@ def face():
             # Two locating tabs seated on the lip of the cheek plate.
             pt=Vector(cheek(.365,z))
             box(pt,(.045,.059,.035),'dark',.006)
+    if fixture:
+        return
     part(18,'Respirator')
     # A drawn mask with two through slots, an inset dark liner and brass vanes.
     zs=span(.248,.846,18)[:-1]+span(.846,1.004,6)[:-1]+span(1.004,1.183,6)[:-1]+span(1.183,1.401,7)

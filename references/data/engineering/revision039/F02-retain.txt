@@ -1,0 +1,17 @@
+Frame ['Frame_02', 'Frame_07', 'Frame_08']
+Frame_02 {'Frame_04': 0.00139998, 'Frame_05': 0.00139998, 'Frame_07': 0.00139997, 'Frame_08': 0.00139999}
+Frame_07 {'Frame_02': 0.00139997, 'Frame_05': 0.00062954, 'Frame_07_Rim': 0.00138028, 'Frame_09': 0.00064999, 'Frame_12': 0.00063607, 'Frame_13': 0.00063725, 'Frame_14': 0.00063315, 'Frame_15': 0.00064405}
+Frame_08 {'Frame_02': 0.00139999, 'Frame_04': 0.00063106, 'Frame_08_Rim': 0.00138343, 'Frame_09': 0.00064998, 'Frame_12': 0.00063766, 'Frame_13': 0.00063534, 'Frame_14': 0.00063693, 'Frame_15': 0.00064995}
+Frame F08 head frame L {'pairs': 8, 'intervals': 2046, 'queries': 2928}
+Frame F08 head frame R {'pairs': 8, 'intervals': 2046, 'queries': 2922}
+Frame F08 top sensor {'pairs': 1, 'intervals': 495, 'queries': 445}
+Frame F08 face seat {'pairs': 1, 'intervals': 1191, 'queries': 1079}
+Frame F08 inner crest {'pairs': 3, 'intervals': 257, 'queries': 221}
+Frame F09 visor {'pairs': 2, 'intervals': 563, 'queries': 996}
+Frame F10 rear F04 {'pairs': 2, 'intervals': 215, 'queries': 183}
+Frame F10 rear F05 {'pairs': 2, 'intervals': 213, 'queries': 181}
+Frame F11 rear lid {'pairs': 12, 'intervals': 243, 'queries': 639}
+Frame F12 compress saddle_L Frame_15 {'pairs': 1, 'intervals': 15, 'queries': 15}
+Frame F12 compress saddle_R Frame_15 {'pairs': 1, 'intervals': 15, 'queries': 15}
+Frame F12 head +Z {'pairs': 72, 'intervals': 811, 'queries': 784}
+TOTAL Frame 12 Counter({'queries': 10408, 'intervals': 8110, 'pairs': 113}) 148.18 s

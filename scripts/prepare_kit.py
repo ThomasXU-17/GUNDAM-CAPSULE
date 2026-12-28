@@ -14,7 +14,7 @@ import json
 from access_check import PACKETS, body, check, fixtures
 from approaches import extend
 from assembly_review import assemble, routes, write_table
-from guide_check import KIT, check_mode, unpack
+from guide_check import KIT, check_mode, law, unpack
 from handoffs import Workbench, PROXIMITY, snapshot
 from installation import (EYE, ROOT, OUT, axis_data, fingerprint, ids, read_table,
                           show_pose)
@@ -46,10 +46,10 @@ TIPS={
              'Join the empty halves, fit the upright cover on its flats, lower it and add the cap. For direct assembly start where the face post enters.'],
     'base':['左右连杆单独套在下轴。折下中座后，再把两臂平推到轴端。蓝灰球座保持在中座内。',
             'Seat each link on its own lower pin. Fold the centre and slide the arms onto the shaft. Keep the blue-grey socket in the centre.'],
-    'C01':['先接左右壁，再装舱盖、控制台和瞄准镜。先不贴 09。此处恢复开包状态，独立展示时会再取下瞄准镜。',
-           'Fit the walls before the canopy, console and sight. Leave decal 09 off. This restores the packed unit. C01 removes the sight for display.'],
-    'M07':['平装两侧壁，竖起舱盖套入扁轴。装好控制台，另留瞄准镜和仪表贴，在 M07 再装。',
-           'Start with both walls horizontal. Fit the canopy upright and insert the console. Keep the sight and decal for M07.']
+    'C01':['驾驶员前倾入座，靠稳后接左右壁、舱盖、控制台和瞄准镜。先不贴 09。此处恢复开包状态，独立展示时会再取下瞄准镜。',
+           'Seat the pilot first, then fit the walls, canopy, console and sight. Leave decal 09 off. This restores the packed unit. C01 removes the sight for display.'],
+    'M07':['前倾放入驾驶员，靠稳后平装两侧壁，竖起舱盖套入扁轴。装好控制台，另留瞄准镜和仪表贴，在 M07 再装。',
+           'Seat the pilot, then fit both walls horizontally. Fit the canopy upright and insert the console. Keep the sight and decal for M07.']
 }
 
 
@@ -65,8 +65,9 @@ def recipe(anchor,kind):
         return [('F01',i,None) for i in (8,5,3,2,1)]
     if kind!='seat':
         raise ValueError(kind)
-    walls=[('M08',5,'C02_A C02_C'),('M08',2,'C02_A C02_C C02_D'),
-           ('M08',1,'C02_A C02_C C02_D C02_E')]
+    walls=[('M07',5,'C02_A C02_H'),('M07',4,'C02_A C02_H'),
+           ('M08',5,'C02_A C02_H C02_C'),('M08',2,'C02_A C02_H C02_C C02_D'),
+           ('M08',1,'C02_A C02_H C02_C C02_D C02_E')]
     if anchor=='C01':
         return walls+[(s,i,None) for s in ('C02','C01') for i in (2,1)]
     return walls+[('M07',i,None) for i in (3,2,1)]
@@ -193,9 +194,30 @@ class Directions:
                 raise ValueError((source,'Missing local spring',lock))
         return action
 
-    def page(self,mode,anchor,kind):
+    def return_sight(self,actions,access):
+        """Keep the loose sight clear of the pilot, then reverse C01.2 in full."""
+        item=extend([r for r in access if r['view']=='C01.2'],self.books)['Cockpit']['C01.2']
+        leg=deepcopy(item['leg'])
+        run,=leg['runs']
+        lower=actions[-2]
+        if (item['before'] or run['moving']!=['Cockpit_02_F']
+                or run['axis']!=[0.,-1.,0.] or run['start']!=0.
+                or lower['runs'][0]['path']!='remove sight'):
+            raise ValueError('Check front access for the loose sight at C01')
+        leg.update(label=leg['reverse'],reverse=leg['label'],originPage='C01',originShot=2)
+        run['start'],run['stop']=run['stop'],run['start']
+        lower.update(label=item['reverse'],reverse=item['label'])
+        actions.insert(-2,leg)
+        # This clearance stroke belongs to Access, not Travel. Leave the
+        # previously certified fixed set empty to recheck every pair here.
+        self.paths['Cockpit',run['path']]=('C01',run['path'],'BU',set(run['moving']),
+                                            set(),[0.,run['start']],law(run))
+
+    def page(self,mode,anchor,kind,access=()):
         shift=self.place(anchor,kind)
         actions=[self.action(mode,shift,*item) for item in recipe(anchor,kind)]
+        if anchor=='C01':
+            self.return_sight(actions,access)
         target=self.initial(anchor)
         expected=PACKETS[kind]-(ids('C02_F') if anchor=='M07' else set())
         arrange(actions,target)
@@ -262,7 +284,7 @@ def main(draft=False):
         standard=check(mode,book['steps'])
         print(mode,len(standard),'manual approaches or departures',flush=True)
         access.extend(standard)
-        pages=[directions.page(mode,anchor,kind) for anchor,kind in TARGETS[mode]]
+        pages=[directions.page(mode,anchor,kind,standard) for anchor,kind in TARGETS[mode]]
         for page in pages:
             positions(mode,page)
             access.extend(check(mode,[page],prep=True))
@@ -274,8 +296,12 @@ def main(draft=False):
             for i,a in enumerate(page['actions'],1):
                 row=proof[key,i]
                 a['mates']=marks[key][i-1]
-                free_turn=a['originPage']=='F01' and a['originShot']==2
-                if bool(a['mates'])==free_turn:
+                path=a['runs'][0]['path']
+                if path=='clearance C01.2' and (row['extra_pairs']!=7 or row['travel_pairs']!=0):
+                    raise ValueError('Missing independent sight clearance tests')
+                free=((a['originPage']=='F01' and a['originShot']==2)
+                      or path in ('pilot lift','clearance C01.2'))
+                if bool(a['mates'])==free:
                     raise ValueError((key,i,'Unexpected preassembly contact state'))
                 record.append(dict(mode=mode,anchor=key,packet=page['packet'],action=i,
                                    reference=a['originPage']+'.'+str(a['originShot']),

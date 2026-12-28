@@ -1,0 +1,83 @@
+{
+  "Armor": {
+    "installed": 47,
+    "roof_bracket_deg": [
+      0.13306884765625,
+      0.133074951171875
+    ],
+    "roof_first_hit": "Armor_04"
+  },
+  "Combined": {
+    "installed": 114,
+    "limit": "Armor_02_A",
+    "limit_bracket_BU": [
+      0.19082090759277348,
+      0.19082092285156252
+    ],
+    "neighbours": 113,
+    "proof": {
+      "intervals": 511,
+      "queries": 1583
+    },
+    "roof_bracket_deg": [
+      0.133074951171875,
+      0.1330810546875
+    ],
+    "roof_first_hit": "Armor_04",
+    "sampled_gap_BU_and_pose": {
+      "Armor_02_A": [
+        0.001400001347064972,
+        0.0
+      ],
+      "Armor_02_A_R": [
+        0.001400001347064972,
+        0.0
+      ],
+      "Armor_26": [
+        0.10616807202167976,
+        0.0
+      ],
+      "Frame_07": [
+        0.000649966299533844,
+        0.0
+      ],
+      "Frame_08": [
+        0.0006499908622699115,
+        0.0
+      ]
+    },
+    "sensor_design_BU": [
+      0.0,
+      0.18
+    ]
+  },
+  "Frame": {
+    "installed": 37,
+    "limit": "Frame_08",
+    "limit_bracket_BU": [
+      0.3021361083984375,
+      0.30213613891601565
+    ],
+    "neighbours": 36,
+    "proof": {
+      "intervals": 511,
+      "queries": 989
+    },
+    "sampled_gap_BU_and_pose": {
+      "Frame_07": [
+        0.0006498379394943576,
+        0.0
+      ],
+      "Frame_08": [
+        0.0006498307965250305,
+        0.0
+      ]
+    },
+    "sensor_design_BU": [
+      0.0,
+      0.3
+    ]
+  },
+  "library": "7152d61c0efecdf6048a47b47f81cfe75fa94ec0d7bd24aa24c79d2c317c3152",
+  "mm_per_BU": 20.629243399280288
+}

@@ -41,9 +41,8 @@ def register(carrier, hatch):
         one = stock(tool, tag)
         return one + one.mirror((1, 0, 0))
 
-    # Only the old cylindrical journals are removed. Keep the rear shell,
-    # its markings, both side-link mounts and the head socket untouched.
-    carrier -= pair(axle(.4231, .679, 1.33, .223, .071), FRAME_DARK)
+    # The old posts and journals are now omitted at drawing time. Keep the
+    # white hatch and the central bearing in their established registers.
     hatch -= pair(axle(.423, .660, 1.33, .223, .1161), HATCH_WHITE)
 
     # The spine fits between the inner edges of the rails at X = ±.043.

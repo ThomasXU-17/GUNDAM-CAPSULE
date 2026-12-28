@@ -19,7 +19,7 @@ def labels(key,inward):
                 ['将颊架垂直向下移出','Lower the yoke clear of the helmet'],
                 ['对准面柱后槽推入','Slide into the rear slot on the face post'],
                 ['沿后槽抽开颊架','Slide the yoke out of the rear slot'])
-    if key in ('C01.2','M07.4'):
+    if key in ('C01.2','M07.8'):
         forward=(['从正面送到头盔上方','Bring the sight in from the front, above the helmet'],
                  ['向前取出瞄准镜','Withdraw the sight towards the front'],
                  ['向下装回头侧','Lower the sight beside the helmet'],
@@ -61,7 +61,7 @@ def extend(rows,books):
                 abs(np.linalg.norm(direction)-1.)<1.e-9 and r['withdrawal']==1):
             raise ValueError(('Invalid approach',key))
         inward=r['side']=='stage'
-        if key not in ('A03.3','M26.3','C01.2','M07.4','F01.2'):
+        if key not in ('A03.3','M26.3','C01.2','M07.8','F01.2'):
             outward=(run['start']-run['stop'])*(1 if inward else -1)
             axis=np.array(run['axis'],dtype=float)*np.sign(outward)
             axis/=np.linalg.norm(axis)

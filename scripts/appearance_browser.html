@@ -33,6 +33,8 @@ header .btn:hover{background:#254256}
 .square{padding:7px;width:34px}
 .layout{height:calc(100vh - var(--head));height:calc(100dvh - var(--head));display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
 aside{display:flex;flex-direction:column;min-height:0;background:white;border-right:1px solid var(--line)}
+#revisionOnly:not([hidden]){display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:var(--muted);margin-top:10px}
+#changed{width:15px;height:15px;margin:0;padding:0;accent-color:var(--accent)}
 .filters{padding:17px 16px 11px;border-bottom:1px solid var(--line)}
 .row{display:flex;align-items:center;gap:8px}
 h2{font-size:16px}
@@ -52,8 +54,8 @@ input{padding:9px 8px 9px 35px;width:100%;border:1px solid #ccd8dd;border-radius
 .item code{display:block;color:var(--muted);font-size:12px;margin-top:3px;overflow-wrap:anywhere}
 .num{font:12px var(--mono);color:var(--muted)}
 .tag{color:#677684;background:#eef2f4;font-weight:600;font-size:12px;border-radius:5px;padding:3px 6px;white-space:nowrap}
-.tag[data-type=精修]{color:#005e5c;background:#d5f2ec}
-.tag[data-type=复色]{color:#714d0a;background:#fff0cf}
+.tag[data-type=改形],.tag[data-type=精修]{color:#005e5c;background:#d5f2ec}
+.tag[data-type=新增],.tag[data-type=复色]{color:#714d0a;background:#fff0cf}
 .item .tag{font-size:11px}
 main{padding:0 clamp(15px,2.1vw,35px) 22px}
 .content{margin:auto;max-width:1800px}
@@ -103,7 +105,9 @@ h1{font-size:clamp(18px,1.55vw,25px);font-weight:650;line-height:1.3;overflow-wr
 #openList,#closeList,#veil{display:none}
 #draft{font-weight:500;color:#ffdfa3;background:#63491c;border-radius:4px;padding:2px 6px;font-size:12px}
 @media(min-width:1700px){:root{--rail:328px}.stage{height:clamp(460px,calc(100dvh - 390px),1000px)}}
-@media(max-width:1170px){:root{--rail:247px}.toolbar{gap:6px;padding:9px}.toolbar .tabs button{padding:6px 8px}.toolbar select{max-width:98px}#summary{display:none}.btn .wide{display:none}.filters{padding:14px 11px 10px}.item{padding:9px 6px;gap:5px}}
+@media(max-width:1170px){:root{--rail:247px}.toolbar{gap:6px;padding:9px}.toolbar .tabs button{padding:6px 8px}.toolbar select{max-width:98px}#summary{display:none}.btn .wide{display:none}#revisionOnly:not([hidden]){display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:var(--muted);margin-top:10px}
+#changed{width:15px;height:15px;margin:0;padding:0;accent-color:var(--accent)}
+.filters{padding:14px 11px 10px}.item{padding:9px 6px;gap:5px}}
 @media(max-width:950px){.layout{display:block}main{height:100%}aside{position:fixed;z-index:5;inset:0 auto 0 0;width:min(330px,87vw);visibility:hidden}body.open aside{visibility:visible}body.open #veil{display:block;position:fixed;inset:0;z-index:4;background:#0b243a77}#openList,#closeList{display:inline-flex}.heading{padding:14px 0}.stage{height:clamp(300px,51dvh,720px);min-height:300px}.toolbar .spacer{display:none}.toolbar .tabs{margin-right:auto}}
 @media(max-width:640px){:root{--head:56px}header{gap:8px;padding:0 11px}header strong{font-size:16px}header small,#rank,header .symbol,.wide,.toolbar .btn svg.hideSmall{display:none}header .btn,.btn{padding:6px 8px;font-size:12px}.square{width:32px}main{padding:0 9px 17px}.title{gap:5px}.tag{font-size:11px}.nav{gap:3px}.heading{padding:12px 1px}.toolbar{gap:5px}.toolbar select{margin-left:auto;max-width:85px}.toolbar .tabs button{padding:6px 9px}.toolbar .tabs{margin:0;flex:1}.toolbar .primary{margin-right:auto}.badge{display:block;top:9px;left:10px}.badge.after{left:calc(50% + 10px)}.badge span{display:block;font-size:11px}.badge b{font-size:13px}#identity{font-size:12px;gap:5px}.stage{height:clamp(290px,43dvh,450px);min-height:290px}.footer{gap:6px;padding:8px 10px}.notes{grid-template-columns:1fr;gap:11px;padding:12px 5px}.notes article,.notes article+article{border:0;padding:0}.notes p{font-size:13px}#how .desktop{display:none}.strip{padding:10px 5px 0}.strip a{word-break:break-word}#openList{width:32px;padding:6px}#draft{font-size:10px}header .btn svg{display:none}}
 .badge,#zoom,#viewName{border-radius:5px;background:#263846dc;padding:3px 7px}
@@ -129,7 +133,7 @@ h1{font-size:clamp(18px,1.55vw,25px);font-weight:650;line-height:1.3;overflow-wr
 <div><strong>外观对照</strong><small>GUNDAM CAPSULE</small></div>
 <span id="draft" hidden>草稿</span><span id="summary"></span><div class="spacer"></div>
 <a class="btn" id="review" href="Review.html"><svg><use href="#sheet"/></svg>逐件复核</a>
-<a class="btn" href="index.html"><svg><use href="#cube"/></svg>装配演示</a>
+<a class="btn" id="assembly" href="index.html"><svg><use href="#cube"/></svg>装配演示</a>
 </header>
 <div class="layout">
 <button id="veil" aria-label="关闭零件目录"></button>
@@ -138,6 +142,7 @@ h1{font-size:clamp(18px,1.55vw,25px);font-weight:650;line-height:1.3;overflow-wr
 <div class="row"><h2>零件目录</h2><div class="spacer"></div><span id="count"></span><button id="closeList" class="btn">收起</button></div>
 <div class="search"><svg><use href="#searchIcon"/></svg><input type="search" id="search" aria-label="查找零件" placeholder="名称、编号或顺序号" autocomplete="off"></div>
 <div class="tabs" id="groups" aria-label="筛选分册"><button data-key="">全部</button><button data-key="Armor">外甲</button><button data-key="Frame">内构</button><button data-key="Cockpit">驾驶舱</button></div>
+<label id="revisionOnly" hidden><input id="changed" type="checkbox"> 只显示本版更改的零件</label>
 </div>
 <div id="list"></div>
 </aside>
@@ -190,7 +195,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const el=id=>document.getElementById(id);
-const {parts,models,colors,draft,total}=JSON.parse(el('catalog').textContent);
+const {parts,models,colors,draft,total,versions,assembly='index.html',review='Review.html'}=JSON.parse(el('catalog').textContent);
 const short=id=>id.replace(/^Armor_/,'A').replace(/^Frame_/,'F').replace(/^Cockpit_/,'C');
 const clean=s=>s.toLowerCase().normalize('NFKC').replace(/[\s_\-·.]/g,'');
 const byId=new Map(parts.flatMap(p=>[[clean(p.id),p],[clean(short(p.id)),p]]));
@@ -210,6 +215,12 @@ let fitZoom=1;
 let iso=[.85,-1,.46],activeAxis='iso';
 const ray=new T.Raycaster();
 el('draft').hidden=!draft;
+if(versions){
+  el('assembly').href=assembly;
+  el('revisionOnly').hidden=false;
+  document.querySelectorAll('.badge b').forEach((node,i)=>node.textContent=versions[i]);
+  document.title=versions.join(' → ')+' · 母件对照';
+}
 set('summary',parts.length+(draft?' / '+total:'')+' 个实例 · '+Object.keys(models).length+' 份母件');
 
 function drawer(open) {
@@ -229,8 +240,8 @@ function list(reveal=false){
   const q=clean(el('search').value),exact=byId.get(q);
   const host=el('list');
   host.replaceChildren();
-  filtered=parts.filter(p=>p.id.startsWith(filter)&&(exact?p===exact:
-    [p.id,short(p.id),p.key,short(p.key),p.name,pad(p.number)].some(s=>clean(s).includes(q))));
+  filtered=parts.filter(p=>(!el('changed').checked||models[p.key].kind!=='保留')&&p.id.startsWith(filter)&&(exact?p===exact:
+    [p.id,short(p.id),p.key,short(p.key),p.name,pad(p.number),models[p.key].operation||''].some(s=>clean(s).includes(q))));
   set('count',filtered.length+' / '+parts.length);
   pressed('groups',filter);
   for(const p of filtered){
@@ -248,7 +259,7 @@ function list(reveal=false){
   if(!filtered.length){
     const reset=document.createElement('button');
     reset.className='btn';reset.textContent='没有匹配的零件，清空筛选';
-    reset.onclick=()=>{filter='';el('search').value='';list(true)};
+    reset.onclick=()=>{filter='';el('changed').checked=false;el('search').value='';list(true)};
     host.append(reset);
   }
   updateNav();
@@ -262,6 +273,10 @@ function list(reveal=false){
   }
 }
 el('search').oninput=()=>list();
+el('changed').onchange=()=>{
+  list(true);
+  if(!filtered.includes(current)&&filtered.length)go(filtered[0]);
+};
 el('search').onkeydown=e=>{if(e.key==='Enter'&&filtered.length){go(filtered[0]);drawer(false)}};
 el('groups').onclick=e=>{if(e.target.tagName==='BUTTON'){filter=e.target.dataset.key;list()}};
 function step(d){
@@ -278,8 +293,8 @@ function showInfo(p){
   const group=groups[p.id.split('_')[0]];
   set('identity',pad(p.number)+' · '+group);
   const id=document.createElement('code');id.textContent=p.id;el('identity').append(id);
-  el('review').href='Review.html#'+p.id;
-  set('featureHeading',data.kind==='保留'?'保留依据':'外观处理');
+  el('review').href=review+'#'+p.id;
+  set('featureHeading',data.operation||(data.kind==='保留'?(versions?'原有形状':'保留依据'):'外观处理'));
   set('feature',data.feature);set('preserve',data.preserve);
   set('faces0',num(data.before.faces)+' 三角面');
   set('faces1',num(data.after.faces)+' 三角面');
@@ -290,7 +305,7 @@ function showInfo(p){
   for(const n of others){
     const a=document.createElement('a');a.href='#'+n.id;a.textContent=n.id;variants.append(a);
   }
-  set('details','同一母件坐标 · '+data.before.sha.slice(0,8)+' → '+data.after.sha.slice(0,8));
+  set('details',(data.baseline?'左图含原座椅与驾驶员':'同一母件坐标')+' · '+data.before.sha.slice(0,8)+' → '+data.after.sha.slice(0,8));
   el('focus').disabled=true;
   set('focusLabel',data.focus.length?'定位细节':'整件对照');
   updateHint();
@@ -496,7 +511,8 @@ function geometry(bytes,info){
   indexed.setAttribute('position',positions);
   // Group by material while preserving every face and its winding.
   const bins=new Map();
-  data.forEach((paint,i)=>{
+  data.forEach((slot,i)=>{
+    const paint=info.slots?info.slots[slot]:slot;
     if(!bins.has(paint))bins.set(paint,[]);
     bins.get(paint).push(i);
   });
@@ -513,6 +529,7 @@ function geometry(bytes,info){
     }
   }
   indexed.setIndex(new T.BufferAttribute(reordered,1));
+  if(info.offset)indexed.translate(...info.offset);
   const g=indexed.toNonIndexed();
   indexed.dispose();
   g.setAttribute('paint',new T.BufferAttribute(colors,1,true));
@@ -680,7 +697,10 @@ function go(p){
   if(location.hash!=='#'+p.id){location.hash=p.id;return}
   if(current===p)return;
   current=p;
-  if(!filtered.includes(p)){filter='';el('search').value=''}
+  if(!filtered.includes(p)){
+    filter='';el('search').value='';
+    if(models[p.key].kind==='保留')el('changed').checked=false;
+  }
   list(true);showInfo(p);
   document.querySelector('main').scrollTop=0;
   const run=++serial;

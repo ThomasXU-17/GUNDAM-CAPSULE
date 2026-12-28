@@ -15,9 +15,9 @@ from dimensions import resolve
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT/'references/data/engineering/assembly'
 OUT = ROOT/'references/data/engineering/print'
-FAMILIES = {'split_pin':'pin', 'flat_key':'key', 'ball_socket':'cup',
+FAMILIES = {'split_pin':'pin', 'flat_key':'key', 'seat_tab':'seatTab', 'lift_stop':'sensorStop', 'ball_socket':'cup',
             'rail_detent':'detent', 'stop':'detent', 'cross_pin':'gate', 'transverse_pin':'belly', 'L_hook':'hook'}
-NAMES = {'pin':'分叉卡销', 'key':'扁轴铰链', 'cup':'分瓣球窝', 'detent':'滑轨锁舌与端挡',
+NAMES = {'pin':'分叉卡销', 'key':'扁轴铰链', 'seatTab':'靠背方舌', 'sensorStop':'顶置监视器限位', 'cup':'分瓣球窝', 'detent':'滑轨锁舌与端挡',
          'gate':'中座横销', 'belly':'底板横销', 'hook':'机首挂钩'}
 
 
@@ -94,10 +94,10 @@ def sheet():
             angle=flex=slide=''
             if family in ('pin','cup','detent'):
                 flex=f"{factor*cut['sweep']*max(q for q,d in cut['values']):.4f}"
-            if family in ('hook','key'):
+            if family in ('hook','key','seatTab'):
                 angle=f"{cut['sweep']:.3f}"
-            if family in ('hook','gate','belly','detent'):
-                slide=f"{factor*cut[{'hook':'initial','gate':'sweep','belly':'sweep','detent':'travel'}[family]]:.4f}"
+            if family in ('hook','gate','belly','detent','sensorStop'):
+                slide=f"{factor*cut[{'hook':'initial','gate':'sweep','belly':'sweep','detent':'travel','sensorStop':'travel'}[family]]:.4f}"
             result.append(dict(mode=mode,step=step,action=i,pair=j,family=family,
                                part_a=a,part_b=b,file_a=ids[a]+'.trial.stl',file_b=ids[b]+'.trial.stl',
                                static_min_gap_mm=gap,flex_reference_mm=flex,
@@ -129,7 +129,7 @@ def index(records):
         '- 扁轴的转角从本模式的静止位算起。机腹小门在独立驾驶舱已开 90°，再转 20° 才到 110°。'
         '合体的小门从闭合位算起。',
         '- 机首先抬起双销，再依次滚转。中座两臂向外拉开，给横销让路。先退出进气模块的横销，再取下底板。座舱滑轨列出完整行程。',
-        '- 表格 retention_records 从 1 开始数，跳过 Retention.csv 的表头。红色区域只出现在故意跳过解锁的对照中。'
+        '- 表格 retention_records 从 1 开始数，跳过 Retention.csv 的表头。监视器列出正常升程，红区对照试探超过上限的强拉。其余红区为略过解锁的对照。'
     ]
     for mode in ('Armor','Frame','Cockpit','Combined'):
         lines+=['','## '+mode,'',
@@ -144,7 +144,7 @@ def index(records):
             if r['flex_reference_mm']:
                 motion.append(f"让位 {float(r['flex_reference_mm']):.3f} mm")
             if r['slide_mm']:
-                tag={'gate':'单臂外移','belly':'横销外移','hook':'提销','detent':'行程'}[r['family']]
+                tag={'gate':'单臂外移','belly':'横销外移','hook':'提销','detent':'行程','sensorStop':'提升'}[r['family']]
                 motion.append(f"{tag} {float(r['slide_mm']):.2f} mm")
             if r['rotate_by_deg']:
                 tag='分两次各转' if r['family']=='hook' else '转动'

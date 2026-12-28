@@ -8,6 +8,9 @@
 /scripts/print_report.html text eol=lf
 /scripts/logic_browser.html text eol=lf
 /scripts/appearance_browser.html text eol=lf
+/scripts/revision_report.html text eol=lf
+/references/data/engineering/revision039/*.svg text eol=lf
+/references/data/engineering/revision039/*.txt text eol=lf
 /references/data/observations/video/index.html text eol=lf
 *.blend binary
 *.png binary

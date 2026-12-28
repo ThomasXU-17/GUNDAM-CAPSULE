@@ -1,0 +1,100 @@
+Frame ['Frame_07', 'Frame_08', 'Frame_15']
+Frame_07 {'Frame_02': 0.0014, 'Frame_05': 0.00062954, 'Frame_07_Rim': 0.00138028, 'Frame_09': 0.00064999, 'Frame_12': 0.00063607, 'Frame_13': 0.00063725, 'Frame_14': 0.00063315, 'Frame_15': 0.00064405}
+Frame_08 {'Frame_02': 0.0014, 'Frame_04': 0.00063106, 'Frame_08_Rim': 0.00138343, 'Frame_09': 0.00064998, 'Frame_12': 0.00063766, 'Frame_13': 0.00063534, 'Frame_14': 0.00063693, 'Frame_15': 0.00064995}
+Frame_15 {'Frame_03_Neck': 0.00112854, 'Frame_07': 0.00064405, 'Frame_08': 0.00064995, 'Frame_17_Front_L': 0.00128917, 'Frame_17_Front_R': 0.00128917, 'Frame_17_Rear_L': 0.0012784, 'Frame_17_Rear_R': 0.0012784}
+Frame F08 head frame L {'pairs': 8, 'intervals': 2046, 'queries': 2928}
+Frame F08 head frame R {'pairs': 8, 'intervals': 2046, 'queries': 2922}
+Frame F08 top sensor {'pairs': 1, 'intervals': 495, 'queries': 445}
+Frame F08 face seat {'pairs': 1, 'intervals': 1191, 'queries': 1079}
+Frame F08 inner crest {'pairs': 3, 'intervals': 257, 'queries': 221}
+Frame F09 visor {'pairs': 2, 'intervals': 563, 'queries': 996}
+Frame F10 rear F04 {'pairs': 2, 'intervals': 215, 'queries': 183}
+Frame F10 rear F05 {'pairs': 2, 'intervals': 213, 'queries': 181}
+Frame F11 rear lid {'pairs': 2, 'intervals': 155, 'queries': 214}
+Frame F06 seat saddle {'pairs': 11, 'intervals': 49, 'queries': 25}
+Frame F06 swing pair L {'pairs': 2, 'intervals': 256, 'queries': 224}
+Frame F06 swing pair R {'pairs': 2, 'intervals': 256, 'queries': 224}
+Frame F04 spread Frame_17_Front_L {'pairs': 1, 'intervals': 15, 'queries': 15}
+Frame F04 ball coupling Frame_17_Front_L {'pairs': 1, 'intervals': 41, 'queries': 24}
+Frame F04 spread Frame_17_Rear_L {'pairs': 1, 'intervals': 15, 'queries': 15}
+Frame F04 ball coupling Frame_17_Rear_L {'pairs': 1, 'intervals': 41, 'queries': 24}
+Frame F04 spread Frame_17_Front_R {'pairs': 1, 'intervals': 15, 'queries': 15}
+Frame F04 ball coupling Frame_17_Front_R {'pairs': 1, 'intervals': 41, 'queries': 24}
+Frame F04 spread Frame_17_Rear_R {'pairs': 1, 'intervals': 15, 'queries': 15}
+Frame F04 ball coupling Frame_17_Rear_R {'pairs': 1, 'intervals': 41, 'queries': 24}
+Frame F06 spread Frame_03_Neck {'pairs': 1, 'intervals': 31, 'queries': 30}
+Frame F06 ball coupling Frame_03_Neck {'pairs': 1, 'intervals': 51, 'queries': 26}
+Frame F12 compress saddle_L Frame_15 {'pairs': 1, 'intervals': 15, 'queries': 15}
+Frame F12 compress saddle_R Frame_15 {'pairs': 1, 'intervals': 15, 'queries': 15}
+Frame F12 head +Z {'pairs': 59, 'intervals': 841, 'queries': 789}
+Frame F05 tube 19 off 17_Front L {'pairs': 1, 'intervals': 1}
+Frame F05 tube 21_L off 17_Rear L {'pairs': 3, 'intervals': 3}
+Frame F05 tube 20 off 17_Front R {'pairs': 1, 'intervals': 1}
+Frame F05 tube 21_R off 17_Rear R {'pairs': 3, 'intervals': 3}
+TOTAL Frame 29 Counter({'queries': 10673, 'intervals': 8927, 'pairs': 123}) 202.1 s
+Combined ['Frame_07', 'Frame_08', 'Frame_15']
+Frame_07 {'Armor_01_Frame': 0.00063973, 'Armor_01_R': 0.00063238, 'Armor_09': 0.00063019, 'Armor_19': 0.0005096, 'Armor_21': 0.00064998, 'Armor_26': 0.00064999, 'Frame_05': 0.00062954, 'Frame_07_Rim': 0.00138028, 'Frame_12': 0.0006428, 'Frame_13': 0.00063725, 'Frame_14': 0.00063315, 'Frame_15': 0.00064405}
+Frame_08 {'Armor_01_Frame': 0.00064349, 'Armor_01_L': 0.00063437, 'Armor_10': 0.00063501, 'Armor_20': 0.00050271, 'Armor_21': 0.00064997, 'Armor_26': 0.00064707, 'Frame_04': 0.00063106, 'Frame_08_Rim': 0.00138343, 'Frame_12': 0.00064999, 'Frame_13': 0.00063534, 'Frame_14': 0.00063693, 'Frame_15': 0.00064994}
+Frame_15 {'Cockpit_05': 0.00133257, 'Cockpit_06': 0.00133174, 'Frame_03_Neck': 0.00112854, 'Frame_07': 0.00064405, 'Frame_08': 0.00064994, 'Frame_14': 0.00079636, 'Frame_17_Front_L': 0.00129854, 'Frame_17_Front_R': 0.00129854, 'Frame_17_Rear_L': 0.00127512, 'Frame_17_Rear_R': 0.00127512}
+Combined M33 gun cover L {'pairs': 2, 'intervals': 239, 'queries': 118}
+Combined M33 gun cover R {'pairs': 2, 'intervals': 239, 'queries': 118}
+Combined M31 rear band {'pairs': 2, 'intervals': 255, 'queries': 256}
+Combined M29 head frame L {'pairs': 24, 'intervals': 2868, 'queries': 6837}
+Combined M30 take frame L {'pairs': 2, 'intervals': 185, 'queries': 143}
+Combined M30 reseat barrel L {'pairs': 2, 'intervals': 185, 'queries': 143}
+Combined M29 head frame R {'pairs': 24, 'intervals': 2868, 'queries': 6837}
+Combined M30 take frame R {'pairs': 2, 'intervals': 185, 'queries': 143}
+Combined M30 reseat barrel R {'pairs': 2, 'intervals': 185, 'queries': 143}
+Combined M29 inner crest {'pairs': 3, 'intervals': 3}
+Combined M29 visor {'pairs': 2, 'intervals': 425, 'queries': 758}
+Combined M31 rear F04 {'pairs': 2, 'intervals': 221, 'queries': 188}
+Combined M31 rear F05 {'pairs': 2, 'intervals': 219, 'queries': 186}
+Combined M18 seat saddle {'pairs': 55, 'intervals': 607, 'queries': 1183}
+Combined M19 access flap L {'pairs': 2, 'intervals': 2}
+Combined M19 align rod rear L {'pairs': 1, 'intervals': 255, 'queries': 224}
+Combined M19 feed sleeve rear L {'pairs': 1, 'intervals': 1}
+Combined M19 swing pair rear L {'pairs': 2, 'intervals': 256, 'queries': 224}
+Combined M19 align rod front L {'pairs': 1, 'intervals': 255, 'queries': 224}
+Combined M19 feed sleeve front L {'pairs': 1, 'intervals': 1}
+Combined M19 swing pair front L {'pairs': 2, 'intervals': 256, 'queries': 224}
+Combined M19 access flap R {'pairs': 2, 'intervals': 2}
+Combined M19 align rod rear R {'pairs': 1, 'intervals': 255, 'queries': 224}
+Combined M19 feed sleeve rear R {'pairs': 1, 'intervals': 1}
+Combined M19 swing pair rear R {'pairs': 2, 'intervals': 256, 'queries': 224}
+Combined M19 align rod front R {'pairs': 1, 'intervals': 255, 'queries': 224}
+Combined M19 feed sleeve front R {'pairs': 1, 'intervals': 1}
+Combined M19 swing pair front R {'pairs': 2, 'intervals': 256, 'queries': 224}
+Combined M17 spread Frame_17_Front_L {'pairs': 1, 'intervals': 15, 'queries': 15}
+Combined M17 ball coupling Frame_17_Front_L {'pairs': 1, 'intervals': 41, 'queries': 24}
+Combined M17 spread Frame_17_Rear_L {'pairs': 1, 'intervals': 15, 'queries': 15}
+Combined M17 ball coupling Frame_17_Rear_L {'pairs': 1, 'intervals': 41, 'queries': 24}
+Combined M17 spread Frame_17_Front_R {'pairs': 1, 'intervals': 15, 'queries': 15}
+Combined M17 ball coupling Frame_17_Front_R {'pairs': 1, 'intervals': 41, 'queries': 24}
+Combined M17 spread Frame_17_Rear_R {'pairs': 1, 'intervals': 15, 'queries': 15}
+Combined M17 ball coupling Frame_17_Rear_R {'pairs': 1, 'intervals': 41, 'queries': 24}
+Combined M18 spread Frame_03_Neck {'pairs': 1, 'intervals': 31, 'queries': 30}
+Combined M18 ball coupling Frame_03_Neck {'pairs': 1, 'intervals': 51, 'queries': 26}
+Combined M36 compress saddle_L Frame_15 {'pairs': 1, 'intervals': 15, 'queries': 15}
+Combined M36 compress saddle_R Frame_15 {'pairs': 1, 'intervals': 15, 'queries': 15}
+Combined M36 head +Z {'pairs': 186, 'intervals': 1088, 'queries': 914}
+Combined M21 close left frame {'pairs': 2, 'intervals': 2}
+Combined M21 lower half frame {'pairs': 4, 'intervals': 52}
+Combined M21 seat right frame {'pairs': 4, 'intervals': 4}
+Combined M32 side panel L release {'pairs': 2, 'intervals': 65, 'queries': 31}
+Combined M32 side swing L {'pairs': 4, 'intervals': 1244, 'queries': 926}
+Combined M32 side panel R release {'pairs': 2, 'intervals': 65, 'queries': 31}
+Combined M32 side swing R {'pairs': 4, 'intervals': 1244, 'queries': 926}
+Combined M32 rear panel {'pairs': 2, 'intervals': 149, 'queries': 28}
+Combined M32 rear pivot {'pairs': 2, 'intervals': 1}
+Combined M30 barrel L outward {'pairs': 2, 'intervals': 551, 'queries': 488}
+Combined M30 barrel R outward {'pairs': 2, 'intervals': 983, 'queries': 920}
+Combined M36 installed door -RX {'pairs': 9, 'intervals': 5}
+Combined M36 installed seat -Y door open {'pairs': 18, 'intervals': 6}
+Combined M23 shoulder L outward {'pairs': 2, 'intervals': 2}
+Combined M23 rotor L rotation {'pairs': 1, 'intervals': 3}
+Combined M36 installed rotor L rotation {'pairs': 3, 'intervals': 3}
+Combined M23 shoulder R outward {'pairs': 2, 'intervals': 2}
+Combined M23 rotor R rotation {'pairs': 1, 'intervals': 3}
+Combined M36 installed rotor R rotation {'pairs': 3, 'intervals': 3}
+Combined M35 crest local -Y {'pairs': 10, 'intervals': 21, 'queries': 8}
+TOTAL Combined 61 Counter({'queries': 23359, 'intervals': 16568, 'pairs': 423}) 306.53 s

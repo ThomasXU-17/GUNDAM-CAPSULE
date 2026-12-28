@@ -1,8 +1,7 @@
-"""Removable cannon surrounds (M30, pages 31-32).
+"""Positive gauge for the original M30 surrounds, pages 31–32.
 
-The saddle remains integral to 07/08. A split seat passes outside the muzzle,
-so the beam carrying the inner antenna never has to leave the assembly.
-The hidden collar section and the guide clearance are inferred.
+The machined design is the two-window curved frame in temple.surround.
+Only its material slot and original part identity come from this gauge.
 """
 from math import cos, sin, radians
 from geometry import part, poly
@@ -12,7 +11,7 @@ from retainers import DESIGN
 def frame_rim(sign):
     side = 8 if sign > 0 else 7
     part(side, 'Cannon_Surround', 'Rim')
-    dims = DESIGN['cannon_rim']
+    dims = DESIGN['cannon_rim_gauge']
     x, thickness = dims['root_x'], dims['thickness']
     def strip(points, material):
         poly([(sign*x, y, z) for y,z in points], (sign*thickness,0,0),material,.002)

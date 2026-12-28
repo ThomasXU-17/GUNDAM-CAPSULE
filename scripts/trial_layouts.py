@@ -37,7 +37,7 @@ def correspondence(key, source, triangles, v, f, mm_per_bu):
 
 
 def placed_matrix(pose, pivot, mm_per_bu):
-    # Master STL vertices are local millimetres relative to the Blender origin.
+    # Master STL vertices are millimetres relative to the exported file origin.
     # Only the translation is scaled, never the orientation or the local mesh.
     m=pose.copy()
     m[:3,3]=point(pose,pivot)*mm_per_bu
@@ -49,11 +49,11 @@ def placed_matrix(pose, pivot, mm_per_bu):
     return m
 
 
-def reassemble(cache, folder, masters, mm_per_bu, local, library):
+def reassemble(cache, folder, masters, mm_per_bu, local, library, origins):
     """Validate the saved matrices in mm, then use the same BU gates as Blender."""
     transforms=layouts({k:item['group'] for k,item in masters.items()})
     out=dict(units='mm', convention='Row-major 4x4. Multiply by [x, y, z, 1]^T. Z up, -Y front.',
-             library_sha256=library, mm_per_bu=mm_per_bu, modes={})
+             library_sha256=library, mm_per_bu=mm_per_bu, stl_origins_local_BU=origins, modes={})
     results={}
     for mode in MODEL['modes']:
         sheet=json.loads((cache/mode/'scan.json').read_text(encoding='utf-8-sig'))
@@ -69,7 +69,8 @@ def reassemble(cache, folder, masters, mm_per_bu, local, library):
             master=canonical(key)
             pose=transforms[mode][key]
             v,f,idx=local[master]
-            matrix=placed_matrix(pose,masters[master]['pivot'],mm_per_bu)
+            pivot=np.asarray(masters[master]['pivot'])+origins.get(master,(0.,0.,0.))
+            matrix=placed_matrix(pose,pivot,mm_per_bu)
             xyz=v @ matrix[:3,:3].T + matrix[:3,3]
             dump=cache/mode/(key+'.npz')
             if hashlib.sha256(dump.read_bytes()).hexdigest()!=sheet['arrays_sha256'][key]:

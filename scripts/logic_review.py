@@ -54,6 +54,37 @@ def report(name, records, write):
         require(path.read_text(encoding="utf-8-sig") == output.getvalue(), f"stale {path}")
 
 
+def review_frames():
+    """Index reviewed instance regions for splits absent from the original video cards."""
+    frames = rows("Frames", REF/"observations/video")
+    details = {x["file"]:x for x in rows("Details", REF/"observations/video")}
+    require({x["file"] for x in frames} == set(details), "frame details")
+    inventory = {r["part_id"]:r["geometry_id"] for r in rows("Order", OUT)}
+    missing = inventory.keys() - {k for f in frames for k in f["related_part_ids"].split()}
+
+    def records(name):
+        return map(json.loads, (REF/name).read_text(encoding="utf-8-sig").splitlines())
+
+    by_file = {r["path"]:r["id"] for r in records("originals/manifest.jsonl") if r["kind"]=="frame"}
+    reviewed = {r["media_id"] for r in records("observations/reviews.jsonl") if r["review_status"]=="reviewed"}
+    additions = defaultdict(set)
+    for r in records("observations/visibility.jsonl"):
+        k = r.get("instance")
+        if (k in missing and r["media_id"] in reviewed and r["origin"]=="manual"
+                and r["level"]=="instance" and r["status"] in {"full","partial"}):
+            require(r["geometry"]==inventory[k], k+" region vs master")
+            additions[r["media_id"]].add(k)
+    plans = load(ROOT/"configs/appearance.json")
+    for f in frames:
+        f["focus_ids"] = details[f["file"]]["focus_ids"]
+        media = by_file["originals/videos/"+f["file"]]
+        for k in sorted(additions[media]):
+            f["related_part_ids"] = (f["related_part_ids"]+" "+k).strip()
+            if Path(f["file"]).stem in plans[inventory[k]]["frames"] and k not in f["focus_ids"].split():
+                f["focus_ids"] = (f["focus_ids"]+" "+k).strip()
+    return frames
+
+
 def sources():
     pages = defaultdict(set)
     for row in rows("原图清单", BOOK):
@@ -176,9 +207,7 @@ def audit(write=False):
         for k,s in chapters.items():
             require(len(book[k]["shots"])==len(s["actions"]),k+" actions")
         sequence(group,mode,chapters,{x["id"] for x in inventory[mode] if x["installed"]},pages,state)
-    frames = rows("Frames",REF/"observations/video")
-    details = {x["file"]:x for x in rows("Details",REF/"observations/video")}
-    require({x["file"] for x in frames} == set(details), "frame details")
+    frames = review_frames()
     for f in frames:
         require((REF/"originals/videos"/f["file"]).is_file(),f["file"])
     interfaces = rows("Interfaces")
@@ -213,7 +242,7 @@ def audit(write=False):
                           engineering_fits=" ".join(r["step"]+"/"+r["interface"]+"@"+r["nominal_gap_mm"] for r in related),
                           direct=" ".join(sorted({f["card"] for f in direct})) or "补查",
                           context=" ".join(other), focus=" ".join(f["file"].split("/")[-1].split(".")[0]
-                              for f in frames if k in details[f["file"]]["focus_ids"].split()),
+                              for f in frames if k in f["focus_ids"].split()),
                           xyz_BU=" × ".join(map(str,part["dimensions"])), triangles=part["faces"]))
         # Separate the moving role, the fixture role, and the stationary rest
         # clearance. A gap at rest is not a minimum over a moving path.

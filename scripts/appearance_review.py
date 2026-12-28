@@ -1,4 +1,6 @@
-"""Strictly sequential exterior trials on the fitted, unplaced drawing solids.
+"""Sequential exterior trials on first-pass stock or newly reopened assemblies.
+
+Use --assembled with --through, --repeat, --write or --check for v0.3.9.
 
 Use the first-pass drawing and stock produced by part_blanks.collect and
 solid_build.compile_solids without the exterior pass. The first-pass index
@@ -25,12 +27,31 @@ from flex_check import flex_cases, check_part
 from guide_check import fixtures,law,transform,EYE,ratio,squeezed,KIT
 from placements import layouts,canonical
 from solid_build import save
-from logic_review import rows,load,require
+from logic_review import rows,load,require,review_frames as indexed_frames
 
 BASE=ROOT/'cache/appearance'
 RECORDS=ROOT/'references/data/engineering/appearance'
 OUT=BASE/'accepted'
+INSTALLED=BASE/'assembled'/'progress.json'
 CONFIG=ROOT/'configs/appearance.json'
+
+
+def review_context():
+    """Document sight lines and occlusions separately from the drawing inputs."""
+    result={}
+    for row in rows('Context',RECORDS):
+        key,frame=row['geometry_id'],row['frame']
+        group=result.setdefault(key,{})
+        require(frame not in group and row['observation'].strip(),key+' context')
+        group[frame]=row['observation']
+    return result
+
+
+def review_frames(key,plan,context):
+    frames=plan['frames']+list(context.get(key,{}))
+    require(len(set(frames))==len(frames),key+' duplicate view')
+    require({f[:2] for f in frames}=={'V1','V2','V3','V4'},key+' four views')
+    return frames
 
 
 def order():
@@ -55,7 +76,7 @@ def mesh(path):
 
 
 class Bench:
-    def __init__(self,reference,replay=False):
+    def __init__(self,reference,replay=False,*,assembled=False):
         self.home=reference
         self.masters=load(reference/'manifests/Parts.json')['meshes']
         self.poses=layouts({k:x['group'] for k,x in self.masters.items()})
@@ -69,7 +90,8 @@ class Bench:
             self.required[r['mode'],r['a']].add(r['b'])
             self.required[r['mode'],r['b']].add(r['a'])
         self.guide=load(engineering/'assembly/Guide.json')['modes']
-        self.prep=load(engineering/'assembly/Preparation.json')['modes']
+        preparation=load(engineering/'assembly/Preparation.json')
+        self.prep=preparation['modes']
         self.ops={}
         self.flex=defaultdict(list)
         for m,book in self.guide.items():
@@ -78,7 +100,16 @@ class Bench:
                 self.ops[m,e[1]]=e[-1]
             for step,name,member,items,_ in flex_cases(routes(m,group)):
                 self.flex[m,member].append((step,name,items))
-        self.done=load(BASE/'progress.json') if (BASE/'progress.json').exists() else []
+        if assembled:
+            run,=preparation['access']['Cockpit']['C01.2']['leg']['runs']
+            require((run['source'],run['path'],run['moving'],run['axis'])==
+                    ('C01','clearance C01.2',['Cockpit_02_F'],[0.,-1.,0.]),'C01 sight approach')
+            self.ops['Cockpit',run['path']]=law(run)
+        self.context=review_context() if assembled else {}
+        self.assembled=assembled
+        progress=INSTALLED if assembled else BASE/'progress.json'
+        self.done=load(progress) if progress.exists() else []
+        require(len(self.done)<=len(order()),'Too many trials')
         self.baseline=self.done if replay else None
         if replay:self.done=[]
         self.current={}
@@ -88,7 +119,7 @@ class Bench:
         for saved,row in zip(self.done,self.trials,strict=False):
             k=row['geometry_id']
             require(row['part_id']==saved['id'] and fingerprint(self.plans[k])==saved['plan_hash'],k+' changed. Revalidate from this point.')
-        OUT.mkdir(parents=True,exist_ok=True)
+        (INSTALLED.parent if assembled else OUT).mkdir(parents=True,exist_ok=True)
 
     @lru_cache(None)
     def original(self,k):
@@ -129,9 +160,12 @@ class Bench:
     def rest(self,mode,k):
         body,v,f=self.placed(mode,k)
         check_mesh(k,v,f)
-        d=self.shape(canonical(k))
-        M=self.world(mode,k)
-        world=(d['v']-d['pivot'])@M[:3]+M[3]
+        if self.assembled:
+            world=v
+        else:
+            d=self.shape(canonical(k))
+            M=self.world(mode,k)
+            world=(d['v']-d['pivot'])@M[:3]+M[3]
         x=world.astype('f4').astype(float)
         if len(np.unique(x,axis=0))!=len(x) or len(self_hits(x,f)):
             raise ValueError(k+' '+mode+' float32 scan crossing')
@@ -216,6 +250,13 @@ class Bench:
                         minimum=min(gap,minimum)
         return shots,near,minimum
 
+    def evidence(self,key,plan):
+        for frame in review_frames(key,plan,self.context):
+            r=self.sources[frame]
+            require(r['source']==frame[:2],frame+' wrong source')
+            require((ROOT/'references/data/originals/videos'/r['file']).is_file(),frame)
+        require(plan['feature'] and plan['preserve'],key+' evidence')
+
     def advance(self):
         row=self.trials[len(self.done)]
         key=row['geometry_id']
@@ -223,11 +264,7 @@ class Bench:
         plan=self.plans[key]
         raw,stock=self.original(key)
         pal=finish_palette(stock,plan)
-        for frame in plan['frames']:
-            r=self.sources[frame]
-            require((ROOT/'references/data/originals/videos'/r['file']).is_file(),frame)
-        require({f[:2] for f in plan['frames']}=={'V1','V2','V3','V4'},'four views')
-        require(plan['feature'] and plan['preserve'],key+' evidence')
+        self.evidence(key,plan)
         previous=solid(raw['v'],raw['f']).volume()
         if key not in self.accepted:
             folder=BASE/'blanks'
@@ -276,6 +313,91 @@ class Bench:
         return [a['part_id'] for a in self.trials]
 
 
+class Assembled(Bench):
+    """Replay the actual reopened kit after co-machining a set of interfaces.
+
+    The original Bench applies one exterior program at a time to the 0.3.2
+    stock. In a linked revision that would put new pins into old sockets and
+    duplicate newly separated pieces. Never use that staging cache here.
+    """
+    def __init__(self,replay=False):
+        super().__init__(ROOT,replay,assembled=True)
+        from motion_check import checked_scan
+        stamp={}
+        for mode,poses in self.poses.items():
+            doc=checked_scan(mode)
+            require(set(poses)==set(doc['arrays_sha256']),mode+' instance coverage')
+            require(doc['parts_sha256']==load(ROOT/'manifests/Parts.json')['sha256'],
+                    mode+' wrong library')
+            stamp[mode]=doc['arrays_sha256']
+        require(self.context.keys()<=self.masters.keys(),'Unknown master in Context.csv')
+        self.stamp=fingerprint([stamp,self.guide,self.prep,self.plans,self.trials,self.context])
+        for a in self.baseline if replay else self.done:
+            require(a['source']==self.stamp,'Stale installed trial. Use --assembled --restart.')
+        self.inspect={}
+
+    @lru_cache(None)
+    def placed(self,mode,k):
+        with np.load(ROOT/'cache/print_audit'/mode/(k+'.npz')) as data:
+            v,f,local=data['xyz'],data['triangles'],data['local_xyz']
+        master=canonical(k)
+        spec=self.masters[master]
+        require(v.shape==(spec['vertices'],3) and f.shape==(spec['faces'],3),k+' dimensions')
+        pose=self.poses[mode][k]
+        design=(local+spec['pivot'])@pose[:3,:3].T+pose[:3,3]
+        require(np.max(abs(design-v))<1.e-6,k+' world placement')
+        signature=hashlib.sha256(local.tobytes()+f.tobytes()).hexdigest()
+        require(self.inspect.setdefault(master,signature)==signature,master+' inconsistent library')
+        return solid(v,f),v,f
+
+    def advance(self):
+        row=self.trials[len(self.done)]
+        key=row['geometry_id']
+        k=row['part_id']
+        require(key==canonical(k),k+' master')
+        plan=self.plans[key]
+        self.evidence(key,plan)
+        spec=self.masters[key]
+        checks={}
+        for mode,poses in self.poses.items():
+            if k not in poses:continue
+            rests=self.rest(mode,k)
+            shots,near,gap=self.replay(mode,k)
+            checks[mode+'/'+k]=dict(rest=rests,shots=shots,near=near,
+                                      gap=gap if np.isfinite(gap) else None)
+        require(checks,k+' no placement')
+        result=dict(id=k,master=key,source=self.stamp,plan_hash=fingerprint(plan),
+                    mesh=spec['sha256'],faces=spec['faces'],checks=checks)
+        if self.baseline is not None:
+            before=self.baseline[len(self.done)]
+            require(before.keys()==result.keys() and before['checks'].keys()==checks.keys(),k)
+            for field in result.keys()-{'checks'}:
+                require(before[field]==result[field],(k,field))
+            for name,c in checks.items():
+                earlier=before['checks'][name]
+                require(earlier['shots']==c['shots'] and earlier['near']==c['near']
+                        and earlier['rest'].keys()==c['rest'].keys(),name+' missing pose or contact')
+                require(np.isclose(c['gap'] or 0.,earlier['gap'] or 0.,atol=1.e-10,rtol=0),
+                        name+' changed gap')
+        self.done.append(result)
+        if self.baseline is None:write(INSTALLED,self.done)
+        print(len(self.done),k,'reopened',spec['faces'],'shots',
+              sum(q['shots'] for q in checks.values()),flush=True)
+
+    def reconcile(self):
+        require(set(self.masters)==set(self.plans),'Master coverage')
+        for seq,(record,trial) in enumerate(zip(self.trials,self.done,strict=True),1):
+            k=record['part_id']
+            key=record['geometry_id']
+            require(k==trial['id'] and key==trial['master'] and key==canonical(k),k)
+            require(fingerprint(self.plans[key])==trial['plan_hash'],k+' changed program')
+            require(self.masters[key]['sha256']==trial['mesh'] and
+                    self.masters[key]['faces']==trial['faces'],k+' changed master')
+            require(set(trial['checks'])=={m+'/'+k for m,v in self.poses.items() if k in v},
+                    k+' missing replay')
+            yield seq,record,trial,self.plans[key]
+
+
 def reconcile():
     items=load(BASE/'progress.json')
     plans=load(CONFIG)
@@ -293,7 +415,7 @@ def reconcile():
         yield seq,record,trial,plans[m]
 
 
-def certificate(write_result):
+def certificate(write_result,assembled=False):
     logic=ROOT/'references/data/engineering/logic'
     evidence={r['part_id']:r for r in rows('Parts',logic)}
     audit={r['part_id']:r for r in rows('Review',logic)}
@@ -302,25 +424,27 @@ def certificate(write_result):
     for r in rows('FlexTravel'):
         require(r['covered']=='True' and int(r['intervals'])>0,'incomplete deformation')
         flex[r['part']].append(r)
-    sources={Path(r['file']).stem:r for r in rows('Frames',ROOT/'references/data/observations/video')}
+    frames=indexed_frames() if assembled else rows('Frames',ROOT/'references/data/observations/video')
+    sources={Path(r['file']).stem:r for r in frames}
     records=[]
-    for seq,record,trial,plan in reconcile():
+    context=review_context() if assembled else {}
+    trials=Assembled().reconcile() if assembled else reconcile()
+    for seq,record,trial,plan in trials:
         k,m=record['part_id'],trial['master']
         entry,check,change=evidence[k],audit[k],changes[m]
         require(trial['mesh']==change['new_sha256'],k+' stale geometry comparison')
         checks={name.split('/')[0]:c for name,c in trial['checks'].items() if name.endswith('/'+k)}
         require(checks,k+' not tested')
         cells=[]
-        for frame in plan['frames']:
+        for frame in review_frames(m,plan,context):
             s=sources[frame]
             cells.append(frame+'@'+s['time_mm_ss_mmm']+' '+s['card']+
-                         ('/ID' if k in s['related_part_ids'].split() else '/context'))
-        require({f[:2] for f in plan['frames']}=={'V1','V2','V3','V4'},k+' missing evidence')
+                         ('/ID' if k in s['related_part_ids'].split() and frame not in context.get(m,{}) else '/context'))
         def value(c):
             return ('%.10g'%c['gap']) if c['gap'] is not None else 'outside proximity'
         records.append(dict(sequence=seq,order=record['order'],batch=record['batch'],part_id=k,
             geometry_id=m,pages=entry['pages'],frames=' | '.join(cells),feature=plan['feature'],
-            preserve=plan['preserve'],change=change['change'],operations=' '.join(o[0] for o in plan['ops']),
+            preserve=plan['preserve'],change=change['change'],operations=(change['detail'] if assembled else ' '.join(o[0] for o in plan['ops'])),
             checked_together=' '.join(trial['checks']),preview_actions=sum(c['shots'] for c in checks.values()),
             preview_approaches=sum(c['near'] for c in checks.values()),
             preview_near_gap_BU=' | '.join(mode+'='+value(c) for mode,c in checks.items()),
@@ -341,6 +465,8 @@ def certificate(write_result):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reference',type=Path,default=ROOT)
+    parser.add_argument('--assembled',action='store_true',help='Use verified Blender scans of all linked parts')
+    parser.add_argument('--restart',action='store_true',help='Restart the assembled trial log from position 1')
     group=parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--through',type=int,help='inclusive position in batch order')
     group.add_argument('--repeat',action='store_true',help='independently redraw and retest without overwriting results')
@@ -348,13 +474,22 @@ if __name__=='__main__':
     group.add_argument('--write',action='store_true',help='write Pass.csv after logic_review')
     group.add_argument('--check',action='store_true',help='check Pass.csv after logic_review')
     args=parser.parse_args()
+    if args.restart:
+        if not args.assembled or args.through is None or not 1<=args.through<=len(order()):
+            parser.error('--restart requires --assembled --through N with N in the batch order')
+        INSTALLED.unlink(missing_ok=True)
+    if args.assembled and args.reference!=ROOT:
+        parser.error('--assembled uses the current library')
     if args.library:
-        print(len(list(reconcile())),'ordered trials match Blender')
+        trials=Assembled().reconcile() if args.assembled else reconcile()
+        print(len(list(trials)),'ordered trials match Blender')
     elif args.write or args.check:
-        certificate(args.write)
+        certificate(args.write,args.assembled)
     else:
-        test=Bench(args.reference,replay=args.repeat)
-        if args.repeat:args.through=len(test.trials)
+        test=Assembled(args.repeat) if args.assembled else Bench(args.reference,replay=args.repeat)
+        if args.repeat:
+            args.through=len(test.trials)
+            require(len(test.baseline)==args.through,'Incomplete baseline')
         require(1<=args.through<=len(test.trials),'Invalid position')
         while len(test.done)<args.through:
             test.advance()

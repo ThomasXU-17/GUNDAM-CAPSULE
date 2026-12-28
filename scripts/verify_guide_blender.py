@@ -91,8 +91,8 @@ class Coverage:
                     if len(set(ids))!=len(ids) or any(not 1<=abs(i)<=n or (i<0 and key!='C06') for i in ids):
                         raise ValueError(('Invalid route indices',order,key,ids))
                     plan[mode][key]=[(abs(i)-1,taking!=(i<0),i<0) for i in (ids[::-1] if taking else ids)]
-        if len(self.paths)!=102:
-            raise AssertionError(('Missing approach records',len(self.paths)))
+        if len(self.paths)!=100 or self.prepared!=52:
+            raise AssertionError(('Approach or preparation count',len(self.paths),self.prepared))
         if not draft:
             # The independently recorded access and preparation rows prevent
             # a shortened JSON list from becoming its own coverage target.
@@ -602,7 +602,7 @@ def test(draft):
     print('Verified',steps,'steps,',total,'shots,',count,'world matrices,',vertices_checked,
           'evaluated vertices. Max GN error',maximum,'BU')
     print('Verified',len(masters),'instances,',len(set(masters.values())),'linked meshes, slider and reversal')
-    if (steps,total,len(masters),len(set(masters.values())))!=(78,364,125,113):
+    if (steps,total,len(masters),len(set(masters.values())))!=(78,376,126,114):
         raise AssertionError('Review coverage for the new inventory')
 
 

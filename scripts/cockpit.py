@@ -393,10 +393,8 @@ def hatch(refined):
             p.bolt((s*.285,y,-.255),2,.021,-1)
 
 
-def pilot(p,refined):
+def pilot(p,refined,fixture=False):
     """Pilot in thermal suit, three-point harness, visor, stick and pedals."""
-    p.b((0,.338,.604),(.675,.23,.595),T,.075,(-.25,0,0))
-    p.b((0,.487,1.139),(.541,.241,.64),T,.086,(-.25,0,0))
     p.q((0,.097,.55),.25,P,(1.17,1,.57))
     p.c((0,.107,.57),(0,.174,1.182),.210,W,28,.023,.29)
     p.q((0,.157,1.139),.25,W,(1.12,.79,.72))
@@ -456,7 +454,12 @@ def pilot(p,refined):
         p.c((s*.181,-.491,.519),(s*.192,-.867,.291),.104,W,18,.01,.075)
         p.c((s*.19,-.692,.393),(s*.193,-.928,.239),.087,N)
         p.q((s*.199,-.972,.273),.106,N,(.903,1.408,.785))
-        p.b((s*.195,-1.034,.236),(.202,.22,.054),D,.014)
+        if fixture:
+            p.b((s*.195,-1.034,.236),(.202,.22,.054),D,.014)
+        else:
+            # This underside used to disappear inside the seat blank. A
+            # continuous sole follows the two heel wells while leaning out.
+            p.b((s*.195,-.923,.241),(.195,.231,.070),D,.022,(-.309,0,0))
         if refined:
             for j in range(3):
                 p.c((s*.046,-.632,.809+j*.028),(s*.129,-.615,.809+j*.028),.014,K,10,.003)
@@ -467,10 +470,9 @@ def pilot(p,refined):
     p.b((0,-.129,.999),(.078,.019,.068),P,.008)
 
 
-def flightdeck(refined):
-    o=(0,-1.089,2.17)
-    p=Pose(o)
-    part(2,'Pilot_Seat','A')
+def seat_blank(p,refined,fixture=False):
+    """Guide rails, cushions and the raised key stay with the bucket."""
+    part(2,'Pilot_Seat','A_Gauge' if fixture else 'A')
     p.b((0,0,.122),(.992,2.196,.236),N,.043)
     p.b((0,-.41,.252),(.781,1.37,.096),D,.035)
     p.b((0,.118,.366),(.729,.753,.17),T,.046)
@@ -488,6 +490,26 @@ def flightdeck(refined):
             p.b((s*.484,.623,.365+.179*i),(.146,.517,.089),N)
         p.c((s*.345,.382,.675),(s*.345,.558,1.428),.039,S)
         p.b((s*.384,.043,.59),(.119,.917,.129),N)
+    p.b((0,.338,.604),(.675,.23,.595),T,.075,(-.25,0,0))
+    p.b((0,.487,1.139),(.541,.241,.64),T,.086,(-.25,0,0))
+    if fixture:
+        pilot(p,refined,fixture=True)
+    else:
+        # The short sloping bolster links the two cushions at the waist.
+        # A reverse lip here would catch the pilot during the first degree
+        # of forward tilt. Leave both outer runners and the armrests alone.
+        p.plate(0,0,[(.261,.779),(.357,.779),(.422,1.055),(.339,1.055)],.516,T,.009)
+        from placements import MECHANISMS
+        spec=MECHANISMS['removable_pilot']
+        p.b(spec['key_center_in_seat'],spec['key_size'],N,.013)
+
+
+def flightdeck(refined):
+    from placements import MECHANISMS
+    o=MECHANISMS['removable_pilot']['seat_origin']
+    p=Pose(o)
+    seat_blank(p,refined)
+    part(2,'Pilot','H')
     pilot(p,refined)
     part(2,'Console','B')
     p.plate(1,-1.194,[(-.396,.17),(.396,.17),(.454,.682),(.281,1.066),(-.281,1.066),(-.449,.682)],.241,N,.034)
@@ -561,16 +583,56 @@ def flightdeck(refined):
         k.cy((s*.524,.843,1.811),0,.116,.176,G,48)
         k.c((s*.579,.843,1.811),(s*.736,.843,1.811),.051,S,36,.002)
     canopy(p)
-    part(14,'Return_Elbow')
+    return_elbow()
+
+
+def return_elbow(fixture=False):
+    """The two bends are concentric, with four side-by-side mouths on p.7."""
+    part(14,'Return_Elbow','Gauge' if fixture else '')
     k=Pose((0,2.598,2.731))
-    k.tube([(-.545,0,-.132),(-.544,.036,.084),(-.372,.098,.231),(.372,.098,.231),(.544,.036,.084),(.545,0,-.132)],.124,G)
+    if fixture:
+        k.tube([(-.545,0,-.132),(-.544,.036,.084),(-.372,.098,.231),(.372,.098,.231),(.544,.036,.084),(.545,0,-.132)],.124,G)
+        k.b((0,.096,.207),(.485,.28,.312),D,.03)
+        k.b((0,.222,.216),(.393,.093,.253),K,.021)
+        for sign in (-1,1):
+            k.bolt((sign*.133,.272,.212),1,.041)
+        for s,_ in SIDES:
+            k.cy((s*.545,0,-.156),2,.153,.15,S)
+            k.cy((s*.718,-.026,-.156),0,.058,.222,G,32,.006)
+        return
+    # Rounded knees follow the independent inner and outer bend radii.
+    # Both limbs end in a straight portion for the socket cutters.
+    for sign in (-1,1):
+        x=.545+sign*.070
+        crest=.209+sign*.056
+        knee=.569 if sign>0 else .460
+        p=[(x,.119,-.160),(x,.119,-.127),(.534+sign*.065,.117,-.094),
+           (.519+sign*.058,.111,-.065),(knee,.104,-.032)]
+        for i in range(1,15):
+            a=i*pi/28
+            p.append((.265+(knee-.265)*cos(a),.104-.005*sin(a),
+                      -.032+(crest+.032)*sin(a)))
+        pts=[(-u,v,w) for u,v,w in p]+p[::-1]
+        k.tube(pts,.068,G,bend=0,steps=36)
+        for side,_ in SIDES:
+            # Paired rolled lips with a common web at the waist.
+            k.cy((side*x,.119,-.155),2,.074,.138,G,40,.004)
+            k.cy((side*x,.119,-.110),2,.079,.028,S,40,.004)
+            k.cy((side*x,.119,-.217),2,.080,.026,G,40,.004)
     k.b((0,.096,.207),(.485,.28,.312),D,.03)
     k.b((0,.222,.216),(.393,.093,.253),K,.021)
-    for sign in (-1,1):
-        k.bolt((sign*.133,.272,.212),1,.041)
+    k.plate(0,0,[(.156,.326),(.216,.303),(.248,.326),(.208,.361)],.058,G,.006)
     for s,_ in SIDES:
-        k.cy((s*.545,0,-.156),2,.153,.15,S)
-        k.cy((s*.718,-.026,-.156),0,.058,.222,G,32,.006)
+        k.cy((s*.129,.101,.049),2,.051,.017,G,32,.003)
+        # A short rectangular key enters the existing guide. The inner
+        # shoulder stops against the longeron as the two halves close.
+        k.b((s*.725,-.026,-.156),(.195,.080,.084),G,.009)
+        k.b((s*.6423,.009,-.157),(.062,.186,.110),G,.004)
+        # A concealed land rests on the ledge of 07/08 in C05 and on
+        # 02_C/D in M08. Leave the tube lips clear of the supporting web.
+        k.b((s*.639,-.002,-.1988),(.044,.146,.063),G,.004)
+    k.cy((0,.099,.049),2,.016,.012,G,28,.002)
+
 
 def scope(p):
     part(2,'Gunsight','F')
@@ -731,6 +793,120 @@ def nose(refined):
 
 
 
+
+def vane(s,fixture=False):
+    """Two diagonally stepped foils; the spar and the link use different entries."""
+    from placements import SIDE_LINK, MECHANISMS
+    part(27 if s<0 else 28,'Vane_Extension','Gauge' if fixture else '')
+    p=Pose((s*.76,-.557,3.024))
+    if fixture:
+        p.plate(0,0,[(.005,.007),(.796,.007),(1.285,-.851),(.641,-.851)],.114,G,.014)
+        for j in range(2):
+            a=.092+j*.211
+            z=-.058-j*.352
+            p.plate(0,s*.063,[(a,z),(a+.659,z),(a+.796,z-.296),(a+.196,z-.296)],.075,H,.012)
+            p.plate(0,s*.097,[(a+.079,z-.046),(a+.566,z-.046),(a+.698,z-.249),(a+.212,z-.249)],.038,F,.008)
+            for n in range(7):
+                p.b((s*.118,a+.205+n*.064,z-.148),(.019,.022,.193),H,.004,(.573,0,0))
+            p.cy((s*.116,a+.612,z-.196),0,.041,.032,A,16,.003)
+        # Bronze reinforcement around the forward registration pin.
+        p.cy((s*.063,.432,-.459),0,.144,.211,D,36,.007)
+        p.cy((s*.143,.432,-.459),0,.119,.089,F,36,.005)
+        p.cy((s*.187,.432,-.459),0,.092,.019,G,36,.003)
+        p.b((0,.991,-.815),(.162,.66,.125),D,.021)
+        p.cy((0,1.032,-.803),0,.113,.187,G)
+        p.bolt((s*.084,1.032,-.803),0,.059,s)
+        return
+    # Keep the two blind pockets for the raked spar and the cross-bore for
+    # the side shell. All three are generated by the original mating tools.
+    p.plate(0,s*.016,[(.008,.002),(.863,.002),(.833,-.129),
+                       (.625,-.129),(.612,-.167),(.129,-.167)],.136,G,.011)
+    p.plate(0,s*.009,[(.044,-.087),(.666,-.087),(.800,-.230),
+                       (.688,-.311),(.811,-.398),(.713,-.479),
+                       (.902,-.678),(.697,-.742),(.424,-.460),
+                       (.259,-.372)],.097,G,.010)
+    # The boss at the intermediate station is a narrow land around a real
+    # through pin. Its old wide concentric cap obscured the lower foil.
+    p.cy((s*.021,.432,-.459),0,.096,.121,G,40,.007)
+    p.plate(0,s*.018,[(.278,-.343),(.696,-.343),(.915,-.504),
+                       (.782,-.578),(.397,-.465)],.106,D,.008)
+    for j in range(2):
+        a=.082+j*.298
+        z=-.098-j*.298
+        width=.432
+        run=.241
+        def strip(lo,hi,bottom,top,h,t,m,r):
+            def pt(i,v):
+                return a+i+v*run,z-v*.260
+            p.plate(0,s*h,[pt(lo,top),pt(hi,top),pt(hi,bottom),pt(lo,bottom)],t,m,r)
+        strip(-.017,width+.019,1.04,-.04,.053,.094,H,.008)
+        strip(.036,width-.032,.962,.042,.098,.036,F,.005)
+        for n in range(10):
+            u=.050+.035*n
+            strip(u,u+.017,.905,.094,.116,.026,H,.003)
+        for u in (0,width-.031):
+            strip(u,u+.032,1.016,-.016,.095,.042,D,.004)
+        p.cy((s*.119,a+.523,z-.115),0,.018,.021,A,20,.003)
+    # True rectangular port. Match the projected heel of 29/30 in the
+    # plate frame; the axes differ by the side link's installation angle.
+    y,z=SIDE_LINK['window_yz']
+    a,b=(v/2+MECHANISMS['fit']['rail'] for v in SIDE_LINK['tab_size'])
+    foot=[(.551,-.620),(.970,-.620),(.999,-.680),(1.156,-.680),
+          (1.301,-.944),(.834,-.944),(.771,-.897)]
+    port=[(y-a,z-b),(y+a,z-b),(y+a,z+b),(y-a,z+b)]
+    p.cut(0,s*.008,arc_corners(foot,.016),[arc_corners(port,.008)],.141,G,.005)
+
+
+def side_link(s,fixture=False):
+    """Flight yoke slider and upright vane cleat, with a common rear journal."""
+    from placements import SIDE_LINK
+    part(29 if s<0 else 30,'Actuator','Gauge' if fixture else '')
+    p=Pose((s*2.102,1.482,2.796))
+    for z,r in ((-.119,.079),(.127,.119)):
+        end=1.144 if fixture or z<0 else 1.002
+        p.c((0,.17,z),(0,end,z),r*.597,S)
+        p.c((0,.193,z),(0,.809,z),r,H)
+        for y in (.393,.661,.756):p.cy((0,y,z),1,r*1.077,.045,F)
+        p.cy((0,.856,z),1,r*.871,.082,A)
+    p.plate(0,0,[(-.131,-.186),(-.186,.169),(.011,.331),(.327,.289),(.37,-.13),(.081,-.301)],.313,G,.031)
+    if fixture:
+        # M10. The landing actuator now bears on the lower vane's axle.
+        p.cy((-s*.231,.22485,.02491),0,.057,.219,S,36,.006)
+    else:
+        y,z=SIDE_LINK['tab_root_yz']
+        p.b((-s*.231,y,z),(.219,*SIDE_LINK['tab_size']),S,.009,
+            (pi/2-SIDE_LINK['rod_angle'],0,0))
+        # The shoulder of the same key stops on the intake at y=1.35985.
+        # Only its long end enters the through port. The shoulder registers
+        # on a shallow recess in the vane and stays outside the cabin wall.
+        p.b((-s*.184,.044,-.061),(.132,.3293,.102),S,.008)
+    p.bolt((s*.159,.095,.122),0,.115,s)
+    p.bolt((s*.159,.185,-.111),0,.069,s)
+    if fixture:
+        p.cy((0,1.148,.034),0,.264,.385,D,32,.026)
+        p.cy((s*.204,1.148,.034),0,.235,.05,G)
+        p.cy((s*.241,1.148,.034),0,.157,.036,K)
+        p.bolt((s*.272,1.148,.034),0,.071,s)
+        for d in range(3):
+            a=d*2*pi/3
+            p.cy((s*.235,1.148+.194*cos(a),.034+.194*sin(a)),0,.017,.021,B,10,.002)
+        return
+    # Wide lower hub, eccentric journal on its back, and a smaller
+    # stepped eye at the centre height of the thick piston.
+    y,z=1.217,-.039
+    p.cy((0,y,z),0,.219,.379,D,48,.019)
+    p.cy((s*.191,y,z),0,.192,.070,G,48,.014)
+    p.cy((s*.228,y,z),0,.162,.040,K,48,.013)
+    p.bolt((s*.257,y,z),0,.062,s)
+    for d in range(3):
+        a=d*2*pi/3
+        p.cy((s*.245,y+.128*cos(a),z+.128*sin(a)),0,.016,.021,B,16,.002)
+    ey,ez=1.008,.127
+    p.cy((s*.017,ey,ez),0,.124,.301,G,48,.011)
+    p.cy((s*.170,ey,ez),0,.094,.038,D,40,.006)
+    p.cy((s*.192,ey,ez),0,.065,.032,S,36,.004)
+
+
 def cage(refined):
     """Interlocking etched frames. Ribs and lightening holes share a single skin."""
     for s,side in SIDES:
@@ -762,23 +938,7 @@ def cage(refined):
         for yy in (.757,1.856,2.839):p.cy((-s*.112,yy,.038),0,.067,.256,S)
         for y in (.26,.572):
             p.b((0,y,-.036),(.067,.115,.168),G,.013)
-        part(27 if s<0 else 28,'Vane_Extension')
-        p.plate(0,0,[(.005,.007),(.796,.007),(1.285,-.851),(.641,-.851)],.114,G,.014)
-        for j in range(2):
-            a=.092+j*.211
-            z=-.058-j*.352
-            p.plate(0,s*.063,[(a,z),(a+.659,z),(a+.796,z-.296),(a+.196,z-.296)],.075,H,.012)
-            p.plate(0,s*.097,[(a+.079,z-.046),(a+.566,z-.046),(a+.698,z-.249),(a+.212,z-.249)],.038,F,.008)
-            for n in range(7):
-                p.b((s*.118,a+.205+n*.064,z-.148),(.019,.022,.193),H,.004,(.573,0,0))
-            p.cy((s*.116,a+.612,z-.196),0,.041,.032,A,16,.003)
-        # Bronze reinforcement around the forward registration pin.
-        p.cy((s*.063,.432,-.459),0,.144,.211,D,36,.007)
-        p.cy((s*.143,.432,-.459),0,.119,.089,F,36,.005)
-        p.cy((s*.187,.432,-.459),0,.092,.019,G,36,.003)
-        p.b((0,.991,-.815),(.162,.66,.125),D,.021)
-        p.cy((0,1.032,-.803),0,.113,.187,G)
-        p.bolt((s*.084,1.032,-.803),0,.059,s)
+        vane(s)
         part(7 if s<0 else 8,'Main_Longeron')
         p=Pose((s*.737,-.236,2.491))
         web=[(-.223,.558),(-.131,.706),(.309,.464),(1.138,.465),(1.349,.667),(1.607,.65),(1.795,.472),
@@ -803,8 +963,8 @@ def cage(refined):
         p.c((0,.925,-.242),(0,2.255,-.253),.05,H)
         p.b((-s*.122,1.033,-.286),(.215,1.087,.183),G,.014)
         p.b((-s*.159,2.598,-.115),(.198,.446,.418),G,.028)
-        # The end fitting sits in front of the return elbow. A separate
-        # bearing around its side pin joins the elbow to the web.
+        # The end fitting sits in front of the return elbow. Its ledge
+        # supports the short land below the rectangular side key.
         p.cy((-s*.251,2.577,.145),1,.121,.182,D)
         p.cy((-s*.251,2.654,.145),1,.105,.045,S)
         p.cy((-s*.251,2.677,.145),1,.084,.022,T)
@@ -876,6 +1036,20 @@ def intake(s,fixture=False):
     p.b((0,.279,.622),(1.354,.647,.018),D,.007)
     for i in range(4):
         x=s*(i-1.5)*.306
+        if s<0 and not fixture:
+            # Four angular airways. The aft web ties the thin, folded inlet
+            # edges into the case. C20 slides along the uninterrupted side.
+            edge=x+.125
+            fin=[(-.317,.036),(.019,.532),(.482,.534),(.468,-.442),(-.026,-.443)]
+            p.plate(0,edge,arc_corners(fin,.015),.038,G,.006)
+            p.plate(0,edge,[(-.344,.037),(-.015,.513),(.031,.502),(-.293,.039),
+                            (.004,-.421),(-.046,-.422)],.054,K,.005)
+            for j in range(15):
+                z=(j-7)*.062+.045
+                y=-.171+.614*abs(z-.04)
+                p.b((x-.023,y,z),(.316,.165,.028),D,.004)
+                p.b((x-.023,y+.061,z),(.309,.068,.037),T,.004)
+            continue
         fin=[(-.328,.031),(.005,.528),(.482,.534),(.468,-.442),(-.047,-.436)]
         p.plate(0,x,arc_corners(fin,.018),.138,G,.009)
         p.plate(0,x,[(-.344,.037),(-.015,.513),(.031,.502),(-.293,.039),(.004,-.421),(-.046,-.422)],.142 if fixture else .216,K,.006)
@@ -897,8 +1071,12 @@ def pods(refined):
         marked_cover(p,s,refined)
         part(11 if s<0 else 12,'Guard_Rail')
         q=Pose((s*1.776,-.714,.519))
-        q.tube([(0,-.598,0),(0,-.598,.267),(s*.018,-.479,.381),(s*.018,.445,.381),(-s*.058,.555,.31),(-s*.239,.68,.239),(-s*.239,.68,0)],.076,K)
-        q.cy((0,-.598,.158),2,.104,.319,G)
+        # The horizontal tube enters the side of the drum. Keep the lower
+        # register and the separate elbow identical in the two installations.
+        q.tube([(s*.018,-.587,.381),(s*.018,.445,.381),
+                (-s*.058,.555,.31),(-s*.239,.68,.239),(-s*.239,.68,0)],.076,K)
+        q.cy((0,-.598,.232),2,.104,.467,G,32)
+        q.cy((0,-.598,.525),2,.095,.162,G,32,.009)
         q.cy((-s*.239,.68,.051),2,.102,.121,G)
         # The same stepped feet seat on the plinth and the two chest panels.
         for x,y in ((0,-.598),(-s*.239,.68)):
@@ -909,25 +1087,7 @@ def pods(refined):
         p.b((s*.224,.18,-.081),(.281,.276,.064),D)
         p.bolt((s*.184,-.201,-.074),2,.067,-1)
         p.b((s*.318,-.193,.129),(.247,.38,.261),D)
-        part(29 if s<0 else 30,'Actuator')
-        p=Pose((s*2.102,1.482,2.796))
-        for z,r in ((-.119,.079),(.127,.119)):
-            p.c((0,.17,z),(0,1.144,z),r*.597,S)
-            p.c((0,.193,z),(0,.809,z),r,H)
-            for y in (.393,.661,.756):p.cy((0,y,z),1,r*1.077,.045,F)
-            p.cy((0,.856,z),1,r*.871,.082,A)
-        p.plate(0,0,[(-.131,-.186),(-.186,.169),(.011,.331),(.327,.289),(.37,-.13),(.081,-.301)],.313,G,.031)
-        # M10. The landing actuator now bears on the lower vane's axle.
-        p.cy((-s*.231,.22485,.02491),0,.057,.219,S,36,.006)
-        p.bolt((s*.159,.095,.122),0,.115,s)
-        p.bolt((s*.159,.185,-.111),0,.069,s)
-        p.cy((0,1.148,.034),0,.264,.385,D,32,.026)
-        p.cy((s*.204,1.148,.034),0,.235,.05,G)
-        p.cy((s*.241,1.148,.034),0,.157,.036,K)
-        p.bolt((s*.272,1.148,.034),0,.071,s)
-        for d in range(3):
-            a=d*2*pi/3
-            p.cy((s*.235,1.148+.194*cos(a),.034+.194*sin(a)),0,.017,.021,B,10,.002)
+        side_link(s)
         intake(s)
         part(20 if s<0 else 21,'Duct_Yoke')
         p=Pose((s*2.292,1.996,2.734))

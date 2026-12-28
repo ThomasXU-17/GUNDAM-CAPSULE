@@ -1,0 +1,88 @@
+Cockpit ['Cockpit_25', 'Cockpit_26', 'Cockpit_27', 'Cockpit_28', 'Cockpit_29', 'Cockpit_30']
+Cockpit_25 {'Cockpit_03': 0.00065, 'Cockpit_07': 0.00064193, 'Cockpit_10': 0.00064997, 'Cockpit_15': 0.00062117, 'Cockpit_20': 0.00061547, 'Cockpit_27': 0.00062477}
+Cockpit_26 {'Cockpit_04': 0.00063764, 'Cockpit_08': 0.00064818, 'Cockpit_10': 0.00064994, 'Cockpit_16': 0.00061593, 'Cockpit_21': 0.00060985, 'Cockpit_28': 0.00063515}
+Cockpit_27 {'Cockpit_02_C': 0.00065, 'Cockpit_07': 0.00064997, 'Cockpit_25': 0.00062477}
+Cockpit_28 {'Cockpit_02_D': 0.00065, 'Cockpit_08': 0.00064997, 'Cockpit_26': 0.00063515}
+Cockpit_29 {'Cockpit_15': 0.00064981, 'Cockpit_20': 0.00064999}
+Cockpit_30 {'Cockpit_16': 0.00064999, 'Cockpit_21': 0.00064999}
+Cockpit 40 installed; Counter()
+Cockpit C04 vane extension L {'pairs': 1, 'intervals': 159, 'queries': 137}
+Cockpit C04 inner lattice L {'pairs': 2, 'intervals': 118, 'queries': 66}
+Cockpit C05 side frame L {'pairs': 32, 'intervals': 615, 'queries': 550}
+Cockpit C07 actuator L {'pairs': 3, 'intervals': 513, 'queries': 457}
+Cockpit C07 underside L {'pairs': 1, 'intervals': 15, 'queries': 3}
+Cockpit C04 vane extension R {'pairs': 1, 'intervals': 159, 'queries': 137}
+Cockpit C04 inner lattice R {'pairs': 2, 'intervals': 118, 'queries': 66}
+Cockpit C05 side frame R {'pairs': 32, 'intervals': 615, 'queries': 550}
+Cockpit C08 actuator R {'pairs': 3, 'intervals': 513, 'queries': 457}
+Cockpit C08 underside R {'pairs': 1, 'intervals': 15, 'queries': 3}
+Cockpit C06 belly plate {'pairs': 12, 'intervals': 7}
+Cockpit C05 capture pipe {'pairs': 4, 'intervals': 154, 'queries': 131}
+Cockpit C09 intake L {'pairs': 37, 'intervals': 937, 'queries': 889}
+Cockpit C09 intake R {'pairs': 37, 'intervals': 937, 'queries': 889}
+Cockpit C13 airframe +Z {'pairs': 54, 'intervals': 6}
+Cockpit C13 access door L {'pairs': 6, 'intervals': 1}
+Cockpit C13 access door R {'pairs': 6, 'intervals': 1}
+Cockpit C09 canopy -RX {'pairs': 6, 'intervals': 127}
+Cockpit C13 installed canopy -RX {'pairs': 6, 'intervals': 127}
+Cockpit C13 installed wheel L rotation {'pairs': 6, 'intervals': 3}
+Cockpit C13 installed wheel R rotation {'pairs': 6, 'intervals': 3}
+TOTAL Cockpit 21 Counter({'intervals': 5143, 'queries': 4335, 'pairs': 258}) 11.72 s
+Combined ['Cockpit_25', 'Cockpit_26', 'Cockpit_27', 'Cockpit_28', 'Cockpit_29', 'Cockpit_30']
+Cockpit_25 {'Cockpit_02_C': 0.00063204, 'Cockpit_27': 0.00062477}
+Cockpit_26 {'Cockpit_02_D': 0.00063254, 'Cockpit_28': 0.00063515}
+Cockpit_27 {'Cockpit_02_C': 0.00064265, 'Cockpit_25': 0.00062477, 'Cockpit_29': 0.00064983}
+Cockpit_28 {'Cockpit_02_D': 0.00064075, 'Cockpit_26': 0.00063515, 'Cockpit_30': 0.00064998}
+Cockpit_29 {'Cockpit_07': 0.00159654, 'Cockpit_27': 0.00064983}
+Cockpit_30 {'Cockpit_08': 0.00159654, 'Cockpit_28': 0.00064998}
+Combined 113 installed; Counter()
+Combined M10 vane extension L {'pairs': 1, 'intervals': 159, 'queries': 137}
+Combined M10 actuator L {'pairs': 2, 'intervals': 271, 'queries': 251}
+Combined M10 vane extension R {'pairs': 1, 'intervals': 159, 'queries': 137}
+Combined M10 actuator R {'pairs': 2, 'intervals': 271, 'queries': 251}
+Combined M12 yellow fork {'pairs': 6, 'intervals': 1}
+Combined M15 neck shield L {'pairs': 6, 'intervals': 1}
+Combined M15 neck shield R {'pairs': 6, 'intervals': 1}
+Combined M12 deck out {'pairs': 6, 'intervals': 87, 'queries': 46}
+Combined M11 lattice 1 {'pairs': 87, 'intervals': 1015, 'queries': 1198}
+Combined M11 lattice -1 {'pairs': 87, 'intervals': 1015, 'queries': 1199}
+Combined M18 seat saddle {'pairs': 30, 'intervals': 5}
+Combined M19 access flap L {'pairs': 12, 'intervals': 144, 'queries': 67}
+Combined M19 align rod rear L {'pairs': 6, 'intervals': 1}
+Combined M19 feed sleeve rear L {'pairs': 6, 'intervals': 1}
+Combined M19 swing pair rear L {'pairs': 12, 'intervals': 2}
+Combined M19 align rod front L {'pairs': 6, 'intervals': 1}
+Combined M19 feed sleeve front L {'pairs': 6, 'intervals': 89, 'queries': 42}
+Combined M19 swing pair front L {'pairs': 12, 'intervals': 2}
+Combined M19 access flap R {'pairs': 12, 'intervals': 144, 'queries': 67}
+Combined M19 align rod rear R {'pairs': 6, 'intervals': 1}
+Combined M19 feed sleeve rear R {'pairs': 6, 'intervals': 1}
+Combined M19 swing pair rear R {'pairs': 12, 'intervals': 2}
+Combined M19 align rod front R {'pairs': 6, 'intervals': 1}
+Combined M19 feed sleeve front R {'pairs': 6, 'intervals': 89, 'queries': 42}
+Combined M19 swing pair front R {'pairs': 12, 'intervals': 2}
+Combined M16 top coupling L {'pairs': 18, 'intervals': 129, 'queries': 89}
+Combined M16 brace rod L {'pairs': 6, 'intervals': 31, 'queries': 32}
+Combined M16 brace case L {'pairs': 6, 'intervals': 3}
+Combined M16 brace foot L {'pairs': 6, 'intervals': 1}
+Combined M16 top coupling R {'pairs': 18, 'intervals': 129, 'queries': 89}
+Combined M16 brace rod R {'pairs': 6, 'intervals': 31, 'queries': 32}
+Combined M16 brace case R {'pairs': 6, 'intervals': 3}
+Combined M16 brace foot R {'pairs': 6, 'intervals': 1}
+Combined M36 head +Z {'pairs': 240, 'intervals': 40}
+Combined M21 close left frame {'pairs': 12, 'intervals': 2}
+Combined M21 lower half frame {'pairs': 24, 'intervals': 4}
+Combined M21 seat right frame {'pairs': 24, 'intervals': 4}
+Combined M14 swing flap L {'pairs': 12, 'intervals': 258, 'queries': 111}
+Combined M14 swing flap R {'pairs': 12, 'intervals': 258, 'queries': 111}
+Combined M14 chest down {'pairs': 54, 'intervals': 87, 'queries': 66}
+Combined M14 door -RX {'pairs': 18, 'intervals': 111, 'queries': 28}
+Combined M36 installed door -RX {'pairs': 18, 'intervals': 111, 'queries': 28}
+Combined M36 installed seat -Y door open {'pairs': 30, 'intervals': 23}
+Combined M23 shoulder L outward {'pairs': 12, 'intervals': 4}
+Combined M23 rotor L rotation {'pairs': 6, 'intervals': 63}
+Combined M36 installed rotor L rotation {'pairs': 6, 'intervals': 63}
+Combined M23 shoulder R outward {'pairs': 12, 'intervals': 4}
+Combined M23 rotor R rotation {'pairs': 6, 'intervals': 63}
+Combined M36 installed rotor R rotation {'pairs': 6, 'intervals': 63}
+TOTAL Combined 49 Counter({'intervals': 4951, 'queries': 4023, 'pairs': 918}) 13.28 s

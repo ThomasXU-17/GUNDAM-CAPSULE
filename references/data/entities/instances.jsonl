@@ -123,3 +123,4 @@
 {"id":"Frame_21_Foot_R","number":"Frame_21","geometry":"Frame_21_Foot_L","label":"右活动底脚","modes":"Frame → Combined"}
 {"id":"Frame_21_L","number":"Frame_21","geometry":"Frame_21_L","label":"左大缸","modes":"Frame → Combined"}
 {"id":"Frame_21_R","number":"Frame_21","geometry":"Frame_21_L","label":"右大缸","modes":"Frame → Combined"}
+{"id":"Cockpit_02_H","number":"Cockpit_02","geometry":"Cockpit_02_H","label":"独立驾驶员","modes":"Cockpit → Combined"}

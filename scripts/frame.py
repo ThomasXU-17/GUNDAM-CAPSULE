@@ -163,7 +163,7 @@ def conform_case():
     data.update()
 
 
-def gantry(s,refined):
+def gantry(s,refined,fixture):
     """Raised arch, coolant manifold, cutaway cannon port and crown slats."""
     # Longitudinal crown arch with an inboard shadow reveal.
     path=spline([(.70*s,-1.25,1.81),(.688*s,-1.15,2.035),(.651*s,-.915,2.234),
@@ -197,38 +197,41 @@ def gantry(s,refined):
         a=.552-.091*i
         box((.367*s,y,z),(.324,.097,.048),B,.012,(a,0,0))
         box((.369*s,y+.003,z+.014),(.277,.061,.046),PEWTER,.009,(a,0,0))
-    # Outer shroud designed around an elliptical bore, with a genuine depth
-    # transition between the rolled lip and the inset sleeve.
-    pos=Vector((.927*s,-1.091,1.948))
-    normal=Vector((.695*s,-.667,.393)).normalized()
-    tangent=Vector((.696*s,.699,0)).normalized()
-    vertical=normal.cross(tangent).normalized()*s
-    tangent=vertical.cross(normal)*s
-    # The axis follows the turret's local pitch, not the global Y axis.
-    loops=[]
-    for j in range(60):
-        u=2*pi*j/60
-        a,b=cos(u),sin(u)
-        axis=tangent*(a*.326)+vertical*(b*.183+a*.076)
-        loops.append([pos+normal*h+axis*r for h,r in
-                     ((-.169,1.44),(.005,1.39),(.061,1.257),(.072,1.009),
-                      (.058,.966),(-.049,.91),(-.062,.891),(-.162,.888))])
-    loft_sections(loops,G,.002,True,True)
-    loops=[]
-    for j in range(60):
-        u=j*pi/30
-        a,b=cos(u),sin(u)
-        axis=tangent*(a*.326)+vertical*(b*.183+a*.076)
-        loops.append([pos+normal*h+axis*r for h,r in
-                      ((.053,1.005),(.059,.941),(-.062,.854),(-.096,.933),(-.097,1.012))])
-    loft_sections(loops,BLUED,.0,True,True)
-    poly([pos-normal*.069+tangent*(cos(t*pi/30)*.309)+vertical*(sin(t*pi/30)*.17+
-          cos(t*pi/30)*.069) for t in range(60)],-normal*.138,B,.008)
-    center=pos+tangent*.049+vertical*.016
-    turn(center,center+normal,[(-.071,.119),(.028,.119),(.044,.104),(.044,.083),
-                                (.039,.075),(-.071,.077)],G,40)
-    turn(center,center+normal,[(-.062,.079),(.033,.079),(.041,.074),(.036,.063),
-                                (-.065,.064)],T,40)
+    # The old round ferrule remains a gauge only, never an extra part.
+    # Finish the new shroud on the seated arch in temple.py.
+    if fixture:
+        # Outer shroud designed around an elliptical bore, with a genuine depth
+        # transition between the rolled lip and the inset sleeve.
+        pos=Vector((.927*s,-1.091,1.948))
+        normal=Vector((.695*s,-.667,.393)).normalized()
+        tangent=Vector((.696*s,.699,0)).normalized()
+        vertical=normal.cross(tangent).normalized()*s
+        tangent=vertical.cross(normal)*s
+        # The axis follows the turret's local pitch, not the global Y axis.
+        loops=[]
+        for j in range(60):
+            u=2*pi*j/60
+            a,b=cos(u),sin(u)
+            axis=tangent*(a*.326)+vertical*(b*.183+a*.076)
+            loops.append([pos+normal*h+axis*r for h,r in
+                         ((-.169,1.44),(.005,1.39),(.061,1.257),(.072,1.009),
+                          (.058,.966),(-.049,.91),(-.062,.891),(-.162,.888))])
+        loft_sections(loops,G,.002,True,True)
+        loops=[]
+        for j in range(60):
+            u=j*pi/30
+            a,b=cos(u),sin(u)
+            axis=tangent*(a*.326)+vertical*(b*.183+a*.076)
+            loops.append([pos+normal*h+axis*r for h,r in
+                          ((.053,1.005),(.059,.941),(-.062,.854),(-.096,.933),(-.097,1.012))])
+        loft_sections(loops,BLUED,.0,True,True)
+        poly([pos-normal*.069+tangent*(cos(t*pi/30)*.309)+vertical*(sin(t*pi/30)*.17+
+              cos(t*pi/30)*.069) for t in range(60)],-normal*.138,B,.008)
+        center=pos+tangent*.049+vertical*.016
+        turn(center,center+normal,[(-.071,.119),(.028,.119),(.044,.104),(.044,.083),
+                                    (.039,.075),(-.071,.077)],G,40)
+        turn(center,center+normal,[(-.062,.079),(.033,.079),(.041,.074),(.036,.063),
+                                    (-.065,.064)],T,40)
     # Dorsal bank, exposed fluid pipes and ribbed loom.
     for j in range(5):
         y=-.708+j*.128
@@ -281,10 +284,10 @@ def frame_strip(path,width,depth,color):
         rod(a,b,width,color,min(.014,width*.14),depth=depth)
 
 
-def side_case(sign,refined):
+def side_case(sign,refined,fixture=False):
     # The #07 half is on the far side of the shell in the exploded diagram.
     s=sign
-    part(7 if s<0 else 8,'Cranial_Chassis')
+    part(7 if s<0 else 8,'Cranial_Chassis','Gauge' if fixture else '')
     # Inboard pivot bush on the cranial chassis. The through-pin is part of 15.
     cyl((s*.639,0,.357),(s*.944,0,.357),.202,G,32,.014)
     cyl((s*.611,0,.357),(s*.662,0,.357),.164,T,32,.009)
@@ -292,7 +295,7 @@ def side_case(sign,refined):
     # Recessed casing below the inspection rails
     yz(.83*s,[(-.63,.04),(.68,.04),(1.16,.30),(1.22,1.19),(.82,1.60),
               (-.35,1.7),(-.69,1.49),(-.73,.80)],.318*s,D,.058)
-    gantry(s,refined)
+    gantry(s,refined,fixture)
     # Lateral gold heatsinks and stepped carrier casting
     lip=[(-.78,.04),(-.80,.66),(-.69,1.10),(-.69,1.53),(-.37,1.52),
          (-.38,1.07),(-.51,.66),(-.51,.05)]
@@ -381,10 +384,12 @@ def side_case(sign,refined):
         for z in (.565,.61,.655):
             box((s*.405,1.279,z),(.197,.015,.012),R,.002)
     box((.858*s,1.024,1.35),(.45,.26,.45),N,.04,(.325,0,0))
-    head_joints.port(s)
-    # The cannon saddle projects above the curved cranial arch.
+    head_joints.port(s,recessed=not fixture)
+    # A gusset under the new hood joins the key to the ribbed arch.
     rod((s*.61,-.928,2.25),(s*.65,-.85,2.128),.141,G)
     conform_case()
+    if fixture:
+        return
     from cannon_rim import frame_rim
     frame_rim(s)
     part(4 if s>0 else 5,'Occipital_Rail')

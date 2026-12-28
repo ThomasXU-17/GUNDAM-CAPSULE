@@ -35,12 +35,17 @@ def d_pin(x, dx, y, z, r, paint):
     poly(p,(dx,0,0),paint,.003)
 
 
-def port(s):
+def port(s,*,recessed=False):
     """A09/A10 plug into either A22 or the corresponding half of the frame."""
-    bush(s*.493,s*.316,-.952,2.493,.137,.077,'gunmetal',True)
-    bush(s*.788,s*.029,-.952,2.493,.141,.080,'steel',True)
+    if recessed:
+        # The keyed face of the cranial socket is flush with its fairing.
+        bush(s*.493,s*.316,-.952,2.493,.111,.077,'gunmetal',True)
+    else:
+        bush(s*.493,s*.316,-.952,2.493,.137,.077,'gunmetal',True)
+        bush(s*.788,s*.029,-.952,2.493,.141,.080,'steel',True)
     # Pedestal approaches the sleeve from below and leaves the bore clear.
-    box((s*.632,-.952,2.311),(.204,.198,.136),'dark',.015)
+    height=.175 if recessed else .136
+    box((s*.632,-.952,2.311),(.204,.198,height),'dark',.015)
 
 
 def key(s):

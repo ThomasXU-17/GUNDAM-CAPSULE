@@ -209,7 +209,7 @@ header .symbol{width:29px;height:30px}.brand strong{font-size:15px}.brand small{
     <div><strong>逐件复核</strong><small>GUNDAM CAPSULE</small></div>
   </div>
   <span id="summary"></span>
-  <a href="index.html" target="_blank" rel="noopener">装配演示 <svg><use href="#open"/></svg></a>
+  <a id="viewer" href="index.html" target="_blank" rel="noopener">装配演示 <svg><use href="#open"/></svg></a>
 </header>
 <div id="fade"></div>
 <div class="layout">
@@ -247,6 +247,8 @@ header .symbol{width:29px;height:30px}.brand strong{font-size:15px}.brand small{
 <script>
 "use strict";
 const data=JSON.parse(document.getElementById("store").textContent);
+const viewer=data.viewer||"index.html";
+document.getElementById("viewer").href=viewer;
 const $=id=>document.getElementById(id);
 const attr=v=>String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
 const svg=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
@@ -421,8 +423,8 @@ function manual(p){
        <div class="stepTop"><code>${attr(id)}</code><b>${attr(step.label)}</b></div>
        <div class="stepLinks">
          ${external(page,attr(book)+svg("open"))}
-         ${external("index.html#install/"+encodeURIComponent(id),svg("preview")+"安装")}
-         ${external("index.html#remove/"+encodeURIComponent(id),"拆卸","muted")}
+         ${external(viewer+"#install/"+encodeURIComponent(id),svg("preview")+"安装")}
+         ${external(viewer+"#remove/"+encodeURIComponent(id),"拆卸","muted")}
        </div>
        ${shots.length?`<div class="small">本件移动 · 第 ${asText(shots)} 镜</div>`:""}</div>`;
   });

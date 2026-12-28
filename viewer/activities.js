@@ -53,8 +53,14 @@ const choices = [
     'Hold both elbows and draw the left strut straight out. As the upper pin releases, the lower one leaves the arm.','leftBeam'],
   ['antenna', 'F08',[-4,4],'用半框横销锁住内天线','Capture the inner antenna',
     '向外移开左半框，露出内天线根部的小孔。装回半框时，横销从侧面进入这个孔。','Draw the left half out to reveal the small hole in the antenna root. The pin on the frame enters that hole on refitting.','backLeft'],
-  ['canopy','C13',[4,5],'透明舱盖开合','Cycle the clear canopy',
+  ['sensor','F11',[2,3],'试提内构传感器','Check the frame sensor slide',
+    '扶住两片头架，沿导槽提起 13 再压回。这是模型试动，行程按导槽推定。','Brace both head halves and lift 13 along the guides. Reseat it in the same slots. Travel is inferred from the model.'],
+  ['optics','M24',[8,9],'合盖前检查传感器','Check the sensor before closing the roof',
+    '在两片半顶架之间试提 13。后镜压回槽底，再按 M24 装顶盖。装好后的行程另作检查。','Test part 13 between the roof webs. Reseat the rear optic before fitting the roof in M24. Travel after closing is checked separately.'],
+  ['canopy','C13',[4,9],'透明舱盖开合','Cycle the clear canopy',
     '机首的卡销释放后，舱盖绕后轴翻起。沿原弧线放下，让前缘重新锁定。','Release the nose catch before pivoting the canopy around its rear hinge. Lower it along the same arc to latch the front edge.'],
+  ['pilot','C13',[4,5,6,7,8,9],'取放驾驶员','Remove and refit the pilot',
+    '瞄准镜已取下。打开舱盖后让驾驶员前倾，背孔脱开方舌，再竖直提起。复装时双脚先下。','With the sight off, open the canopy. Tip the pilot forward to clear the seat tab and lift vertically. Lower the feet first on refitting.','left'],
   ['lift', 'C13',[-3,3],'整架机身离架与落座','Lift the airframe off the stand',
     '双门保持打开。底板与机身一起竖直离开支柱，放下时让支柱重新穿过矩形口。','Keep both doors open. Lift the airframe and its belly plate straight up. Lower the rectangular opening over the support to reseat it.'],
   ['intake', 'C09',[-2,2],'进气模块锁住底板','Secure the belly plate',
@@ -67,7 +73,7 @@ const choices = [
     '机身还没装上支柱时，观察两扇小门独立转动。恢复全开后才能放下机身。','Before mounting the airframe, watch the two doors pivot independently. Both must be open to mount the airframe.'],
   ['strut','C12',[-2,2],'起落架前后倾转','Tilt the landing gear',
     '绕机轮横轴立起支柱，再向后倾到工作角度。观察轴心和底板的相对位置。','Bring the strut upright on its wheel axle, then tilt it back to the working angle. Watch the axle relative to the base.'],
-  ['wheels','C13',[6],'转动起落架双轮','Spin the landing wheels',
+  ['wheels','C13',[10],'转动起落架双轮','Spin the landing wheels',
     '轮架保持就位，沿横轴转动两只轮子。切换透视可以看见内侧轮毂。','With the strut in place, turn both wheels on the axle. Use X-ray to see the inner hubs.']
 ];
 

@@ -5,6 +5,12 @@ operation, including the initial unpacking and the optional function tests.
 # An unsigned key describes the reverse of an ordinary insertion (back out).
 # A leading '+' describes the reverse of an outward demonstration (return).
 CAPTIONS = {
+    '+sensor rise': ('沿导槽压回顶置监视器','Lower the sensor along its guides'),
+    'sensor rise': ('沿导槽提起顶置监视器，遇限位即停','Lift the sensor to its stop'),
+    '+pilot tilt': ('向后靠稳，背孔套住方舌','Ease the pilot back onto the tab'),
+    'pilot tilt': ('扶稳座椅，驾驶员前倾 29°，背孔脱离方舌','Steady the seat and tilt the pilot forward 29° to release the tab'),
+    '+pilot lift': ('保持前倾，双脚先下，放回驾驶员','Lower the tilted pilot feet first'),
+    'pilot lift': ('保持前倾，向上提出驾驶员','Hold the pilot tilted and lift vertically'),
     '+camera cap': ('扣回摄像头前盖','Refit the camera cap'),
     'camera cap': ('向前取下摄像头盖','Remove the front camera cap'),
     '+crown hinge': ('向前合上顶盖','Fold the roof forward'),
@@ -87,7 +93,7 @@ CAPTIONS = {
     'torso up': ('释放中间锁销，向上取下躯干','Release the centre catch and lift the torso'),
     'sight': ('提起瞄准镜，再向前取出留存','Lift the sight, move it forward and set it aside'),
     '+unclip for transfer': ('保持竖直，将舱盖套回扁轴','Refit the upright canopy onto the flats'),
-    'rear pipe': ('从后面拔出弯管 14','Pull elbow 14 out of the rear'),
+    'rear pipe': ('保持两侧矩形耳平齐，向后退出弯管 14','Pull elbow 14 straight back with both keys level'),
     '+seat -Y': ('向后推回座舱并锁定','Slide the seat home and latch it'),
     'seat -Y': ('解除滑轨锁止，向前拉到止挡','Release the detents and pull the seat to the stop'),
     'first bearing': ('完全取下 C08','Remove C08 completely'),

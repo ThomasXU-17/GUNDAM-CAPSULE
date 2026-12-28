@@ -155,11 +155,22 @@ def build(include_trials=False,include_viewer=False,review=False):
     note=''
     if include_viewer or review:
         version=offline_guide(review)
-        names.append('references/data/archive/docs/Showcase.md')
+        tour='references/data/archive/docs/Showcase.md'
+        if version=='v0.3.9':
+            revision='references/data/engineering/revision039/'
+            tour=revision+'Showcase.md'
+            pilot=read(ROOT/revision/'Pilot.json')
+            prep=ROOT/'references/data/engineering/assembly/Preparation.json'
+            if (pilot['library']!=lib or pilot['preparation_sha256']!=
+                    hashlib.sha256(prep.read_bytes().replace(b'\r\n',b'\n')).hexdigest()):
+                raise ValueError('Recheck the cockpit preparation sections')
+            names.extend(revision+n for n in (
+                'Scope.csv','Usage.csv','Pilot.svg','Pilot.json','Stops.svg','FirstHits.csv','Rear.json'))
+        names.append(tour)
         names.extend(f'previews/{version}/{mode}.png' for mode in ('Armor','Frame','Cockpit','Combined'))
         note=(f'{version}  ·  打开 release/index.html，点「安装说明」逐步装拆，或直接查看下列工程。\n'
               'Open release/index.html for the offline assembly guide. Select English in the header.\n'
-              '双语演示指南与图集 / Demo guide and plates   references/data/archive/docs/Showcase.md   previews/'+version+'/\n\n')
+              f'双语演示指南与图集 / Demo guide and plates   {tour}   previews/{version}/\n\n')
     files={name: ROOT/name for name in names}
     target=ROOT/('cache/viewer/review' if review else 'exports')
     if include_viewer or review:
@@ -193,7 +204,7 @@ blender --factory-startup --disable-autoexec -P scripts/guide_blender.py -- --me
 blender --factory-startup --disable-autoexec -P scripts/guide_blender.py -- --split --step C06
 「查看另一侧」翻转剖面。「动作局部」恢复原状。检查用剖面只在临时视图中出现。
 这只会在内存中新建演示场景。无需保存或覆盖 checkpoints 下的工程。
-供查阅的几何检查和限制见 references/data/archive/docs/Mechanisms.md。
+旧版机构设计说明见 references/data/archive/docs/Mechanisms.md。当版数字检查见 references/data/engineering/assembly/。
 此包供浏览和检查装配，工艺公差、薄壁、保持力与实物反复拆装待验证。
 
 Extract the entire folder before opening a scene. Keep assets and checkpoints together.
@@ -219,6 +230,7 @@ Use Peak flex and Contact to compare the two positions. Flip side reveals the op
     assembly = read(folder/'Assembly.json')
     if (digest(folder/'Assembly.json') != report['assembly_sha256']
             or assembly['library_sha256'] != lib or assembly['units'] != 'mm'
+            or assembly['stl_origins_local_BU'] != report['stl_origins_local_BU']
             or set(assembly['modes']) != {r['scene'] for r in entries}):
         raise ValueError('Trial placement file does not match the report')
     for row in entries:
@@ -265,6 +277,7 @@ static_min_gap_mm 取装好后整对零件的最小间距，不能据此直接�
 Assembly.json 记录四套形态中已装零件的编号、文件名和刚体位姿。
 将毫米坐标列向量 [x,y,z,1] 左乘各自的 matrix_mm 即可还原该形态。
 每个 matrix_mm 按行储存。Z 向上，负 Y 向前。不要再叠加尺寸倍率。
+部分试件的文件原点见 stl_origins_local_BU。矩阵已计入此偏移，无需再次移动。
 这些位姿供复核装配使用。实际切片时请把零件分开放置，另选打印朝向。
 工艺和间隙未标定，未做实物试打或装拆验证。STL 不带材质。
 """)

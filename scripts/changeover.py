@@ -20,7 +20,7 @@ from solid_mesh import solid, np
 # it enters the fuselage. They run last, forwards, when going to Combined.
 DOORS={'Cockpit_17','Cockpit_17_Door_L','Cockpit_17_Door_R'}
 KEEP={
-    'A01':[6,7,8,9], 'M24':[6,7,8,9,10],        # mast on the left half
+    'A01':[6,7,8,9], 'M24':[6,7,10,11,12],        # mast on the left half
     'A02':[4,5,6], 'M25':[4,5,12,13],         # retain open rear carrier
     'A03':[3,4,5,6], 'M26':[3,4,5,6,7],           # cheeks on their yoke
     'A04':[2,3,4,5], 'M27':[2,3,4,5],           # both eye foils stay on
@@ -30,7 +30,7 @@ KEEP={
     'A13':[2],                                  # grille with front lip
     'A15':[4], 'A16':[1,2,3,4,5], 'M20':[4],       # liners and rear rail
     'F07':[], 'M28':[],                         # inner antenna
-    'C01':[], 'C02':[5,6], 'M07':[4,7],         # sight out, keep console
+    'C01':[], 'C02':[5,6], 'M07':[8,11],         # sight out, keep console
     'C04':[2,4], 'M10':[2,4],                   # paired lattices
     'C06':[-7,-6,5,6,7],
     'M13':[1,2,8,9,10],
@@ -145,7 +145,7 @@ def match(origins,edges):
     b=origins['Combined']
     e=set().union(*(g for mode,g in edges.items() if mode!='Combined'))
     other=edges['Combined']
-    if set(b)-set(a)!={'Cockpit_02_F'} or len(a)!=124 or len(b)!=114:
+    if set(b)-set(a)!={'Cockpit_02_F'} or len(a)!=125 or len(b)!=115:
         raise ValueError(('Spare and temporary parts differ',set(b)-set(a)))
     parked=sorted(set(a)-set(b))
     if len(parked)!=11 or {p for p in e if not set(p)&set(parked)}!=other:

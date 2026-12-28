@@ -54,20 +54,22 @@ python scripts/trial_set.py --size compact --check-only
 python scripts/trial_set.py --size large --check-only
 ```
 
-默认输出在 `build/print/original/design/Parts/`。每种母件导出一个 `*.trial.stl`，同目录生成 `Inventory.csv`、`Assembly.json` 和 `Report.json`。v0.3.6 的备料数按下表复算。
+默认输出在 `build/print/original/design/Parts/`。每种母件导出一个 `*.trial.stl`，同目录生成 `Inventory.csv`、`Assembly.json` 和 `Report.json`。v0.3.9 的备料数按下表复算。
 
 | 制作范围 | STL 种数 | 打印件数 | 复算与备料依据 |
 | --- | ---: | ---: | --- |
-| 三册整套，含备用瞄准镜及合体留件 | 113 | 125 | 合并 [Armor](../../../../manifests/Armor.json)、[Frame](../../../../manifests/Frame.json)、[Cockpit](../../../../manifests/Cockpit.json) 的全部实例，按 `geometry_id` 分组，分组键与[母件清单](../../../../manifests/Parts.json)的 `meshes` 核对。导出后按同版用量表每行的 `quantity` 备料，`instances` 列出这些实例的 ID。 |
-| 只做合体 | 102 | 113 | 在[合体清单](../../../../manifests/Combined.json)中选 `installed` 为真的实例，按 `geometry_id` 分组得到文件种数，计实例数得到打印件数。导出后选用量表中 `Combined` 大于零的行，按该列数量备料。 |
+| 三册整套，含备用瞄准镜及合体留件 | 114 | 126 | 合并 [Armor](../../../../manifests/Armor.json)、[Frame](../../../../manifests/Frame.json)、[Cockpit](../../../../manifests/Cockpit.json) 的全部实例，按 `geometry_id` 分组，分组键与[母件清单](../../../../manifests/Parts.json)的 `meshes` 核对。导出后按同版用量表每行的 `quantity` 备料，`instances` 列出这些实例的 ID。 |
+| 只做合体 | 103 | 114 | 在[合体清单](../../../../manifests/Combined.json)中选 `installed` 为真的实例，按 `geometry_id` 分组得到文件种数，计实例数得到打印件数。导出后选用量表中 `Combined` 大于零的行，按该列数量备料。 |
 
-`Inventory.csv` 的 `file` 列给出实际文件名，`Armor`、`Frame`、`Cockpit`、`Combined` 各列记录同一批母件在相应形态中的装入数量。复做 v0.3.0 时，全套为 111 种、123 件，合体为 100 种、111 件。v0.3.6 多出的两件为独立炮座薄框 `Frame_07_Rim`、`Frame_08_Rim`。实际导出数量和文件按同版用量表核对。[导出逻辑](../../../../scripts/trial_set.py)
+`Inventory.csv` 的 `file` 列给出实际文件名，`Armor`、`Frame`、`Cockpit`、`Combined` 各列记录同一批母件在相应形态中的装入数量。复做 v0.3.0 时，全套为 111 种、123 件，合体为 100 种、111 件。v0.3.6 多出的两件为独立炮座薄框 `Frame_07_Rim`、`Frame_08_Rim`。v0.3.9 在 v0.3.6 至 v0.3.8 的 113 种、125 件基础上拆出独立驾驶员 `Cockpit_02_H`，两种备料方案各增加一件。实际导出数量和文件按同版用量表核对。[导出逻辑](../../../../scripts/trial_set.py)
 
 试件采用局部轴和毫米坐标，尚未设定摆放方向、支撑或工艺补偿。每个文件写出后重新还原顶点索引，检查单一闭合、方向、自交及体积。`--check-only` 检查后不保留 STL。若已保留的同名试件不同，脚本会停止以便先另存旧试件。
 
 按[完整验收流程](README.md#重跑)更新运动和接口证据后，运行 `python scripts/bundle.py --trials` 会将已检查的文件打到 `exports/TrialParts.zip`，并另打一个 `FitSamples.zip`。[小样包](Samples.md)从中选出 10 份原样 STL，按数量共 11 个试件。它自带用量、顺序、正反提示、对位链接和空白试验表。先试插接、扁轴、球窝和换装，再用[接口表](Fits.md)取其余配合件。不要把小样用量叠加到整套用量。
 
 [STL 复装检查](../../../../scripts/trial_layouts.py)会把写出的文件重新读入，重建实际三角面及顶点索引，逐面核对绕向和毫米换算。随后对同一批文件复原四种形态，重新检查全部装入件对、表面穿越、近邻连通和指定接口。`Report.json` 中的 `assemblies` 给出各形态的最小净距和相对 Blender 的最大顶点位置误差。
+
+若二进制 STL 用原点换算到毫米后产生了原网格没有的自交，脚本会先查源网格，再把文件原点移到该母件局部坐标的三个最小值处重试一次，重新校验每个顶点、三角形、绕向、闭合和体积。重试失败就停止导出。只有换过原点的母件列入 `stl_origins_local_BU`，这是相对 Blender 母件原点的偏移，单位 BU。复装矩阵已计入这项平移。母件、安装位姿及尺寸均不变。
 
 `Assembly.json` 的 `modes → Combined → parts` 按实例编号索引。每条记录包含母件号、STL 文件名和 `matrix_mm`。矩阵按行存储，局部点与世界点都使用毫米。示例用 NumPy 计算同一个母件在合体左前杆位置的世界坐标，`v` 为从该 STL 读取的 N×3 顶点矩阵。
 

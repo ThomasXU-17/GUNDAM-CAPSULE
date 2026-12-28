@@ -19,7 +19,7 @@ export class Sections {
     $('cutList').onchange=()=>this.choose(Number($('cutList').value));
     $('cutProgress').oninput=()=>this.seek(Number($('cutProgress').value));
     $('cutStart').onclick=()=>this.seek(0);
-    $('cutReady').onclick=()=>this.seek(16);
+    $('cutReady').onclick=()=>this.seek(this.cut.family==='sensorStop'?20:16);
     $('cutEnd').onclick=()=>this.seek(40);
     $('cutPlay').onclick=()=>this.play();
     $('cutBlock').onclick=()=>{
@@ -139,7 +139,7 @@ export class Sections {
     $('cutMeasure').textContent=t('cutSpan',{n:(cut.width*this.factor).toFixed(1)});
     $('cutA').textContent=cut.keys[0];
     $('cutB').textContent=cut.keys[1];
-    $('cutReady').textContent=t(({key:'alignFlats',hook:'hookReady',gate:'gateReady',belly:'bellyReady'})[cut.family] || 'cutReady');
+    $('cutReady').textContent=t(({key:'alignFlats',sensorStop:'sensorHalf',seatTab:'seatReady',hook:'hookReady',gate:'gateReady',belly:'bellyReady'})[cut.family] || 'cutReady');
     this.seek(0);
   }
 
@@ -149,7 +149,7 @@ export class Sections {
   }
 
   paint(i, compare=0) {
-    const c=this.cut;
+    const c=this.cut, travelStop=c.family==='sensorStop';
     this.position=i;
     this.compare=compare;
     $('cutProgress').value=String(i);
@@ -158,10 +158,10 @@ export class Sections {
     $('cutSecond').setAttribute('d',c.contours[b]);
     $('cutHit').setAttribute('d',c.contours[overlap]||'');
     $('cutBlock').setAttribute('aria-pressed',String(compare===1));
-    $('cutBlock').firstElementChild.textContent=t(compare===1?'cutFree':'cutBlock');
+    $('cutBlock').firstElementChild.textContent=t(travelStop?(compare===1?'sensorRaised':'sensorBeyond'):compare===1?'cutFree':'cutBlock');
     $('cutStatus').classList.toggle('warn',compare===1);
     const [fraction,distance]=c.values[i];
-    const keyed=c.family==='key', rotating=keyed && i<=16;
+    const seat=c.family==='seatTab', keyed=seat || c.family==='key', rotating=keyed && i<=16;
     const arc=c.family==='pin' && c.paths.includes('close canopy');
     const mm=v=>'≈ '+(v*this.factor).toFixed(3)+' mm';
     const hook=c.family==='hook', gate=c.family==='gate', belly=c.family==='belly';
@@ -176,10 +176,10 @@ export class Sections {
       status=i<=8?'hookLift':i<=12?'hookLeft':'hookRight';
       reading=i<=8?mm(c.initial*fraction*2):((i-(i<=12?8:12))*c.sweep/4).toFixed(2)+'°';
     }
-    $('cutStatus').textContent=t(compare===1?'cutBlocked':i===0?'cutStart':status);
-    $('cutNote').textContent=t(compare===1?'cutWrong':compare===2?'cutSafe':gate?'gateTip':belly?'bellyTip':hook?'hookTip':'cutTip');
-    $('cutReading').textContent=reading;
-    $('cutFlex').hidden=keyed || gate || hook || belly;
+    $('cutStatus').textContent=t(travelStop?(compare===1?'sensorBeyond':'sensorOffset'):compare===1?'cutBlocked':i===0?'cutStart':status);
+    $('cutNote').textContent=t(travelStop?(compare===1?'sensorWrong':'sensorTip'):compare===1?'cutWrong':compare===2?'cutSafe':seat?'seatTip':gate?'gateTip':belly?'bellyTip':hook?'hookTip':'cutTip');
+    $('cutReading').textContent=travelStop && compare===1?mm(c.travel+c.sweep):reading;
+    $('cutFlex').hidden=travelStop || keyed || gate || hook || belly;
     if (!$('cutFlex').hidden) {
       $('cutPart').textContent=t(({cup:'cutCup',pin:'cutPin',detent:'cutLatch'})[c.family]);
       $('cutBend').textContent=mm(compare===1?0:fraction*c.sweep);
@@ -190,7 +190,8 @@ export class Sections {
   playLabel() {
     const b=$('cutPlay');
     b.querySelector('use').setAttribute('href',this.running?'#pause':'#play');
-    b.lastElementChild.textContent=t(this.running?'pauseStep':this.position===40?'cutFit':'cutLift');
+    const stop=this.cut.family==='sensorStop';
+    b.lastElementChild.textContent=t(this.running?'pauseStep':stop?(this.position===40?'sensorLower':'sensorLift'):this.position===40?'cutFit':'cutLift');
   }
 
   play() {
@@ -201,7 +202,7 @@ export class Sections {
     const tick=()=>{
       this.paint(this.position+(reverse?-1:1));
       if (this.position===0 || this.position===40) this.pause();
-      else this.timer=setTimeout(tick,this.position===16?620:76);
+      else this.timer=setTimeout(tick,this.position===16 && this.cut.family!=='sensorStop'?620:76);
     };
     tick();
   }

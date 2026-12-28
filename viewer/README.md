@@ -2,11 +2,13 @@
 
 ## 只想看模型
 
-仓库中的 [v0.3.8 离线网页（不含实拍）](../release/index.html)与[补录的 v0.3.1 快照](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/545a04f4ccfadf94400b9338edc76f6b869b1b24)可下载后本地打开。当前正式版是 v0.3.6。
+仓库中的 [v0.3.9 离线网页（不含实拍）](../release/index.html)与[补录的 v0.3.1 快照](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/tree/545a04f4ccfadf94400b9338edc76f6b869b1b24)可下载后本地打开。当前正式版是 v0.3.6。
 
 [打开最新模型](https://thomasxu-17.github.io/GUNDAM-CAPSULE/) · [v0.3.6 安装说明](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/#install/M01) · [v0.2.0 历史快照](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.2.0/) · [v0.1.0 初始版](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.1.0/) · [Release](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.6)
 
 在线查看无需登录。点「保存网页」即可保留离线副本。也可从 Release 下载原版 [index.html](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/download/v0.3.6/index.html)，或在本机打开下载的文件。每个版本只需要这一个文件，模型、图片、字体和渲染代码都在里面。网页不依赖 CDN。左上角的版本号可以查看工程哈希前缀和装入件数。
+
+[v0.3.9 装配导览](../references/data/engineering/revision039/Showcase.md) · [Assembly tour](../references/data/engineering/revision039/Showcase.md#english)
 
 **中文 / English**　发行版默认中文。用页眉的「中文 / English」切换语言，视角、拆解程度、选中件和搜索内容保持不变。两种界面都支持按中英文名称和编号查找零件。「保存网页」生成的副本会保留保存时的语言。
 
@@ -19,7 +21,7 @@ The release opens in Chinese. Select **English** in the header to switch languag
 - **保存分享页**　选择装配、视角、光照和拆解程度后点「保存网页」。打开副本就能回到该状态。相机按钮只保存当前模型视图的 PNG。
 - **临时看其他模型**　「导入 GLB」在本机读取内嵌资源的 GLB 2.0 文件。支持普通网格和 Meshopt，不包含 Draco 或 KTX2 解码器。保存导入模型时，分享页仅包含该模型，不带工程的发布数据。发布前请确认可以分享其中的几何与贴图。
 
-实时画面由 Three.js 渲染。本版的四个场景共用 113 份网格，顶点坐标保留 Blender 导出的单精度值，法线与索引经 Meshopt 压缩，七视图由原始 PNG 转为 WebP。模型共用同一场景比例，相机按装配范围自动取景，屏幕上的大小不能用于测量。交互模型的零件展开滑杆遵循 [assembly.py](../scripts/assembly.py) 的展示性展开规则。驾驶舱的完成形态显示 40 件，备用瞄准镜 C02_F 会出现在安装说明和合体形态中。共用网格的零件会显示母件编号。搜索 `Frame_17_Front_L` 可查同一母件的四根杆，点其中之一只选中该实例。
+实时画面由 Three.js 渲染。本版的四个场景共用 114 份网格，顶点坐标保留 Blender 导出的单精度值，法线与索引经 Meshopt 压缩，七视图由原始 PNG 转为 WebP。模型共用同一场景比例，相机按装配范围自动取景，屏幕上的大小不能用于测量。交互模型的零件展开滑杆遵循 [assembly.py](../scripts/assembly.py) 的展示性展开规则。驾驶舱的完成形态显示 41 件，包含分开的座椅和驾驶员。备用瞄准镜 Cockpit_02_F 会出现在安装说明和合体形态中。共用网格的零件会显示母件编号。搜索 `Frame_17_Front_L` 可查同一母件的四根杆，点其中之一只选中该实例。
 
 ## 在本地对照零件实拍
 
@@ -27,13 +29,13 @@ The release opens in Chinese. Select **English** in the header to switch languag
 
 黄色定位框标出当前款式在图中可辨认的全部位置。点「定位框」可隐藏，重新打开资料时默认显示。用加号放大定位区域，也可滚轮缩放、双指缩放或拖动平移。点倍率还原整张图。关闭面板后仍单独查看当前零件。点「返回装配」或换件会收起实拍。
 
-**资料范围**　按 `geometry_id` 查询[资料库](../references/script/README.md)中已核验、完整可见或局部可见的实拍。左右同款共享，原图按媒体 ID 去重。同号不同款、仅有关联、遮挡和无法确认的部位不会混入。没有匹配实拍时显示灰色「暂无实拍」。说明书仍在「安装说明」里。见[本次实拍抽查记录](REFERENCE_CHECK.md)。
+**资料范围**　按 `geometry_id` 查询[资料库](../references/script/README.md)中已核验、完整可见或局部可见的实拍。左右同款共享，原图按媒体 ID 去重。同号不同款、仅有关联、遮挡和无法确认的部位不会混入。没有匹配实拍时显示灰色「暂无实拍」。说明书仍在「安装说明」里。座椅和驾驶员使用不同的实拍框，选 `Cockpit_02_H` 可看 29 张驾驶员实拍，其中 V2 第 5214 帧可见背凹。见[实拍抽查记录](REFERENCE_CHECK.md)。
 
 **本地构建**　准备完整的本地原图、Python 和下文所列网页构建依赖。在仓库根目录运行以下命令。已有相同版本且通过校验的模型缓存时，构建命令可加 `--ui-only`，仍会重新读取实拍资料。
 
 ```powershell
 python -B references/script/ref.py check
-node viewer/build.mjs v0.3.8 --local-photos
+node viewer/build.mjs v0.3.9 --local-photos
 ```
 
 用浏览器打开 `cache/viewer/local-photos/index.html`。原图只嵌入一次，离线打开无需资料目录、Python 或数据库。「保存网页」会保留原图、定位数据、当前模型视角、选中的实拍与分栏比例。保存外部 GLB 时不携带本项目的资料。**含实拍的网页与副本仅供本地使用**，请勿放入公开站点、发行包或 Git。普通构建不读取实拍。`--local-photos` 与 `--review`、`--draft-guide`、`--milestone` 互斥。
@@ -53,8 +55,8 @@ python -B -X utf8 references/script/export/check_viewer.py cache/viewer/local-ph
 - 经核对的本地预览可独立构建，无需覆盖正式的 `release/` 和 `exports/`。按下文准备依赖和四张多视图后，在仓库根目录依次运行以下命令。页面和便携工程包会写入 `cache/viewer/review/`。此目录可以重建，不作为长期归档位置。
 
 ```powershell
-node viewer/build.mjs v0.3.8 --review
-node viewer/snapshot.mjs v0.3.8 --review
+node viewer/build.mjs v0.3.9 --review
+node viewer/snapshot.mjs v0.3.9 --review
 node viewer/test.mjs --review
 node viewer/test.mjs --review --hosted
 python scripts/bundle.py --review
@@ -66,16 +68,22 @@ python scripts/bundle.py --review
 
 - **散件预装** 适用于还未组好的试件。A01、A02、F01、C01、M01、M07、M24、M25 八处可从当前页或步骤目录进入。用「清点」找出本组用件，点右侧的动作号定位。勾选结果回到原册后仍保留。可单独「拆回散件」，也可按「开始 M25」等按钮回到原步骤。
 - 点一个动作单独播放，主播放键连续播放本步。箭头指示运动方向，进度条可停在任意中间姿态。点 **动手试装** 后拖动活动件或圆点，按键盘方向键微调，Home 和 End 跳到两端。Page Up 和 Page Down 翻页。
-- **进出全程** 会将离开接口的直线移动和原动作连在一起。本版有 102 个动作提供这个按钮。比如先抬起驾驶员侧面的瞄准镜，再向前拿出。安装和拆卸都能看。用「返回」恢复原步骤与手册编号。观看两段过程中的任一位置都能保存网页。
+- **进出全程** 会将离开接口的直线移动和原动作连在一起。本版有 100 个动作提供这个按钮。比如先抬起驾驶员侧面的瞄准镜，再向前拿出。安装和拆卸都能看。用「返回」恢复原步骤与手册编号。观看两段过程中的任一位置都能保存网页。
 - **原图对照** 边看模型边看日文图，原图随动作移动。点定位图标可暂停跟随。由书页按钮放大或查看整页。试拆和转轴细节有时借用同一张部位图，隐藏结构及动作参数按工程推定。
 - **对位** 把相邻两件着色，蓝点和金环贴着各自的表面移动。若有多组可在列表中切换。用 **透视** 查看周围组件，或在 **接口剖面** 比较正确释放与漏掉解锁时的结果。红色代表受阻。
 - **动态剖切** 在「对位」卡片和「接口剖面」中打开。镜头对准固定件，剖开当前两件。斜线填充来自两件实体在这一帧的截面。点 **看另一侧** 反转切面，点 **对合端** 定位到这段动作的配合端点。带弹性动作的接口还能跳到 **最大让位**。C09 底板横销和舱盖后轴的剖切里，**上销让位** 和 **前扣让位** 表示同步卡销的动作。换到第 1 对可看各自的卡销。蓝色与金色和接口表一致，其中任一件都可能是活动件。
 - 剖切时，播放、反向和进度条只控制当前动作。行程读数以当前动作的对位端点为基准。**单侧让位** 表示运动函数给定的名义值。**退出剖切** 会保留姿态并恢复整步进度条。要查看故意省略解锁时的干涉，打开「看剖面」。设备不支持 WebGL 模板缓冲时仍可查看二维剖面。
-- **拆卸顺序** 从装好的形态开始，沿原路径退出。本版的 364 个安装动作中，34 个属于会回到原位的试动，拆卸时跳过，保留 330 个动作。**反向** 只改变当前步骤的播放方向。**玩法演示** 中有 32 组连续操作。回到原步骤时保留对应姿态。
+- **拆卸顺序** 从装好的形态开始，沿原路径退出。本版的 376 个安装动作中，46 个属于会回到原位的试动，拆卸时跳过，保留 330 个动作。**反向** 只改变当前步骤的播放方向。**玩法演示** 中有 35 组连续操作。回到原步骤时保留对应姿态。
 - 在 **交互模型** 点选一个零件，点 **装拆**（窄屏上是蓝色书本图标）。列表按手册顺序排列，可跳到相应的安装、拆卸或散件预装动作。在弹窗顶部切换装配，可以比较同一件在两册里的用法。点「对位」后的另一件编号，在对合端查看这两件。回到交互模型时会复原原来的视角、选择和显隐。
 - **换装** 用同一套零件在三件独立成品和合体之间切换。本版两个方向各 72 页、263 个动作，跨册时按「下一步」继续。点上方进度栏查看 18 组可整组转用的组件。表格左右两侧分别跳到取下和装回的动作。**返回原册** 可回到当前动作对应的原步骤。离线副本也会保留换装进度。
-- **清点零件** 支持按编号和名称过滤、标记已备件、查找首次操作和正式装入的位置。本版共列出 125 件，合体装入 113 件，另有 11 件不用，1 件舱盖只用于准备。**保存网页** 保留当前步骤、动作进度、对位选择、剖切方向、原图对照开关、语言和清点结果。
+- **清点零件** 支持按编号和名称过滤、标记已备件、查找首次操作和正式装入的位置。本版共列出 126 件，合体装入 114 件，另有 11 件不用，1 件舱盖只用于准备。**保存网页** 保留当前步骤、动作进度、对位选择、剖切方向、原图对照开关、语言和清点结果。
 - 无 WebGL 2 的浏览器仍可翻页，查看原图、双向提示、清点表和剖面。页面直接从本文件读取打包数据，浏览器不需要运行外部脚本或连接服务器。
+
+### v0.3.9 逐件复测
+
+- [驾驶员](../release/index.html#play/pilot)在 C13 开盖后前倾，待背面脱开方舌再直提。C01 散件预装时，先将瞄准镜放在前方，驾驶员与控制台装好后再将它移回头侧。
+- [内构](../release/index.html#play/sensor)与[合盖前](../release/index.html#play/optics)分别试提 13。导槽的方向取自当前头架，两段由模型推定的行程分别为 0.30 和 0.18 BU。
+- [意见与回执](../references/data/engineering/revision039/README.md)列出各编号的未完成项、对照图和在本机复查两份母件库的方法。
 
 ### 分享到具体动作
 
@@ -146,7 +154,7 @@ npm test --prefix viewer -- --release --hosted
 
 正式构建会重新读取四个检查点及共享母件库，校验 SHA-256、母件映射、已装入的零件 ID 和预览图。仅在旧网页已提交且新版本号更大时才替换 `release/index.html`。同一版本的日常页面调试可以用 `npm run build --prefix viewer -- v0.3.9 --ui-only` 复用上次导出的缓存。模型、预览、安装数据、原图或版本变化后应完整构建。只测安装模块可以用 `node viewer/test.mjs --guide-only`。
 
-4. 把已核对的工程、清单、预览、网页及相关代码随同一版本纳入 Git。标签指向包含全部文件的提交。本地 [release/index.html](../release/index.html) 对应 v0.3.8，可用 `npm run verify --prefix viewer -- v0.3.8` 验证。旧版 v0.3.6 的源路径和指纹请在原标签下核对。以下推送命令会触发对外发布，只在确定发布时执行。
+4. 把已核对的工程、清单、预览、网页及相关代码随同一版本纳入 Git。标签指向包含全部文件的提交。本地 [release/index.html](../release/index.html) 对应 v0.3.9，可用 `npm run verify --prefix viewer -- v0.3.9` 验证。旧版 v0.3.6 的源路径和指纹请在原标签下核对。以下推送命令会触发对外发布，只在确定发布时执行。
 
 ```powershell
 git tag -a v0.3.9 -m "RX-78-2 v0.3.9"
@@ -157,7 +165,7 @@ git push origin v0.3.9
 
 ## 调试安装动作
 
-调试前准备好与当前模型一致的扫描缓存和分步表。用 `python scripts/installation.py --draft`、`python scripts/sections.py --draft`、`python scripts/mates.py --draft`、`python scripts/prepare_kit.py --draft`、`python scripts/changeover.py --draft` 在缓存中生成草稿。首次构建运行 `node viewer/build.mjs v0.3.8 --draft-guide`。调试界面时可加 `--ui-only` 复用同一版本的模型导出。用 `node viewer/test.mjs --draft-guide --guide-only` 检查交互。示例版本号须与本版目录一致。
+调试前准备好与当前模型一致的扫描缓存和分步表。用 `python scripts/installation.py --draft`、`python scripts/sections.py --draft`、`python scripts/mates.py --draft`、`python scripts/prepare_kit.py --draft`、`python scripts/changeover.py --draft` 在缓存中生成草稿。首次构建运行 `node viewer/build.mjs v0.3.9 --draft-guide`。调试界面时可加 `--ui-only` 复用同一版本的模型导出。用 `node viewer/test.mjs --draft-guide --guide-only` 检查交互。示例版本号须与本版目录一致。
 
 正式网页校验安装数据、复核表、原图、配合标记、剖面、预装、进出空间记录及其输入哈希。草稿不能覆盖正式网页。修改几何、动作或解锁路径后要重跑受影响的检查。维护图示时同步更新 [manual.json](manual.json) 的原图裁剪位置和 [manual-focus.js](manual-focus.js) 的动作定位。原图坐标按同一步内图片从上到下拼接后的高度百分比表示。
 

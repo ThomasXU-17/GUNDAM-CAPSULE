@@ -57,7 +57,7 @@ def checks(mode,entries,mesh):
         if max(offsets)>max(values)+1.e-10:
             raise ValueError((step,name,'outside stroke'))
         try:
-            pos,block,gap=counterfactual(*closed,*after,direction,offsets,opposite=kind=='stop')
+            pos,block,gap=counterfactual(*closed,*after,direction,offsets,opposite=kind in ('stop','lift_stop'))
         except Exception as e:
             raise ValueError((mode,step,name,label,missing,str(e))) from e
         return dict(mode=mode,step=step,mechanism=label,kind=kind,moving=moving,fixed=fixed,
@@ -120,6 +120,17 @@ def checks(mode,entries,mesh):
                    (a,prepared(joint.male,path[-1],b)),direction,
                    offsets=[v for v in small if v<=max(path[5])])
     if mode in ('Frame','Combined'):
+        from placements import MECHANISMS
+        law=MECHANISMS['sensor_slide']
+        name='sensor rise'
+        _,_,_,_,_,offsets,lift=paths[name]
+        stop=law[mode]['stop']
+        raised=lift(mesh('Frame_13'),max(offsets))
+        pair=(raised,mesh(stop))
+        # At the upper limit compare further upward travel with a return
+        # of the same distance along the slot. Do not exceed it in the guide.
+        yield test('sensor travel limit',name,'lift_stop','Frame_13',stop,
+                   pair,pair,lift.direction,[law['overtravel']],missing='beyond upper stop')
         for socket in bearings(mode):
             a,b=mesh(socket.female),mesh(socket.male)
             yield test(socket.pin,'ball coupling '+socket.female,'ball_socket',socket.female,
@@ -147,6 +158,11 @@ def checks(mode,entries,mesh):
             yield from key('link pivot '+side,'Armor_01_Arm_'+side,'Armor_01_Frame')
         for carrier in ('Armor_02_A','Armor_02_A_R'):
             yield from key('lift crown','Armor_02_B',carrier)
+    if mode in ('Cockpit','Combined'):
+        a,b=mesh('Cockpit_02_H'),mesh('Cockpit_02_A')
+        release=paths['pilot lift'][-1]
+        yield test('seat back','pilot lift','seat_tab','Cockpit_02_H','Cockpit_02_A',
+                   (a,b),(release(a,0.),b),release.direction,[.175],missing='pilot upright')
     if mode=='Cockpit':
         from retainers import DESIGN
         retract=DESIGN['belly_lock']['retract']

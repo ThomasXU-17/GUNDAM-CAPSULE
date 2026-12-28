@@ -147,6 +147,32 @@ try {
   assert.equal((await ids(p)).length,28);
   await p.click('[data-id="VID-V4-000150"]');
   await regions(p,[[513,409,42,40]]);
+  // v0.3.9 split the pilot from the bucket. V2_05106 shows both,
+  // while the reverse close-up and the handheld front show no bucket.
+  await isolate(p,'Cockpit_02_A');
+  await p.click('#partPhotos');
+  const bucket = await ids(p);
+  for (const id of ['VID-V1-004692','VID-V2-005214']) assert.ok(!bucket.includes(id));
+  await p.click('[data-id="VID-V2-005106"]');
+  await regions(p, [[464,246,134,308]]);
+  await isolate(p,'Cockpit_02_H');
+  await p.click('#partPhotos');
+  const pilot = await ids(p);
+  assert.equal(new Set(pilot).size,29);
+  assert.deepEqual(['V1','V2','V3','V4'].map(key => pilot.filter(id => id.startsWith('VID-'+key+'-')).length),
+    [12,7,2,8]);
+  for (const [id,rect] of [
+    ['VID-V1-004692',[290,482,179,438]],
+    ['VID-V2-005106',[670,234,112,268]],
+    ['VID-V2-005214',[647,209,130,166]],
+    ['VID-V3-005490',[211,296,85,94]],
+    ['VID-V4-000178',[332,256,61,98]]
+  ]) {
+    await p.click('[data-id="'+id+'"]');
+    await regions(p,[rect]);
+  }
+  console.log('PASS independent seat and pilot, distinct same-frame regions, all four cameras');
+
   await isolate(p,'Cockpit_13_L');
   await p.click('#partPhotos');
   await p.click('[data-id="VID-V3-005490"]');

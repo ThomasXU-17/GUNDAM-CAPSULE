@@ -412,3 +412,5 @@
 {"instance":"Frame_21_R","neighbor":"Frame_16_R","basis":"engineering/logic/Parts.csv"}
 {"instance":"Frame_21_R","neighbor":"Frame_17_Rear_R","basis":"engineering/logic/Parts.csv"}
 {"instance":"Frame_21_R","neighbor":"Frame_21_Foot_R","basis":"engineering/logic/Parts.csv"}
+{"instance":"Cockpit_02_A","neighbor":"Cockpit_02_H","basis":"engineering/logic/Parts.csv"}
+{"instance":"Cockpit_02_H","neighbor":"Cockpit_02_A","basis":"engineering/logic/Parts.csv"}

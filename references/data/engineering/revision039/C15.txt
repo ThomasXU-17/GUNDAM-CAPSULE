@@ -1,0 +1,17 @@
+Cockpit ['Cockpit_15']
+Cockpit_15 {'Cockpit_03': 0.00064999, 'Cockpit_07': 0.00060721, 'Cockpit_17': 0.00154811, 'Cockpit_20': 0.0006435, 'Cockpit_25': 0.00062117, 'Cockpit_27': 0.00064984, 'Cockpit_29': 0.00064939}
+Cockpit 40 installed; Counter()
+Cockpit C08 yoke R {'pairs': 1, 'intervals': 3661, 'queries': 3539}
+Cockpit C08 intake lid R {'pairs': 1, 'intervals': 247, 'queries': 230}
+Cockpit C08 actuator R {'pairs': 1, 'intervals': 99, 'queries': 71}
+Cockpit C08 underside R {'pairs': 1, 'intervals': 7}
+Cockpit C09 intake R {'pairs': 21, 'intervals': 773, 'queries': 1490}
+Cockpit C09 compress duct_R Cockpit_15 {'pairs': 1, 'intervals': 31, 'queries': 31}
+Cockpit C13 airframe +Z {'pairs': 9, 'intervals': 5}
+Cockpit C13 access door L {'pairs': 1, 'intervals': 7}
+Cockpit C13 access door R {'pairs': 1, 'intervals': 1}
+Cockpit C09 canopy -RX {'pairs': 1, 'intervals': 13}
+Cockpit C13 installed canopy -RX {'pairs': 1, 'intervals': 13}
+Cockpit C13 installed wheel L rotation {'pairs': 1, 'intervals': 3}
+Cockpit C13 installed wheel R rotation {'pairs': 1, 'intervals': 3}
+TOTAL Cockpit 13 Counter({'queries': 5361, 'intervals': 4863, 'pairs': 41}) 11.16 s

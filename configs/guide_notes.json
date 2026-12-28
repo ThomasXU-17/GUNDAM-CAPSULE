@@ -82,7 +82,7 @@
   "tips": {
     "M36": ["先收回座舱，关好胸门。将颈座回正至 0°，沿双导槽提起头部，让两支分叉销同时让位。","Retract the seat, close the hatch and centre the neck at 0°. Lift along both guides to release both pins."],
     "M32": ["后盖绕轴向下翻开，留在后架上。逐侧转开头甲 68°，沿方肩抽出侧甲，保留活动臂。","Swing the hatch down and leave it hinged. Open each side 68° and slide the panel off its keyed boss. Leave both links on the carrier."],
-    "M30": ["先右后左。只取下炮座薄框，抽出炮管后把薄框装回。两侧半架始终留在头部。","Start on the right, then repeat on the left. Lift off just the surround, withdraw the cannon and refit the surround. Both frame halves stay on the head."],
+    "M30": ["先右后左。向外直拔双窗框。抽出炮管后，小销朝上装回双窗框。两侧半架始终留在头部。","Start on the right, then repeat on the left. Pull the two-window surround sideways, withdraw the barrel and replace the surround, small peg up. Both frame halves stay on the head."],
     "M29": ["先卸眉框，再连同炮座薄框取下右半架。合体时内天线位置较高，可直接向前取下，最后卸带薄框的左半架。","Remove the brow, then the right half with its surround. In the bust the inner antenna sits higher and slides directly forward. Remove the left half with its surround last."],
     "M26": ["从 35° 继续张开双颊。下巴保持垂下，向前抽出 F14 后再收回颊板，取出颊架。","Open both cheeks wider from 35°. Keep the chin down and pull F14 forward. Fold the cheeks back in before withdrawing the yoke."],
     "M25": ["先取下下巴，向上提起头顶。后盖和两支活动臂留在后架上。依次接回侧甲和后箍，再合盖收拢。","Remove the chin and lift the crown. Keep the hatch and both links hinged to the carrier. Refit the sides and band, then close the hatch and sides."],
@@ -99,7 +99,7 @@
     "M03": ["扶住红柱和中座，逐侧略拉摆臂、转开小连杆，再把摆臂推回。两侧都完成后，张开双臂退出红柱，再把双臂推回中座。","Support the post and cradle. Ease out one arm, pivot its link clear and push the arm back. Repeat on the other side. Spread both arms to remove the post, then seat both arms again."],
     "C09": ["托住底板 17。松开进气模块，依次从两侧抽出横销。底板到 C06 再拆下。","Support plate 17. Release the intakes and withdraw their cross pins one at a time. Remove the plate at C06."],
     "F03": ["上端开槽销在中座环槽内。扶住两端，沿水平方向同时退出上下两销，再把 18 从 16 上抽下。","Hold both elbows. Release the upper split pin and pull both pins straight out together. Slide 18 off 16."],
-    "C13": ["托住机身，垂直离开支柱。支柱完全退出后再合小门。","Lift the airframe straight off the support. Close the small doors only after the post clears the opening."],
+    "C13": ["驾驶员可留在座中。托住机身，垂直离开支柱。支柱完全退出后再合小门。","The pilot may stay seated. Lift the airframe straight off the support. Close the small doors only after the post clears the opening."],
     "C06": ["正常打开到 90° 仍由扁轴保持。底板离机后，再转 20° 对齐槽口才能下取。","The flats retain the doors at 90°. Remove the belly panel, then turn each door 20° further to align its slot."],
     "C03": ["先开透明舱盖，抬高舱体让双销脱开。保持间隙，先抬左钩再抬右钩。","Open the canopy and lift clear of both pins. Maintain the gap and unhook the left side before the right."],
     "F08": ["先取下左半架，让横销退出内天线根部。两侧炮座薄框都留在各自的半架上。","Remove the left half first to clear the cross pin from the antenna root. Leave each cannon surround on its frame half."],
@@ -111,17 +111,20 @@
     "F12": ["托住 15，将颈座回正至 0°。沿双导槽提起头部，等卡销回弹后再换手。","Support 15 and centre the neck at 0°. Lift along both guides. Let the pins recover before changing your grip."],
     "A04": ["反光箔在模型中单独演示。换装时可把已贴好的薄片留在眼罩背面。","The digital model separates the foils. Leave applied foils on the visor when changing layouts."],
     "M27": ["下巴放下后，先右后左把颊板转到 35°，再取下眼罩。模型单独演示反光箔，实物换装时可保留贴片。","Lower the chin and open each cheek to 35°, right first. Remove the visor. The model shows the foils separately. Leave them attached for a change of layout."],
-    "C02": ["透明片和仪表贴在模型中分别演示。实物换装可保留已贴好的仪表贴。","The lens and decal are shown separately. Leave the applied instrument decal on its lens when changing layouts."],
-    "M07": ["透明片和仪表贴在模型中分别演示。实物换装可保留已贴好的仪表贴。","The lens and decal are shown separately. Leave the applied instrument decal on its lens when changing layouts."]
+    "C02": ["装回瞄准镜前可取放驾驶员。换装时保留座中驾驶员和已贴好的仪表贴。","The pilot can be removed before refitting the sight. Leave the pilot seated and the decal in place during changeover."],
+    "M07": ["装回瞄准镜前可取放驾驶员。换装时保留座中驾驶员和已贴好的仪表贴。","The pilot can be removed before refitting the sight. Leave the pilot seated and the decal in place during changeover."]
   },
   "bypass": {
     "A06": [[1,4],[6,9]],
     "F01": [[3,4],[5,6],[8,9]],
+    "F11": [[2,3]],
     "C09": [[3,4]],
     "C12": [[3,3]],
-    "C13": [[4,5],[6,6]],
+    "C13": [[4,9],[10,10]],
+    "M07": [[4,7]],
     "M08": [[9,10]],
     "M23": [[3,3]],
+    "M24": [[8,9]],
     "M25": [[6,7],[8,9],[10,11]],
     "M36": [[2,5],[6,6]]
   },

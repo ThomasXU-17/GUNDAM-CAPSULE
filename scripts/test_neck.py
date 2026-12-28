@@ -84,7 +84,7 @@ class NeckTest(unittest.TestCase):
                 for axis in row['axes']:
                     free=axis['axis'] in allowed
                     self.assertEqual(axis['rigidly_held'],not free)
-                    self.assertEqual(axis['installed'],37 if mode=='Frame' else 113)
+                    self.assertEqual(axis['installed'],37 if mode=='Frame' else 114)
                     self.assertEqual(axis['single_exits'],int(free))
                     self.assertEqual(axis['group_exits'],0)
                 self.assertCountEqual([(p['axis'],p['members']) for p in row['probes']

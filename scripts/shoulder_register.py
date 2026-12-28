@@ -16,11 +16,27 @@ def _read(folder, key):
         return solid(data["v"], data["f"], data["t"])
 
 
+def turn_shoulders(spindle):
+    """The two end rings stay on the original Ø.286 envelope.
+
+    Reference the faced ends of the barrel, not the prong roots. The
+    .024-wide lands retain the original seating bands and face chamfers.
+    Both undercuts are outside the spring roots and insertion pilots.
+    """
+    from manifold3d import CrossSection
+
+    for center,material in ((.771,2),(1.009,1)):
+        lip=CrossSection([[(.132,-.006),(.153,-.012),(.153,.012),(.132,.006)]])
+        tool=lip.revolve(64).rotate((0,90,0)).translate((center,.50,1.022))
+        spindle-=stock(tool,material)
+    return spindle
+
+
 def finish_shoulder(dest):
     """Return two tagged, unquantized master solids. Do not write to dest."""
     folder = Path(dest)
     disk = _read(folder, "Frame_01_L")
-    spindle = _read(folder, "Armor_07_L")
+    spindle = turn_shoulders(_read(folder, "Armor_07_L"))
     pin = PINS["shoulder_root"]
     if pin.master != "Armor_07_L" or pin.end != .318 or pin.press >= .017:
         raise ValueError("Check the A07 guide length and remaining split width")

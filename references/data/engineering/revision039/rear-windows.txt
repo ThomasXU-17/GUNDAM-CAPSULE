@@ -1,0 +1,102 @@
+Frame ['Frame_02', 'Frame_04', 'Frame_05', 'Frame_07', 'Frame_07_Rim', 'Frame_08', 'Frame_08_Rim']
+Frame_02 {'Frame_04': 0.00139998, 'Frame_05': 0.00139998, 'Frame_07': 0.0014, 'Frame_08': 0.0014}
+Frame_04 {'Frame_02': 0.00139998, 'Frame_08': 0.00063106}
+Frame_05 {'Frame_02': 0.00139998, 'Frame_07': 0.00062954}
+Frame_07 {'Frame_02': 0.0014, 'Frame_05': 0.00062954, 'Frame_07_Rim': 0.00138025, 'Frame_09': 0.00064997, 'Frame_12': 0.00063607, 'Frame_13': 0.00063722, 'Frame_14': 0.00063315, 'Frame_15': 0.00064955}
+Frame_07_Rim {'Frame_07': 0.00138025}
+Frame_08 {'Frame_02': 0.0014, 'Frame_04': 0.00063106, 'Frame_08_Rim': 0.00138341, 'Frame_09': 0.00064997, 'Frame_12': 0.00063766, 'Frame_13': 0.00063531, 'Frame_14': 0.00063693, 'Frame_15': 0.00065}
+Frame_08_Rim {'Frame_08': 0.00138341}
+Frame F08 head frame L {'pairs': 14, 'intervals': 2052, 'queries': 2928}
+Frame F08 head frame R {'pairs': 14, 'intervals': 2052, 'queries': 2922}
+Frame F08 top sensor {'pairs': 2, 'intervals': 495, 'queries': 445}
+Frame F08 face seat {'pairs': 2, 'intervals': 1191, 'queries': 1079}
+Frame F08 inner crest {'pairs': 6, 'intervals': 257, 'queries': 221}
+Frame F09 visor {'pairs': 4, 'intervals': 563, 'queries': 1082}
+Frame F10 rear F04 {'pairs': 11, 'intervals': 217, 'queries': 183}
+Frame F10 rear F05 {'pairs': 11, 'intervals': 215, 'queries': 181}
+Frame F11 rear lid {'pairs': 12, 'intervals': 173, 'queries': 463}
+Frame F12 compress saddle_L Frame_15 {'pairs': 1, 'intervals': 31, 'queries': 31}
+Frame F12 compress saddle_R Frame_15 {'pairs': 1, 'intervals': 31, 'queries': 31}
+Frame F12 head +Z {'pairs': 168, 'intervals': 1299, 'queries': 1146}
+TOTAL Frame 12 Counter({'queries': 10712, 'intervals': 8576, 'pairs': 246}) 129.82 s
+Combined ['Armor_01_D', 'Armor_01_Frame', 'Armor_09', 'Armor_10', 'Frame_04', 'Frame_05', 'Frame_07', 'Frame_07_Rim', 'Frame_08', 'Frame_08_Rim']
+Armor_01_D {'Armor_01_Arm_L': 0.00199756, 'Armor_01_Arm_R': 0.00199754, 'Armor_01_C': 0.00064187, 'Armor_01_Frame': 0.00063639}
+Armor_01_Frame {'Armor_01_Arm_L': 0.00148583, 'Armor_01_Arm_R': 0.00148574, 'Armor_01_C': 0.00064812, 'Armor_01_D': 0.00063639, 'Armor_02_A': 0.00065002, 'Armor_02_A_R': 0.00065002, 'Frame_07': 0.00063972, 'Frame_08': 0.00064348}
+Armor_09 {'Armor_03': 0.00064999, 'Frame_07': 0.00063022, 'Frame_12': 0.0007643}
+Armor_10 {'Armor_04': 0.00064999, 'Frame_08': 0.00063504, 'Frame_12': 0.0007643}
+Frame_04 {'Frame_08': 0.00063106}
+Frame_05 {'Frame_07': 0.00062954}
+Frame_07 {'Armor_01_Frame': 0.00063972, 'Armor_01_R': 0.00063238, 'Armor_09': 0.00063022, 'Armor_19': 0.0005096, 'Armor_21': 0.00064997, 'Armor_26': 0.00064999, 'Frame_05': 0.00062954, 'Frame_07_Rim': 0.00138025, 'Frame_12': 0.0006428, 'Frame_13': 0.00063722, 'Frame_14': 0.00063315, 'Frame_15': 0.00064962}
+Frame_07_Rim {'Frame_07': 0.00138025}
+Frame_08 {'Armor_01_Frame': 0.00064348, 'Armor_01_L': 0.00063435, 'Armor_10': 0.00063504, 'Armor_20': 0.00050271, 'Armor_21': 0.00064997, 'Armor_26': 0.00064707, 'Frame_04': 0.00063106, 'Frame_08_Rim': 0.00138341, 'Frame_12': 0.00065001, 'Frame_13': 0.00063531, 'Frame_14': 0.00063693, 'Frame_15': 0.00064916}
+Frame_08_Rim {'Frame_08': 0.00138341}
+Combined M33 gun cover L {'pairs': 10, 'intervals': 923, 'queries': 1175}
+Combined M33 gun cover R {'pairs': 10, 'intervals': 923, 'queries': 1175}
+Combined M25 carrier {'pairs': 6, 'intervals': 352, 'queries': 267}
+Combined M26 cheek yoke {'pairs': 6, 'intervals': 173, 'queries': 77}
+Combined M26 inner face {'pairs': 2, 'intervals': 1}
+Combined M31 rear band {'pairs': 10, 'intervals': 267, 'queries': 604}
+Combined M27 optics {'pairs': 6, 'intervals': 3}
+Combined M29 head frame L {'pairs': 46, 'intervals': 2898, 'queries': 6859}
+Combined M30 take frame L {'pairs': 25, 'intervals': 185, 'queries': 173}
+Combined M30 reseat barrel L {'pairs': 27, 'intervals': 185, 'queries': 184}
+Combined M29 head frame R {'pairs': 46, 'intervals': 2898, 'queries': 6859}
+Combined M30 take frame R {'pairs': 25, 'intervals': 185, 'queries': 173}
+Combined M30 reseat barrel R {'pairs': 27, 'intervals': 185, 'queries': 184}
+Combined M29 inner crest {'pairs': 12, 'intervals': 3}
+Combined M29 visor {'pairs': 6, 'intervals': 425, 'queries': 806}
+Combined M31 rear F04 {'pairs': 29, 'intervals': 799, 'queries': 818}
+Combined M31 rear F05 {'pairs': 29, 'intervals': 795, 'queries': 814}
+Combined M36 compress saddle_L Frame_15 {'pairs': 1, 'intervals': 31, 'queries': 31}
+Combined M36 compress saddle_R Frame_15 {'pairs': 1, 'intervals': 31, 'queries': 31}
+Combined M36 head +Z {'pairs': 740, 'intervals': 1406, 'queries': 1234}
+Combined M27 chin hinge {'pairs': 2, 'intervals': 3}
+Combined M25 jaw clip {'pairs': 2, 'intervals': 1}
+Combined M27 cheek L {'pairs': 2, 'intervals': 3}
+Combined M27 cheek R {'pairs': 2, 'intervals': 3}
+Combined M25 link pivot L {'pairs': 1, 'intervals': 101, 'queries': 83}
+Combined M32 side panel L release {'pairs': 10, 'intervals': 65, 'queries': 69}
+Combined M32 side swing L {'pairs': 20, 'intervals': 2160, 'queries': 3160}
+Combined M25 link pivot R {'pairs': 1, 'intervals': 101, 'queries': 83}
+Combined M32 side panel R release {'pairs': 10, 'intervals': 65, 'queries': 69}
+Combined M32 side swing R {'pairs': 20, 'intervals': 2160, 'queries': 3160}
+Combined M32 rear panel {'pairs': 32, 'intervals': 2261, 'queries': 3244}
+Combined M32 rear pivot {'pairs': 32, 'intervals': 159, 'queries': 162}
+Combined M30 barrel L outward {'pairs': 26, 'intervals': 551, 'queries': 546}
+Combined M30 barrel R outward {'pairs': 26, 'intervals': 983, 'queries': 978}
+Combined M36 installed door -RX {'pairs': 30, 'intervals': 5}
+Combined M36 installed seat -Y door open {'pairs': 60, 'intervals': 6}
+Combined M36 installed rotor L rotation {'pairs': 10, 'intervals': 3}
+Combined M36 installed rotor R rotation {'pairs': 10, 'intervals': 3}
+Combined M35 crest local -Y {'pairs': 50, 'intervals': 27, 'queries': 8}
+TOTAL Combined 39 Counter({'queries': 33026, 'intervals': 21328, 'pairs': 1410}) 277.12 s
+Armor ['Armor_01_D', 'Armor_01_Frame', 'Armor_09', 'Armor_10']
+Armor_01_D {'Armor_01_Arm_L': 0.00199756, 'Armor_01_Arm_R': 0.00199754, 'Armor_01_C': 0.00064187, 'Armor_01_Frame': 0.00063639}
+Armor_01_Frame {'Armor_01_Arm_L': 0.00148583, 'Armor_01_Arm_R': 0.00148574, 'Armor_01_C': 0.00064812, 'Armor_01_D': 0.00063639, 'Armor_02_A': 0.00065002, 'Armor_02_A_R': 0.00065002, 'Armor_11_Ram': 0.00063473}
+Armor_09 {'Armor_03': 0.00064999, 'Armor_22': 0.00063018}
+Armor_10 {'Armor_04': 0.00064999, 'Armor_22': 0.00063469}
+Armor A07 gun cover L {'pairs': 4, 'intervals': 869, 'queries': 939}
+Armor A07 gun cover R {'pairs': 4, 'intervals': 869, 'queries': 939}
+Armor A02 carrier {'pairs': 5, 'intervals': 275, 'queries': 234}
+Armor A03 cheek yoke {'pairs': 6, 'intervals': 159, 'queries': 71}
+Armor A04 optics {'pairs': 6, 'intervals': 3}
+Armor A02 rear band {'pairs': 1, 'intervals': 267, 'queries': 140}
+Armor A17 compress head_post Armor_11_Ram {'pairs': 1, 'intervals': 15, 'queries': 15}
+Armor A17 head +Z {'pairs': 72, 'intervals': 694, 'queries': 594}
+Armor A04 chin hinge {'pairs': 2, 'intervals': 3}
+Armor A03 jaw clip {'pairs': 2, 'intervals': 1}
+Armor A04 cheek L {'pairs': 2, 'intervals': 3}
+Armor A04 cheek R {'pairs': 2, 'intervals': 3}
+Armor A02 link pivot L {'pairs': 1, 'intervals': 101, 'queries': 83}
+Armor A06 side panel L release {'pairs': 4, 'intervals': 21, 'queries': 7}
+Armor A06 side swing L {'pairs': 8, 'intervals': 1600, 'queries': 1857}
+Armor A02 link pivot R {'pairs': 1, 'intervals': 101, 'queries': 83}
+Armor A06 side panel R release {'pairs': 4, 'intervals': 21, 'queries': 7}
+Armor A06 side swing R {'pairs': 8, 'intervals': 1600, 'queries': 1857}
+Armor A02 rear panel {'pairs': 11, 'intervals': 2261, 'queries': 2365}
+Armor A02 rear pivot {'pairs': 11, 'intervals': 169, 'queries': 128}
+Armor A05 brow local -Y {'pairs': 2, 'intervals': 1}
+Armor A09 crest local -Y {'pairs': 20, 'intervals': 21}
+Armor A05 barrel L outward {'pairs': 21, 'intervals': 561, 'queries': 498}
+Armor A05 barrel R outward {'pairs': 21, 'intervals': 983, 'queries': 920}
+TOTAL Armor 24 Counter({'queries': 10737, 'intervals': 10601, 'pairs': 219}) 49.67 s

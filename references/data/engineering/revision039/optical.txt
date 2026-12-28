@@ -1,0 +1,68 @@
+Frame ['Frame_13']
+Frame_13 {'Frame_07': 0.00064998, 'Frame_08': 0.00064999}
+Frame F11 sensor rise {'pairs': 12, 'intervals': 511, 'queries': 989}
+Frame F08 head frame L {'pairs': 2, 'intervals': 258, 'queries': 213}
+Frame F08 head frame R {'pairs': 2, 'intervals': 246, 'queries': 209}
+Frame F08 top sensor {'pairs': 3, 'intervals': 173, 'queries': 129}
+Frame F08 inner crest {'pairs': 3, 'intervals': 39, 'queries': 15}
+Frame F09 visor {'pairs': 1, 'intervals': 13}
+Frame F10 rear F04 {'pairs': 1, 'intervals': 1}
+Frame F10 rear F05 {'pairs': 1, 'intervals': 1}
+Frame F11 rear lid {'pairs': 1, 'intervals': 35, 'queries': 15}
+Frame F12 head +Z {'pairs': 24, 'intervals': 1}
+TOTAL Frame 10 Counter({'queries': 1570, 'intervals': 1278, 'pairs': 50}) 11.54 s
+Combined ['Frame_13']
+Frame_13 {'Armor_02_A': 0.0014, 'Armor_02_A_R': 0.0014, 'Frame_07': 0.00064998, 'Frame_08': 0.00064999}
+Combined M24 sensor rise {'pairs': 3, 'intervals': 255, 'queries': 496}
+Combined M24 camera cap {'pairs': 1, 'intervals': 1}
+Combined M24 crown hinge {'pairs': 1, 'intervals': 801, 'queries': 395}
+Combined M24 lift crown {'pairs': 1, 'intervals': 7}
+Combined M24 crown bearing L {'pairs': 1, 'intervals': 49, 'queries': 24}
+Combined M33 gun cover L {'pairs': 1, 'intervals': 31, 'queries': 12}
+Combined M24 crown bearing R {'pairs': 1, 'intervals': 47, 'queries': 21}
+Combined M33 gun cover R {'pairs': 1, 'intervals': 23, 'queries': 7}
+Combined M25 carrier {'pairs': 1, 'intervals': 65, 'queries': 31}
+Combined M26 cheek yoke {'pairs': 3, 'intervals': 3}
+Combined M26 inner face {'pairs': 1, 'intervals': 3}
+Combined M31 rear band {'pairs': 1, 'intervals': 219, 'queries': 107}
+Combined M27 optics {'pairs': 3, 'intervals': 23, 'queries': 8}
+Combined M29 head frame L {'pairs': 2, 'intervals': 258, 'queries': 213}
+Combined M30 take frame L {'pairs': 1, 'intervals': 1}
+Combined M30 reseat barrel L {'pairs': 1, 'intervals': 1}
+Combined M29 head frame R {'pairs': 2, 'intervals': 246, 'queries': 209}
+Combined M30 take frame R {'pairs': 1, 'intervals': 1}
+Combined M30 reseat barrel R {'pairs': 1, 'intervals': 1}
+Combined M24 top sensor {'pairs': 2, 'intervals': 83, 'queries': 63}
+Combined M29 inner crest {'pairs': 3, 'intervals': 3}
+Combined M29 visor {'pairs': 1, 'intervals': 77, 'queries': 33}
+Combined M31 rear F04 {'pairs': 1, 'intervals': 1}
+Combined M31 rear F05 {'pairs': 1, 'intervals': 1}
+Combined M36 head +Z {'pairs': 74, 'intervals': 1}
+Combined M27 chin hinge {'pairs': 1, 'intervals': 1}
+Combined M25 jaw clip {'pairs': 1, 'intervals': 1}
+Combined M27 cheek L {'pairs': 1, 'intervals': 3}
+Combined M27 cheek R {'pairs': 1, 'intervals': 3}
+Combined M32 side panel L release {'pairs': 1, 'intervals': 1}
+Combined M32 side swing L {'pairs': 2, 'intervals': 8}
+Combined M32 side panel R release {'pairs': 1, 'intervals': 1}
+Combined M32 side swing R {'pairs': 2, 'intervals': 8}
+Combined M32 rear panel {'pairs': 1, 'intervals': 5}
+Combined M32 rear pivot {'pairs': 1, 'intervals': 1}
+Combined M30 barrel L outward {'pairs': 1, 'intervals': 1}
+Combined M30 barrel R outward {'pairs': 1, 'intervals': 1}
+Combined M36 installed door -RX {'pairs': 3, 'intervals': 3}
+Combined M36 installed seat -Y door open {'pairs': 6, 'intervals': 6}
+Combined M36 installed rotor L rotation {'pairs': 1, 'intervals': 1}
+Combined M36 installed rotor R rotation {'pairs': 1, 'intervals': 1}
+Combined M35 crest local -Y {'pairs': 5, 'intervals': 19, 'queries': 2}
+TOTAL Combined 42 Counter({'intervals': 2265, 'queries': 1621, 'pairs': 139}) 9.01 s
+Frame section 41 {'index': 40, 'pose': [42, 1, 43]}
+Frame counterfactual beyond / return from lift 0.3 (0.016, 6.311460699946975e-05, 0.0006500131993173127)
+Frame all-neighbours closed 36 Counter({'queries': 989, 'intervals': 511})
+upper stop Frame_08 between 0.30213574218750006 0.30213598632812505 BU
+TOTAL Frame rise + reverse 6.188773019784086 mm, nominal
+Combined section 41 {'index': 40, 'pose': [42, 1, 43]}
+Combined counterfactual beyond / return from lift 0.18 (0.016, 2.9088907226764474e-05, 0.0014000018657820967)
+Combined all-neighbours closed 113 Counter({'queries': 1646, 'intervals': 511})
+upper stop Armor_02_A between 0.19082080078125002 0.19082104492187502 BU
+TOTAL Combined rise + reverse 3.7132638118704517 mm, nominal

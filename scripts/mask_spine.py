@@ -69,15 +69,21 @@ def seat(sign, cutter):
 
 
 def wells():
-    # Rectangular lead-in around the lower round spigot. Leave the pilot
-    # bore intact at the back. The visor's split latch has its own undercut.
-    z=Q['optics_bore'][0]
+    # Five functional mouths, in their actual order on pp. 6 and 27.
+    # F14 still bears on the four tangents of its old round pilot. Clear
+    # the corners to the shoulder without opening the far side of the post.
+    from retainers import FIT, PINS
+    z,r,back=Q['optics_bore']
+    lower=2*(r+FIT['bearing'])+.00016
     yield recess(z-.007,.217,.194,.019,-1.480,-1.451,.008)
     yield recess(z,.181,.152,.022,-1.451,-1.419,.006)
-    # Distinct front openings. Keep a web under each land, especially the
-    # two narrow ligaments surrounding the optical snap at z=1.554.
-    for z,w,h,d in ((1.075,.166,.081,-1.274),(1.385,.147,.076,-1.350),
-                    (1.695,.163,.070,-1.357),(2.315,.170,.073,-1.328)):
+    yield recess(z,lower,lower,.015,-1.419,back,.002,RESIN)
+    # The visor snaps across X. Keep both retaining lands at their original
+    # depth. Only open the four corners outside the turned neck of the bore.
+    visor=PINS['visor']
+    width=2*(visor.radius+FIT['bearing'])+.00016
+    yield recess(visor.root[2],width,.151,.017,-1.480,-1.33295,.008)
+    for z,w,h,d in ((1.075,.166,.081,-1.274),(2.315,.170,.073,-1.328)):
         yield recess(z,w,h,.013,-1.498,d)
     z,w,h,_=Q['brow_socket']
     yield recess(z+.018,w+.056,h+.077,.013,-1.480,-1.452,.006)

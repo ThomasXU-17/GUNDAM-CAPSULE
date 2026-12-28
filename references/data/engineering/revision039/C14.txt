@@ -1,0 +1,74 @@
+Cockpit ['Cockpit_14']
+Cockpit_14 {'Cockpit_07': 0.00132197, 'Cockpit_08': 0.00132192, 'Cockpit_10': 0.00064999}
+Cockpit 40 installed; Counter()
+Cockpit C05 side frame L {'pairs': 3, 'intervals': 175, 'queries': 82}
+Cockpit C05 side frame R {'pairs': 3, 'intervals': 175, 'queries': 82}
+Cockpit C06 belly plate {'pairs': 3, 'intervals': 3}
+Cockpit C05 rear bulkhead {'pairs': 1, 'intervals': 157, 'queries': 131}
+Cockpit C05 capture pipe {'pairs': 13, 'intervals': 93, 'queries': 46}
+Cockpit C09 intake L {'pairs': 5, 'intervals': 11}
+Cockpit C09 intake R {'pairs': 5, 'intervals': 11}
+Cockpit C13 airframe +Z {'pairs': 9, 'intervals': 1}
+Cockpit C13 access door L {'pairs': 1, 'intervals': 1}
+Cockpit C13 access door R {'pairs': 1, 'intervals': 1}
+Cockpit C09 canopy -RX {'pairs': 1, 'intervals': 1}
+Cockpit C13 installed canopy -RX {'pairs': 1, 'intervals': 1}
+Cockpit C13 installed wheel L rotation {'pairs': 1, 'intervals': 1}
+Cockpit C13 installed wheel R rotation {'pairs': 1, 'intervals': 1}
+TOTAL Cockpit 14 Counter({'intervals': 632, 'queries': 341, 'pairs': 48}) 1.84 s
+Combined ['Cockpit_14']
+Cockpit_14 {'Cockpit_02_C': 0.00132197, 'Cockpit_02_D': 0.00132191, 'Cockpit_22_L': 0.00065, 'Cockpit_22_R': 0.00065}
+Combined 113 installed; Counter()
+Combined M08 rear pipe {'pairs': 7, 'intervals': 153, 'queries': 157}
+Combined M09 first bearing {'pairs': 1, 'intervals': 89, 'queries': 41}
+Combined M09 approach {'pairs': 19, 'intervals': 7}
+Combined M09 raise cabin {'pairs': 19, 'intervals': 497, 'queries': 832}
+Combined M12 yellow fork {'pairs': 1, 'intervals': 1}
+Combined M09 longeron L {'pairs': 1, 'intervals': 89, 'queries': 41}
+Combined M15 neck shield L {'pairs': 1, 'intervals': 1}
+Combined M09 longeron R {'pairs': 1, 'intervals': 89, 'queries': 41}
+Combined M15 neck shield R {'pairs': 1, 'intervals': 1}
+Combined M12 deck out {'pairs': 1, 'intervals': 5}
+Combined M11 lattice 1 {'pairs': 3, 'intervals': 31, 'queries': 10}
+Combined M11 lattice -1 {'pairs': 3, 'intervals': 31, 'queries': 10}
+Combined M18 seat saddle {'pairs': 5, 'intervals': 5}
+Combined M19 access flap L {'pairs': 2, 'intervals': 8}
+Combined M19 align rod rear L {'pairs': 1, 'intervals': 1}
+Combined M19 feed sleeve rear L {'pairs': 1, 'intervals': 1}
+Combined M19 swing pair rear L {'pairs': 2, 'intervals': 2}
+Combined M19 align rod front L {'pairs': 1, 'intervals': 1}
+Combined M19 feed sleeve front L {'pairs': 1, 'intervals': 39, 'queries': 13}
+Combined M19 swing pair front L {'pairs': 2, 'intervals': 64, 'queries': 32}
+Combined M19 access flap R {'pairs': 2, 'intervals': 8}
+Combined M19 align rod rear R {'pairs': 1, 'intervals': 1}
+Combined M19 feed sleeve rear R {'pairs': 1, 'intervals': 1}
+Combined M19 swing pair rear R {'pairs': 2, 'intervals': 2}
+Combined M19 align rod front R {'pairs': 1, 'intervals': 1}
+Combined M19 feed sleeve front R {'pairs': 1, 'intervals': 39, 'queries': 13}
+Combined M19 swing pair front R {'pairs': 2, 'intervals': 64, 'queries': 32}
+Combined M16 top coupling L {'pairs': 3, 'intervals': 3}
+Combined M16 brace rod L {'pairs': 1, 'intervals': 1}
+Combined M16 brace case L {'pairs': 1, 'intervals': 1}
+Combined M16 brace foot L {'pairs': 1, 'intervals': 1}
+Combined M16 top coupling R {'pairs': 3, 'intervals': 3}
+Combined M16 brace rod R {'pairs': 1, 'intervals': 1}
+Combined M16 brace case R {'pairs': 1, 'intervals': 1}
+Combined M16 brace foot R {'pairs': 1, 'intervals': 1}
+Combined M36 head +Z {'pairs': 40, 'intervals': 40}
+Combined M21 close left frame {'pairs': 2, 'intervals': 2}
+Combined M21 lower half frame {'pairs': 4, 'intervals': 4}
+Combined M21 seat right frame {'pairs': 4, 'intervals': 4}
+Combined M08 seat -Y {'pairs': 5, 'intervals': 261, 'queries': 140}
+Combined M14 swing flap L {'pairs': 2, 'intervals': 16}
+Combined M14 swing flap R {'pairs': 2, 'intervals': 16}
+Combined M14 chest down {'pairs': 9, 'intervals': 9}
+Combined M14 door -RX {'pairs': 3, 'intervals': 5}
+Combined M36 installed door -RX {'pairs': 3, 'intervals': 5}
+Combined M36 installed seat -Y door open {'pairs': 5, 'intervals': 261, 'queries': 140}
+Combined M23 shoulder L outward {'pairs': 2, 'intervals': 4}
+Combined M23 rotor L rotation {'pairs': 1, 'intervals': 7}
+Combined M36 installed rotor L rotation {'pairs': 1, 'intervals': 7}
+Combined M23 shoulder R outward {'pairs': 2, 'intervals': 4}
+Combined M23 rotor R rotation {'pairs': 1, 'intervals': 7}
+Combined M36 installed rotor R rotation {'pairs': 1, 'intervals': 7}
+TOTAL Combined 52 Counter({'intervals': 1902, 'queries': 1502, 'pairs': 182}) 7.57 s

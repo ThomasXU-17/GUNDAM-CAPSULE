@@ -1,6 +1,6 @@
 """Compare two reopened libraries, once per geometry_id, in the drawing datum.
 
-    python -B scripts/logic_delta.py --old ../Backups/Appearance-f07ac7c --new . --write
+    python -B scripts/logic_delta.py --old cache/review_v039/old --new . --write
 
 The cache arguments default to <corresponding root>/cache/print_audit. Omit
 --write to verify the CSV. Each scan must belong to its own library and
@@ -157,14 +157,18 @@ def compare(old, new):
     def mm3(v):
         return "" if v is None else format(v * scale**3, ".12g")
 
-    # Only attach a second-pass description to its exact pair of fingerprints.
-    # The signed-off CSV is also sufficient to verify after the trial cache is gone.
+    # Captions belong to one master and a specific pair of fingerprints.
+    # The previous exterior pass is a separate, immutable comparison.
     notes={}
-    cert=ROOT/'references/data/engineering/appearance/Pass.csv'
-    if cert.is_file():
-        with cert.open(encoding='utf-8-sig',newline='') as stream:
+    history=OUT.parent.parent/'appearance'/'Pass-v0.3.8.csv'
+    scope=OUT.parent.parent/'revision039'/'Scope.csv'
+    for source,field in ((history if history.is_file() else history.with_name('Pass.csv'),'feature'),
+                         (scope,'operation')):
+        if not source.is_file():
+            continue
+        with source.open(encoding='utf-8-sig',newline='') as stream:
             for item in csv.DictReader(stream):
-                notes[item['old_sha256'],item['new_sha256']]=item['feature']
+                notes[item['geometry_id'],item['old_sha256'],item['new_sha256']]=item[field]
     pending=ROOT/'cache/appearance/progress.json'
     if pending.is_file():
         with OUT.with_name('FirstPass.csv').open(encoding='utf-8-sig',newline='') as stream:
@@ -174,12 +178,16 @@ def compare(old, new):
             code=item['master']
             if code not in first or code not in plans:continue
             if item['plan_hash']==sha256(json.dumps(plans[code],sort_keys=True).encode()).hexdigest():
-                notes[first[code],item['mesh']]=plans[code]['feature']
+                notes[code,first[code],item['mesh']]=plans[code]['feature']
     for key in sorted(a.keys() | b.keys()):
         x, y = a.get(key, {}), b.get(key, {})
         h, k = x.get("sha256", ""), y.get("sha256", "")
         change, v, w, removed, added, dist = measure(previous.get(key), current.get(key), h == k)
-        yield dict(geometry_id=key, change=change, detail=notes.get((h,k),DETAIL.get((h[:12], k[:12]), "")),
+        # An unchanged pair can recur in any number of releases. Retention
+        # notes from an earlier pass describe that pass, not an operation
+        # in this comparison. Keep those notes in the historical table.
+        detail="" if h==k else notes.get((key,h,k),DETAIL.get((h[:12], k[:12]), ""))
+        yield dict(geometry_id=key, change=change, detail=detail,
                    old_part_ids=" ".join(sorted(left[key])), new_part_ids=" ".join(sorted(right[key])),
                    old_faces=x.get("faces", ""), new_faces=y.get("faces", ""),
                    old_vertices=x.get("vertices", ""), new_vertices=y.get("vertices", ""),

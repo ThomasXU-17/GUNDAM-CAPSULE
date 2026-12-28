@@ -13,6 +13,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = json.loads((ROOT/'configs/model.json').read_text(encoding='utf-8-sig'))
 SIDES = ((1, 'L'), (-1, 'R'))
+MECHANISMS = json.loads((ROOT/'configs/mechanisms.json').read_text(encoding='utf-8-sig'))
+TRUSS = MECHANISMS['support_truss']
+SIDE_LINK = MECHANISMS['side_link']
 
 # Instances made from the very same tool, including all four #17 rods.
 REPEATS = {
@@ -32,7 +35,7 @@ SUBPARTS = {
     'Armor_11_Ram': 'Armor_11', 'Frame_03_Neck': 'Frame_03_A',
     'Frame_03_Link_R': 'Frame_03_B', 'Frame_03_Link_L': 'Frame_03_C',
     'Frame_21_Foot_L': 'Frame_21_L', 'Frame_21_Foot_R': 'Frame_21_R',
-    'Cockpit_02_G': 'Cockpit_02_B',
+    'Cockpit_02_G': 'Cockpit_02_B','Cockpit_02_H': 'Cockpit_02_A',
     'Cockpit_17_Door_L': 'Cockpit_17', 'Cockpit_17_Door_R': 'Cockpit_17'
 }
 
@@ -97,9 +100,12 @@ def armor(part, group, mode):
         return swing((0,.396,1.806), (0,.103,1.806+h),
                      (0,.396,1.806+base), (0,.95,3.48))
     if n in (24,25) and combined:
-        h = sqrt((.711+.14)**2 + (1.67-.178)**2 - (.383+.14)**2)
-        return swing((0,.14,1.67), (0,-.711,.178),
-                     (0,.14,2.19), (0,-.383,2.19+h))
+        y,z = TRUSS['shoulder_yz']
+        fy,fz = TRUSS['foot_yz']
+        ty = TRUSS['tube_y']
+        h = sqrt((y-fy)**2 + (z-fz)**2 - (y-ty)**2)
+        return swing((0,y,z), (0,fy,fz),
+                     (0,y,z+base), (0,ty,z+base+h))
     return translate(z=base)
 
 
@@ -195,18 +201,21 @@ def cockpit(mode):
                 poses[f'Cockpit_{first+int(s>0):02}'] = translate(x=s*.151)
         set_pair(7,(s*.737,-.236,2.491),(s*.912,-1.789,4.013),turn(0,.172))
         set_pair(5,(s*1.741,2.334,2.288),(s*.531,-.013,5.419),turn(1,-s*pi/2))
-        set_pair(29,(s*2.102,1.482,2.796),(s*1.009,-.868,2.476),turn(0,.832))
+        set_pair(29,(s*2.102,1.482,2.796),(s*1.009,-.868,2.476),turn(0,SIDE_LINK['rod_angle']))
         p = (s*1.264,-1.64,3.940)
         r = turn(0,.266) @ turn(2,s*.087) @ turn(1,s*1.39) @ turn(0,.134)
         set_pair(3,(s*1.635,2.198,3.339),p,r)
         set_pair(11,(s*1.776,-.714,.519),p + r[:3,:3] @ (s*.527,-.098,.058),r)
         if not combined:
-            poses['Cockpit_'+str(11+int(s>0))] = stand
+            # C10, pp.13–14. Swap the two equal pin centres. The tall
+            # drum borders the deck stop. The chest mounting stays handed.
+            a, b = (s*1.776,-1.312,.519), (s*1.537,-.034,.519)
+            poses['Cockpit_'+str(11+int(s>0))] = stand @ at(a,b,turn(2,pi))
         poses['Cockpit_22_'+side] = (at((0,-4.719,2.175), (0,-1.873,3.296), turn(0,.413))
                                      if combined else np.eye(4))
     if combined:
         p, q = (0,-1.089,2.17), (0,-1.24,1.775)
-        for key in ('02_A','02_B','02_G','09'):
+        for key in ('02_A','02_B','02_G','02_H','09'):
             poses['Cockpit_'+key] = at(p,q)
         for key in ('02_C','02_D'):
             poses['Cockpit_'+key] = at(p, (.04775 if key.endswith('D') else -.04775,q[1]+.455,q[2]+1.11), turn(0,pi/2))

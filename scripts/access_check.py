@@ -26,7 +26,7 @@ PACKETS = {
     'shell': ids('A01_Arm_L A01_Arm_R A01_C A01_D A01_Frame A01_L A01_R'),
     'crown': ids('A02_A A02_A_R A02_B A02_C'),
     'base': ids('F03_A F03_B F03_C F03_Link_L F03_Link_R F03_Neck'),
-    'seat': ids('C02_A C02_B C02_C C02_D C02_E C02_F C02_G')
+    'seat': ids('C02_A C02_H C02_B C02_C C02_D C02_E C02_F C02_G')
 }
 # Each F07/F08 side arrives at the head with its surround already on.
 # An independent axial insertion proof is required for *each* incoming pair.

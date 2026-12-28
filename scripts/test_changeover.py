@@ -45,7 +45,7 @@ class Conversion(unittest.TestCase):
                 for a,b in self.notes['bypass'].get(key,[]):
                     self.assertTrue(set(range(a,b+1)).isdisjoint(pages[m].get(key,[])))
                     omitted+=b+1-a
-        self.assertEqual(omitted,34)
+        self.assertEqual(omitted,46)
 
     def test_inventory(self):
         inventory={r['id'] for m in ('Armor','Frame','Cockpit')
@@ -53,7 +53,7 @@ class Conversion(unittest.TestCase):
         used={r['id'] for r in read(ROOT/'manifests/Combined.json') if r['installed']}
         carried=[k for r in self.rows for k in r['parts'].split()]
         self.assertEqual(len(self.rows),76)
-        self.assertEqual(len(carried),113)
+        self.assertEqual(len(carried),114)
         self.assertEqual(set(carried),(used-{'Cockpit_02_F'})|{'Cockpit_02_E'})
         self.assertEqual(set(self.swap['parked']),inventory-used-{'Cockpit_02_E'})
         groups=[dict(standalone=r['standalone'],combined=r['combined'],keys=r['parts'].split())
@@ -63,6 +63,8 @@ class Conversion(unittest.TestCase):
         self.assertEqual(set(self.notes['groups']),{g['keys'][0] for g in groups})
         self.assertIn(['Armor_06_L','Armor_06_R','Armor_17'],[g['keys'] for g in groups])
         self.assertIn(['Cockpit_02_B','Cockpit_02_G','Cockpit_09'],[g['keys'] for g in groups])
+        self.assertIn(['Cockpit_02_A','Cockpit_02_C','Cockpit_02_D','Cockpit_02_E','Cockpit_02_H'],
+                      [g['keys'] for g in groups])
 
     def test_registration(self):
         start={k:set(a) for m,book in self.books.items()

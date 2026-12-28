@@ -24475,3 +24475,9 @@
 {"media_id":"VID-V4-001511","scope":"number","subject":"Frame_19","relation":"步骤","via_steps":"M19","via_neighbors":"","origin":"legacy"}
 {"media_id":"VID-V4-001511","scope":"number","subject":"Frame_20","relation":"步骤","via_steps":"M19","via_neighbors":"","origin":"legacy"}
 {"media_id":"VID-V4-001511","scope":"number","subject":"Frame_21","relation":"零件","via_steps":"","via_neighbors":"","origin":"legacy"}
+{"media_id":"VID-V1-004642","scope":"instance","subject":"Cockpit_02_H","relation":"驾驶员取放与背部配合","via_steps":"C13 M07","via_neighbors":"Cockpit_02_A","origin":"v0.3.9"}
+{"media_id":"VID-V1-004664","scope":"instance","subject":"Cockpit_02_H","relation":"驾驶员取放与背部配合","via_steps":"C13 M07","via_neighbors":"Cockpit_02_A","origin":"v0.3.9"}
+{"media_id":"VID-V1-004671","scope":"instance","subject":"Cockpit_02_H","relation":"驾驶员取放与背部配合","via_steps":"C13 M07","via_neighbors":"Cockpit_02_A","origin":"v0.3.9"}
+{"media_id":"VID-V1-004692","scope":"instance","subject":"Cockpit_02_H","relation":"驾驶员取放与背部配合","via_steps":"C13 M07","via_neighbors":"Cockpit_02_A","origin":"v0.3.9"}
+{"media_id":"VID-V2-005106","scope":"instance","subject":"Cockpit_02_H","relation":"驾驶员取放与背部配合","via_steps":"C13 M07","via_neighbors":"Cockpit_02_A","origin":"v0.3.9"}
+{"media_id":"VID-V2-005214","scope":"instance","subject":"Cockpit_02_H","relation":"驾驶员取放与背部配合","via_steps":"C13 M07","via_neighbors":"Cockpit_02_A","origin":"v0.3.9"}

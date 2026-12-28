@@ -247,8 +247,8 @@
         1
       ],
       "M07": [
-        4,
-        7
+        8,
+        11
       ],
       "M08": [
         1,
@@ -356,9 +356,9 @@
       "M24": [
         6,
         7,
-        8,
-        9,
-        10
+        10,
+        11,
+        12
       ],
       "M25": [
         4,
@@ -502,17 +502,18 @@
     },
     {
       "standalone": "C02.5",
-      "combined": "M07.4",
+      "combined": "M07.8",
       "keys": [
         "Cockpit_02_A",
         "Cockpit_02_C",
         "Cockpit_02_D",
-        "Cockpit_02_E"
+        "Cockpit_02_E",
+        "Cockpit_02_H"
       ]
     },
     {
       "standalone": "C02.5",
-      "combined": "M07.7",
+      "combined": "M07.11",
       "keys": [
         "Cockpit_02_B",
         "Cockpit_02_G",
@@ -596,11 +597,11 @@
     "Frame_02"
   ],
   "inputs": {
-    "references/data/engineering/assembly/Guide.json": "2f81d47c4d42210c6bb66a3ebbacb788a14407625fe2ac74c37d8fd1740d507f",
-    "manifests/assets.json": "318a630cc45638182e9049d0fa888d70f6f526d4be59071bbf9169a8b644e1ba",
-    "configs/guide_notes.json": "e316d15f8500af61beba8995098369976c7e7948cb992264ddad86e19bb3393b",
-    "scripts/changeover.py": "125d2cad0a4d60d37b4ab59c664571adaae77e55388755cb5e2d7f78ebde3fef",
+    "references/data/engineering/assembly/Guide.json": "29d2270bbd694ac244f95d24e3cf165dfebe3b10144819ed925b7252eb73a19e",
+    "manifests/assets.json": "174523cbb5f95fc465d18d832ef4e187a0dc79bb649b1ff4745658e740b7dbd3",
+    "configs/guide_notes.json": "83d12fd12234c6da78a1b4c4bddc6a464ee627ce104854e26923faec41cb07ef",
+    "scripts/changeover.py": "fb263f84191b4e19d46fa3acb0f03603879e334774964d5fa758913d039658c5",
     "scripts/handoffs.py": "0062a70f59e2ae0b3a71c5b21173f31f1327834739be942fe725237b7f6d62a4",
-    "references/data/engineering/assembly/Changeover.csv": "23c26e5add6dc780666d65a33febca47f10fd0248b6e0cf509957534cd41c7a9"
+    "references/data/engineering/assembly/Changeover.csv": "51f539fdcc0e59958f405ce29c4eb972edda98f8d2aebd1b68c6c29bb2c7cb03"
   }
 }

@@ -12,6 +12,11 @@ import os
 from pathlib import Path
 from urllib.parse import quote
 
+if __package__:
+    from .logic_review import review_frames
+else:
+    from logic_review import review_frames
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = ROOT.parent / "Reviews" / "Appearance" / "Review.html"
@@ -98,7 +103,7 @@ def collect(output):
         require(row["mode"] in BOOKS, "Unknown manual " + key)
         data["steps"][key] = {k: row[k] for k in ("mode", "pages", "label")}
 
-    for row in rows("observations/video/Frames"):
+    for row in review_frames():
         path = ROOT / "references/data/originals/videos" / row["file"]
         require(path.is_file() and path.resolve().is_relative_to((ROOT / "references/data/originals/videos").resolve()),
                 str(path))
@@ -159,11 +164,16 @@ def render(data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT)
+    parser.add_argument("--viewer", type=Path, help="Path to a separate installation page")
     parser.add_argument("--check", action="store_true", help="Fail if the page is stale")
     args = parser.parse_args()
     dest = args.output.resolve()
     require(dest != TEMPLATE and dest.suffix.lower() == ".html", "Expected an HTML output path")
     data = collect(dest)
+    if args.viewer:
+        viewer = args.viewer.resolve(strict=True)
+        require(viewer.is_file() and viewer != dest, "Expected a separate installation page")
+        data["viewer"] = quote(Path(os.path.relpath(viewer, dest.parent)).as_posix(), safe="/")
     page = render(data)
     if args.check:
         require(dest.read_text(encoding="utf-8") == page, "Stale file " + str(dest))

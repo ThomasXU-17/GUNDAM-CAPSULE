@@ -1,0 +1,49 @@
+Frame ['Frame_09', 'Frame_10', 'Frame_11']
+Frame_09 {'Frame_07': 0.00064999, 'Frame_08': 0.00064998, 'Frame_10': 0.00064668, 'Frame_11': 0.0006466}
+Frame_10 {'Frame_09': 0.00064668}
+Frame_11 {'Frame_09': 0.0006466}
+Frame F08 head frame L {'pairs': 6, 'intervals': 246, 'queries': 185}
+Frame F08 head frame R {'pairs': 6, 'intervals': 240, 'queries': 179}
+Frame F08 inner crest {'pairs': 12, 'intervals': 261, 'queries': 240}
+Frame F07 F10 blade {'pairs': 2, 'intervals': 419, 'queries': 402}
+Frame F07 F11 blade {'pairs': 2, 'intervals': 419, 'queries': 402}
+Frame F09 visor {'pairs': 3, 'intervals': 159, 'queries': 148}
+Frame F10 rear F04 {'pairs': 3, 'intervals': 1}
+Frame F10 rear F05 {'pairs': 3, 'intervals': 1}
+Frame F11 rear lid {'pairs': 3, 'intervals': 1}
+Frame F12 head +Z {'pairs': 72, 'intervals': 3}
+TOTAL Frame 10 Counter({'intervals': 1750, 'queries': 1556, 'pairs': 112}) 8.18 s
+Combined ['Frame_09', 'Frame_10', 'Frame_11']
+Frame_09 {'Armor_03': 0.00064996, 'Armor_04': 0.00065, 'Armor_12': 0.00065, 'Armor_13': 0.000643, 'Armor_14': 0.00064354, 'Armor_15': 0.00064999, 'Armor_16': 0.00064992, 'Armor_26': 0.00064996, 'Frame_10': 0.00064668, 'Frame_11': 0.0006466}
+Frame_10 {'Armor_13': 0.00064687, 'Armor_14': 0.00065, 'Armor_15': 0.00065001, 'Frame_09': 0.00064668}
+Frame_11 {'Armor_04': 0.00070743, 'Armor_13': 0.00064974, 'Armor_14': 0.00065, 'Armor_16': 0.00064996, 'Frame_09': 0.0006466}
+Combined M33 gun cover L {'pairs': 3, 'intervals': 267, 'queries': 148}
+Combined M33 gun cover R {'pairs': 3, 'intervals': 267, 'queries': 142}
+Combined M31 rear band {'pairs': 3, 'intervals': 1}
+Combined M29 head frame L {'pairs': 6, 'intervals': 6}
+Combined M30 take frame L {'pairs': 3, 'intervals': 1}
+Combined M30 reseat barrel L {'pairs': 3, 'intervals': 1}
+Combined M29 head frame R {'pairs': 6, 'intervals': 6}
+Combined M30 take frame R {'pairs': 3, 'intervals': 1}
+Combined M30 reseat barrel R {'pairs': 3, 'intervals': 1}
+Combined M29 inner crest {'pairs': 60, 'intervals': 155, 'queries': 90}
+Combined M28 F10 blade {'pairs': 2, 'intervals': 427, 'queries': 403}
+Combined M28 F11 blade {'pairs': 2, 'intervals': 427, 'queries': 403}
+Combined M29 visor {'pairs': 3, 'intervals': 975, 'queries': 1122}
+Combined M31 rear F04 {'pairs': 3, 'intervals': 1}
+Combined M31 rear F05 {'pairs': 3, 'intervals': 1}
+Combined M36 head +Z {'pairs': 222, 'intervals': 3}
+Combined M32 side panel L release {'pairs': 3, 'intervals': 1}
+Combined M32 side swing L {'pairs': 6, 'intervals': 8}
+Combined M32 side panel R release {'pairs': 3, 'intervals': 1}
+Combined M32 side swing R {'pairs': 6, 'intervals': 8}
+Combined M32 rear panel {'pairs': 3, 'intervals': 1}
+Combined M32 rear pivot {'pairs': 3, 'intervals': 1}
+Combined M30 barrel L outward {'pairs': 3, 'intervals': 3}
+Combined M30 barrel R outward {'pairs': 3, 'intervals': 3}
+Combined M36 installed door -RX {'pairs': 9, 'intervals': 3}
+Combined M36 installed seat -Y door open {'pairs': 18, 'intervals': 6}
+Combined M36 installed rotor L rotation {'pairs': 3, 'intervals': 1}
+Combined M36 installed rotor R rotation {'pairs': 3, 'intervals': 1}
+Combined M35 crest local -Y {'pairs': 15, 'intervals': 1893, 'queries': 2160}
+TOTAL Combined 29 Counter({'intervals': 4470, 'queries': 4468, 'pairs': 406}) 9.88 s

@@ -466,14 +466,17 @@ def _spine(base,refined):
                 line([pt-.405*guide,pt+.405*guide],.004,'white')
 
 
-def _link_pair(base,refined):
-    """Two four-window links swing between the two sets of support points."""
+def _link_pair(base,refined,fixture=False):
+    """Keep both pin stations fixed when the three-window links turn over."""
+    from placements import TRUSS
+    y,z=TRUSS['shoulder_yz']
+    ey,ez=TRUSS['ear_yz']
     for s,number in ((-1,24),(1,25)):
-        part(number,'Pivot_Truss')
-        origin=Vector((s*.507,.14,1.67+base))
+        part(number,'Pivot_Truss','Gauge' if fixture else '')
+        origin=Vector((s*.507,y,z+base))
         # The same rigid link is pivoted forward and up in the bust.
-        # Station .97 bears on the transverse axle of #23 in the helmet stand.
-        seat=Vector((s*.507,-.711,.178))
+        # The .97 pin seats in #05 beneath #23. On the bust it enters C22.
+        seat=Vector((s*.507,*TRUSS['foot_yz']))
         tip=origin+(seat-origin)/.97
         vec=(tip-origin).normalized()
         across=Vector((0,-vec.z,vec.y))
@@ -487,14 +490,31 @@ def _link_pair(base,refined):
             poly([a+v,b+v,b-v,a-v],out*.121,mat,.012)
         for sign in (-1,1):
             rail(xy(-.022,.164*sign),xy(1,.164*sign),.083,'gunmetal')
-        for i in range(4):
-            sg=1 if i%2==0 else -1
-            rail(xy(.169+i*.15,sg*.157),xy(.319+i*.15,-sg*.157),.062,'gunmetal')
+        if fixture:
+            for i in range(4):
+                sg=1 if i%2==0 else -1
+                rail(xy(.169+i*.15,sg*.157),xy(.319+i*.15,-sg*.157),.062,'gunmetal')
+        else:
+            # Two raking braces form the triangular end windows and one
+            # trapezoid. Leave the row of small ports on the outer rail.
+            rail(xy(.169,-.158),xy(.385,.157),.077,'gunmetal')
+            rail(xy(.551,.157),xy(.77,-.158),.077,'gunmetal')
+            poly([xy(.075,-.155),xy(.167,-.155),xy(.167,.155),
+                  xy(.075,.155)],out*.106,'gunmetal',.011)
+            p=Vector((s*.507,ey,ez+base))
+            rail(xy(-.004,-.112),p,.176,'gunmetal')
+            cyl(p-out*.123,p+out*.124,.104,'gunmetal',48,.008)
+            cyl(p-out*.176,p-out*.11,.066,'gunmetal',40,.006)
         for t in (.167,.77):
             rail(xy(t,-.166),xy(t,.166),.079,'steel')
         for t,r in ((.0,.216),(.914,.187)):
             p=xy(t)
             cyl(p-out*.147,p+out*.151,r,'gunmetal',8,.015)
+            if not fixture and t>0:
+                # Offset the raised hexagonal seat from the low dowel. The
+                # latter remains on the original A05/C22 line in both poses.
+                p=xy(.838)
+                cyl(p+out*.068,p+out*.152,.128,'gunmetal',6,.008)
             cyl(p+out*.15,p+out*.166,r*.642,'dark',24,.003)
             cyl(p+out*.165,p+out*.18,r*.442,'black',8,.007)
             if refined:
@@ -502,10 +522,10 @@ def _link_pair(base,refined):
         poly([xy(.78,-.19),xy(1,-.19),xy(1.077,-.049),
               xy(1.077,.089),xy(.956,.191),xy(.78,.191)],out*.115,'gunmetal',.016)
         # Moulded pin reaches inward to the internal sidewalls.
-        cyl(xy(.97,0,-.19),xy(.97,0,.08),.072,'steel')
+        cyl(xy(.97,0,-.19),xy(.97,0,.08),TRUSS['peg_radius'],'steel')
         if refined:
             _screw(xy(1.017,0,.124),out,.041)
-        if s < 0:
+        if s < 0 or fixture:
             continue  # 07 and 08 each have two identical, opposed instances.
         part(8,'Double_Clevis','L')
         cyl(xy(0,0,-.354),xy(0,0,.289),.086,'steel')

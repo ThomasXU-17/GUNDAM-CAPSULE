@@ -1,4 +1,4 @@
-# 打印任务索引 · 125 个零件
+# 打印任务索引 · 126 个零件
 
 点**零件编号**查找已有 Issue，点**步骤**查看装配方向。先与原作者分工，无人认领再[新建任务](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues/new?template=print-part.md)。接口任务的标题写全两侧 ID。进度记在 Issue，试验结果按[模板](Trial.md)留档。
 
@@ -25,7 +25,7 @@
 | [`Armor_02_C`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_02_C%22) | [A01](../assembly/Armor.md#A01) / [M24](../assembly/Combined.md#M24) | 0 / 0 | 0 / 0 | 0 / 0 | crown_cover |
 | [`Armor_03`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_03%22) | [A07](../assembly/Armor.md#A07) / [M33](../assembly/Combined.md#M33) | 0 / 0 | 0 / 0 | 0 / 0 | shrouds |
 | [`Armor_04`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_04%22) | [A07](../assembly/Armor.md#A07) / [M33](../assembly/Combined.md#M33) | 0 / 0 | 0 / 0 | 0 / 0 | shrouds |
-| [`Armor_05`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_05%22) | [A10](../assembly/Armor.md#A10) / [M02](../assembly/Combined.md#M02) | 0 / 0 | 0 / 0 | 0 / 0 | spine_lock, plinth_lock |
+| [`Armor_05`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_05%22) | [A10](../assembly/Armor.md#A10) / [M02](../assembly/Combined.md#M02) | 0 / 0 | 0 / 0 | 0 / 0 | spine_lock, stand_arm_seats, plinth_lock |
 | [`Armor_06_L`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_06_L%22) | [A04](../assembly/Armor.md#A04) / [M27](../assembly/Combined.md#M27) | 0 / 0 | 0 / 0 | 0 / 0 | eye_inserts |
 | [`Armor_06_R`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_06_R%22) | [A04](../assembly/Armor.md#A04) / [M27](../assembly/Combined.md#M27) | 0 / 0 | 0 / 0 | 0 / 0 | eye_inserts |
 | [`Armor_07_L`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_07_L%22) | [A14](../assembly/Armor.md#A14) / [M22](../assembly/Combined.md#M22) | 0 / 0 | 0 / 0 | 0 / 0 | shoulder, shoulder_spindle, collar_pin |
@@ -48,8 +48,8 @@
 | [`Armor_21`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_21%22) | [A03](../assembly/Armor.md#A03) / [M26](../assembly/Combined.md#M26) | 0 / 0 | 0 / 0 | 0 / 0 | mandible |
 | [`Armor_22`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_22%22) | [A05](../assembly/Armor.md#A05) / — | 0 / — | 0 / — | 0 / — | barrel_bridge, outer_brow |
 | [`Armor_23`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_23%22) | [A11](../assembly/Armor.md#A11) / [M12](../assembly/Combined.md#M12) | 0 / 0 | 0 / 0 | 0 / 0 | louvres, stand_deck, deck_arms |
-| [`Armor_24`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_24%22) | [A12](../assembly/Armor.md#A12) / [M04](../assembly/Combined.md#M04) | 0 / 0 | 0 / 0 | 0 / 0 | trunk_socket, angled_arms |
-| [`Armor_25`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_25%22) | [A12](../assembly/Armor.md#A12) / [M04](../assembly/Combined.md#M04) | 0 / 0 | 0 / 0 | 0 / 0 | trunk_socket, angled_arms |
+| [`Armor_24`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_24%22) | [A12](../assembly/Armor.md#A12) / [M04](../assembly/Combined.md#M04) | 0 / 0 | 0 / 0 | 0 / 0 | trunk_socket, stand_arm_seats, angled_arms |
+| [`Armor_25`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_25%22) | [A12](../assembly/Armor.md#A12) / [M04](../assembly/Combined.md#M04) | 0 / 0 | 0 / 0 | 0 / 0 | trunk_socket, stand_arm_seats, angled_arms |
 | [`Armor_26`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_26%22) | [A01](../assembly/Armor.md#A01) / [M24](../assembly/Combined.md#M24) | 0 / 0 | 0 / 0 | 0 / 0 | crown_spine, mandible, visor_lock, outer_brow, mask_pin, visor_key |
 | [`Armor_27`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_27%22) | [A15](../assembly/Armor.md#A15) / [M20](../assembly/Combined.md#M20) | 0 / 0 | 0 / 0 | 0 / 0 | collar_rails |
 | [`Armor_28`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Armor_28%22) | [A13](../assembly/Armor.md#A13) / [M13](../assembly/Combined.md#M13) | 0 / 0 | 0 / 0 | 0 / 0 | chest_hinge, louvres, chest_covers |
@@ -76,9 +76,9 @@
 | [`Frame_04`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Frame_04%22) | [F10](../assembly/Frame.md#F10) / [M31](../assembly/Combined.md#M31) | 0 / 0 | 0 / 0 | 0 / 0 | rear_frame, rear_cap |
 | [`Frame_05`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Frame_05%22) | [F10](../assembly/Frame.md#F10) / [M31](../assembly/Combined.md#M31) | 0 / 0 | 0 / 0 | 0 / 0 | rear_frame, rear_cap |
 | [`Frame_06`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Frame_06%22) | [F02](../assembly/Frame.md#F02) / [M12](../assembly/Combined.md#M12) | 0 / 0 | 0 / 0 | 0 / 0 | neck_housing |
-| [`Frame_07`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Frame_07%22) | [F08](../assembly/Frame.md#F08) / [M29](../assembly/Combined.md#M29) | 0 / 0 | 0 / 0 | 0 / 0 | cannon_surrounds, barrel_chassis, neck_guide, face_frame, rear_frame, inner_brow, inner_key, inner_chassis |
+| [`Frame_07`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Frame_07%22) | [F08](../assembly/Frame.md#F08) / [M29](../assembly/Combined.md#M29) | 0 / 0 | 0 / 0 | 0 / 0 | cannon_surrounds, barrel_chassis, neck_guide, face_frame, rear_frame, inner_brow, inner_key, rear_cap, inner_chassis |
 | [`Frame_07_Rim`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Frame_07_Rim%22) | [F08](../assembly/Frame.md#F08) / [M29](../assembly/Combined.md#M29) | 0 / 0 | 0 / 0 | 0 / 0 | cannon_surrounds |
-| [`Frame_08`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Frame_08%22) | [F08](../assembly/Frame.md#F08) / [M29](../assembly/Combined.md#M29) | 0 / 0 | 0 / 0 | 0 / 0 | cannon_surrounds, barrel_chassis, neck_guide, face_frame, rear_frame, inner_brow, inner_key, inner_chassis |
+| [`Frame_08`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Frame_08%22) | [F08](../assembly/Frame.md#F08) / [M29](../assembly/Combined.md#M29) | 0 / 0 | 0 / 0 | 0 / 0 | cannon_surrounds, barrel_chassis, neck_guide, face_frame, rear_frame, inner_brow, inner_key, rear_cap, inner_chassis |
 | [`Frame_08_Rim`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Frame_08_Rim%22) | [F08](../assembly/Frame.md#F08) / [M29](../assembly/Combined.md#M29) | 0 / 0 | 0 / 0 | 0 / 0 | cannon_surrounds |
 | [`Frame_09`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Frame_09%22) | [F07](../assembly/Frame.md#F07) / [M28](../assembly/Combined.md#M28) | 0 / 0 | 0 / 0 | 0 / 0 | inner_aerial, inner_key, stacked_crest |
 | [`Frame_10`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Frame_10%22) | [F07](../assembly/Frame.md#F07) / [M28](../assembly/Combined.md#M28) | 0 / 0 | 0 / 0 | 0 / 0 | inner_aerial |
@@ -102,18 +102,19 @@
 | [`Frame_21_L`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Frame_21_L%22) | [F05](../assembly/Frame.md#F05) / [M16](../assembly/Combined.md#M16) | 0 / 0 | 0 / 0 | 0 / 0 | stand_actuators, chest_actuators, pivot_foot |
 | [`Frame_21_R`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Frame_21_R%22) | [F05](../assembly/Frame.md#F05) / [M16](../assembly/Combined.md#M16) | 0 / 0 | 0 / 0 | 0 / 0 | stand_actuators, chest_actuators, pivot_foot |
 
-## Cockpit · 41 件
+## Cockpit · 42 件
 
 | 编号与 Issue | 步骤 | 开放边 | 排除岛 | 干涉对 | 登记接口 |
 | --- | --- | ---: | ---: | ---: | --- |
 | [`Cockpit_01`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Cockpit_01%22) | [C10](../assembly/Cockpit.md#C10) / [M05](../assembly/Combined.md#M05) | 0 / 0 | 0 / 0 | 0 / 0 | plinth_feet, landing_mount, plinth, plinth_rails, plinth_lock |
-| [`Cockpit_02_A`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Cockpit_02_A%22) | [C01](../assembly/Cockpit.md#C01) / [M07](../assembly/Combined.md#M07) | 0 / 0 | 0 / 0 | 0 / 0 | cockpit_walls, instruments, gunsight |
+| [`Cockpit_02_A`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Cockpit_02_A%22) | [C01](../assembly/Cockpit.md#C01) / [M07](../assembly/Combined.md#M07) | 0 / 0 | 0 / 0 | 0 / 0 | pilot_seat, cockpit_walls, instruments, gunsight |
 | [`Cockpit_02_B`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Cockpit_02_B%22) | [C02](../assembly/Cockpit.md#C02) / [M07](../assembly/Combined.md#M07) | 0 / 0 | 0 / 0 | 0 / 0 | instruments |
 | [`Cockpit_02_C`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Cockpit_02_C%22) | [C01](../assembly/Cockpit.md#C01) / [M08](../assembly/Combined.md#M08) | 0 / 0 | 0 / 0 | 0 / 0 | canopy_hinge, seat_guide, cockpit_walls, pipe_bearings, nose_hooks, lattice_actuators |
 | [`Cockpit_02_D`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Cockpit_02_D%22) | [C01](../assembly/Cockpit.md#C01) / [M08](../assembly/Combined.md#M08) | 0 / 0 | 0 / 0 | 0 / 0 | canopy_hinge, seat_guide, cockpit_walls, pipe_bearings, nose_hooks, lattice_actuators |
 | [`Cockpit_02_E`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Cockpit_02_E%22) | [C01](../assembly/Cockpit.md#C01) / — | 0 / — | 0 / — | 0 / — | canopy_hinge, canopy_lock |
 | [`Cockpit_02_F`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Cockpit_02_F%22) | — / [M07](../assembly/Combined.md#M07) | 0 / 0 | 0 / 0 | — / 0 | gunsight |
 | [`Cockpit_02_G`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Cockpit_02_G%22) | [C02](../assembly/Cockpit.md#C02) / [M07](../assembly/Combined.md#M07) | 0 / 0 | 0 / 0 | 0 / 0 | instruments |
+| [`Cockpit_02_H`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Cockpit_02_H%22) | [C01](../assembly/Cockpit.md#C01) / [M07](../assembly/Combined.md#M07) | 0 / 0 | 0 / 0 | 0 / 0 | pilot_seat |
 | [`Cockpit_03`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Cockpit_03%22) | [C08](../assembly/Cockpit.md#C08) / [M13](../assembly/Combined.md#M13) | 0 / 0 | 0 / 0 | 0 / 0 | pod_link, chest_covers |
 | [`Cockpit_04`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Cockpit_04%22) | [C07](../assembly/Cockpit.md#C07) / [M13](../assembly/Combined.md#M13) | 0 / 0 | 0 / 0 | 0 / 0 | pod_link, chest_covers |
 | [`Cockpit_05`](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/issues?q=is%3Aissue+in%3Atitle+%22Cockpit_05%22) | [C08](../assembly/Cockpit.md#C08) / [M15](../assembly/Combined.md#M15) | 0 / 0 | 0 / 0 | 0 / 0 | shield_upper, pod_link, neck_shields |

@@ -28,7 +28,7 @@ Frame,F09,7,装眉框,Frame_12,F08
 Frame,F10,8,装两侧后框,Frame_04 Frame_05,F09
 Frame,F11,8,装后盖,Frame_02,F10
 Frame,F12,9,头部沿颈座导槽插入,,F06 F11
-Cockpit,C01,1–2,清点并从预装舱取下瞄准镜,Cockpit_02_A Cockpit_02_C Cockpit_02_D Cockpit_02_E,
+Cockpit,C01,1–2,清点并从预装舱取下瞄准镜,Cockpit_02_A Cockpit_02_H Cockpit_02_C Cockpit_02_D Cockpit_02_E,
 Cockpit,C02,3–4,贴仪表贴纸并装回控制台,Cockpit_02_B Cockpit_02_G Cockpit_09,C01
 Cockpit,C03,4–5,装机首罩，先右后左扣入驾驶舱,Cockpit_22_R Cockpit_22_L Cockpit_18,C02
 Cockpit,C04,6,组装左右机身框架,Cockpit_26 Cockpit_28 Cockpit_25 Cockpit_27 Cockpit_08 Cockpit_07,
@@ -47,7 +47,7 @@ Combined,M03,5,拉开两臂，接红柱并转回侧缸,,M01 M02
 Combined,M04,6,装支臂和双耳接头,Armor_24 Armor_25 Armor_08_L Armor_08_R,M03
 Combined,M05,7,装底座、圆挡块及支座,Cockpit_01 Cockpit_13_L Cockpit_13_R Cockpit_19,
 Combined,M06,7,将躯干底脚装到底座,,M04 M05
-Combined,M07,8–9,复装瞄准镜、贴仪表并接回控制台,Cockpit_02_A Cockpit_02_F Cockpit_02_B Cockpit_02_G Cockpit_09,
+Combined,M07,8–9,复装瞄准镜、贴仪表并接回控制台,Cockpit_02_A Cockpit_02_H Cockpit_02_F Cockpit_02_B Cockpit_02_G Cockpit_09,
 Combined,M08,9–10,撤舱盖、换向侧壁、装后弯管并试锁,Cockpit_02_C Cockpit_02_D Cockpit_14,M07
 Combined,M09,11–12,两侧纵梁依次安装，连接驾驶舱与躯干,Cockpit_07 Cockpit_08,M06 M08
 Combined,M10,13,分别预装两侧格架、延伸段和连杆,Cockpit_25 Cockpit_26 Cockpit_27 Cockpit_28 Cockpit_29 Cockpit_30,

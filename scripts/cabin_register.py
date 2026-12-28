@@ -7,7 +7,7 @@ The pin radius, clearance and tapered support are digital design choices.
 All output remains in the one master datum shared by both display modes.
 """
 from solid_mesh import Manifold, np, solid
-from placements import cockpit, point
+from placements import cockpit, point, SIDE_LINK
 from retainers import stock
 
 
@@ -18,12 +18,13 @@ def _source(folder, key):
 
 def _pair(folder, sign, beam, actuator):
     # The two existing actuator ends are already indexed to the intake slot
-    # and the gold vane. Attach a journal at the centre of the outer roundel.
+    # and the gold vane. Keep the journal in the large hub, slightly above
+    # its new centre. The small off-axis eye has its own through hole.
     pose = cockpit("Combined")
     beam_pose, rod_pose = pose[beam], pose[actuator]
-    _, y, z = point(rod_pose, (sign * 2.102, 2.630, 2.830))
+    _, y, z = point(rod_pose, (sign * 2.102, *SIDE_LINK['rear_register_yz']))
     inside, outside = .883, .966
-    radius, clearance = .049, .0016
+    radius, clearance = SIDE_LINK['register_radius'], SIDE_LINK['register_clearance']
     face = outside + .008
 
     def cylinder(lo, hi, cy, cz, r, end_radius=None):
@@ -48,7 +49,7 @@ def _pair(folder, sign, beam, actuator):
 
     # Recess only the inboard face. The existing hub, rods and outboard
     # ornament keep their indexed paint. The tapered lead is part of the pin.
-    recess = cylinder(.70, face, y, z, .274)
+    recess = cylinder(.70, face, y, z, .347)
     pin = cylinder(inside, face + .015, y, z, radius)
     pin += cylinder(inside - .008, inside, y, z, radius - .006, radius)
     rod = _source(folder, actuator) - to_local(recess, rod_pose, 5)

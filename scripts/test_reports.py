@@ -189,6 +189,9 @@ class ReportTests(unittest.TestCase):
             self.assertEqual(feet,set(rec['ground'].split()))
             paths=supports({k:r['minus_z'].split() for k,r in parts.items()},feet)
             self.assertEqual(set(paths),ids)
+            if mode in ('Cockpit','Combined'):
+                pair={'Cockpit_07','Cockpit_08'} if mode=='Cockpit' else {'Cockpit_02_C','Cockpit_02_D'}
+                self.assertTrue(pair<=set(parts['Cockpit_14']['minus_z'].split()))
             self.assertEqual(max(map(len,paths.values()))-1,int(rec['max_links']))
             for k,r in parts.items():
                 self.assertEqual(tuple(r['down_to_base'].split()),paths[k])
@@ -220,7 +223,7 @@ class ReportTests(unittest.TestCase):
         from handoffs import EYE, relocation, snapshot, unpack
         proof=table('assembly/Transfers')
         self.assertEqual(Counter(r['mode'] for r in proof),{'Armor':12,'Frame':11,'Cockpit':15,'Combined':33})
-        self.assertEqual(sum(int(r['moved']) for r in proof),336)
+        self.assertEqual(sum(int(r['moved']) for r in proof),339)
         book=read('references/data/engineering/assembly/Guide.json')
         digest=table('assembly/GuideCheck')[0]['guide_sha256']
         visits=iter(proof)
@@ -315,7 +318,13 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(pins,{(j.mode,j.step,j.pin,frozenset((j.male,j.female))) for j in CATCHES})
         kinds={r['kind'] for r in tests}
         self.assertEqual(kinds,{'split_pin','flat_key','cross_pin','ball_socket',
-                                'rail_detent','stop','L_hook','transverse_pin'})
+                                'rail_detent','stop','L_hook','transverse_pin','seat_tab','lift_stop'})
+        self.assertEqual({(r['step'],r['moving'],r['fixed'],float(r['offset_BU']))
+                          for r in tests if r['kind']=='lift_stop'},
+                         {('F11','Frame_13','Frame_08',.016),('M24','Frame_13','Armor_02_A',.016)})
+        self.assertEqual({(r['step'],r['moving'],r['fixed'],float(r['offset_BU']))
+                          for r in tests if r['kind']=='seat_tab'},
+                         {(sid,'Cockpit_02_H','Cockpit_02_A',.175) for sid in ('C13','M07')})
         for r in tests:
             rec=travel[r['mode'],r['step'],r['travel']]
             gap=float(r['gap_after_release_BU_capped'])

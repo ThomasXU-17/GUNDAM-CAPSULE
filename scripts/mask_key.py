@@ -3,7 +3,7 @@ import math
 
 from mask_spine import POST, CHEEKS, Q
 from placements import head, at, turn
-from retainers import FIT
+from retainers import FIT, PINS
 from solid_mesh import Manifold, solid, np
 from motion_check import CACHE, checked_scan, RESERVE
 
@@ -67,18 +67,23 @@ def measure(mode):
     # In head coordinates these probes start in free air in front of each
     # opening. The two hits must bound a real web, not a dark painted plate.
     webs=[]
-    for h in (.792,1.075,1.385,1.554,1.695,1.937,2.315):
+    for h in (.792,1.075,1.554,1.937,2.315):
         hits=post.ray_cast((0.,-1.65,h),(0.,-1.05,h))
         require(len(hits)==2,f'Unexpected walls at z={h}')
         face,back=[p.position[1] for p in hits]
         require(face> -1.40 and back-face>.03,f'Inspect pocket or web at z={h}')
         webs.append(dict(z=h,front_y=face,rear_y=back,wall_BU=back-face))
     # K11 / V2 11340 shows two mouths below the visor. Sample their clear
-    # widths and heights from the air side. The blind round pilot is inferred.
+    # widths and heights from the air side. Neither old extra slit may remain.
+    for h in (1.385,1.695):
+        hits=post.ray_cast((0.,-1.65,h),(0.,-1.05,h))
+        require(len(hits)==2 and hits[0].position[1]<-1.47, f'Unexpected recess at {h}')
     z, radius, _ = Q['optics_bore']
-    bore = 2*(radius+FIT['bearing'])
+    bore = 2*(radius+FIT['bearing'])+.00016
+    neck = 2*(PINS['visor'].radius+FIT['bearing'])+.00016
     openings = {}
     for name, cy, cz, width, height in (
+            ('visor_neck', -1.450, 1.554, neck, .151),
             ('upper', -1.460, 1.075, .166, .081),
             ('lower_lip', -1.465, z-.007, .217, .194),
             ('lower_step', -1.434, z, .181, .152),
@@ -96,6 +101,12 @@ def measure(mode):
             span = ends[1]-ends[0]
             require(abs(span-target)<.00005, f'{mode} {name} span {span} at axis {axis}')
             spans.append(span)
+        if name in ('lower_pilot','visor_neck'):
+            # Four diagonals distinguish rectangles from the previous circles.
+            for sx in (-1,1):
+                for sz in (-1,1):
+                    end=centre+np.array((sx*.41*width,0.,sz*.41*height))
+                    require(not post.ray_cast(centre,end),f'{mode} round corner in {name}')
         openings[name] = dict(y=cy,z=cz,width_BU=spans[0],height_BU=spans[1])
     return dict(seats=result,central_samples=webs,openings=openings)
 

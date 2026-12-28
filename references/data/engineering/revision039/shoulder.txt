@@ -1,0 +1,36 @@
+Armor ['Armor_07_L', 'Armor_07_R']
+Armor_07_L {'Armor_11': 0.00094884, 'Armor_33': 0.00065}
+Armor_07_R {'Armor_11': 0.00094884, 'Armor_32': 0.00065}
+Armor A14 compress shoulder_root Armor_07_L {'pairs': 1, 'intervals': 15, 'queries': 15}
+Armor A16 compress shoulder_tip Armor_07_L {'pairs': 1, 'intervals': 31, 'queries': 31}
+Armor A14 compress shoulder_root Armor_07_R {'pairs': 1, 'intervals': 15, 'queries': 15}
+Armor A16 compress shoulder_tip Armor_07_R {'pairs': 1, 'intervals': 31, 'queries': 31}
+Armor A17 head +Z {'pairs': 58, 'intervals': 29}
+Armor A16 seat left collar {'pairs': 4, 'intervals': 176, 'queries': 128}
+Armor A16 lower collar {'pairs': 10, 'intervals': 219, 'queries': 90}
+Armor A16 seat right frame {'pairs': 4, 'intervals': 176, 'queries': 128}
+Armor A16 front bridge -Y {'pairs': 2, 'intervals': 1}
+Armor A14 pin L outward {'pairs': 10, 'intervals': 95, 'queries': 82}
+Armor A16 rail L off pin {'pairs': 1, 'intervals': 183, 'queries': 151}
+Armor A14 pin R outward {'pairs': 10, 'intervals': 95, 'queries': 82}
+Armor A16 rail R off pin {'pairs': 1, 'intervals': 183, 'queries': 151}
+TOTAL Armor 13 Counter({'intervals': 1249, 'queries': 904, 'pairs': 104}) 3.94 s
+Combined ['Armor_07_L', 'Armor_07_R']
+Armor_07_L {'Cockpit_08': 0.00064999, 'Frame_01_L': 0.00063794}
+Armor_07_R {'Cockpit_07': 0.00064999, 'Frame_01_R': 0.00063795}
+Combined M22 compress shoulder_tip Armor_07_L {'pairs': 1, 'intervals': 31, 'queries': 31}
+Combined M23 compress shoulder_root Armor_07_L {'pairs': 1, 'intervals': 31, 'queries': 31}
+Combined M22 compress shoulder_tip Armor_07_R {'pairs': 1, 'intervals': 31, 'queries': 31}
+Combined M23 compress shoulder_root Armor_07_R {'pairs': 1, 'intervals': 31, 'queries': 31}
+Combined M36 head +Z {'pairs': 80, 'intervals': 40}
+Combined M36 installed door -RX {'pairs': 6, 'intervals': 3}
+Combined M36 installed seat -Y door open {'pairs': 12, 'intervals': 8}
+Combined M23 shoulder L outward {'pairs': 70, 'intervals': 315, 'queries': 294}
+Combined M22 rotor L outward {'pairs': 1, 'intervals': 289, 'queries': 255}
+Combined M23 rotor L rotation {'pairs': 2, 'intervals': 8191, 'queries': 7936}
+Combined M36 installed rotor L rotation {'pairs': 2, 'intervals': 8191, 'queries': 7936}
+Combined M23 shoulder R outward {'pairs': 70, 'intervals': 315, 'queries': 296}
+Combined M22 rotor R outward {'pairs': 1, 'intervals': 289, 'queries': 255}
+Combined M23 rotor R rotation {'pairs': 2, 'intervals': 8191, 'queries': 7936}
+Combined M36 installed rotor R rotation {'pairs': 2, 'intervals': 8191, 'queries': 7936}
+TOTAL Combined 15 Counter({'intervals': 34147, 'queries': 32968, 'pairs': 252}) 234.48 s

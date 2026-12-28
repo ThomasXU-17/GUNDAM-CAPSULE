@@ -15,7 +15,8 @@ from dimensions import resolve
 from print_build import trial_stl
 from trial_layouts import read_stl, correspondence, reassemble
 from placements import MODEL, canonical
-from solid_mesh import ROOT, np, solid
+from solid_mesh import ROOT, np, solid, self_hits
+from solid_check import check_mesh
 
 
 def read(path):
@@ -67,21 +68,44 @@ def inputs(root,cache):
     return library,definitions,masters['meshes'],use
 
 
+def nominal_stl(key,source,triangles,scale):
+    """Use one rigid file frame per master. Never heal rounded STL triangles."""
+    vertices=source.astype(float)
+    body=solid(vertices,triangles)
+    origin=np.zeros(3)
+    try:
+        data,bounds=trial_stl(body,scale)
+    except ValueError:
+        # A thin landing can cross its neighbour only after float32 mm
+        # quantization (e.g. Cockpit_26 at original scale). Check the source
+        # first. Retry once in a corner frame, with every STL gate intact.
+        rounded=(vertices*scale).astype('<f4').astype(float)
+        if not len(self_hits(rounded,triangles)):
+            raise
+        check_mesh(key,vertices,triangles,round_world=False)
+        origin=vertices.min(axis=0)
+        data,bounds=trial_stl(body.translate(-origin),scale)
+    return data,bounds,origin,body.volume()
+
+
 def trial(root,cache,folder,spec):
     library,instances,masters,use=inputs(root,cache)
     rows=[]
     local={}
+    origins={}
     for key in sorted(instances):
         mode=key.split('_')[0]
         with np.load(cache/mode/(key+'.npz')) as ar:
             source,triangles=ar['local_xyz'],ar['triangles']
-            b=solid(source,triangles)
-        data,bounds=trial_stl(b,spec.mm_per_bu)
+        data,bounds,origin,volume=nominal_stl(key,source,triangles,spec.mm_per_bu)
+        if np.any(origin):
+            origins[key]=origin.tolist()
+            print(key,'STL origin in master BU',origins[key],flush=True)
         path=folder/(key+'.trial.stl')
         path.write_bytes(data)
         body,v,f=read_stl(key,path.read_bytes(),masters[key]['faces'])
-        local[key]=(v,f,correspondence(key,source,triangles,v,f,spec.mm_per_bu))
-        if abs(body.volume()/(b.volume()*spec.mm_per_bu**3)-1.)>1.e-4:
+        local[key]=(v,f,correspondence(key,source-origin,triangles,v,f,spec.mm_per_bu))
+        if abs(body.volume()/(volume*spec.mm_per_bu**3)-1.)>1.e-4:
             raise ValueError(f'{key}: volume changed during STL serialization')
         rows.append(dict(geometry_id=key,quantity=len(instances[key]),
                          **{mode:amounts[key] for mode,amounts in use.items()},
@@ -92,11 +116,11 @@ def trial(root,cache,folder,spec):
         writer=csv.DictWriter(stream,list(rows[0]),lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
-    checks=reassemble(cache,folder,masters,spec.mm_per_bu,local,library)
+    checks=reassemble(cache,folder,masters,spec.mm_per_bu,local,library,origins)
     if any(checks[m]['installed']!=sum(use[m].values()) for m in MODEL['modes']):
         raise ValueError('Inconsistent assembly counts')
     summary=dict(assembly_sha256=digest(folder/'Assembly.json'),assemblies=checks,
-                 library_sha256=library,size=spec.size,process=spec.process,mm_per_bu=spec.mm_per_bu,
+                 library_sha256=library,stl_origins_local_BU=origins,size=spec.size,process=spec.process,mm_per_bu=spec.mm_per_bu,
                  files=len(rows),quantity=sum(r['quantity'] for r in rows),
                  installed={mode:sum(usage.values()) for mode,usage in use.items()},
                  distinct_files={mode:len(usage) for mode,usage in use.items()},

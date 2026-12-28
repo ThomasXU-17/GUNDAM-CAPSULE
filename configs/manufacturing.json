@@ -209,6 +209,13 @@
       ],
       "overrides_mm": {}
     },
+    "pilot_seat": {
+      "modes": ["Cockpit", "Combined"],
+      "pairs": [
+        ["Cockpit_02_A", "Cockpit_02_H"]
+      ],
+      "overrides_mm": {}
+    },
     "seat_guide": {
       "modes": ["Combined"],
       "pairs": [
@@ -344,6 +351,14 @@
       ],
       "overrides_mm": {}
     },
+    "stand_arm_seats": {
+      "modes": ["Armor"],
+      "pairs": [
+        ["Armor_05", "Armor_24"],
+        ["Armor_05", "Armor_25"]
+      ],
+      "overrides_mm": {}
+    },
     "angled_arms": {
       "modes": ["Armor", "Combined"],
       "pairs": [
@@ -459,7 +474,9 @@
       "modes": ["Frame"],
       "pairs": [
         ["Frame_02", "Frame_04"],
-        ["Frame_02", "Frame_05"]
+        ["Frame_02", "Frame_05"],
+        ["Frame_02", "Frame_07"],
+        ["Frame_02", "Frame_08"]
       ],
       "overrides_mm": {}
     },

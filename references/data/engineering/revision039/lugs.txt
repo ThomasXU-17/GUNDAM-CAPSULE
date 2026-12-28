@@ -1,0 +1,107 @@
+Frame ['Frame_19', 'Frame_20', 'Frame_21_Foot_L', 'Frame_21_Foot_R', 'Frame_21_L', 'Frame_21_R']
+Frame_19 {'Frame_03_C': 0.00147344, 'Frame_17_Front_L': 0.00066536}
+Frame_20 {'Frame_03_B': 0.00147346, 'Frame_17_Front_R': 0.00066035}
+Frame_21_Foot_L {'Frame_01_L': 0.00064642, 'Frame_21_L': 0.00153539}
+Frame_21_Foot_R {'Frame_01_R': 0.00064643, 'Frame_21_R': 0.00153539}
+Frame_21_L {'Frame_17_Rear_L': 0.00075624, 'Frame_21_Foot_L': 0.00153539}
+Frame_21_R {'Frame_17_Rear_R': 0.00075556, 'Frame_21_Foot_R': 0.00153539}
+Frame F06 front end L {'pairs': 1, 'intervals': 239, 'queries': 177}
+Frame F06 front end R {'pairs': 1, 'intervals': 239, 'queries': 177}
+Frame F06 seat saddle {'pairs': 66, 'intervals': 422, 'queries': 604}
+Frame F06 swing pair L {'pairs': 27, 'intervals': 258, 'queries': 322}
+Frame F06 swing pair R {'pairs': 27, 'intervals': 258, 'queries': 322}
+Frame F05 heel tilt L {'pairs': 1, 'intervals': 255, 'queries': 240}
+Frame F05 heel slot L {'pairs': 1, 'intervals': 207, 'queries': 184}
+Frame F05 heel tilt R {'pairs': 1, 'intervals': 255, 'queries': 240}
+Frame F05 heel slot R {'pairs': 1, 'intervals': 207, 'queries': 184}
+Frame F05 compress support_foot Frame_21_Foot_L {'pairs': 1, 'intervals': 15, 'queries': 15}
+Frame F05 compress support_foot Frame_21_Foot_R {'pairs': 1, 'intervals': 15, 'queries': 15}
+Frame F12 head +Z {'pairs': 78, 'intervals': 13}
+Frame F05 tube 19 off 17_Front L {'pairs': 12, 'intervals': 1485, 'queries': 1429}
+Frame F05 tube 21_L off 17_Rear L {'pairs': 24, 'intervals': 1801, 'queries': 1735}
+Frame F05 foot disk L -Z {'pairs': 1, 'intervals': 153, 'queries': 136}
+Frame F05 tube 20 off 17_Front R {'pairs': 12, 'intervals': 1485, 'queries': 1429}
+Frame F05 tube 21_R off 17_Rear R {'pairs': 24, 'intervals': 1801, 'queries': 1735}
+Frame F05 foot disk R -Z {'pairs': 1, 'intervals': 153, 'queries': 136}
+TOTAL Frame 18 Counter({'intervals': 9261, 'queries': 9080, 'pairs': 280}) 284.05 s
+Combined ['Frame_19', 'Frame_20', 'Frame_21_Foot_L', 'Frame_21_Foot_R', 'Frame_21_L', 'Frame_21_R']
+Frame_19 {'Cockpit_08': 0.00147236, 'Frame_17_Front_L': 0.00066536}
+Frame_20 {'Cockpit_07': 0.00147236, 'Frame_17_Front_R': 0.00066035}
+Frame_21_Foot_L {'Cockpit_01': 0.00154807, 'Frame_21_L': 0.0015364}
+Frame_21_Foot_R {'Cockpit_01': 0.00154809, 'Frame_21_R': 0.0015364}
+Frame_21_L {'Frame_16_L': 0.00069923, 'Frame_21_Foot_L': 0.0015364}
+Frame_21_R {'Frame_16_R': 0.00069923, 'Frame_21_Foot_R': 0.0015364}
+Combined M19 front end L {'pairs': 1, 'intervals': 427, 'queries': 364}
+Combined M19 front end R {'pairs': 1, 'intervals': 427, 'queries': 364}
+Combined M18 seat saddle {'pairs': 20, 'intervals': 5}
+Combined M19 access flap L {'pairs': 12, 'intervals': 134, 'queries': 64}
+Combined M19 align rod rear L {'pairs': 5, 'intervals': 1}
+Combined M19 feed sleeve rear L {'pairs': 5, 'intervals': 1}
+Combined M19 swing pair rear L {'pairs': 10, 'intervals': 2}
+Combined M19 align rod front L {'pairs': 5, 'intervals': 1}
+Combined M19 feed sleeve front L {'pairs': 63, 'intervals': 1833, 'queries': 2035}
+Combined M19 swing pair front L {'pairs': 67, 'intervals': 242, 'queries': 394}
+Combined M19 access flap R {'pairs': 12, 'intervals': 134, 'queries': 64}
+Combined M19 align rod rear R {'pairs': 5, 'intervals': 1}
+Combined M19 feed sleeve rear R {'pairs': 5, 'intervals': 1}
+Combined M19 swing pair rear R {'pairs': 10, 'intervals': 2}
+Combined M19 align rod front R {'pairs': 5, 'intervals': 1}
+Combined M19 feed sleeve front R {'pairs': 63, 'intervals': 1833, 'queries': 2037}
+Combined M19 swing pair front R {'pairs': 67, 'intervals': 242, 'queries': 394}
+Combined M16 heel tilt L {'pairs': 1, 'intervals': 255, 'queries': 224}
+Combined M16 heel slot L {'pairs': 1, 'intervals': 217, 'queries': 189}
+Combined M16 top coupling L {'pairs': 106, 'intervals': 155, 'queries': 74}
+Combined M16 brace rod L {'pairs': 2, 'intervals': 1}
+Combined M16 brace case L {'pairs': 52, 'intervals': 63, 'queries': 32}
+Combined M16 brace foot L {'pairs': 52, 'intervals': 67, 'queries': 52}
+Combined M16 shorten L {'pairs': 1, 'intervals': 255, 'queries': 240}
+Combined M16 extend heel L {'pairs': 1, 'intervals': 127, 'queries': 120}
+Combined M16 heel tilt R {'pairs': 1, 'intervals': 255, 'queries': 224}
+Combined M16 heel slot R {'pairs': 1, 'intervals': 217, 'queries': 189}
+Combined M16 top coupling R {'pairs': 106, 'intervals': 155, 'queries': 74}
+Combined M16 brace rod R {'pairs': 2, 'intervals': 1}
+Combined M16 brace case R {'pairs': 52, 'intervals': 63, 'queries': 32}
+Combined M16 brace foot R {'pairs': 52, 'intervals': 67, 'queries': 52}
+Combined M16 shorten R {'pairs': 1, 'intervals': 255, 'queries': 240}
+Combined M16 extend heel R {'pairs': 1, 'intervals': 127, 'queries': 120}
+Combined M16 compress support_foot Frame_21_Foot_L {'pairs': 1, 'intervals': 7, 'queries': 7}
+Combined M16 foot push Frame_21_Foot_L {'pairs': 1, 'intervals': 89, 'queries': 63}
+Combined M16 compress support_foot Frame_21_Foot_R {'pairs': 1, 'intervals': 7, 'queries': 7}
+Combined M16 foot push Frame_21_Foot_R {'pairs': 1, 'intervals': 89, 'queries': 63}
+Combined M36 head +Z {'pairs': 240, 'intervals': 40}
+Combined M21 close left frame {'pairs': 12, 'intervals': 92, 'queries': 42}
+Combined M21 lower half frame {'pairs': 24, 'intervals': 118, 'queries': 49}
+Combined M21 seat right frame {'pairs': 24, 'intervals': 96, 'queries': 46}
+Combined M16 tube 21_L off 16 L {'pairs': 1, 'intervals': 817, 'queries': 771}
+Combined M19 tube 19 off 17_Front L {'pairs': 1, 'intervals': 1827, 'queries': 1766}
+Combined M16 tube 21_R off 16 R {'pairs': 1, 'intervals': 817, 'queries': 771}
+Combined M19 tube 20 off 17_Front R {'pairs': 1, 'intervals': 1827, 'queries': 1766}
+Combined M36 installed door -RX {'pairs': 18, 'intervals': 5}
+Combined M36 installed seat -Y door open {'pairs': 36, 'intervals': 24}
+Combined M23 shoulder L outward {'pairs': 12, 'intervals': 6}
+Combined M23 rotor L rotation {'pairs': 6, 'intervals': 31}
+Combined M36 installed rotor L rotation {'pairs': 6, 'intervals': 31}
+Combined M23 shoulder R outward {'pairs': 12, 'intervals': 6}
+Combined M23 rotor R rotation {'pairs': 6, 'intervals': 31}
+Combined M36 installed rotor R rotation {'pairs': 6, 'intervals': 31}
+TOTAL Combined 53 Counter({'intervals': 13558, 'queries': 12929, 'pairs': 1198}) 319.47 s
+Frame 37 installed; Counter()
+{'mode': 'Frame', 'rod': 'Frame_17_Front_L', 'cylinder': 'Frame_19', 'bearing': 'Frame_03_C', 'min_insertion_mm': '13.73806902', 'min_bottom_clearance_mm': '9.609660188', 'min_pin_engagement_mm': '3.787766661', 'bearing_bands': 1, 'float_low_mm': '-0.08919109257', 'float_high_mm': '0.09312051534'}
+{'mode': 'Frame', 'rod': 'Frame_17_Front_R', 'cylinder': 'Frame_20', 'bearing': 'Frame_03_B', 'min_insertion_mm': '13.73806901', 'min_bottom_clearance_mm': '9.609660187', 'min_pin_engagement_mm': '3.78776673', 'bearing_bands': 1, 'float_low_mm': '-0.09312051534', 'float_high_mm': '0.08919109257'}
+{'mode': 'Frame', 'rod': 'Frame_17_Rear_L', 'cylinder': 'Frame_21_L', 'bearing': 'Frame_21_Foot_L', 'min_insertion_mm': '17.20290748', 'min_bottom_clearance_mm': '3.720869379', 'min_pin_engagement_mm': '0.9695744941', 'bearing_bands': 2, 'float_low_mm': '-0.01409050358', 'float_high_mm': '0.04862827961'}
+{'mode': 'Frame', 'rod': 'Frame_17_Rear_R', 'cylinder': 'Frame_21_R', 'bearing': 'Frame_21_Foot_R', 'min_insertion_mm': '17.20290768', 'min_bottom_clearance_mm': '3.720868787', 'min_pin_engagement_mm': '0.9695744163', 'bearing_bands': 2, 'float_low_mm': '-0.01409050358', 'float_high_mm': '0.04862827961'}
+Frame Frame_21_L Z [-1.3199999  0.093    ] chord [[-0.230057, 0.077091]] foot unkey angle 29.8062251
+Frame Frame_17_Rear_L Z [-1.9415588 -0.4465588] chord [[-1.928482, -1.738636], [-1.669042, -0.446559]] foot unkey angle 29.8062251
+Frame Frame_21_Foot_L Z [-0.1386708  0.3608922] chord [[0.103897, 0.240057]] foot unkey angle 29.8062251
+21 shaft gap BU 0.0007561788844201184
+TOTAL Frame ±6.45° 71 Counter({'queries': 2592, 'intervals': 2059})
+Combined 114 installed; Counter()
+{'mode': 'Combined', 'rod': 'Frame_17_Front_L', 'cylinder': 'Frame_19', 'bearing': 'Cockpit_08', 'min_insertion_mm': '17.21747039', 'min_bottom_clearance_mm': '5.996242166', 'min_pin_engagement_mm': '3.419193825', 'bearing_bands': 1, 'float_low_mm': '-0.2691186127', 'float_high_mm': '0.2733244544'}
+{'mode': 'Combined', 'rod': 'Frame_17_Front_R', 'cylinder': 'Frame_20', 'bearing': 'Cockpit_07', 'min_insertion_mm': '17.21747039', 'min_bottom_clearance_mm': '5.996242167', 'min_pin_engagement_mm': '3.419122629', 'bearing_bands': 1, 'float_low_mm': '-0.2733244544', 'float_high_mm': '0.2691186127'}
+{'mode': 'Combined', 'rod': 'Frame_17_Rear_L', 'cylinder': 'Frame_18_L', 'bearing': 'Frame_03_C', 'min_insertion_mm': '13.51411741', 'min_bottom_clearance_mm': '7.251453099', 'min_pin_engagement_mm': '2.778966223', 'bearing_bands': 1, 'float_low_mm': '-0.1717434134', 'float_high_mm': '0.1823173395'}
+{'mode': 'Combined', 'rod': 'Frame_17_Rear_R', 'cylinder': 'Frame_18_R', 'bearing': 'Frame_03_B', 'min_insertion_mm': '13.51411679', 'min_bottom_clearance_mm': '7.251453361', 'min_pin_engagement_mm': '2.779120928', 'bearing_bands': 1, 'float_low_mm': '-0.1717434134', 'float_high_mm': '0.1823173395'}
+Combined Frame_21_L Z [-1.3199999  0.093    ] chord [[-0.230057, 0.077091]] foot unkey angle 47.0433545
+Combined Frame_16_L Z [-2.1875356 -0.9355357] chord [[-2.175272, -0.935536]] foot unkey angle 47.0433545
+Combined Frame_21_Foot_L Z [-0.1389116  0.3052536] chord [[0.103883, 0.138595]] foot unkey angle 47.0433545
+21 shaft gap BU 0.0006991246785958777
+TOTAL Combined ±6.45° 225 Counter({'queries': 2776, 'intervals': 2088})

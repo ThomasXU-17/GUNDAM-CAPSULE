@@ -1,0 +1,85 @@
+Armor ['Armor_19', 'Armor_20', 'Armor_26']
+Armor_19 {'Armor_01_R': 0.00063882, 'Armor_21': 0.00139999}
+Armor_20 {'Armor_01_L': 0.0006386, 'Armor_21': 0.00139999}
+Armor_26 {'Armor_02_A': 0.00063167, 'Armor_02_A_R': 0.00063181, 'Armor_02_C': 0.00064458, 'Armor_17': 0.00163, 'Armor_18': 0.00139999, 'Armor_21': 0.00064999, 'Armor_22': 0.00064999}
+Armor 47 installed; Counter()
+Armor A01 camera cap {'pairs': 1, 'intervals': 133, 'queries': 89}
+Armor A01 crown hinge {'pairs': 1, 'intervals': 209, 'queries': 97}
+Armor A01 lift crown {'pairs': 1, 'intervals': 1}
+Armor A01 crown bearing L {'pairs': 1, 'intervals': 401, 'queries': 383}
+Armor A07 gun cover L {'pairs': 3, 'intervals': 3}
+Armor A01 crown bearing R {'pairs': 1, 'intervals': 401, 'queries': 383}
+Armor A07 gun cover R {'pairs': 3, 'intervals': 3}
+Armor A02 carrier {'pairs': 1, 'intervals': 1}
+Armor A03 cheek yoke {'pairs': 25, 'intervals': 261, 'queries': 176}
+Armor A04 optics {'pairs': 9, 'intervals': 159, 'queries': 84}
+Armor A02 rear band {'pairs': 1, 'intervals': 1}
+Armor A04 compress visor Armor_17 {'pairs': 1, 'intervals': 7, 'queries': 7}
+Armor A17 head +Z {'pairs': 54, 'intervals': 99, 'queries': 38}
+Armor A04 chin hinge {'pairs': 3, 'intervals': 2047, 'queries': 2304}
+Armor A03 jaw clip {'pairs': 3, 'intervals': 559, 'queries': 571}
+Armor A04 cheek L {'pairs': 18, 'intervals': 1023, 'queries': 1152}
+Armor A03 fit cheek L {'pairs': 1, 'intervals': 241, 'queries': 210}
+Armor A04 cheek R {'pairs': 18, 'intervals': 1023, 'queries': 1152}
+Armor A03 fit cheek R {'pairs': 1, 'intervals': 241, 'queries': 210}
+Armor A06 side panel L release {'pairs': 3, 'intervals': 1}
+Armor A06 side swing L {'pairs': 6, 'intervals': 552, 'queries': 342}
+Armor A06 side panel R release {'pairs': 3, 'intervals': 1}
+Armor A06 side swing R {'pairs': 6, 'intervals': 552, 'queries': 342}
+Armor A02 rear panel {'pairs': 1, 'intervals': 1}
+Armor A02 rear pivot {'pairs': 1, 'intervals': 1}
+Armor A05 brow local -Y {'pairs': 3, 'intervals': 211, 'queries': 148}
+Armor A09 crest local -Y {'pairs': 15, 'intervals': 89, 'queries': 35}
+Armor A05 barrel L outward {'pairs': 3, 'intervals': 1}
+Armor A05 barrel R outward {'pairs': 3, 'intervals': 1}
+TOTAL Armor 29 Counter({'intervals': 8223, 'queries': 7723, 'pairs': 190}) 25.36 s
+Combined ['Armor_19', 'Armor_20', 'Armor_26']
+Armor_19 {'Armor_01_R': 0.00063882, 'Armor_21': 0.00139999, 'Frame_07': 0.00050958, 'Frame_14': 0.000646}
+Armor_20 {'Armor_01_L': 0.0006386, 'Armor_21': 0.00139999, 'Frame_08': 0.00050363, 'Frame_14': 0.00064602}
+Armor_26 {'Armor_02_A': 0.00063167, 'Armor_02_A_R': 0.00063181, 'Armor_02_C': 0.00064458, 'Armor_17': 0.00163, 'Armor_18': 0.00139999, 'Armor_21': 0.00064999, 'Frame_07': 0.00065002, 'Frame_08': 0.00064707, 'Frame_09': 0.00064996, 'Frame_12': 0.00065, 'Frame_14': 0.00063306}
+Combined 113 installed; Counter()
+Combined M24 camera cap {'pairs': 1, 'intervals': 131, 'queries': 88}
+Combined M24 crown hinge {'pairs': 1, 'intervals': 257, 'queries': 120}
+Combined M24 lift crown {'pairs': 1, 'intervals': 1}
+Combined M24 crown bearing L {'pairs': 1, 'intervals': 401, 'queries': 383}
+Combined M33 gun cover L {'pairs': 3, 'intervals': 3}
+Combined M24 crown bearing R {'pairs': 1, 'intervals': 401, 'queries': 383}
+Combined M33 gun cover R {'pairs': 3, 'intervals': 3}
+Combined M25 carrier {'pairs': 1, 'intervals': 1}
+Combined M26 cheek yoke {'pairs': 23, 'intervals': 401, 'queries': 298}
+Combined M26 inner face {'pairs': 3, 'intervals': 3253, 'queries': 5240}
+Combined M31 rear band {'pairs': 3, 'intervals': 1}
+Combined M27 optics {'pairs': 9, 'intervals': 173, 'queries': 111}
+Combined M29 head frame L {'pairs': 6, 'intervals': 578, 'queries': 772}
+Combined M30 take frame L {'pairs': 3, 'intervals': 1}
+Combined M30 reseat barrel L {'pairs': 3, 'intervals': 1}
+Combined M29 head frame R {'pairs': 6, 'intervals': 578, 'queries': 772}
+Combined M30 take frame R {'pairs': 3, 'intervals': 1}
+Combined M30 reseat barrel R {'pairs': 3, 'intervals': 1}
+Combined M24 top sensor {'pairs': 1, 'intervals': 89, 'queries': 41}
+Combined M29 inner crest {'pairs': 9, 'intervals': 53, 'queries': 36}
+Combined M29 visor {'pairs': 3, 'intervals': 237, 'queries': 159}
+Combined M31 rear F04 {'pairs': 3, 'intervals': 1}
+Combined M31 rear F05 {'pairs': 3, 'intervals': 1}
+Combined M27 compress visor Armor_17 {'pairs': 1, 'intervals': 7, 'queries': 7}
+Combined M36 head +Z {'pairs': 219, 'intervals': 333, 'queries': 226}
+Combined M27 chin hinge {'pairs': 3, 'intervals': 2047, 'queries': 2304}
+Combined M25 jaw clip {'pairs': 1, 'intervals': 557, 'queries': 539}
+Combined M27 cheek L {'pairs': 17, 'intervals': 2047, 'queries': 3072}
+Combined M26 fit cheek L {'pairs': 1, 'intervals': 241, 'queries': 210}
+Combined M27 cheek R {'pairs': 17, 'intervals': 2047, 'queries': 3072}
+Combined M26 fit cheek R {'pairs': 1, 'intervals': 241, 'queries': 210}
+Combined M32 side panel L release {'pairs': 3, 'intervals': 1}
+Combined M32 side swing L {'pairs': 6, 'intervals': 554, 'queries': 343}
+Combined M32 side panel R release {'pairs': 3, 'intervals': 1}
+Combined M32 side swing R {'pairs': 6, 'intervals': 554, 'queries': 343}
+Combined M32 rear panel {'pairs': 3, 'intervals': 1}
+Combined M32 rear pivot {'pairs': 3, 'intervals': 1}
+Combined M30 barrel L outward {'pairs': 3, 'intervals': 1}
+Combined M30 barrel R outward {'pairs': 3, 'intervals': 1}
+Combined M36 installed door -RX {'pairs': 9, 'intervals': 5}
+Combined M36 installed seat -Y door open {'pairs': 15, 'intervals': 5}
+Combined M36 installed rotor L rotation {'pairs': 3, 'intervals': 3}
+Combined M36 installed rotor R rotation {'pairs': 3, 'intervals': 3}
+Combined M35 crest local -Y {'pairs': 15, 'intervals': 93, 'queries': 39}
+TOTAL Combined 44 Counter({'queries': 18768, 'intervals': 15310, 'pairs': 428}) 82.73 s

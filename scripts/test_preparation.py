@@ -71,7 +71,7 @@ class Preparation(unittest.TestCase):
             self.assertEqual(digest(ROOT/name),sha,name)
         sha=digest(OUT/'Guide.json')
         rows=read_table('Access')
-        self.assertEqual(Counter(r['chapter']=='manual' for r in rows),{True:246,False:43})
+        self.assertEqual(Counter(r['chapter']=='manual' for r in rows),{True:246,False:45})
         self.assertEqual({r['guide_sha256'] for r in rows},{sha})
         rings = [r for r in rows if r['chapter']=='surround']
         self.assertEqual(len(rings),4)
@@ -103,11 +103,11 @@ class Preparation(unittest.TestCase):
         result=extend(rows,self.guide)
         self.assertEqual(result,self.data['access'])
         self.assertEqual({m:len(t) for m,t in result.items()},
-                         {'Armor':19,'Frame':13,'Cockpit':11,'Combined':59})
+                         {'Armor':19,'Frame':12,'Cockpit':11,'Combined':58})
         count=Counter(e['before'] for b in result.values() for e in b.values())
-        self.assertEqual(count,{True:91,False:11})
+        self.assertEqual(count,{True:89,False:11})
         for m,key,axis,before in [('Armor','A03.3',5,True),('Combined','M26.3',5,True),
-                                  ('Cockpit','C01.2',4,False),('Combined','M07.4',4,True),
+                                  ('Cockpit','C01.2',4,False),('Combined','M07.8',4,True),
                                   ('Frame','F01.2',2,False)]:
             item=result[m][key]
             self.assertEqual(item['before'],before)
@@ -118,13 +118,35 @@ class Preparation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Recheck approach groups'):
             extend(rows,self.guide)
 
+    def test_pilot_and_parked_sight(self):
+        c,=self.data['modes']['Cockpit']
+        m=next(p for p in self.data['modes']['Combined'] if p['id']=='M07')
+        for p in (m,c):
+            self.assertEqual([a['runs'][0]['path'] for a in p['actions'][:2]],['pilot lift','pilot tilt'])
+            self.assertIn('Cockpit_02_H',p['done'])
+            self.assertFalse(p['actions'][0]['mates'])
+            self.assertTrue(any({x['a'],x['b']}=={'Cockpit_02_H','Cockpit_02_A'}
+                                for x in p['actions'][1]['mates']))
+        reach,lower=c['actions'][-3:-1]
+        leg=self.data['access']['Cockpit']['C01.2']['leg']
+        r,=leg['runs']
+        self.assertEqual(reach['runs'],[dict(r,start=r['stop'],stop=r['start'])])
+        self.assertEqual(reach['label'],leg['reverse'])
+        self.assertFalse(reach['mates'])
+        self.assertEqual(lower['runs'][0]['path'],'remove sight')
+        for p in c['actions'][:-3]:
+            for end in ('start','stop'):
+                np.testing.assert_allclose(snapshot(p,end)['Cockpit_02_F'],
+                                           snapshot(leg,'stop')['Cockpit_02_F'],atol=2.e-8,rtol=0)
+        self.assertNotIn('Cockpit_02_F',m['done'])
+
     def test_packets_hand_over_exact_pose(self):
-        sizes={'A01':(4,4),'A02':(7,8),'F01':(6,5),'C01':(7,7),
-               'M01':(6,5),'M07':(6,6),'M24':(4,4),'M25':(7,8)}
+        sizes={'A01':(4,4),'A02':(7,8),'F01':(6,5),'C01':(8,10),
+               'M01':(6,5),'M07':(7,8),'M24':(4,4),'M25':(7,8)}
         records=read_table('Preparation')
-        self.assertEqual(len(records),47)
-        self.assertEqual(sum(int(r['pairs']) for r in records),63)
-        self.assertEqual(sum(r['pairs']!='0' for r in records),45)
+        self.assertEqual(len(records),52)
+        self.assertEqual(sum(int(r['pairs']) for r in records),65)
+        self.assertEqual(sum(r['pairs']!='0' for r in records),47)
         self.assertEqual({r['poses'] for r in records},{'17'})
         self.assertEqual({r['unresolved'] for r in records},{'0'})
         self.assertEqual({r['guide_sha256'] for r in records},{digest(OUT/'Guide.json')})

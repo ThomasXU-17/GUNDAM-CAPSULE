@@ -51,7 +51,7 @@ async function exercise(p, mode, sample) {
     const check = (pass,info) => {
       if (!pass) throw new Error(mode+' '+$('gCode').textContent+' '+info);
     };
-    const {guide,sections} = JSON.parse($('models').textContent)[mode];
+    const {guide,sections,scale} = JSON.parse($('models').textContent)[mode];
     let motions=0, images=0;
     check($('gPrev').disabled,'first step');
     for (const [i,page] of guide.steps.entries()) {
@@ -94,6 +94,7 @@ async function exercise(p, mode, sample) {
     press('gCuts');
     const list=$('cutList');
     check(list.options.length===sections.length,'sections');
+    let sensors=0,seatTabs=0;
     for (const opt of list.options) {
       list.value=opt.value;
       list.dispatchEvent(new Event('change'));
@@ -103,15 +104,29 @@ async function exercise(p, mode, sample) {
       check($('cutFirst').getAttribute('d') && $('cutSecond').getAttribute('d'),'contour paths');
       check(!$('cutHit').getAttribute('d'),'rest');
       press('cutReady');
-      check($('cutProgress').value==='16' && !$('cutHit').getAttribute('d'),'release');
+      const sensor=opt.textContent.includes('监视器升程限位');
+      const mm=x=>'≈ '+(x*scale).toFixed(3)+' mm';
+      const rise=mode==='Frame' ? .30 : .18;
+      check($('cutProgress').value===(sensor?'20':'16') && !$('cutHit').getAttribute('d'),'release '+opt.textContent);
+      if (sensor) {
+        sensors++;
+        check($('cutReading').textContent===mm(rise/2),'half sensor travel');
+      }
+      if (opt.textContent.includes('靠背方舌')) {
+        seatTabs++;
+        check($('cutReading').textContent==='29.0°','pilot tilt');
+      }
       press('cutEnd');
       check($('cutProgress').value==='40' && !$('cutHit').getAttribute('d'),'withdrawal');
       press('cutBlock');
       const blocked=$('cutProgress').value;
+      if (sensor) check(blocked==='40' && $('cutReading').textContent===mm(rise+.016),'sensor overtravel');
       check($('cutHit').getAttribute('d') && $('cutStatus').classList.contains('warn'),'blocked withdrawal');
       press('cutBlock');
       check($('cutProgress').value===blocked && !$('cutHit').getAttribute('d'),'same offset, released');
     }
+    check(sensors===Number(mode==='Frame'||mode==='Combined'),'sensor cut count');
+    check(seatTabs===Number(mode==='Cockpit'||mode==='Combined'),'seat tab cut count');
     $('gSection').close();
     press('gOrder');
     check($('gPrev').disabled && $('gOrder').getAttribute('aria-pressed')==='true','start teardown');
@@ -140,11 +155,16 @@ async function exercise(p, mode, sample) {
     }
     press('gCuts');
     check($('cutList').options.length===sections.length,'teardown sections missing');
+    sensors=seatTabs=0;
     for (const opt of list.options) {
       list.value=opt.value;
       list.dispatchEvent(new Event('change'));
       check(!$('cutToLive').hidden,'missing teardown cut '+opt.textContent);
+      if (opt.textContent.includes('监视器升程限位')) sensors++;
+      if (opt.textContent.includes('靠背方舌')) seatTabs++;
     }
+    check(sensors===Number(mode==='Frame'||mode==='Combined'),'sensor cut count');
+    check(seatTabs===Number(mode==='Cockpit'||mode==='Combined'),'seat tab cut count');
     $('gSection').close();
     press('gOrder');
     check($('gCode').textContent===guide.steps[0].id,'back to assembly');
@@ -189,7 +209,7 @@ async function exercise(p, mode, sample) {
 async function fittingLinks(page) {
   const doc=readFileSync(new URL('../references/data/engineering/print/Fits.md',import.meta.url),'utf8');
   const rows=doc.split('\n').filter(row=>row.includes('#align/'));
-  assert.equal(rows.length,96);
+  assert.equal(rows.length,100);
   const seen=new Set();
   for (const row of rows) {
     const cells=row.split('|').map(s=>s.trim());
@@ -294,7 +314,7 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   await p.click('#gFit');
   await p.click('#gHome');
   await p.click('#gInventory');
-  assert.equal(await p.locator('#kitItems .kitPiece').count(),125);
+  assert.equal(await p.locator('#kitItems .kitPiece').count(),126);
   assert.equal(await p.locator('#kitItems .kitPiece small').count(),11);
   await p.fill('#kitFilter','Armor_01_L');
   const visits=p.locator('#kitItems .kitPiece:visible button');
@@ -315,7 +335,7 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   const link=p.locator('#kitItems .kitPiece:visible');
   assert.equal(await link.count(),1);
   await link.locator('input').check();
-  assert.ok((await p.textContent('#kitCount')).includes('1 / 125'));
+  assert.ok((await p.textContent('#kitCount')).includes('1 / 126'));
   await p.check('#kitMissing');
   assert.equal(await link.count(),0);
   await p.uncheck('#kitMissing');
@@ -401,7 +421,8 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   }
   await p.click(zh);
   await p.click('#gDemos');
-  assert.equal(await p.locator('#gActivities button').count(),8);
+  assert.equal(await p.locator('#gActivities button').count(),9);
+  assert.ok(await p.locator('[data-activity="optics"]').isVisible());
   await p.click('[data-activity="hatch"]');
   assert.equal(await pressed(p,'#gPlay'),'true');
   assert.equal(await p.locator('#gRows li').count(),4);
@@ -458,9 +479,9 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
     console.log('PASS guide', mode, counts);
   }
   assert.equal(totals.steps,78);
-  assert.equal(totals.cuts,98); // 96 cuts and two reused canopy bearings at M07–M08
+  assert.equal(totals.cuts,102); // 100 cuts and two reused canopy bearings at M07–M08
   if (!hosted) {
-    assert.equal(totals.motions,364);
+    assert.equal(totals.motions,376);
     assert.equal(totals.removed,330);
   }
   await p.click('#live');
@@ -613,6 +634,12 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   await address('#play/hooks');
   await linked.locator('#gCode').filter({hasText:'C03'}).waitFor();
   assert.equal(await linked.locator('#gRows li').count(),10);
+  for (const [name,id,count] of [['pilot','C13',6],['sensor','F11',2],['optics','M24',2]]) {
+    await address('#play/'+name);
+    await linked.locator('#gCode').filter({hasText:id}).waitFor();
+    assert.equal(await linked.locator('#gRows li').count(),count,name);
+    assert.equal(await linked.getAttribute('#gProgress','max'),String(count*1000));
+  }
   await address('#play/post');
   await linked.locator('#gCode').filter({hasText:'M03'}).waitFor();
   assert.equal(await linked.locator('#gRows li').count(),18);
@@ -677,7 +704,8 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   await linked.click('#gPeak');
   const mid=await linked.inputValue('#gProgress');
   assert.ok(+mid>0 && +mid<1000);
-  assert.match(await linked.textContent('#gTravel'),/0\.188 mm/);
+  // M36 peaks at 87% of the 0.0087 BU saddle pin displacement.
+  assert.match(await linked.textContent('#gTravel'),/0\.156 mm/);
   await linked.click('#gFlip');
   await linked.click('#gHands');
   assert.equal(await pressed(linked,'#gFlip'),'true');
@@ -741,7 +769,7 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   await packet.click('#gNext');
   assert.equal(await packet.textContent('#gCode'),'M25');
   await packet.click('#gInventory');
-  assert.equal(await packet.locator('#kitItems .kitPiece').count(),125);
+  assert.equal(await packet.locator('#kitItems .kitPiece').count(),126);
   assert.ok(await packet.isChecked(right+' input'));
   await packet.close();
   await address('#unpack/A02/2');
@@ -772,6 +800,13 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   assert.equal(await pathCopy.getAttribute('#gProgress','max'),'2000');
   assert.match(await pathCopy.textContent('#gCue'),/从下方托起/);
   await pathCopy.close();
+  await address('#prep/C01/8');
+  await linked.locator('#gPrep.counting').waitFor();
+  assert.equal(await linked.locator('#gRows li').count(),10);
+  assert.equal(await linked.inputValue('#gProgress'),'7000');
+  assert.match(await linked.textContent('#gCue'),/从正面送到/);
+  await scrub(linked,8320);
+  assert.match(await linked.textContent('#gCue'),/向下装回/);
   await address('#path/C01/2');
   await linked.locator('#gCode').filter({hasText:'C01'}).waitFor();
   assert.match(await linked.textContent('#gCue'),/向上提起/);

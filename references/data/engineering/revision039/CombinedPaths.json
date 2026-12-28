@@ -1,0 +1,156 @@
+{
+  "mode": "Combined",
+  "masters_sha256": "7152d61c0efecdf6048a47b47f81cfe75fa94ec0d7bd24aa24c79d2c317c3152",
+  "scene_sha256": "b188b434da5e7ed53b8cd5e69ebf492c9130b664302455f090bf70dd7ccaa71c",
+  "installed": 114,
+  "script_sha256": "021f7c8f43e24ade632963af2800cbc813d5f0b2b469f0b713e543495385b169",
+  "sequences": {
+    "jaw_only": {
+      "outbound": [
+        {
+          "path": "chin hinge",
+          "step": "M27",
+          "travel": 90,
+          "units": "deg",
+          "moving": [
+            "Armor_18"
+          ],
+          "obstacles": 113,
+          "bounds": {
+            "Armor_18": {
+              "intervals": 5951,
+              "queries": 9167
+            }
+          }
+        }
+      ],
+      "return_error_BU": 8.881784197001252e-16,
+      "reverse": [
+        "chin hinge"
+      ]
+    },
+    "crest_parked": {
+      "outbound": [
+        {
+          "path": "crest local -Y",
+          "step": "M35",
+          "travel": 1.5,
+          "units": "BU",
+          "moving": [
+            "Armor_12",
+            "Armor_13",
+            "Armor_14",
+            "Armor_15",
+            "Armor_16"
+          ],
+          "obstacles": 109,
+          "bounds": {
+            "Armor_12": {
+              "intervals": 923,
+              "queries": 1227
+            },
+            "Armor_13": {
+              "intervals": 561,
+              "queries": 3006
+            },
+            "Armor_14": {
+              "intervals": 181,
+              "queries": 230
+            },
+            "Armor_15": {
+              "intervals": 173,
+              "queries": 205
+            },
+            "Armor_16": {
+              "intervals": 171,
+              "queries": 203
+            }
+          }
+        },
+        {
+          "path": "rear panel",
+          "step": "M32",
+          "travel": 90,
+          "units": "deg",
+          "moving": [
+            "Armor_01_D"
+          ],
+          "obstacles": 113,
+          "bounds": {
+            "Armor_01_D": {
+              "intervals": 2261,
+              "queries": 3414
+            }
+          }
+        },
+        {
+          "path": "side swing L",
+          "step": "M32",
+          "travel": 68,
+          "units": "deg",
+          "moving": [
+            "Armor_01_Arm_L",
+            "Armor_01_L"
+          ],
+          "obstacles": 112,
+          "bounds": {
+            "Armor_01_Arm_L": {
+              "intervals": 1023,
+              "queries": 1110
+            },
+            "Armor_01_L": {
+              "intervals": 1117,
+              "queries": 3900
+            }
+          }
+        },
+        {
+          "path": "side swing R",
+          "step": "M32",
+          "travel": 68,
+          "units": "deg",
+          "moving": [
+            "Armor_01_Arm_R",
+            "Armor_01_R"
+          ],
+          "obstacles": 112,
+          "bounds": {
+            "Armor_01_Arm_R": {
+              "intervals": 1023,
+              "queries": 1110
+            },
+            "Armor_01_R": {
+              "intervals": 1117,
+              "queries": 3902
+            }
+          }
+        },
+        {
+          "path": "chin hinge",
+          "step": "M27",
+          "travel": 90,
+          "units": "deg",
+          "moving": [
+            "Armor_18"
+          ],
+          "obstacles": 113,
+          "bounds": {
+            "Armor_18": {
+              "intervals": 5951,
+              "queries": 9167
+            }
+          }
+        }
+      ],
+      "return_error_BU": 1.7763568394002505e-15,
+      "reverse": [
+        "chin hinge",
+        "side swing R",
+        "side swing L",
+        "rear panel",
+        "crest local -Y"
+      ]
+    }
+  },
+  "full_cheek_path_with_crest_parked": false
+}
