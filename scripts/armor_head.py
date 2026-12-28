@@ -126,7 +126,7 @@ def helmet(refined):
             torus((x,y,2.49),(0,1,0),.112,.0035,'brass')
 
 
-from hinges import JAW, CHEEK, NAPE, CROWN
+from hinges import JAW, CHEEK, NAPE, CROWN, FOREHEAD
 
 
 def crown(refined):
@@ -147,7 +147,7 @@ def crown(refined):
         box((s*.131,1.3,2.11),(.261,.35,.34),'black')
         cyl((s*.0005,*CROWN[1:]),(s*.386,*CROWN[1:]),.086,'steel',48,.005)
         # Captive hinge lug under the forward camera.
-        cyl((s*.132,-1.312,2.80),(s*.329,-1.312,2.80),.083,'steel')
+        cyl((s*.132,*FOREHEAD[1:]),(s*.329,*FOREHEAD[1:]),.083,'steel')
         for y,z in ((-.93,3.299),(.155,3.347),(.946,3.003)):
             cyl((s*.266,y,z),(s*.286,y,z),.059,'steel',20,.004)
             cyl((s*.280,y,z),(s*.291,y,z),.031,'black',8,.002)
@@ -188,8 +188,8 @@ def crown(refined):
         for y in (.542,.564):
             badge(lid,0,y,.26,.009,'dark',.016,.002)
     part(2,'Forehead_Camera','C')
-    # The upper white return belongs to the fixed housing, not to the
-    # sliding brim. Its stepped underside straddles the inner antenna.
+    # Retain the stock under the window for the neighbouring gauges.
+    # helmet_clearance.camera finishes the movable cheek plates on the lugs.
     box((0,-1.632,2.695),(.519,.495,.246),'white',.035)
     yz(1,-.36,[(-1.642,2.769),(-1.512,3.496),(-1.219,3.58),(-1.078,2.94),(-1.28,2.70)],.72,'white',.036)
     def window(d,w,a,h,thick,mat,r):
@@ -451,24 +451,28 @@ def face(fixture=False):
                 # Carry the original double curvature into the lower arc,
                 # stopping short of the landing of the forward helmet lip.
                 a=max(0.,1.-t/.117)**2
-                b=max(0.,1.-(1.-t)/.09)**2
                 lip=spline([(0,0.),(1,.055),(2,.091),(4,.124),(5,.115),
                             (6,.075),(7,0.),(7.3,0.),(23,0.)],u*23)[0]
-                # Only the end of the shoulder rises above the visor line.
-                shoulder=spline([(0,0.),(15,0.),(16,.169),(17,.203),
-                                 (17.6,.200),(18,.188),(19,.143),(20,.044),
-                                 (21,0.),(23,0.)],u*23)[0]
-                h+=shoulder*b-lip*a
-                x+=.162*shoulder*b
+                # Ease into a rolled high shoulder, keep the rear section below the brow.
+                crest=spline([(14,.896,-1.327,1.312),(15,.906,-1.279,1.315),
+                              (16,.935,-1.196,1.546),(17,.994,-1.171,1.624),
+                              (18,1.064,-1.142,1.641),(19,1.057,-1.110,1.590),
+                              (20,1.017,-1.051,1.513),(21,.995,-1.001,1.483),
+                              (22,.985,-.947,1.452),(23,.975,-.884,1.408)],u*23)
+                h-=lip*a
                 y+=.065*lip*a+.006*a*max(0.,1.-abs(u*23-7.75)/1.6)
-                y+=b*spline([(0,0.),(15,0.),(16,.034),(17,.001),
-                             (18,-.013),(19,-.020),(20,0.),(23,0.)],u*23)[0]
+                if u*23>15:
+                    b=max(0.,1.-(1.-t)/.129)**1.50
+                    x+=b*(crest[0]-x)
+                    y+=b*(crest[1]-y)
+                    h+=b*(crest[2]-h-(1.-t)*1.04)
             return (s*x,y,h)
         def backing(u,z,p):
             taper=max(0.,min(1.,(p[2]-1.314)/.148))
             end=max(0.,min(1.,(u-.87)/.11))*max(0.,1.-abs(p[2]-1.21)/.19)
             return (s*(-.072+.020*taper),.078-.064*taper-.018*end,0)
-        sheet(cheek,span(0,1,23),span(.248,1.401,26),'pearl',
+        columns=span(0,1,23) if fixture else span(0,15/23,15)[:-1]+span(15/23,1,24)
+        sheet(cheek,columns,span(.248,1.401,26),'pearl',
               (-.072*s,.078,0) if fixture else backing,.009)
         if not fixture:
             box((s*.604,-1.408,.043),(.112,.066,.078),'pearl',.015)

@@ -198,12 +198,12 @@ def pivots(mode,entries):
         width=radius*8
         plane=translate(x=-.47*radius) @ view(origin,along,np.cross(direction,along))
         labels=[path,turn]
+        if 'installed '+turn in entries:
+            labels.append('installed '+turn)
         if mode=='Cockpit' and part=='Cockpit_02_E':
             labels+=['test cover','close canopy','canopy -RX','installed canopy -RX','unclip for transfer']
         if path.startswith('fit leaf '):
             labels.append('index leaf '+path[-1])
-        if path=='chest hinge forward':
-            labels+=['installed door -RX']
         if path.startswith('fit flap '):
             labels+=['access flap '+path[-1]]
         return CrossCut(mode,labels,'key',(part,fixed),part,width,plane,
@@ -248,7 +248,8 @@ def interlocks(mode, entries):
         q=spec[mode]
         base=head(mode)
         origin=point(base,(.19,q['plane_y'],q['plane_z']))
-        yield CrossCut(mode,['sensor rise'],'sensorStop',
+        labels=['sensor rise']+(['installed sensor rise'] if mode=='Combined' else [])
+        yield CrossCut(mode,labels,'sensorStop',
                        ('Frame_13',q['stop']),'Frame_13',1.09,
                        view(origin,base[:3,0],base[:3,2]),spec['overtravel'],0.,q['lift'],
                        lambda b,t:b,entries['sensor rise'][-1])
@@ -368,7 +369,7 @@ def main():
     args=parser.parse_args()
     inputs=['scripts/sections.py','scripts/snap_motion.py','configs/dimensions.json','configs/mechanisms.json',
             'manifests/assets.json','scripts/assembly_review.py','scripts/insertions.py',
-            'scripts/actuators.py','scripts/hinges.py','scripts/retainers.py','scripts/saddle.py','scripts/carriage.py',
+            'scripts/actuators.py','scripts/head_display.py','scripts/hinges.py','scripts/retainers.py','scripts/saddle.py','scripts/carriage.py',
             'scripts/helmet_links.py','scripts/cradle.py','scripts/placements.py','scripts/lift_off.py',
             'scripts/installation.py','scripts/dimensions.py','references/data/engineering/assembly/Steps.csv']
     if not args.draft:

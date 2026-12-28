@@ -144,7 +144,7 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 **当前正式版 v0.3.6**　[版本目录](README.md#版本与下载) · [在线查看](https://thomasxu-17.github.io/GUNDAM-CAPSULE/v0.3.6/) · [发行附件](https://github.com/ThomasXU-17/GUNDAM-CAPSULE/releases/tag/v0.3.6)
 
-**当前仓库快照 v0.3.9**　[逐件复核与验收记录](references/data/engineering/revision039/README.md)包括驾驶员分件、前后映射和保留意见。[实拍对照](viewer/README.md#在本地对照零件实拍)按已核验的可见区域检索同款零件。GitHub 保留标注与[不含实拍的离线网页](release/index.html)。含实拍的页面在本地单独构建。仓库快照只推送分支，推送版本标签会触发正式发布。
+**当前仓库快照 v0.3.10**　[逐件复核与验收记录](references/data/engineering/revision0310/README.md)包括头甲开合、跨件联动、整机复测和未完成意见。[实拍对照](viewer/README.md#在本地对照零件实拍)按已核验的可见区域检索同款零件。GitHub 保留标注与[不含实拍的离线网页](release/index.html)。含实拍的页面在本地单独构建。仓库快照只推送分支，推送版本标签会触发正式发布。
 
 ### v0.3.6 发布核对
 
@@ -187,9 +187,9 @@ if ($LASTEXITCODE) { throw 'Catalog failed' }
 
 | 环节 | 维护者的操作与验收 |
 | --- | --- |
-| 准备新版本 | 按[版本号约定](#版本号约定)确定标签。下例假设在 `v0.3.8` 后只改脸型，使用 `v0.3.9`。工程和清单只用装配名。验证四套工程后，在新的 `previews/v0.3.9/` 生成四张七视图。按[网页构建说明](viewer/README.md)用 `npm ci --prefix viewer` 安装依赖。 |
-| 试做网页 | 用 `npm run build --prefix viewer -- v0.3.9` 写入 `exports/index.html`，用 `npm test --prefix viewer` 检查交互与离线打开。 |
-| 核对附件 | 用 `npm run milestone --prefix viewer -- v0.3.9` 生成 `release/index.html`。用 `npm run verify --prefix viewer -- v0.3.9` 和 `npm test --prefix viewer -- --release` 检查实际附件。验证初始版时使用 `v0.1.0`。 |
+| 准备新版本 | 按[版本号约定](#版本号约定)确定标签。下例假设在 `v0.3.10` 后只改脸型，使用 `v0.3.11`。工程和清单只用装配名。验证四套工程后，在新的 `previews/v0.3.11/` 生成四张七视图。按[网页构建说明](viewer/README.md)用 `npm ci --prefix viewer` 安装依赖。 |
+| 试做网页 | 用 `npm run build --prefix viewer -- v0.3.11` 写入 `exports/index.html`，用 `npm test --prefix viewer` 检查交互与离线打开。 |
+| 核对附件 | 用 `npm run milestone --prefix viewer -- v0.3.11` 生成 `release/index.html`。用 `npm run verify --prefix viewer -- v0.3.11` 和 `npm test --prefix viewer -- --release` 检查实际附件。验证初始版时使用 `v0.1.0`。 |
 | 发布与回查 | 用同名标签指向包含模型、清单、图版和网页的提交。推送标签将触发[发布工作流](.github/workflows/viewer.yml)。从 Release 下载 `index.html`，离线打开并对照编号、零件数和哈希。更新上表的核对日期和链接。修订时发布新版本。 |
 
 日常模型 PR 不发标签。工作流核验附件后会更新 `gh-pages` 分支，并从 `main` 发起 Pages 部署。本仓库的 Pages 环境限制了标签部署。按[在线浏览说明](viewer/README.md#在线浏览)从 `main` 部署，再实际打开根路径和版本链接，确认匿名访问可用。

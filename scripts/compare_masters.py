@@ -1,7 +1,7 @@
 """Build a local, offline two-library review in the drawing coordinate system.
 
 Blender -b --factory-startup --python-exit-code 1 -P scripts/compare_masters.py -- \
-    --baseline cache/review_v039/old --output cache/review_v039/Compare.html
+    --baseline cache/review_v0310/old --output cache/review_v0310/Compare.html
 The old root only needs its assets/Parts.blend and manifests/Parts.json.
 The project viewer dependencies must be installed. No network calls.
 """
@@ -25,7 +25,7 @@ from appearance_browser import colors, load, pack_arrays, render, require
 from part_library import mesh_digest
 
 ENGINEERING=ROOT/'references/data/engineering'
-SPLIT={'Cockpit_02_H':'Cockpit_02_A'}
+ROUNDING={'Frame_04','Frame_05'}
 
 
 def table(relative):
@@ -65,20 +65,30 @@ def read_part(opened_book, key):
 def focus(key, pivot, vertices):
     # Centres below are in the unplaced drawing. A camera cue is not a cut.
     gauges={
-        'Armor_07_L':[((.89,.5,1.022),(0,-1,.12),.52)],
-        'Armor_26':[((0,-1.35,1.245),(0,-1,.06),1.33)],
-        'Armor_01_Frame':[((0,1.33,.34),(0,1,.2),1.57)],
-        'Armor_05':[((0,-.71,.18),(.6,-1,.32),1.6)],
-        'Frame_09':[((0,-1.48,1.935),(0,-1,.02),.42)],
-        'Frame_13':[((0,-.05,2.79),(1,-1,.4),1.27),((0,0,2.19),(-1,1,.1),1.06)],
-        'Frame_15':[((0.,-.02,2.42),(0,0,1),1.94),((0,.11,2.22),(0,1,-.25),1.81)],
-        'Frame_19':[((0,0,-.08),(1,-.45,-.2),.61)],
-        'Frame_20':[((0,0,-.08),(-1,-.45,-.2),.61)],
-        'Cockpit_02_A':[((0,-1.33,3.12),(.6,-1,.48),1.38)],
-        'Cockpit_02_H':[((0,-1.33,3.12),(-.6,1,.55),1.38)],
+        'Armor_02_B':[((0.,1.47,2.19),(.45,1,-.68),1.27)],
+        'Armor_02_C':[((0.,-1.3,2.785),(-.85,.6,-.23),1.02)],
+        'Armor_01_C':[((0.,1.48,2.075),(.25,1,.51),1.53)],
+        'Armor_11_Ram':[((.25,.396,1.806),(.92,-.56,.18),.68)],
+        'Frame_09':[((0,-1.48,1.997),(0,-1,.02),.66)],
+        'Frame_13':[((0,-.05,2.79),(1,-1,.4),1.57),((0,0,2.19),(-1,1,.1),1.06)],
+        'Cockpit_15':[((-1.65,.85,2.76),(-.75,-1,.43),1.94)],
     }
+    s=1 if pivot[0]>=0 else -1
+    if key in ('Armor_01_L','Armor_01_R'):
+        gauges[key]=[((1.4*s,-.89,1.06),(s,-.31,.15),2.18),
+                     ((1.077*s,-1.242,1.956),(-s,.44,-.57),.54)]
+    if key in ('Armor_03','Armor_04'):
+        gauges[key]=[((.32*s,1.43,2.22),(-s,.46,-.19),1.06)]
     if key in ('Armor_02_A','Armor_02_A_R'):
-        gauges[key]=[((pivot[0],-.97,3.18),(np.sign(pivot[0]),0,.04),.88)]
+        gauges[key]=[((pivot[0],.365,2.985),(s,-.12,.04),2.24)]
+    if key in ('Armor_19','Armor_20'):
+        gauges[key]=[((.92*s,-1.36,1.436),(.48*s,-1,.14),.89)]
+    if key in ('Armor_24','Armor_25'):
+        gauges[key]=[((.56*s,.14,1.67),(s,-.15,.1),.70),
+                     ((.56*s,-.595,.38),(s,-.15,.1),.73)]
+    if key in ('Frame_07','Frame_08'):
+        gauges[key]=[((.99*s,-.44,.955),(.72*s,-1,.25),1.84),
+                     ((.3*s,-.07,2.54),(-s,-.14,.43),1.05)]
     if key not in gauges:
         # Centre on the largest change in silhouette, without relying on
         # correspondence of triangle indices across the drawing revision.
@@ -99,25 +109,23 @@ def collect(baseline):
     old,new=opened(baseline),opened(ROOT)
     plans=load(ROOT/'configs/appearance.json')
     queue=sorted(table('logic/Order.csv'),key=lambda r:(int(r['batch']),int(r['order'])))
-    scope={r['geometry_id']:r for r in table('revision039/Scope.csv')}
-    previous={r['geometry_id']:r['new_sha256'] for r in table('appearance/Pass-v0.3.8.csv')}
-    require(set(previous)==set(old[1]) and set(new[1])==set(previous)|set(SPLIT),'Wrong snapshot')
+    scope={r['geometry_id']:r for r in table('revision0310/Scope.csv')}
+    previous={r['geometry_id']:r['new_sha256'] for r in table('appearance/Pass-v0.3.9.csv')}
+    require(set(previous)==set(old[1]) and set(new[1])==set(previous),'Wrong snapshot')
     require(set(new[1])==set(plans)=={r['geometry_id'] for r in queue},'Wrong inventory')
     materials=colors()
-    catalog=dict(draft=False,versions=['v0.3.8','v0.3.9'],total=len(queue),
+    catalog=dict(draft=False,versions=['v0.3.9','v0.3.10'],total=len(queue),
                  parts=[],models={},colors=materials)
     packets=[]
     for row in queue:
         pid,key=row['part_id'],row['geometry_id']
         require(new[0]['shared_instances'].get(pid,pid)==key,pid+' master mismatch')
         label=row['objective'].split('。')[0]
-        if key in SPLIT:label='独立驾驶员'
         catalog['parts'].append(dict(id=pid,key=key,number=int(row['order']),name=label))
         if key in catalog['models']:continue
-        prev=SPLIT.get(key,key)
-        op,before,a,left,u=read_part(old,prev)
+        op,before,a,left,u=read_part(old,key)
         npivot,after,b,right,v=read_part(new,key)
-        require(previous[prev]==before['sha'],prev+' wrong baseline digest')
+        require(previous[key]==before['sha'],key+' wrong baseline digest')
         same=before['sha']==after['sha']
         require(same==(key not in scope),key+' scope mismatch')
         if not same:
@@ -128,11 +136,11 @@ def collect(baseline):
         for info,slots in ((before,left),(after,right)):
             info['slots']=[palette.index(s) for s in slots]
         before['offset']=(op-npivot).tolist()
-        kind='保留' if same else '新增' if key in SPLIT else '改形'
+        kind='保留' if same else '仅微差' if key in ROUNDING else '改形'
         cues=[] if same else focus(key,npivot,(u+op-npivot,v))
         item=plans[key]
         catalog['models'][key]=dict(before=before,after=after,palette=palette,focus=cues,
-            feature=item['feature'],preserve=item['preserve'],kind=kind,baseline=key in SPLIT,
+            feature=item['feature'],preserve=item['preserve'],kind=kind,baseline=False,
             operation=scope.get(key,{}).get('operation',''))
         raw=gzip.compress(a if same else a+b,compresslevel=4,mtime=0)
         encoded=base64.b64encode(raw).decode('ascii')
@@ -151,7 +159,7 @@ def main():
             'Use a local HTML file inside cache/')
     catalog,packets=collect(args.baseline.resolve())
     catalog['assembly']=Path(os.path.relpath(ROOT/'release/index.html',out.parent)).as_posix()
-    catalog['review']=Path(os.path.relpath(ROOT/'cache/review_v039/Review.html',out.parent)).as_posix()
+    catalog['review']=Path(os.path.relpath(ROOT/'cache/review_v0310/Review.html',out.parent)).as_posix()
     result=render(catalog,packets).encode('utf-8')
     if args.check:
         require(out.read_bytes()==result,'Stale comparison')

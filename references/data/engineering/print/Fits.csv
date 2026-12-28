@@ -1,17 +1,17 @@
 ﻿mode,step,action,pair,family,part_a,part_b,file_a,file_b,static_min_gap_mm,flex_reference_mm,rotate_by_deg,slide_mm,retention_records,path,fragment,live_fragment,physical_verification
 Armor,A01,3,1,key,Armor_02_B,Armor_02_A,Armor_02_B.trial.stl,Armor_02_A.trial.stl,0.01340897432,,90.000,,27 28,lift crown,#align/A01/3/1,#slice/A01/3/1,untested
-Armor,A01,3,2,key,Armor_02_B,Armor_02_A_R,Armor_02_B.trial.stl,Armor_02_A_R.trial.stl,0.01340715172,,90.000,,29 30,lift crown,#align/A01/3/2,#slice/A01/3/2,untested
+Armor,A01,3,2,key,Armor_02_B,Armor_02_A_R,Armor_02_B.trial.stl,Armor_02_A_R.trial.stl,0.01340888126,,90.000,,29 30,lift crown,#align/A01/3/2,#slice/A01/3/2,untested
 Armor,A02,2,1,key,Armor_01_D,Armor_01_Frame,Armor_01_D.trial.stl,Armor_01_Frame.trial.stl,0.01312822731,,90.000,,21 22,rear panel,#align/A02/2/1,#slice/A02/2/1,untested
 Armor,A03,4,1,key,Armor_18,Armor_26,Armor_18.trial.stl,Armor_26.trial.stl,0.02888079947,,90.000,,19 20,jaw clip,#align/A03/4/1,#slice/A03/4/1,untested
 Armor,A04,2,1,pin,Armor_17,Armor_26,Armor_17.trial.stl,Armor_26.trial.stl,0.03362560057,0.1974,,,1,optics,#align/A04/2/1,#slice/A04/2/1,untested
-Armor,A06,1,1,pin,Armor_01_Arm_L,Armor_01_L,Armor_01_Arm_L.trial.stl,Armor_01_L.trial.stl,0.01745417943,0.1705,,,4,side panel L release,#align/A06/1/1,#slice/A06/1/1,untested
+Armor,A06,1,1,pin,Armor_01_Arm_L,Armor_01_L,Armor_01_Arm_L.trial.stl,Armor_01_L.trial.stl,0.01745495032,0.1705,,,4,side panel L release,#align/A06/1/1,#slice/A06/1/1,untested
 Armor,A06,2,1,key,Armor_01_Arm_L,Armor_01_Frame,Armor_01_Arm_L.trial.stl,Armor_01_Frame.trial.stl,0.03065229609,,68.000,,23 24,link pivot L,#align/A06/2/1,#slice/A06/2/1,untested
-Armor,A06,6,1,pin,Armor_01_Arm_R,Armor_01_R,Armor_01_Arm_R.trial.stl,Armor_01_R.trial.stl,0.01745419332,0.1705,,,7,side panel R release,#align/A06/6/1,#slice/A06/6/1,untested
+Armor,A06,6,1,pin,Armor_01_Arm_R,Armor_01_R,Armor_01_Arm_R.trial.stl,Armor_01_R.trial.stl,0.01745396831,0.1705,,,7,side panel R release,#align/A06/6/1,#slice/A06/6/1,untested
 Armor,A06,7,1,key,Armor_01_Arm_R,Armor_01_Frame,Armor_01_Arm_R.trial.stl,Armor_01_Frame.trial.stl,0.03065051123,,68.000,,25 26,link pivot R,#align/A06/7/1,#slice/A06/7/1,untested
 Armor,A10,1,1,key,Armor_11_Ram,Armor_11,Armor_11_Ram.trial.stl,Armor_11.trial.stl,0.02991488911,,152.000,,17 18,lift folded ram,#align/A10/1/1,#slice/A10/1/1,untested
 Armor,A10,3,1,pin,Armor_11,Armor_05,Armor_11.trial.stl,Armor_05.trial.stl,0.01322894313,0.1615,,,2,brace up,#align/A10/3/1,#slice/A10/3/1,untested
-Armor,A12,3,1,pin,Armor_08_L,Armor_25,Armor_08_L.trial.stl,Armor_25.trial.stl,0.01518557774,0.1795,,,11,ear A08_L,#align/A12/3/1,#slice/A12/3/1,untested
-Armor,A12,4,1,pin,Armor_08_R,Armor_24,Armor_08_L.trial.stl,Armor_24.trial.stl,0.01545192542,0.1795,,,13,ear A08_R,#align/A12/4/1,#slice/A12/4/1,untested
+Armor,A12,3,1,pin,Armor_08_L,Armor_25,Armor_08_L.trial.stl,Armor_25.trial.stl,0.031731989,0.1795,,,11,ear A08_L,#align/A12/3/1,#slice/A12/3/1,untested
+Armor,A12,4,1,pin,Armor_08_R,Armor_24,Armor_08_L.trial.stl,Armor_24.trial.stl,0.03172684996,0.1795,,,13,ear A08_R,#align/A12/4/1,#slice/A12/4/1,untested
 Armor,A13,1,1,pin,Armor_34,Armor_28,Armor_34.trial.stl,Armor_28.trial.stl,0.01283924747,0.1041,,,10,spoiler,#align/A13/1/1,#slice/A13/1/1,untested
 Armor,A14,1,1,pin,Armor_07_L,Armor_11,Armor_07_L.trial.stl,Armor_11.trial.stl,0.01957325282,0.2243,,,5,pin L outward,#align/A14/1/1,#slice/A14/1/1,untested
 Armor,A14,2,1,pin,Armor_07_R,Armor_11,Armor_07_L.trial.stl,Armor_11.trial.stl,0.01957269538,0.2243,,,8,pin R outward,#align/A14/2/1,#slice/A14/2/1,untested
@@ -51,15 +51,15 @@ Frame,F05,3,1,pin,Frame_21_Foot_L,Frame_01_L,Frame_21_Foot_L.trial.stl,Frame_01_
 Frame,F05,5,1,key,Frame_21_Foot_R,Frame_21_R,Frame_21_Foot_L.trial.stl,Frame_21_L.trial.stl,0.03167348952,,29.806,,45 46,heel slot R,#align/F05/5/1,#slice/F05/5/1,untested
 Frame,F05,7,1,pin,Frame_21_Foot_R,Frame_01_R,Frame_21_Foot_L.trial.stl,Frame_01_L.trial.stl,0.01333549677,0.1579,,,36,foot disk R -Z,#align/F05/7/1,#slice/F05/7/1,untested
 Frame,F06,3,1,cup,Frame_15,Frame_03_Neck,Frame_15.trial.stl,Frame_03_Neck.trial.stl,0.0232819339,0.2783,,,42,seat saddle,#align/F06/3/1,#slice/F06/3/1,untested
-Frame,F11,2,2,sensorStop,Frame_13,Frame_08,Frame_13.trial.stl,Frame_08.trial.stl,0.01340551767,,,6.1888,37,sensor rise,#align/F11/2/2,#slice/F11/2/2,untested
-Frame,F12,1,1,pin,Frame_15,Frame_07,Frame_15.trial.stl,Frame_07.trial.stl,0.0132864789,0.1561,,,35,head +Z,#align/F12/1/1,#slice/F12/1/1,untested
-Frame,F12,1,2,pin,Frame_15,Frame_08,Frame_15.trial.stl,Frame_08.trial.stl,0.01340658065,0.1561,,,33,head +Z,#align/F12/1/2,#slice/F12/1/2,untested
+Frame,F11,2,2,sensorStop,Frame_13,Frame_08,Frame_13.trial.stl,Frame_08.trial.stl,0.01340557125,,,12.3775,37,sensor rise,#align/F11/2/2,#slice/F11/2/2,untested
+Frame,F12,1,1,pin,Frame_15,Frame_07,Frame_15.trial.stl,Frame_07.trial.stl,0.01328647774,0.1561,,,35,head +Z,#align/F12/1/1,#slice/F12/1/1,untested
+Frame,F12,1,2,pin,Frame_15,Frame_08,Frame_15.trial.stl,Frame_08.trial.stl,0.01340652707,0.1561,,,33,head +Z,#align/F12/1/2,#slice/F12/1/2,untested
 Combined,M02,1,1,key,Armor_11_Ram,Armor_11,Armor_11_Ram.trial.stl,Armor_11.trial.stl,0.0298773553,,113.124,,99 100,lift folded ram,#align/M02/1/1,#slice/M02/1/1,untested
 Combined,M02,3,1,pin,Armor_11,Armor_05,Armor_11.trial.stl,Armor_05.trial.stl,0.01322893501,0.1615,,,70,brace up,#align/M02/3/1,#slice/M02/3/1,untested
 Combined,M03,8,1,gate,Frame_03_C,Armor_11_Ram,Frame_03_C.trial.stl,Armor_11_Ram.trial.stl,0.01340840919,,,4.9510,120,spread L,#align/M03/8/1,#slice/M03/8/1,untested
 Combined,M03,11,1,gate,Frame_03_B,Armor_11_Ram,Frame_03_B.trial.stl,Armor_11_Ram.trial.stl,0.01340837049,,,4.9510,131,spread R,#align/M03/11/1,#slice/M03/11/1,untested
-Combined,M04,3,1,pin,Armor_08_L,Armor_25,Armor_08_L.trial.stl,Armor_25.trial.stl,0.01337535234,0.1795,,,85,ear A08_L,#align/M04/3/1,#slice/M04/3/1,untested
-Combined,M04,4,1,pin,Armor_08_R,Armor_24,Armor_08_L.trial.stl,Armor_24.trial.stl,0.01337243339,0.1795,,,87,ear A08_R,#align/M04/4/1,#slice/M04/4/1,untested
+Combined,M04,3,1,pin,Armor_08_L,Armor_25,Armor_08_L.trial.stl,Armor_25.trial.stl,0.02981822233,0.1795,,,85,ear A08_L,#align/M04/3/1,#slice/M04/3/1,untested
+Combined,M04,4,1,pin,Armor_08_R,Armor_24,Armor_08_L.trial.stl,Armor_24.trial.stl,0.0298164297,0.1795,,,87,ear A08_R,#align/M04/4/1,#slice/M04/4/1,untested
 Combined,M06,1,1,pin,Cockpit_01,Armor_05,Cockpit_01.trial.stl,Armor_05.trial.stl,0.01322816232,0.1615,,,71,torso up,#align/M06/1/1,#slice/M06/1/1,untested
 Combined,M07,4,1,seatTab,Cockpit_02_H,Cockpit_02_A,Cockpit_02_H.trial.stl,Cockpit_02_A.trial.stl,0.01340877409,,29.000,,113,pilot tilt,#align/M07/4/1,#slice/M07/4/1,untested
 Combined,M08,9,1,detent,Cockpit_02_A,Cockpit_02_D,Cockpit_02_A.trial.stl,Cockpit_02_D.trial.stl,0.01547186905,0.4796,,12.3775,121 122 123 124 125 126,seat -Y,#align/M08/9/1,#slice/M08/9/1,untested
@@ -88,14 +88,14 @@ Combined,M22,2,1,pin,Armor_07_R,Frame_01_R,Armor_07_L.trial.stl,Frame_01_L.trial
 Combined,M23,1,1,pin,Armor_07_L,Cockpit_08,Armor_07_L.trial.stl,Cockpit_08.trial.stl,0.01340591448,0.2243,,,76,shoulder L outward,#align/M23/1/1,#slice/M23/1/1,untested
 Combined,M23,2,1,pin,Armor_07_R,Cockpit_07,Armor_07_L.trial.stl,Cockpit_07.trial.stl,0.01340564968,0.2243,,,82,shoulder R outward,#align/M23/2/1,#slice/M23/2/1,untested
 Combined,M24,3,1,key,Armor_02_B,Armor_02_A,Armor_02_B.trial.stl,Armor_02_A.trial.stl,0.01340897432,,90.000,,109 110,lift crown,#align/M24/3/1,#slice/M24/3/1,untested
-Combined,M24,3,2,key,Armor_02_B,Armor_02_A_R,Armor_02_B.trial.stl,Armor_02_A_R.trial.stl,0.01340719929,,90.000,,111 112,lift crown,#align/M24/3/2,#slice/M24/3/2,untested
-Combined,M24,8,1,sensorStop,Frame_13,Armor_02_A,Frame_13.trial.stl,Armor_02_A.trial.stl,0.02888096855,,,3.7133,89,sensor rise,#align/M24/8/1,#slice/M24/8/1,untested
-Combined,M25,4,1,pin,Armor_01_Arm_L,Armor_01_L,Armor_01_Arm_L.trial.stl,Armor_01_L.trial.stl,0.01745304197,0.1705,,,73,side panel L release,#align/M25/4/1,#slice/M25/4/1,untested
-Combined,M25,5,1,pin,Armor_01_Arm_R,Armor_01_R,Armor_01_Arm_R.trial.stl,Armor_01_R.trial.stl,0.01745347,0.1705,,,79,side panel R release,#align/M25/5/1,#slice/M25/5/1,untested
+Combined,M24,3,2,key,Armor_02_B,Armor_02_A_R,Armor_02_B.trial.stl,Armor_02_A_R.trial.stl,0.01340888126,,90.000,,111 112,lift crown,#align/M24/3/2,#slice/M24/3/2,untested
+Combined,M24,8,1,sensorStop,Frame_13,Armor_02_A,Frame_13.trial.stl,Armor_02_A.trial.stl,0.03094362041,,,12.3775,89,sensor rise,#align/M24/8/1,#slice/M24/8/1,untested
+Combined,M25,4,1,pin,Armor_01_Arm_L,Armor_01_L,Armor_01_Arm_L.trial.stl,Armor_01_L.trial.stl,0.0174538158,0.1705,,,73,side panel L release,#align/M25/4/1,#slice/M25/4/1,untested
+Combined,M25,5,1,pin,Armor_01_Arm_R,Armor_01_R,Armor_01_Arm_R.trial.stl,Armor_01_R.trial.stl,0.01745324647,0.1705,,,79,side panel R release,#align/M25/5/1,#slice/M25/5/1,untested
 Combined,M25,6,1,key,Armor_01_D,Armor_01_Frame,Armor_01_D.trial.stl,Armor_01_Frame.trial.stl,0.01312822062,,90.000,,103 104,rear pivot,#align/M25/6/1,#slice/M25/6/1,untested
 Combined,M25,8,1,key,Armor_01_Arm_L,Armor_01_Frame,Armor_01_Arm_L.trial.stl,Armor_01_Frame.trial.stl,0.03065219031,,68.000,,105 106,link pivot L,#align/M25/8/1,#slice/M25/8/1,untested
 Combined,M25,10,1,key,Armor_01_Arm_R,Armor_01_Frame,Armor_01_Arm_R.trial.stl,Armor_01_Frame.trial.stl,0.03065040545,,68.000,,107 108,link pivot R,#align/M25/10/1,#slice/M25/10/1,untested
 Combined,M25,13,1,key,Armor_18,Armor_26,Armor_18.trial.stl,Armor_26.trial.stl,0.02888079947,,90.000,,101 102,jaw clip,#align/M25/13/1,#slice/M25/13/1,untested
 Combined,M27,2,1,pin,Armor_17,Armor_26,Armor_17.trial.stl,Armor_26.trial.stl,0.03362560057,0.1974,,,69,optics,#align/M27/2/1,#slice/M27/2/1,untested
-Combined,M36,1,1,pin,Frame_15,Frame_07,Frame_15.trial.stl,Frame_07.trial.stl,0.01328648178,0.1561,,,78,head +Z,#align/M36/1/1,#slice/M36/1/1,untested
-Combined,M36,1,2,pin,Frame_15,Frame_08,Frame_15.trial.stl,Frame_08.trial.stl,0.01340818906,0.1561,,,72,head +Z,#align/M36/1/2,#slice/M36/1/2,untested
+Combined,M36,1,1,pin,Frame_15,Frame_07,Frame_15.trial.stl,Frame_07.trial.stl,0.01328648061,0.1561,,,78,head +Z,#align/M36/1/1,#slice/M36/1/1,untested
+Combined,M36,1,2,pin,Frame_15,Frame_08,Frame_15.trial.stl,Frame_08.trial.stl,0.01340759112,0.1561,,,72,head +Z,#align/M36/1/2,#slice/M36/1/2,untested

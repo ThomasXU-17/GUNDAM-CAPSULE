@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; connect-src 'none'">
-<title>逐件复核 · v0.3.9</title>
+<title>逐件复核 · v0.3.10</title>
 <style>
 :root{--ink:#152e3f;--quiet:#526979;--line:#d5e1e5;--paper:#fff;--tint:#edf6f5;--teal:#006c66;--mono:"Cascadia Mono",Consolas,monospace}
 *{box-sizing:border-box}
@@ -135,7 +135,7 @@ details,figure{break-inside:avoid}
 <header>
 <button id="open" aria-expanded="false" aria-controls="aside" data-t="目录|List"></button>
 <svg aria-hidden="true" viewBox="0 0 32 36"><path d="M3 8 16 1 29 8 16 15Z M3 14 16 21 29 14M3 20 16 27 29 20M3 26 16 33 29 26"/></svg>
-<div><h1 data-t="逐件复核|Review"></h1><small>v0.3.8 → v0.3.9</small></div>
+<div><h1 data-t="逐件复核|Review"></h1><small>v0.3.9 → v0.3.10</small></div>
 <span class="spacer"></span>
 <a class="nav" href="Compare.html" data-t="母件对照|Compare"></a>
 <a id="viewer" class="nav" href="../../release/index.html" data-t="装配演示|Viewer"></a>
@@ -145,7 +145,7 @@ details,figure{break-inside:avoid}
 <div id="veil"></div>
 <aside id="aside">
 <section id="filters">
-<div class="row" style="margin-bottom:10px"><b data-t="有效意见|Recommendations"></b><span class="spacer"></span><span id="counter"></span><button id="all" data-t="重置|Reset"></button><button id="close" data-t="关闭|Close"></button></div>
+<div class="row" style="margin-bottom:10px"><b data-t="续办意见|Follow-ups"></b><span class="spacer"></span><span id="counter"></span><button id="all" data-t="重置|Reset"></button><button id="close" data-t="关闭|Close"></button></div>
 <div id="counts"></div>
 <div class="row"><input type="search" id="q" autocomplete="off"><select id="priority"></select></div>
 </section>
@@ -169,7 +169,7 @@ details,figure{break-inside:avoid}
 </figure>
 <div id="records"></div>
 </div>
-<p class="quiet" data-t="按最新回执统计，已排除 4 条评估更正。实物试打、受力和循环寿命均未测。|Counts use the latest reply and exclude four review corrections. Original records are in Chinese. Printing, loads and cycle life remain untested."></p>
+<p class="quiet" data-t="仅列上版 7 条部分完成和 2 条受阻的意见。按最新回执统计。实物试打、受力和循环寿命均未测。|Only the seven partial and two blocked cases from v0.3.9 are listed. Counts use the latest replies. Original records are in Chinese. Printing, loads and cycle life remain untested."></p>
 </article>
 </main>
 </div>
@@ -307,7 +307,7 @@ function plate(a,line){
   el('source').hidden=!a.photo||!a.withSource;
   el('source').setAttribute('aria-pressed',String(!!src));
   el('legend').textContent=!a.withSource?t('抬高横销的干涉试验','Raised pin test'):
-    (src?t('原图 · ','Source · '):'')+'v0.3.8 · v0.3.9';
+    (src?t('原图 · ','Source · '):'')+'v0.3.9 · v0.3.10';
   el('pair').src=el('zoom').href=src?a.photo:a.image;
   el('pair').style.transform='translateY('+(-(line-1)*100/a.lines)+'%)';
   el('zoom').style.aspectRatio=[a.width*(src?1.5:1),a.width/2+34].join(' / ');
@@ -325,12 +325,12 @@ function show(){
   el('detail').hidden=!a;el('notice').hidden=!!a;
   if(!a){
     const note=el('notice');clear(note);
-    note.append(make('p','',missing?missing+t(' 没有单独的有效意见。',' has no active recommendation.'):t('没有符合筛选条件的意见。','No matching recommendations.')));
+    note.append(make('p','',missing?missing+t(' 未列入本版续办范围。',' is outside this follow-up.'):t('没有符合筛选条件的意见。','No matching recommendations.')));
     if(directory.includes(missing))note.append(inspection(missing,t('查看该件验收表 ↗','Instance inspection ↗')),make('br'));
     const b=make('button','',t('浏览全部意见','Show all'));b.onclick=reset;note.append(b);
     return;
   }
-  document.title=a.number+' · '+t('逐件复核','Review')+' · v0.3.9';
+  document.title=a.number+' · '+t('逐件复核','Review')+' · v0.3.10';
   el('number').textContent=position(a)+' · '+a.number;
   el('state').replaceChildren(tag(a.status));
   el('title').textContent=a.title;el('result').textContent=a.summary;
@@ -341,12 +341,22 @@ function show(){
     link.title=t('打开两版母件对照','Compare both libraries')+' · '+k;
     el('matches').append(link);
   }
-  const pilot=a.number==='Cockpit_02';
-  if(pilot||['Armor_01','Armor_02','Armor_19'].includes(a.number)){
-    const link=make('a','nav',pilot?t('驾驶员预装剖面 ↗','Pilot sections ↗'):t('合体首碰剖面 ↗','Contact sections ↗'));
-    link.href='../../references/data/engineering/revision039/'+(pilot?'Pilot':'Stops')+'.svg';
-    link.target='_blank';link.rel='noopener';
-    el('matches').append(link);
+  if(['Armor_01','Armor_19','Armor_26','Frame_09','Frame_13'].includes(a.number)){
+    const home='../../references/data/engineering/revision0310/';
+    for(const [url,zh,en] of [
+      ['../../release/index.html#play/helmet','合体开合','Fitted helmet'],
+      ['../../release/index.html#play/helmet/10','双颊全开','Both cheeks open'],
+      ['../../release/index.html#play/display/11','整机展开','Open assembly'],
+      ['../../release/index.html#play/shells','独立外甲','Armor only'],
+      [home+'Stops.svg','首碰剖面对比','Contact sections'],
+      [home+'Openings.svg','半开行程表','Partial openings'],
+      [home+'Playback.png','展开顺序','Opening sequence'],
+      [home+'Head.png','三个观察方向','Three views']
+    ]){
+      const link=make('a','nav',t(zh,en)+' ↗');
+      link.href=url;link.target='_blank';link.rel='noopener';
+      el('matches').append(link);
+    }
   }
   el('pair').alt=a.title;plate(a,a.start);
   el('photo').hidden=!a.photo;el('photo').href=a.photo;

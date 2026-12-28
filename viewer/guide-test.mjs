@@ -106,7 +106,7 @@ async function exercise(p, mode, sample) {
       press('cutReady');
       const sensor=opt.textContent.includes('监视器升程限位');
       const mm=x=>'≈ '+(x*scale).toFixed(3)+' mm';
-      const rise=mode==='Frame' ? .30 : .18;
+      const rise=.60;
       check($('cutProgress').value===(sensor?'20':'16') && !$('cutHit').getAttribute('d'),'release '+opt.textContent);
       if (sensor) {
         sensors++;
@@ -421,8 +421,9 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   }
   await p.click(zh);
   await p.click('#gDemos');
-  assert.equal(await p.locator('#gActivities button').count(),9);
-  assert.ok(await p.locator('[data-activity="optics"]').isVisible());
+  const combinedLoops=['hatch','helmet','display','rail','rotor','brace','cheek','saddle','post','collar','optics'];
+  assert.deepEqual((await p.locator('#gActivities button').evaluateAll(items=>items.map(b=>b.dataset.activity))).sort(),combinedLoops.sort());
+  for (const name of combinedLoops) assert.ok(await p.locator('[data-activity="'+name+'"]').isVisible(),name);
   await p.click('[data-activity="hatch"]');
   assert.equal(await pressed(p,'#gPlay'),'true');
   assert.equal(await p.locator('#gRows li').count(),4);
@@ -481,7 +482,7 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   assert.equal(totals.steps,78);
   assert.equal(totals.cuts,102); // 100 cuts and two reused canopy bearings at M07–M08
   if (!hosted) {
-    assert.equal(totals.motions,376);
+    assert.equal(totals.motions,410);
     assert.equal(totals.removed,330);
   }
   await p.click('#live');
@@ -634,11 +635,31 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   await address('#play/hooks');
   await linked.locator('#gCode').filter({hasText:'C03'}).waitFor();
   assert.equal(await linked.locator('#gRows li').count(),10);
-  for (const [name,id,count] of [['pilot','C13',6],['sensor','F11',2],['optics','M24',2]]) {
+  for (const [name,id,count] of [['pilot','C13',6],['sensor','F11',2],['optics','M24',2],['helmet','M36',18],['display','M36',20],['shells','A17',16]]) {
     await address('#play/'+name);
     await linked.locator('#gCode').filter({hasText:id}).waitFor();
+    await linked.locator('#gProgress[max="'+count*1000+'"]').waitFor();
     assert.equal(await linked.locator('#gRows li').count(),count,name);
     assert.equal(await linked.getAttribute('#gProgress','max'),String(count*1000));
+  }
+  for (const [name,action] of [['helmet',10],['display',11],['shells',9]]) {
+    await address('#play/'+name+'/'+action);
+    await linked.waitForFunction(n=>Number(document.querySelector('#gProgress').value)===(n-1)*1000,action);
+    assert.equal(await linked.textContent('#gTime'),'90°');
+  }
+  for (const [activity,step,part,english] of [
+    ['helmet',3,'传感器','sensor'],['helmet',7,'左颊板','left cheek'],
+    ['display',9,'右颊板','right cheek'],['shells',6,'左颊板','left cheek']
+  ]) {
+    await address('#play/'+activity+'/'+step);
+    await linked.waitForFunction(n=>Number(document.querySelector('#gProgress').value)===(n-1)*1000,step);
+    const cue=linked.locator('#gCue');
+    await cue.filter({hasText:part}).waitFor();
+    assert.match(await cue.textContent(),/16°/);
+    await linked.click(en);
+    await cue.filter({hasText:english}).waitFor();
+    assert.match(await cue.textContent(),/at least 16°/);
+    await linked.click(zh);
   }
   await address('#play/post');
   await linked.locator('#gCode').filter({hasText:'M03'}).waitFor();
@@ -730,7 +751,9 @@ export async function guideTest({open,ready,download,work,start,hosted,draft}) {
   assert.equal(await cut.inputValue('#gProgress'),'1000');
   assert.equal(await pressed(cut,'#gSlice'),'true');
   await cut.click('#gUncut');
-  assert.equal(await cut.getAttribute('#gProgress','max'),'6000');
+  assert.equal(await cut.textContent('#gCode'),'M36');
+  assert.equal(await cut.getAttribute('#gProgress','max'),'24000');
+  assert.equal(await cut.locator('#gRows li').count(),24);
   await cut.click('#live');
   assert.equal(await cut.isVisible('#mateMarks'),false);
   await cut.close();

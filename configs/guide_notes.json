@@ -80,7 +80,7 @@
     "M01": ["分开机首，恢复折叠中座","Split the nose frames and reset the folded cradle"]
   },
   "tips": {
-    "M36": ["先收回座舱，关好胸门。将颈座回正至 0°，沿双导槽提起头部，让两支分叉销同时让位。","Retract the seat, close the hatch and centre the neck at 0°. Lift along both guides to release both pins."],
+    "M36": ["收回座舱并关门。收拢面罩、颊板和侧甲，再合后盖。压回传感器，立好额窗再合顶盖。颈座回正至 0°，沿双导槽提起头部，让两支分叉销同时让位。","Retract the seat and close the door. Fold in the chin guard, cheeks and side shells before closing the rear hatch. Lower the sensor and reset the front window before closing the roof. Centre the neck at 0° and lift along both guides to release the pins."],
     "M32": ["后盖绕轴向下翻开，留在后架上。逐侧转开头甲 68°，沿方肩抽出侧甲，保留活动臂。","Swing the hatch down and leave it hinged. Open each side 68° and slide the panel off its keyed boss. Leave both links on the carrier."],
     "M30": ["先右后左。向外直拔双窗框。抽出炮管后，小销朝上装回双窗框。两侧半架始终留在头部。","Start on the right, then repeat on the left. Pull the two-window surround sideways, withdraw the barrel and replace the surround, small peg up. Both frame halves stay on the head."],
     "M29": ["先卸眉框，再连同炮座薄框取下右半架。合体时内天线位置较高，可直接向前取下，最后卸带薄框的左半架。","Remove the brow, then the right half with its surround. In the bust the inner antenna sits higher and slides directly forward. Remove the left half with its surround last."],
@@ -107,7 +107,7 @@
     "A16": ["向正前方拔出前梁 31。先左后右向外滑开领甲，让出肩销，两侧仍浅套在后梁 27 上。整副提起后收回两侧。","Pull bridge 31 straight forward. Slide the left rail out, then the right, clearing the shoulder pins while both rails stay partly on 27. Lift the U-shaped frame and slide both rails back in."],
     "A11": ["先让托板 23 退出压紧位置，再抬起前缘，最后抽出后舌。模型试用约 8° 的手持避让角，原图未标角度。","Ease deck 23 out of its seat, lift the front edge and withdraw the rear tab. The model uses an estimated 8° hand tilt for clearance. The drawing specifies no angle."],
     "A06": ["只需向两侧打开头甲。若要单独分离侧甲和活动臂，在玩法演示中查看侧甲卡销拆装。","Swing the panels out and keep them on their links. For separate servicing, use the side-panel catch demo."],
-    "A17": ["沿插入方向的反向提起头部，等卡销回弹后再换手。","Lift along the original insertion axis. Let the pins recover before changing your grip."],
+    "A17": ["合拢面罩、颊板与两侧后再关后盖。立起额窗，合上顶盖。沿插入轴提起头部，等卡销回弹后再换手。","Close the chin guard, cheeks and sides before the rear hatch. Reset the window before closing the roof. Lift along the post. Let the pins recover before changing your grip."],
     "F12": ["托住 15，将颈座回正至 0°。沿双导槽提起头部，等卡销回弹后再换手。","Support 15 and centre the neck at 0°. Lift along both guides. Let the pins recover before changing your grip."],
     "A04": ["反光箔在模型中单独演示。换装时可把已贴好的薄片留在眼罩背面。","The digital model separates the foils. Leave applied foils on the visor when changing layouts."],
     "M27": ["下巴放下后，先右后左把颊板转到 35°，再取下眼罩。模型单独演示反光箔，实物换装时可保留贴片。","Lower the chin and open each cheek to 35°, right first. Remove the visor. The model shows the foils separately. Leave them attached for a change of layout."],
@@ -117,6 +117,7 @@
   "bypass": {
     "A06": [[1,4],[6,9]],
     "F01": [[3,4],[5,6],[8,9]],
+    "A17": [[2,17]],
     "F11": [[2,3]],
     "C09": [[3,4]],
     "C12": [[3,3]],
@@ -126,7 +127,7 @@
     "M23": [[3,3]],
     "M24": [[8,9]],
     "M25": [[6,7],[8,9],[10,11]],
-    "M36": [[2,5],[6,6]]
+    "M36": [[2,5],[6,6],[7,24]]
   },
   "changeTitles": {
     "A01": ["合拢带面柱的顶架","Close the crown around the mast","打开顶架，面柱留在左半架","Open the crown and retain the mast"],

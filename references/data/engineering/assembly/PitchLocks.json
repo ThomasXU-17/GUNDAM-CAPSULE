@@ -1,6 +1,6 @@
 {
   "inputs": {
-    "references/data/engineering/assembly/Pitch.json": "454ef990c75d91ee897a89d62fe2eb4e4ff863f46fba267473074bd4a49a3555",
+    "references/data/engineering/assembly/Pitch.json": "35b48a78eae1d5a7451d29ec0364673e1d54c978e1b72b5622af77c0653e519a",
     "scripts/neck_retention.py": "dcf2c16c6e0364376e43e4af388bd574f58b463b160c831d11defc286de5ef48",
     "scripts/restraint_check.py": "660f439acc644b8ef9d8268c1b3493ffe60680db0700b83e27ac18c896616137",
     "scripts/access_check.py": "c37af2f41e1be4449cb6188920ec273a784bd0bbbff6fb3832f406fe5a6d9c4b",
@@ -14,8 +14,8 @@
         {
           "angle_deg": -6.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.361163545e-06,
-            "Frame_07": 9.361163501e-06,
+            "Frame_08": 9.361162707e-06,
+            "Frame_07": 9.361168573e-06,
             "Frame_17_Front_L": 7.64557146e-05,
             "Frame_17_Rear_L": 7.615450245e-05,
             "Frame_17_Front_R": 7.645567138e-05,
@@ -26,8 +26,8 @@
         {
           "angle_deg": -5.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.361163545e-06,
-            "Frame_07": 9.361163501e-06,
+            "Frame_08": 9.361162707e-06,
+            "Frame_07": 9.361168573e-06,
             "Frame_17_Front_L": 7.643704265e-05,
             "Frame_17_Rear_L": 7.616367439e-05,
             "Frame_17_Front_R": 7.643699941e-05,
@@ -38,8 +38,8 @@
         {
           "angle_deg": -4.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.361163545e-06,
-            "Frame_07": 9.361163501e-06,
+            "Frame_08": 9.361162707e-06,
+            "Frame_07": 9.361168573e-06,
             "Frame_17_Front_L": 7.642222239e-05,
             "Frame_17_Rear_L": 7.617746975e-05,
             "Frame_17_Front_R": 7.642217917e-05,
@@ -50,8 +50,8 @@
         {
           "angle_deg": -3.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.361163545e-06,
-            "Frame_07": 9.361163501e-06,
+            "Frame_08": 9.361162707e-06,
+            "Frame_07": 9.361168573e-06,
             "Frame_17_Front_L": 7.640165234e-05,
             "Frame_17_Rear_L": 7.619497429e-05,
             "Frame_17_Front_R": 7.640160913e-05,
@@ -62,8 +62,8 @@
         {
           "angle_deg": -2.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.361163545e-06,
-            "Frame_07": 9.361163501e-06,
+            "Frame_08": 9.361162707e-06,
+            "Frame_07": 9.361168573e-06,
             "Frame_17_Front_L": 7.637194683e-05,
             "Frame_17_Rear_L": 7.62103886e-05,
             "Frame_17_Front_R": 7.637190362e-05,
@@ -74,8 +74,8 @@
         {
           "angle_deg": -1.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.361163545e-06,
-            "Frame_07": 9.361163501e-06,
+            "Frame_08": 9.361162707e-06,
+            "Frame_07": 9.361168573e-06,
             "Frame_17_Front_L": 7.633922794e-05,
             "Frame_17_Rear_L": 7.622174058e-05,
             "Frame_17_Front_R": 7.633918472e-05,
@@ -86,8 +86,8 @@
         {
           "angle_deg": 0.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.361163545e-06,
-            "Frame_07": 9.361163501e-06,
+            "Frame_08": 9.361162707e-06,
+            "Frame_07": 9.361168573e-06,
             "Frame_17_Front_L": 7.630880542e-05,
             "Frame_17_Rear_L": 7.622875948e-05,
             "Frame_17_Front_R": 7.630876217e-05,
@@ -98,8 +98,8 @@
         {
           "angle_deg": 1.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.361163545e-06,
-            "Frame_07": 9.361163501e-06,
+            "Frame_08": 9.361162707e-06,
+            "Frame_07": 9.361168573e-06,
             "Frame_17_Front_L": 7.628734449e-05,
             "Frame_17_Rear_L": 7.623840526e-05,
             "Frame_17_Front_R": 7.628730123e-05,
@@ -110,8 +110,8 @@
         {
           "angle_deg": 2.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.361163545e-06,
-            "Frame_07": 9.361163501e-06,
+            "Frame_08": 9.361162707e-06,
+            "Frame_07": 9.361168573e-06,
             "Frame_17_Front_L": 7.627114221e-05,
             "Frame_17_Rear_L": 7.625616999e-05,
             "Frame_17_Front_R": 7.627109896e-05,
@@ -122,8 +122,8 @@
         {
           "angle_deg": 3.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.361163545e-06,
-            "Frame_07": 9.361163501e-06,
+            "Frame_08": 9.361162707e-06,
+            "Frame_07": 9.361168573e-06,
             "Frame_17_Front_L": 7.625459109e-05,
             "Frame_17_Rear_L": 7.627756225e-05,
             "Frame_17_Front_R": 7.625454787e-05,
@@ -134,8 +134,8 @@
         {
           "angle_deg": 4.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.361163545e-06,
-            "Frame_07": 9.361163501e-06,
+            "Frame_08": 9.361162707e-06,
+            "Frame_07": 9.361168573e-06,
             "Frame_17_Front_L": 7.623710934e-05,
             "Frame_17_Rear_L": 7.629956953e-05,
             "Frame_17_Front_R": 7.623706613e-05,
@@ -146,8 +146,8 @@
         {
           "angle_deg": 5.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.361163545e-06,
-            "Frame_07": 9.361163501e-06,
+            "Frame_08": 9.361162707e-06,
+            "Frame_07": 9.361168573e-06,
             "Frame_17_Front_L": 7.621783267e-05,
             "Frame_17_Rear_L": 7.631511615e-05,
             "Frame_17_Front_R": 7.621778943e-05,
@@ -158,8 +158,8 @@
         {
           "angle_deg": 6.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.361163545e-06,
-            "Frame_07": 9.361163501e-06,
+            "Frame_08": 9.361162707e-06,
+            "Frame_07": 9.361168573e-06,
             "Frame_17_Front_L": 7.619999815e-05,
             "Frame_17_Rear_L": 7.632417292e-05,
             "Frame_17_Front_R": 7.61999549e-05,
@@ -187,9 +187,9 @@
               "mode": "Frame",
               "axis": "+Y",
               "installed": 37,
-              "initial_links": 93,
+              "initial_links": 91,
               "single_probes": 3,
-              "added_links": 6,
+              "added_links": 7,
               "single_exits": 0,
               "group_exits": 0,
               "rigidly_held": true
@@ -220,9 +220,9 @@
               "mode": "Frame",
               "axis": "-Y",
               "installed": 37,
-              "initial_links": 93,
-              "single_probes": 3,
-              "added_links": 6,
+              "initial_links": 91,
+              "single_probes": 4,
+              "added_links": 7,
               "single_exits": 0,
               "group_exits": 0,
               "rigidly_held": true
@@ -295,7 +295,7 @@
               "part": "Frame_02",
               "blocker": "Frame_07",
               "stroke_BU": "0.126614222022",
-              "overlap_BU3": "1.26252165515e-07",
+              "overlap_BU3": "1.26251957516e-07",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -310,7 +310,7 @@
               "part": "Frame_04",
               "blocker": "Frame_02",
               "stroke_BU": "0.0962112638967",
-              "overlap_BU3": "6.31562249457e-08",
+              "overlap_BU3": "6.31558493656e-08",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -325,7 +325,22 @@
               "part": "Frame_05",
               "blocker": "Frame_02",
               "stroke_BU": "0.0962112638967",
-              "overlap_BU3": "5.74484724405e-08",
+              "overlap_BU3": "5.74478171295e-08",
+              "pairs": "",
+              "intervals": "",
+              "queries": ""
+            },
+            {
+              "mode": "Frame",
+              "axis": "+Y",
+              "size": 33,
+              "members": "Frame_01_L Frame_01_R Frame_02 Frame_03_A Frame_03_B Frame_03_C Frame_03_Link_L Frame_03_Link_R Frame_03_Neck Frame_04 Frame_05 Frame_06 Frame_07 Frame_07_Rim Frame_08 Frame_08_Rim Frame_09 Frame_13 Frame_15 Frame_16_L Frame_16_R Frame_17_Front_L Frame_17_Front_R Frame_17_Rear_L Frame_17_Rear_R Frame_18_L Frame_18_R Frame_19 Frame_20 Frame_21_Foot_L Frame_21_Foot_R Frame_21_L Frame_21_R",
+              "stroke_mm": "8.771049197",
+              "status": "blocked",
+              "part": "Frame_07",
+              "blocker": "Frame_14",
+              "stroke_BU": "0.425175515515",
+              "overlap_BU3": "2.00760296628e-07",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -335,12 +350,12 @@
               "axis": "+Y",
               "size": 34,
               "members": "Frame_01_L Frame_01_R Frame_02 Frame_03_A Frame_03_B Frame_03_C Frame_03_Link_L Frame_03_Link_R Frame_03_Neck Frame_04 Frame_05 Frame_06 Frame_07 Frame_07_Rim Frame_08 Frame_08_Rim Frame_09 Frame_13 Frame_14 Frame_15 Frame_16_L Frame_16_R Frame_17_Front_L Frame_17_Front_R Frame_17_Rear_L Frame_17_Rear_R Frame_18_L Frame_18_R Frame_19 Frame_20 Frame_21_Foot_L Frame_21_Foot_R Frame_21_L Frame_21_R",
-              "stroke_mm": "2.7378198",
+              "stroke_mm": "1.173600005",
               "status": "blocked",
               "part": "Frame_07",
               "blocker": "Frame_12",
-              "stroke_BU": "0.132715473239",
-              "overlap_BU3": "3.17354775367e-08",
+              "stroke_BU": "0.0568901138028",
+              "overlap_BU3": "8.07768886079e-11",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -355,7 +370,7 @@
               "part": "Frame_09",
               "blocker": "Frame_10",
               "stroke_BU": "0.179380516098",
-              "overlap_BU3": "2.68751115317e-07",
+              "overlap_BU3": "2.68690998188e-07",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -370,7 +385,7 @@
               "part": "Frame_09",
               "blocker": "Frame_11",
               "stroke_BU": "0.179380408657",
-              "overlap_BU3": "2.65187871457e-07",
+              "overlap_BU3": "2.65127881202e-07",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -395,12 +410,12 @@
               "axis": "+Z",
               "size": 1,
               "members": "Frame_13",
-              "stroke_mm": "11.59448648",
+              "stroke_mm": "15.11921037",
               "status": "blocked",
               "part": "Frame_13",
               "blocker": "Frame_07",
-              "stroke_BU": "0.562041285634",
-              "overlap_BU3": "4.18632288277e-07",
+              "stroke_BU": "0.732901836467",
+              "overlap_BU3": "1.98956009693e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -490,7 +505,7 @@
               "part": "Frame_10",
               "blocker": "Frame_09",
               "stroke_BU": "0.179380516098",
-              "overlap_BU3": "2.68751115317e-07",
+              "overlap_BU3": "2.68690998188e-07",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -505,7 +520,7 @@
               "part": "Frame_11",
               "blocker": "Frame_09",
               "stroke_BU": "0.179380408657",
-              "overlap_BU3": "2.65187871457e-07",
+              "overlap_BU3": "2.65127881202e-07",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -515,12 +530,27 @@
               "axis": "-Y",
               "size": 1,
               "members": "Frame_12",
-              "stroke_mm": "2.7378198",
+              "stroke_mm": "1.173600005",
               "status": "blocked",
               "part": "Frame_12",
               "blocker": "Frame_07",
-              "stroke_BU": "0.132715473239",
-              "overlap_BU3": "3.17354775367e-08",
+              "stroke_BU": "0.0568901138028",
+              "overlap_BU3": "8.07768886074e-11",
+              "pairs": "",
+              "intervals": "",
+              "queries": ""
+            },
+            {
+              "mode": "Frame",
+              "axis": "-Y",
+              "size": 1,
+              "members": "Frame_14",
+              "stroke_mm": "19.23239355",
+              "status": "blocked",
+              "part": "Frame_14",
+              "blocker": "Frame_12",
+              "stroke_BU": "0.932287877652",
+              "overlap_BU3": "4.75928751227e-07",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -535,7 +565,7 @@
               "part": "Frame_07",
               "blocker": "Frame_02",
               "stroke_BU": "0.126614222022",
-              "overlap_BU3": "1.26252165515e-07",
+              "overlap_BU3": "1.26251957516e-07",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -550,7 +580,7 @@
               "part": "Frame_02",
               "blocker": "Frame_04",
               "stroke_BU": "0.0962112638967",
-              "overlap_BU3": "6.31562249457e-08",
+              "overlap_BU3": "6.31558493656e-08",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -565,7 +595,7 @@
               "part": "Frame_02",
               "blocker": "Frame_05",
               "stroke_BU": "0.0962112638967",
-              "overlap_BU3": "5.74484724405e-08",
+              "overlap_BU3": "5.74478171296e-08",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -610,7 +640,7 @@
               "part": "Frame_07",
               "blocker": "Frame_06",
               "stroke_BU": "3.61452257196",
-              "overlap_BU3": "1.44418946532e-06",
+              "overlap_BU3": "1.44419556649e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -620,12 +650,12 @@
               "axis": "-Z",
               "size": 36,
               "members": "Frame_01_L Frame_01_R Frame_02 Frame_03_A Frame_03_B Frame_03_C Frame_03_Link_L Frame_03_Link_R Frame_03_Neck Frame_04 Frame_05 Frame_06 Frame_07 Frame_07_Rim Frame_08 Frame_08_Rim Frame_09 Frame_10 Frame_11 Frame_12 Frame_14 Frame_15 Frame_16_L Frame_16_R Frame_17_Front_L Frame_17_Front_R Frame_17_Rear_L Frame_17_Rear_R Frame_18_L Frame_18_R Frame_19 Frame_20 Frame_21_Foot_L Frame_21_Foot_R Frame_21_L Frame_21_R",
-              "stroke_mm": "11.59448648",
+              "stroke_mm": "15.11921037",
               "status": "blocked",
               "part": "Frame_07",
               "blocker": "Frame_13",
-              "stroke_BU": "0.562041285634",
-              "overlap_BU3": "4.18632288277e-07",
+              "stroke_BU": "0.732901836467",
+              "overlap_BU3": "1.98956009693e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -648,9 +678,9 @@
                 "mode": "Frame",
                 "axis": "+Y",
                 "installed": 35,
-                "initial_links": 89,
+                "initial_links": 87,
                 "single_probes": 3,
-                "added_links": 6,
+                "added_links": 7,
                 "single_exits": 0,
                 "group_exits": 0,
                 "rigidly_held": true
@@ -681,9 +711,9 @@
                 "mode": "Frame",
                 "axis": "-Y",
                 "installed": 35,
-                "initial_links": 89,
-                "single_probes": 3,
-                "added_links": 6,
+                "initial_links": 87,
+                "single_probes": 4,
+                "added_links": 7,
                 "single_exits": 0,
                 "group_exits": 0,
                 "rigidly_held": true
@@ -711,7 +741,7 @@
                 "part": "Frame_02",
                 "blocker": "Frame_07",
                 "stroke_BU": "0.126614222022",
-                "overlap_BU3": "1.26252165515e-07",
+                "overlap_BU3": "1.26251957516e-07",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -726,7 +756,7 @@
                 "part": "Frame_04",
                 "blocker": "Frame_02",
                 "stroke_BU": "0.0962112638967",
-                "overlap_BU3": "6.31562249457e-08",
+                "overlap_BU3": "6.31558493656e-08",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -741,7 +771,22 @@
                 "part": "Frame_05",
                 "blocker": "Frame_02",
                 "stroke_BU": "0.0962112638967",
-                "overlap_BU3": "5.74484724405e-08",
+                "overlap_BU3": "5.74478171295e-08",
+                "pairs": "",
+                "intervals": "",
+                "queries": ""
+              },
+              {
+                "mode": "Frame",
+                "axis": "+Y",
+                "size": 31,
+                "members": "Frame_01_L Frame_01_R Frame_02 Frame_03_A Frame_03_B Frame_03_C Frame_03_Link_L Frame_03_Link_R Frame_03_Neck Frame_04 Frame_05 Frame_06 Frame_07 Frame_08 Frame_09 Frame_13 Frame_15 Frame_16_L Frame_16_R Frame_17_Front_L Frame_17_Front_R Frame_17_Rear_L Frame_17_Rear_R Frame_18_L Frame_18_R Frame_19 Frame_20 Frame_21_Foot_L Frame_21_Foot_R Frame_21_L Frame_21_R",
+                "stroke_mm": "8.771049197",
+                "status": "blocked",
+                "part": "Frame_07",
+                "blocker": "Frame_14",
+                "stroke_BU": "0.425175515515",
+                "overlap_BU3": "2.00760296628e-07",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -751,12 +796,12 @@
                 "axis": "+Y",
                 "size": 32,
                 "members": "Frame_01_L Frame_01_R Frame_02 Frame_03_A Frame_03_B Frame_03_C Frame_03_Link_L Frame_03_Link_R Frame_03_Neck Frame_04 Frame_05 Frame_06 Frame_07 Frame_08 Frame_09 Frame_13 Frame_14 Frame_15 Frame_16_L Frame_16_R Frame_17_Front_L Frame_17_Front_R Frame_17_Rear_L Frame_17_Rear_R Frame_18_L Frame_18_R Frame_19 Frame_20 Frame_21_Foot_L Frame_21_Foot_R Frame_21_L Frame_21_R",
-                "stroke_mm": "2.7378198",
+                "stroke_mm": "1.173600005",
                 "status": "blocked",
                 "part": "Frame_07",
                 "blocker": "Frame_12",
-                "stroke_BU": "0.132715473239",
-                "overlap_BU3": "3.17354775367e-08",
+                "stroke_BU": "0.0568901138028",
+                "overlap_BU3": "8.07768886079e-11",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -771,7 +816,7 @@
                 "part": "Frame_09",
                 "blocker": "Frame_10",
                 "stroke_BU": "0.179380516098",
-                "overlap_BU3": "2.68751115317e-07",
+                "overlap_BU3": "2.68690998188e-07",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -786,7 +831,7 @@
                 "part": "Frame_09",
                 "blocker": "Frame_11",
                 "stroke_BU": "0.179380408657",
-                "overlap_BU3": "2.65187871457e-07",
+                "overlap_BU3": "2.65127881202e-07",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -811,12 +856,12 @@
                 "axis": "+Z",
                 "size": 1,
                 "members": "Frame_13",
-                "stroke_mm": "11.59448648",
+                "stroke_mm": "15.11921037",
                 "status": "blocked",
                 "part": "Frame_13",
                 "blocker": "Frame_07",
-                "stroke_BU": "0.562041285634",
-                "overlap_BU3": "4.18632288277e-07",
+                "stroke_BU": "0.732901836467",
+                "overlap_BU3": "1.98956009693e-06",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -861,7 +906,7 @@
                 "part": "Frame_10",
                 "blocker": "Frame_09",
                 "stroke_BU": "0.179380516098",
-                "overlap_BU3": "2.68751115317e-07",
+                "overlap_BU3": "2.68690998188e-07",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -876,7 +921,7 @@
                 "part": "Frame_11",
                 "blocker": "Frame_09",
                 "stroke_BU": "0.179380408657",
-                "overlap_BU3": "2.65187871457e-07",
+                "overlap_BU3": "2.65127881202e-07",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -886,12 +931,27 @@
                 "axis": "-Y",
                 "size": 1,
                 "members": "Frame_12",
-                "stroke_mm": "2.7378198",
+                "stroke_mm": "1.173600005",
                 "status": "blocked",
                 "part": "Frame_12",
                 "blocker": "Frame_07",
-                "stroke_BU": "0.132715473239",
-                "overlap_BU3": "3.17354775367e-08",
+                "stroke_BU": "0.0568901138028",
+                "overlap_BU3": "8.07768886074e-11",
+                "pairs": "",
+                "intervals": "",
+                "queries": ""
+              },
+              {
+                "mode": "Frame",
+                "axis": "-Y",
+                "size": 1,
+                "members": "Frame_14",
+                "stroke_mm": "19.23239355",
+                "status": "blocked",
+                "part": "Frame_14",
+                "blocker": "Frame_12",
+                "stroke_BU": "0.932287877652",
+                "overlap_BU3": "4.75928751227e-07",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -906,7 +966,7 @@
                 "part": "Frame_07",
                 "blocker": "Frame_02",
                 "stroke_BU": "0.126614222022",
-                "overlap_BU3": "1.26252165515e-07",
+                "overlap_BU3": "1.26251957516e-07",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -921,7 +981,7 @@
                 "part": "Frame_02",
                 "blocker": "Frame_04",
                 "stroke_BU": "0.0962112638967",
-                "overlap_BU3": "6.31562249457e-08",
+                "overlap_BU3": "6.31558493656e-08",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -936,7 +996,7 @@
                 "part": "Frame_02",
                 "blocker": "Frame_05",
                 "stroke_BU": "0.0962112638967",
-                "overlap_BU3": "5.74484724405e-08",
+                "overlap_BU3": "5.74478171296e-08",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -981,7 +1041,7 @@
                 "part": "Frame_07",
                 "blocker": "Frame_06",
                 "stroke_BU": "3.61452257196",
-                "overlap_BU3": "1.44418946532e-06",
+                "overlap_BU3": "1.44419556649e-06",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -991,12 +1051,12 @@
                 "axis": "-Z",
                 "size": 34,
                 "members": "Frame_01_L Frame_01_R Frame_02 Frame_03_A Frame_03_B Frame_03_C Frame_03_Link_L Frame_03_Link_R Frame_03_Neck Frame_04 Frame_05 Frame_06 Frame_07 Frame_08 Frame_09 Frame_10 Frame_11 Frame_12 Frame_14 Frame_15 Frame_16_L Frame_16_R Frame_17_Front_L Frame_17_Front_R Frame_17_Rear_L Frame_17_Rear_R Frame_18_L Frame_18_R Frame_19 Frame_20 Frame_21_Foot_L Frame_21_Foot_R Frame_21_L Frame_21_R",
-                "stroke_mm": "11.59448648",
+                "stroke_mm": "15.11921037",
                 "status": "blocked",
                 "part": "Frame_07",
                 "blocker": "Frame_13",
-                "stroke_BU": "0.562041285634",
-                "overlap_BU3": "4.18632288277e-07",
+                "stroke_BU": "0.732901836467",
+                "overlap_BU3": "1.98956009693e-06",
                 "pairs": "",
                 "intervals": "",
                 "queries": ""
@@ -1366,8 +1426,8 @@
         {
           "angle_deg": -6.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.304542436e-06,
-            "Frame_07": 9.304539416e-06,
+            "Frame_08": 9.304544515e-06,
+            "Frame_07": 9.304546955e-06,
             "Frame_17_Front_L": 7.65471681e-05,
             "Frame_17_Rear_L": 7.61603602e-05,
             "Frame_17_Front_R": 7.654712485e-05,
@@ -1378,8 +1438,8 @@
         {
           "angle_deg": -5.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.304542436e-06,
-            "Frame_07": 9.304539416e-06,
+            "Frame_08": 9.304544515e-06,
+            "Frame_07": 9.304546955e-06,
             "Frame_17_Front_L": 7.654631874e-05,
             "Frame_17_Rear_L": 7.617128502e-05,
             "Frame_17_Front_R": 7.654627549e-05,
@@ -1390,8 +1450,8 @@
         {
           "angle_deg": -4.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.304542436e-06,
-            "Frame_07": 9.304539416e-06,
+            "Frame_08": 9.304544515e-06,
+            "Frame_07": 9.304546955e-06,
             "Frame_17_Front_L": 7.654132673e-05,
             "Frame_17_Rear_L": 7.618828668e-05,
             "Frame_17_Front_R": 7.65412835e-05,
@@ -1402,8 +1462,8 @@
         {
           "angle_deg": -3.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.304542436e-06,
-            "Frame_07": 9.304539416e-06,
+            "Frame_08": 9.304544515e-06,
+            "Frame_07": 9.304546955e-06,
             "Frame_17_Front_L": 7.653312687e-05,
             "Frame_17_Rear_L": 7.620692681e-05,
             "Frame_17_Front_R": 7.653308366e-05,
@@ -1414,8 +1474,8 @@
         {
           "angle_deg": -2.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.304542436e-06,
-            "Frame_07": 9.304539416e-06,
+            "Frame_08": 9.304544515e-06,
+            "Frame_07": 9.304546955e-06,
             "Frame_17_Front_L": 7.652308927e-05,
             "Frame_17_Rear_L": 7.622258343e-05,
             "Frame_17_Front_R": 7.652304607e-05,
@@ -1426,8 +1486,8 @@
         {
           "angle_deg": -1.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.304542436e-06,
-            "Frame_07": 9.304539416e-06,
+            "Frame_08": 9.304544515e-06,
+            "Frame_07": 9.304546955e-06,
             "Frame_17_Front_L": 7.651398462e-05,
             "Frame_17_Rear_L": 7.62317024e-05,
             "Frame_17_Front_R": 7.65139414e-05,
@@ -1438,8 +1498,8 @@
         {
           "angle_deg": 0.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.304542436e-06,
-            "Frame_07": 9.304539416e-06,
+            "Frame_08": 9.304544515e-06,
+            "Frame_07": 9.304546955e-06,
             "Frame_17_Front_L": 7.65068066e-05,
             "Frame_17_Rear_L": 7.623728752e-05,
             "Frame_17_Front_R": 7.650676336e-05,
@@ -1450,8 +1510,8 @@
         {
           "angle_deg": 1.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.304542436e-06,
-            "Frame_07": 9.304539416e-06,
+            "Frame_08": 9.304544515e-06,
+            "Frame_07": 9.304546955e-06,
             "Frame_17_Front_L": 7.649884555e-05,
             "Frame_17_Rear_L": 7.624641374e-05,
             "Frame_17_Front_R": 7.649880231e-05,
@@ -1462,8 +1522,8 @@
         {
           "angle_deg": 2.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.304542436e-06,
-            "Frame_07": 9.304539416e-06,
+            "Frame_08": 9.304544515e-06,
+            "Frame_07": 9.304546955e-06,
             "Frame_17_Front_L": 7.648665294e-05,
             "Frame_17_Rear_L": 7.626329209e-05,
             "Frame_17_Front_R": 7.648660971e-05,
@@ -1474,8 +1534,8 @@
         {
           "angle_deg": 3.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.304542436e-06,
-            "Frame_07": 9.304539416e-06,
+            "Frame_08": 9.304544515e-06,
+            "Frame_07": 9.304546955e-06,
             "Frame_17_Front_L": 7.647046361e-05,
             "Frame_17_Rear_L": 7.628303365e-05,
             "Frame_17_Front_R": 7.647042041e-05,
@@ -1486,8 +1546,8 @@
         {
           "angle_deg": 4.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.304542436e-06,
-            "Frame_07": 9.304539416e-06,
+            "Frame_08": 9.304544515e-06,
+            "Frame_07": 9.304546955e-06,
             "Frame_17_Front_L": 7.645378097e-05,
             "Frame_17_Rear_L": 7.630432258e-05,
             "Frame_17_Front_R": 7.645373776e-05,
@@ -1498,8 +1558,8 @@
         {
           "angle_deg": 5.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.304542436e-06,
-            "Frame_07": 9.304539416e-06,
+            "Frame_08": 9.304544515e-06,
+            "Frame_07": 9.304546955e-06,
             "Frame_17_Front_L": 7.644137767e-05,
             "Frame_17_Rear_L": 7.631837975e-05,
             "Frame_17_Front_R": 7.644133446e-05,
@@ -1510,8 +1570,8 @@
         {
           "angle_deg": 6.0,
           "forced_overlap_BU3": {
-            "Frame_08": 9.304542436e-06,
-            "Frame_07": 9.304539416e-06,
+            "Frame_08": 9.304544515e-06,
+            "Frame_07": 9.304546955e-06,
             "Frame_17_Front_L": 7.643524173e-05,
             "Frame_17_Rear_L": 7.632755788e-05,
             "Frame_17_Front_R": 7.643519853e-05,
@@ -1528,7 +1588,7 @@
               "mode": "Combined",
               "axis": "+X",
               "installed": 114,
-              "initial_links": 376,
+              "initial_links": 368,
               "single_probes": 2,
               "added_links": 5,
               "single_exits": 0,
@@ -1539,7 +1599,7 @@
               "mode": "Combined",
               "axis": "+Y",
               "installed": 114,
-              "initial_links": 413,
+              "initial_links": 397,
               "single_probes": 3,
               "added_links": 7,
               "single_exits": 0,
@@ -1550,7 +1610,7 @@
               "mode": "Combined",
               "axis": "+Z",
               "installed": 114,
-              "initial_links": 429,
+              "initial_links": 408,
               "single_probes": 5,
               "added_links": 5,
               "single_exits": 0,
@@ -1561,7 +1621,7 @@
               "mode": "Combined",
               "axis": "-X",
               "installed": 114,
-              "initial_links": 376,
+              "initial_links": 368,
               "single_probes": 2,
               "added_links": 5,
               "single_exits": 0,
@@ -1572,7 +1632,7 @@
               "mode": "Combined",
               "axis": "-Y",
               "installed": 114,
-              "initial_links": 413,
+              "initial_links": 397,
               "single_probes": 2,
               "added_links": 5,
               "single_exits": 0,
@@ -1583,7 +1643,7 @@
               "mode": "Combined",
               "axis": "-Z",
               "installed": 114,
-              "initial_links": 429,
+              "initial_links": 408,
               "single_probes": 0,
               "added_links": 5,
               "single_exits": 0,
@@ -1602,7 +1662,7 @@
               "part": "Armor_06_R",
               "blocker": "Armor_01_L",
               "stroke_BU": "1.99334082366",
-              "overlap_BU3": "1.07488052535e-06",
+              "overlap_BU3": "1.07491621247e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -1632,7 +1692,7 @@
               "part": "Armor_01_R",
               "blocker": "Armor_06_L",
               "stroke_BU": "1.99338216871",
-              "overlap_BU3": "1.05465256854e-06",
+              "overlap_BU3": "1.05466117936e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -1827,7 +1887,7 @@
               "part": "Cockpit_19",
               "blocker": "Armor_02_C",
               "stroke_BU": "8.93867961965",
-              "overlap_BU3": "2.77400664356e-06",
+              "overlap_BU3": "2.77409367722e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -1857,7 +1917,7 @@
               "part": "Armor_06_L",
               "blocker": "Armor_01_R",
               "stroke_BU": "1.99338216871",
-              "overlap_BU3": "1.05465256854e-06",
+              "overlap_BU3": "1.05466117936e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -1887,7 +1947,7 @@
               "part": "Armor_01_L",
               "blocker": "Armor_06_R",
               "stroke_BU": "1.99334082366",
-              "overlap_BU3": "1.07488052535e-06",
+              "overlap_BU3": "1.07491621247e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2007,7 +2067,7 @@
               "part": "Armor_02_A",
               "blocker": "Cockpit_19",
               "stroke_BU": "8.48502170634",
-              "overlap_BU3": "2.52285365067e-07",
+              "overlap_BU3": "2.52294056211e-07",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2017,12 +2077,12 @@
               "axis": "-Z",
               "size": 110,
               "members": "Armor_01_Arm_L Armor_01_Arm_R Armor_01_C Armor_01_D Armor_01_Frame Armor_01_L Armor_01_R Armor_02_A Armor_02_A_R Armor_02_B Armor_02_C Armor_03 Armor_04 Armor_05 Armor_06_L Armor_06_R Armor_07_L Armor_07_R Armor_08_L Armor_08_R Armor_09 Armor_10 Armor_11 Armor_11_Ram Armor_12 Armor_13 Armor_14 Armor_15 Armor_16 Armor_17 Armor_18 Armor_19 Armor_20 Armor_21 Armor_23 Armor_24 Armor_25 Armor_26 Armor_27 Armor_28 Armor_29 Armor_30 Armor_31 Armor_32 Armor_33 Armor_34 Cockpit_01 Cockpit_02_A Cockpit_02_B Cockpit_02_C Cockpit_02_D Cockpit_02_G Cockpit_02_H Cockpit_03 Cockpit_04 Cockpit_05 Cockpit_06 Cockpit_07 Cockpit_08 Cockpit_09 Cockpit_11 Cockpit_12 Cockpit_14 Cockpit_17 Cockpit_17_Door_L Cockpit_17_Door_R Cockpit_19 Cockpit_22_L Cockpit_22_R Cockpit_25 Cockpit_26 Cockpit_27 Cockpit_28 Cockpit_29 Cockpit_30 Frame_01_L Frame_01_R Frame_03_A Frame_03_B Frame_03_C Frame_03_Link_L Frame_03_Link_R Frame_03_Neck Frame_04 Frame_05 Frame_07 Frame_07_Rim Frame_08 Frame_08_Rim Frame_09 Frame_10 Frame_11 Frame_12 Frame_13 Frame_14 Frame_15 Frame_16_L Frame_16_R Frame_17_Front_L Frame_17_Front_R Frame_17_Rear_L Frame_17_Rear_R Frame_18_L Frame_18_R Frame_19 Frame_20 Frame_21_Foot_L Frame_21_Foot_R Frame_21_L Frame_21_R",
-              "stroke_mm": "126.3512912",
+              "stroke_mm": "126.330662",
               "status": "blocked",
               "part": "Armor_02_A",
               "blocker": "Cockpit_02_F",
-              "stroke_BU": "6.12486307839",
-              "overlap_BU3": "4.92681097787e-07",
+              "stroke_BU": "6.12386307839",
+              "overlap_BU3": "3.78169751955e-07",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2032,12 +2092,12 @@
               "axis": "-Z",
               "size": 111,
               "members": "Armor_01_Arm_L Armor_01_Arm_R Armor_01_C Armor_01_D Armor_01_Frame Armor_01_L Armor_01_R Armor_02_A Armor_02_A_R Armor_02_B Armor_02_C Armor_03 Armor_04 Armor_05 Armor_06_L Armor_06_R Armor_07_L Armor_07_R Armor_08_L Armor_08_R Armor_09 Armor_10 Armor_11 Armor_11_Ram Armor_12 Armor_13 Armor_14 Armor_15 Armor_16 Armor_17 Armor_18 Armor_19 Armor_20 Armor_21 Armor_23 Armor_24 Armor_25 Armor_26 Armor_27 Armor_28 Armor_29 Armor_30 Armor_31 Armor_32 Armor_33 Armor_34 Cockpit_01 Cockpit_02_A Cockpit_02_B Cockpit_02_C Cockpit_02_D Cockpit_02_F Cockpit_02_G Cockpit_02_H Cockpit_03 Cockpit_04 Cockpit_05 Cockpit_06 Cockpit_07 Cockpit_08 Cockpit_09 Cockpit_11 Cockpit_12 Cockpit_14 Cockpit_17 Cockpit_17_Door_L Cockpit_17_Door_R Cockpit_19 Cockpit_22_L Cockpit_22_R Cockpit_25 Cockpit_26 Cockpit_27 Cockpit_28 Cockpit_29 Cockpit_30 Frame_01_L Frame_01_R Frame_03_A Frame_03_B Frame_03_C Frame_03_Link_L Frame_03_Link_R Frame_03_Neck Frame_04 Frame_05 Frame_07 Frame_07_Rim Frame_08 Frame_08_Rim Frame_09 Frame_10 Frame_11 Frame_12 Frame_13 Frame_14 Frame_15 Frame_16_L Frame_16_R Frame_17_Front_L Frame_17_Front_R Frame_17_Rear_L Frame_17_Rear_R Frame_18_L Frame_18_R Frame_19 Frame_20 Frame_21_Foot_L Frame_21_Foot_R Frame_21_L Frame_21_R",
-              "stroke_mm": "97.04895446",
+              "stroke_mm": "95.7669786",
               "status": "blocked",
               "part": "Armor_02_A",
               "blocker": "Frame_06",
-              "stroke_BU": "4.7044359593",
-              "overlap_BU3": "3.16746486572e-07",
+              "stroke_BU": "4.64229233956",
+              "overlap_BU3": "6.51136839087e-07",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2081,7 +2141,7 @@
               "mode": "Combined",
               "axis": "+X",
               "installed": 114,
-              "initial_links": 370,
+              "initial_links": 362,
               "single_probes": 2,
               "added_links": 5,
               "single_exits": 0,
@@ -2092,7 +2152,7 @@
               "mode": "Combined",
               "axis": "+Y",
               "installed": 114,
-              "initial_links": 428,
+              "initial_links": 411,
               "single_probes": 3,
               "added_links": 7,
               "single_exits": 0,
@@ -2103,7 +2163,7 @@
               "mode": "Combined",
               "axis": "+Z",
               "installed": 114,
-              "initial_links": 433,
+              "initial_links": 414,
               "single_probes": 4,
               "added_links": 4,
               "single_exits": 0,
@@ -2114,7 +2174,7 @@
               "mode": "Combined",
               "axis": "-X",
               "installed": 114,
-              "initial_links": 370,
+              "initial_links": 362,
               "single_probes": 2,
               "added_links": 5,
               "single_exits": 0,
@@ -2125,7 +2185,7 @@
               "mode": "Combined",
               "axis": "-Y",
               "installed": 114,
-              "initial_links": 428,
+              "initial_links": 411,
               "single_probes": 2,
               "added_links": 5,
               "single_exits": 0,
@@ -2136,7 +2196,7 @@
               "mode": "Combined",
               "axis": "-Z",
               "installed": 114,
-              "initial_links": 433,
+              "initial_links": 414,
               "single_probes": 0,
               "added_links": 4,
               "single_exits": 0,
@@ -2155,7 +2215,7 @@
               "part": "Armor_06_R",
               "blocker": "Armor_01_L",
               "stroke_BU": "1.99334082366",
-              "overlap_BU3": "1.07488052535e-06",
+              "overlap_BU3": "1.07491621247e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2185,7 +2245,7 @@
               "part": "Armor_01_R",
               "blocker": "Armor_06_L",
               "stroke_BU": "1.99338216871",
-              "overlap_BU3": "1.05465256854e-06",
+              "overlap_BU3": "1.05466117936e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2350,7 +2410,7 @@
               "part": "Cockpit_13_L",
               "blocker": "Armor_04",
               "stroke_BU": "7.30810449774",
-              "overlap_BU3": "2.02300998451e-08",
+              "overlap_BU3": "2.02342012145e-08",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2365,7 +2425,7 @@
               "part": "Cockpit_13_R",
               "blocker": "Armor_03",
               "stroke_BU": "7.30810449774",
-              "overlap_BU3": "2.01978216262e-08",
+              "overlap_BU3": "2.01985115505e-08",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2395,7 +2455,7 @@
               "part": "Armor_06_L",
               "blocker": "Armor_01_R",
               "stroke_BU": "1.99338216871",
-              "overlap_BU3": "1.05465256854e-06",
+              "overlap_BU3": "1.05466117936e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2425,7 +2485,7 @@
               "part": "Armor_01_L",
               "blocker": "Armor_06_R",
               "stroke_BU": "1.99334082366",
-              "overlap_BU3": "1.07488052535e-06",
+              "overlap_BU3": "1.07491621247e-06",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2545,7 +2605,7 @@
               "part": "Armor_01_L",
               "blocker": "Cockpit_19",
               "stroke_BU": "6.37867374555",
-              "overlap_BU3": "9.36375433164e-07",
+              "overlap_BU3": "9.36337954404e-07",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2555,12 +2615,12 @@
               "axis": "-Z",
               "size": 111,
               "members": "Armor_01_Arm_L Armor_01_Arm_R Armor_01_C Armor_01_D Armor_01_Frame Armor_01_L Armor_01_R Armor_02_A Armor_02_A_R Armor_02_B Armor_02_C Armor_03 Armor_04 Armor_05 Armor_06_L Armor_06_R Armor_07_L Armor_07_R Armor_08_L Armor_08_R Armor_09 Armor_10 Armor_11 Armor_11_Ram Armor_12 Armor_13 Armor_14 Armor_15 Armor_16 Armor_17 Armor_18 Armor_19 Armor_20 Armor_21 Armor_23 Armor_24 Armor_25 Armor_26 Armor_27 Armor_28 Armor_29 Armor_30 Armor_31 Armor_32 Armor_33 Armor_34 Cockpit_01 Cockpit_02_A Cockpit_02_B Cockpit_02_C Cockpit_02_D Cockpit_02_G Cockpit_02_H Cockpit_03 Cockpit_04 Cockpit_05 Cockpit_06 Cockpit_07 Cockpit_08 Cockpit_09 Cockpit_11 Cockpit_12 Cockpit_14 Cockpit_17 Cockpit_17_Door_L Cockpit_17_Door_R Cockpit_19 Cockpit_22_L Cockpit_22_R Cockpit_25 Cockpit_26 Cockpit_27 Cockpit_28 Cockpit_29 Cockpit_30 Frame_01_L Frame_01_R Frame_03_A Frame_03_B Frame_03_C Frame_03_Link_L Frame_03_Link_R Frame_03_Neck Frame_04 Frame_05 Frame_06 Frame_07 Frame_07_Rim Frame_08 Frame_08_Rim Frame_09 Frame_10 Frame_11 Frame_12 Frame_13 Frame_14 Frame_15 Frame_16_L Frame_16_R Frame_17_Front_L Frame_17_Front_R Frame_17_Rear_L Frame_17_Rear_R Frame_18_L Frame_18_R Frame_19 Frame_20 Frame_21_Foot_L Frame_21_Foot_R Frame_21_L Frame_21_R",
-              "stroke_mm": "125.3246348",
+              "stroke_mm": "124.6712896",
               "status": "blocked",
-              "part": "Armor_02_A",
+              "part": "Armor_02_A_R",
               "blocker": "Cockpit_02_F",
-              "stroke_BU": "6.07509603568",
-              "overlap_BU3": "1.86596644774e-07",
+              "stroke_BU": "6.04342520678",
+              "overlap_BU3": "7.53088388142e-07",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2575,7 +2635,7 @@
               "part": "Armor_03",
               "blocker": "Cockpit_13_R",
               "stroke_BU": "7.30810449774",
-              "overlap_BU3": "2.01978216262e-08",
+              "overlap_BU3": "2.01985115505e-08",
               "pairs": "",
               "intervals": "",
               "queries": ""
@@ -2590,7 +2650,7 @@
               "part": "Armor_04",
               "blocker": "Cockpit_13_L",
               "stroke_BU": "7.30810449774",
-              "overlap_BU3": "2.02300998451e-08",
+              "overlap_BU3": "2.02342012145e-08",
               "pairs": "",
               "intervals": "",
               "queries": ""

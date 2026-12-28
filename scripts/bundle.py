@@ -156,16 +156,28 @@ def build(include_trials=False,include_viewer=False,review=False):
     if include_viewer or review:
         version=offline_guide(review)
         tour='references/data/archive/docs/Showcase.md'
-        if version=='v0.3.9':
-            revision='references/data/engineering/revision039/'
+        if version in ('v0.3.9','v0.3.10'):
+            revision='references/data/engineering/revision'+version[1:].replace('.','')+'/'
             tour=revision+'Showcase.md'
             pilot=read(ROOT/revision/'Pilot.json')
             prep=ROOT/'references/data/engineering/assembly/Preparation.json'
             if (pilot['library']!=lib or pilot['preparation_sha256']!=
                     hashlib.sha256(prep.read_bytes().replace(b'\r\n',b'\n')).hexdigest()):
                 raise ValueError('Recheck the cockpit preparation sections')
-            names.extend(revision+n for n in (
-                'Scope.csv','Usage.csv','Pilot.svg','Pilot.json','Stops.svg','FirstHits.csv','Rear.json'))
+            names.extend(revision+n for n in ('Scope.csv','Usage.csv','Pilot.svg','Pilot.json','Stops.svg'))
+            if version=='v0.3.9':
+                names.extend(revision+n for n in ('FirstHits.csv','Rear.json'))
+            else:
+                for stem in ('Gauges','Witness','Roof','CombinedPaths','ArmorPaths','Installed','Cowls','Braces'):
+                    doc=read(ROOT/revision/(stem+'.json'))
+                    if doc.get('library',doc.get('masters_sha256'))!=lib:
+                        raise ValueError('Recheck '+stem+' before packaging')
+                    names.append(revision+stem+'.json')
+                names.extend(revision+n for n in ('Head.png','Playback.png','Installed.png','Layers.png','PairTests.csv',
+                                                   'Sequence.csv','Sweep.csv','Timing.csv','Openings.csv',
+                                                   'Openings.svg','Receipts.csv'))
+                names.extend(revision+part+'.png' for part in
+                             ('A01','A11','A19','A24','A26','C06','C15','F09','F13'))
         names.append(tour)
         names.extend(f'previews/{version}/{mode}.png' for mode in ('Armor','Frame','Cockpit','Combined'))
         note=(f'{version}  ·  打开 release/index.html，点「安装说明」逐步装拆，或直接查看下列工程。\n'
@@ -175,6 +187,10 @@ def build(include_trials=False,include_viewer=False,review=False):
     target=ROOT/('cache/viewer/review' if review else 'exports')
     if include_viewer or review:
         files['release/index.html']=target/'index.html' if review else ROOT/'release/index.html'
+    helmet_demo=''
+    if (include_viewer or review) and version=='v0.3.10':
+        helmet_demo=('合体头甲完整开合见 M36 第 7 至 24 镜。先展侧甲再展颊板，压回传感器后再合盖。\n'
+                     'Use M36 shots 7 to 24 for the fitted helmet. Fold in the cheeks before the shells. Seat the sensor before closing the roof.\n')
     pack(target/'Blender.zip', 'GUNDAM-CAPSULE', files,
          f"""RX-78-2  |  EXCEED MODEL TRINITY  |  Blender 5.3.1
 
@@ -194,7 +210,7 @@ blender --factory-startup --disable-autoexec -P scripts/guide_blender.py -- --st
 若零件尚未连接，先点「散件预装」。也可直接检查侧甲装到活动臂上的过程。
 blender --factory-startup --disable-autoexec -P scripts/guide_blender.py -- --step M25 --prepare --shot 4 --pair 1 --cut
 试试 M32 的头盔侧甲，C03 的舱盖锁销，以及 M36 的胸门与驾驶舱滑轨。
-「动作局部」和「全貌」改变取景。左右三角切换配合组，点「只看两件」隔离。
+{helmet_demo}「动作局部」和「全貌」改变取景。左右三角切换配合组，点「只看两件」隔离。
 要剖开看头颈双卡销，运行下列命令，点「最大让位」或「对合端」，也可拖动行程观察。
 blender --factory-startup --disable-autoexec -P scripts/guide_blender.py -- --step M36 --shot 1 --pair 2 --cut
 要看先移近、再推入的完整路径，运行下列命令，依次查看「移近」和「接口动作」。

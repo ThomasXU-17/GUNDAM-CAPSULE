@@ -7,9 +7,14 @@
     "lip_depth": 0.013
   },
   "units": "BU",
+  "head_display": {
+    "crown_deg": 90,
+    "forehead_deg": 48,
+    "cheek_deg": 90
+  },
   "sensor_slide": {
-    "Frame": {"lift": 0.300, "stop": "Frame_08", "plane_y": -0.109, "plane_z": 2.325},
-    "Combined": {"lift": 0.180, "stop": "Armor_02_A", "plane_y": -0.462, "plane_z": 3.130},
+    "Frame": {"lift": 0.600, "stop": "Frame_08", "plane_y": -0.308, "plane_z": 2.335},
+    "Combined": {"lift": 0.600, "stop": "Armor_02_A", "plane_y": -0.332, "plane_z": 2.880},
     "overtravel": 0.016
   },
   "removable_pilot": {
@@ -36,6 +41,8 @@
     "tube_y": -0.383,
     "ear_yz": [-0.055, 1.877],
     "ear_bore": 0.047,
+    "socket_t": 0.838,
+    "peg_t": 0.970,
     "peg_radius": 0.072,
     "foot_socket_x": [0.225, 0.3585]
   },

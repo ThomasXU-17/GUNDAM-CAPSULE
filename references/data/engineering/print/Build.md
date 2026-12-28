@@ -54,7 +54,7 @@ python scripts/trial_set.py --size compact --check-only
 python scripts/trial_set.py --size large --check-only
 ```
 
-默认输出在 `build/print/original/design/Parts/`。每种母件导出一个 `*.trial.stl`，同目录生成 `Inventory.csv`、`Assembly.json` 和 `Report.json`。v0.3.9 的备料数按下表复算。
+默认输出在 `build/print/original/design/Parts/`。每种母件导出一个 `*.trial.stl`，同目录生成 `Inventory.csv`、`Assembly.json` 和 `Report.json`。v0.3.10 沿用 v0.3.9 的备料数，按下表复算。
 
 | 制作范围 | STL 种数 | 打印件数 | 复算与备料依据 |
 | --- | ---: | ---: | --- |

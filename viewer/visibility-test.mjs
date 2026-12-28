@@ -117,7 +117,7 @@ export function occlusion(parts,book) {
   for (const step of [...book.steps,...book.packets,...activities(book.steps),...extra]) {
     for (const [index,shot] of step.actions.entries()) {
       const id=(step.packet?'prep-':'')+(step.activity||step.id)+'.'+(index+1);
-      const name=step.activity?step.view:shot.view;
+      const name=step.activity && step.view!=='byShot' ? step.view : shot.view;
       const fractions=measure(shot,objects,book.views[name],scratch);
       const average=fractions.reduce((a,b)=>a+b)/samples.length;
       assert.ok(Math.min(...fractions)>.35 && average>.45,

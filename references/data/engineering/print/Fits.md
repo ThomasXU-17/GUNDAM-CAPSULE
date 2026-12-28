@@ -26,8 +26,8 @@
 | [A06.7](../../../../release/index.html#align/A06/7/1) · [剖切](../../../../release/index.html#slice/A06/7/1) | 扁轴铰链 | Armor_01_Arm_R | Armor_01_Frame | 转动 68.00° | 0.0307 |
 | [A10.1](../../../../release/index.html#align/A10/1/1) · [剖切](../../../../release/index.html#slice/A10/1/1) | 扁轴铰链 | Armor_11_Ram | Armor_11 | 转动 152.00° | 0.0299 |
 | [A10.3](../../../../release/index.html#align/A10/3/1) · [剖切](../../../../release/index.html#slice/A10/3/1) | 分叉卡销 | Armor_11 | Armor_05 | 让位 0.162 mm | 0.0132 |
-| [A12.3](../../../../release/index.html#align/A12/3/1) · [剖切](../../../../release/index.html#slice/A12/3/1) | 分叉卡销 | Armor_08_L | Armor_25 | 让位 0.179 mm | 0.0152 |
-| [A12.4](../../../../release/index.html#align/A12/4/1) · [剖切](../../../../release/index.html#slice/A12/4/1) | 分叉卡销 | Armor_08_R | Armor_24 | 让位 0.179 mm | 0.0155 |
+| [A12.3](../../../../release/index.html#align/A12/3/1) · [剖切](../../../../release/index.html#slice/A12/3/1) | 分叉卡销 | Armor_08_L | Armor_25 | 让位 0.179 mm | 0.0317 |
+| [A12.4](../../../../release/index.html#align/A12/4/1) · [剖切](../../../../release/index.html#slice/A12/4/1) | 分叉卡销 | Armor_08_R | Armor_24 | 让位 0.179 mm | 0.0317 |
 | [A13.1](../../../../release/index.html#align/A13/1/1) · [剖切](../../../../release/index.html#slice/A13/1/1) | 分叉卡销 | Armor_34 | Armor_28 | 让位 0.104 mm | 0.0128 |
 | [A14.1](../../../../release/index.html#align/A14/1/1) · [剖切](../../../../release/index.html#slice/A14/1/1) | 分叉卡销 | Armor_07_L | Armor_11 | 让位 0.224 mm | 0.0196 |
 | [A14.2](../../../../release/index.html#align/A14/2/1) · [剖切](../../../../release/index.html#slice/A14/2/1) | 分叉卡销 | Armor_07_R | Armor_11 | 让位 0.224 mm | 0.0196 |
@@ -54,7 +54,7 @@
 | [F05.5](../../../../release/index.html#align/F05/5/1) · [剖切](../../../../release/index.html#slice/F05/5/1) | 扁轴铰链 | Frame_21_Foot_R | Frame_21_R | 转动 29.81° | 0.0317 |
 | [F05.7](../../../../release/index.html#align/F05/7/1) · [剖切](../../../../release/index.html#slice/F05/7/1) | 分叉卡销 | Frame_21_Foot_R | Frame_01_R | 让位 0.158 mm | 0.0133 |
 | [F06.3](../../../../release/index.html#align/F06/3/1) · [剖切](../../../../release/index.html#slice/F06/3/1) | 分瓣球窝 | Frame_15 | Frame_03_Neck | 让位 0.278 mm | 0.0233 |
-| [F11.2](../../../../release/index.html#align/F11/2/2) · [剖切](../../../../release/index.html#slice/F11/2/2) | 顶置监视器限位 | Frame_13 | Frame_08 | 提升 6.19 mm | 0.0134 |
+| [F11.2](../../../../release/index.html#align/F11/2/2) · [剖切](../../../../release/index.html#slice/F11/2/2) | 顶置监视器限位 | Frame_13 | Frame_08 | 提升 12.38 mm | 0.0134 |
 | [F12.1](../../../../release/index.html#align/F12/1/1) · [剖切](../../../../release/index.html#slice/F12/1/1) | 分叉卡销 | Frame_15 | Frame_07 | 让位 0.156 mm | 0.0133 |
 | [F12.1](../../../../release/index.html#align/F12/1/2) · [剖切](../../../../release/index.html#slice/F12/1/2) | 分叉卡销 | Frame_15 | Frame_08 | 让位 0.156 mm | 0.0134 |
 
@@ -89,8 +89,8 @@
 | [M02.3](../../../../release/index.html#align/M02/3/1) · [剖切](../../../../release/index.html#slice/M02/3/1) | 分叉卡销 | Armor_11 | Armor_05 | 让位 0.162 mm | 0.0132 |
 | [M03.8](../../../../release/index.html#align/M03/8/1) · [剖切](../../../../release/index.html#slice/M03/8/1) | 中座横销 | Frame_03_C | Armor_11_Ram | 单臂外移 4.95 mm | 0.0134 |
 | [M03.11](../../../../release/index.html#align/M03/11/1) · [剖切](../../../../release/index.html#slice/M03/11/1) | 中座横销 | Frame_03_B | Armor_11_Ram | 单臂外移 4.95 mm | 0.0134 |
-| [M04.3](../../../../release/index.html#align/M04/3/1) · [剖切](../../../../release/index.html#slice/M04/3/1) | 分叉卡销 | Armor_08_L | Armor_25 | 让位 0.179 mm | 0.0134 |
-| [M04.4](../../../../release/index.html#align/M04/4/1) · [剖切](../../../../release/index.html#slice/M04/4/1) | 分叉卡销 | Armor_08_R | Armor_24 | 让位 0.179 mm | 0.0134 |
+| [M04.3](../../../../release/index.html#align/M04/3/1) · [剖切](../../../../release/index.html#slice/M04/3/1) | 分叉卡销 | Armor_08_L | Armor_25 | 让位 0.179 mm | 0.0298 |
+| [M04.4](../../../../release/index.html#align/M04/4/1) · [剖切](../../../../release/index.html#slice/M04/4/1) | 分叉卡销 | Armor_08_R | Armor_24 | 让位 0.179 mm | 0.0298 |
 | [M06.1](../../../../release/index.html#align/M06/1/1) · [剖切](../../../../release/index.html#slice/M06/1/1) | 分叉卡销 | Cockpit_01 | Armor_05 | 让位 0.162 mm | 0.0132 |
 | [M07.4](../../../../release/index.html#align/M07/4/1) · [剖切](../../../../release/index.html#slice/M07/4/1) | 靠背方舌 | Cockpit_02_H | Cockpit_02_A | 转动 29.00° | 0.0134 |
 | [M08.9](../../../../release/index.html#align/M08/9/1) · [剖切](../../../../release/index.html#slice/M08/9/1) | 滑轨锁舌与端挡 | Cockpit_02_A | Cockpit_02_D | 让位 0.480 mm，行程 12.38 mm | 0.0155 |
@@ -120,7 +120,7 @@
 | [M23.2](../../../../release/index.html#align/M23/2/1) · [剖切](../../../../release/index.html#slice/M23/2/1) | 分叉卡销 | Armor_07_R | Cockpit_07 | 让位 0.224 mm | 0.0134 |
 | [M24.3](../../../../release/index.html#align/M24/3/1) · [剖切](../../../../release/index.html#slice/M24/3/1) | 扁轴铰链 | Armor_02_B | Armor_02_A | 转动 90.00° | 0.0134 |
 | [M24.3](../../../../release/index.html#align/M24/3/2) · [剖切](../../../../release/index.html#slice/M24/3/2) | 扁轴铰链 | Armor_02_B | Armor_02_A_R | 转动 90.00° | 0.0134 |
-| [M24.8](../../../../release/index.html#align/M24/8/1) · [剖切](../../../../release/index.html#slice/M24/8/1) | 顶置监视器限位 | Frame_13 | Armor_02_A | 提升 3.71 mm | 0.0289 |
+| [M24.8](../../../../release/index.html#align/M24/8/1) · [剖切](../../../../release/index.html#slice/M24/8/1) | 顶置监视器限位 | Frame_13 | Armor_02_A | 提升 12.38 mm | 0.0309 |
 | [M25.4](../../../../release/index.html#align/M25/4/1) · [剖切](../../../../release/index.html#slice/M25/4/1) | 分叉卡销 | Armor_01_Arm_L | Armor_01_L | 让位 0.171 mm | 0.0175 |
 | [M25.5](../../../../release/index.html#align/M25/5/1) · [剖切](../../../../release/index.html#slice/M25/5/1) | 分叉卡销 | Armor_01_Arm_R | Armor_01_R | 让位 0.171 mm | 0.0175 |
 | [M25.6](../../../../release/index.html#align/M25/6/1) · [剖切](../../../../release/index.html#slice/M25/6/1) | 扁轴铰链 | Armor_01_D | Armor_01_Frame | 转动 90.00° | 0.0131 |

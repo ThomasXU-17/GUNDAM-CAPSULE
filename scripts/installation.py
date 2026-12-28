@@ -298,7 +298,7 @@ def fingerprint():
     names = ['manifests/assets.json','manifests/Parts.json','configs/mechanisms.json',
              'configs/model.json','configs/dimensions.json','scripts/assembly_review.py',
              'scripts/placements.py','scripts/insertions.py','scripts/actuators.py','scripts/cradle.py',
-             'scripts/hinges.py','scripts/helmet_links.py','scripts/retainers.py','scripts/saddle.py',
+             'scripts/hinges.py','scripts/head_display.py','scripts/helmet_links.py','scripts/retainers.py','scripts/saddle.py',
              'scripts/carriage.py','scripts/lift_off.py',
              'references/data/engineering/assembly/Steps.csv','references/data/engineering/assembly/Travel.csv',
              'references/data/engineering/assembly/Retention.csv','references/data/engineering/assembly/Flexures.csv',

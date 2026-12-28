@@ -10,14 +10,15 @@ from solid_check import check_mesh
 
 def machine(directory, records):
     from solid_build import finish, save
-    import cranial, aerial, optical_spine, front_lugs
+    import cranial, aerial, optical_spine, front_lugs, helmet_clearance
 
     def read(key):
         with np.load(directory/(key+'.npz')) as z:
             return solid(z['v'],z['f'],z['t'])
 
     completed=set()
-    for stage in (cranial.profiles,aerial.profiles,optical_spine.profiles,front_lugs.profiles):
+    for stage in (cranial.profiles,aerial.profiles,optical_spine.profiles,front_lugs.profiles,
+                  helmet_clearance.profiles):
         for key,body,limits,genus in stage(read):
             if key in completed or len(body.decompose())!=1:
                 raise ValueError((key,'duplicate, disconnected or hollow form'))

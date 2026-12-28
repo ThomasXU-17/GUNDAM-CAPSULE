@@ -159,6 +159,8 @@ def profiles(read):
     carrier=read('Armor_01_Frame')
     visor=read('Frame_12')
     from saddle import flat_cap, guide
+    from optical_spine import guide_rails
+    from helmet_clearance import cheek_return
     cap,base=flat_cap(read('Frame_15'))
     yield 'Frame_15',cap,(.360,.399),2
     yield 'Frame_02',centre_hatch(),(.039,.043),0
@@ -169,4 +171,7 @@ def profiles(read):
         yield rim,seat_window(s,shell,carrier),(.030,.040),1
         yield frame+'_Rim',handed(surround(),s),(.029,.034),2
         shroud=fixed_band(temple(shell,s,visor),s)
-        yield frame,guide(shroud,s,base),(2.70,2.90),None
+        # The intake is recessed below the shell. Two returns support the
+        # inside corners and leave the bearing clear for a full quarter turn.
+        equipped=guide_rails(guide(shroud,s,base),s)+cheek_return(s)
+        yield frame,equipped,(2.61,2.63),None

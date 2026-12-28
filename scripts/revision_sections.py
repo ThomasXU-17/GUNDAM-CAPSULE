@@ -1,19 +1,21 @@
-"""Static v0.3.9 sections of head stops and the loose sight.
+"""Read matched slices from the v0.3.9 and v0.3.10 helmet meshes.
 
-Run after revision_stops.py, or use --sight after revision_checks.py --sight.
-
-These views deliberately drive *one pair* past its first obstruction to
-explain the stop. The overlap tint is a 2-D Boolean on that exact slice.
-The volume beside it is a separate 3-D Boolean on the two full meshes.
+Use --baseline cache/review_v0310/old after helmet_retest.py, or --sight
+after revision_checks.py --sight. The red regions are 2-D intersections.
+Volumes come from 3-D solid booleans at the same angle on the same pair.
 """
 import argparse
 import csv
 from html import escape
 
 from manifold3d import CrossSection
-from revision_checks import ROOT, assemble, body, head, np, read_table, routes, scan
+from pathlib import Path
 
-HOME=ROOT/'references/data/engineering/revision039'
+from head_display import operations
+from helmet_retest import ROOT, snapshot
+from revision_checks import body, head, np, scan
+
+HOME=ROOT/'references/data/engineering/revision0310'
 PAGE=HOME/'Stops.svg'
 NAVY='#112e40'
 MOBILE='#158d83'
@@ -23,51 +25,56 @@ DETAIL='#506b7c'
 WHITE='#ffffff'
 # section centre and height in BU. Each strip uses a single scale.
 VIEWS=[
-    ('顶盖翻起','crown hinge','Armor_02_B','Armor_04',.358,(1.515,2.205,.390),[0.,15.,90.],
-     '顶盖边缘翻起时会碰到左炮罩。'),
-    ('左侧甲外摆','side swing L','Armor_01_L','Armor_13',1.956,(1.081,-1.256,.083),[0.,.30,1.],
-     '摆至 1° 时两件已分开，但中途会相交。'),
-    ('左颊外摆','cheek L','Armor_20','Frame_08',.320,(1.028,-.797,.422),[0.,12.,70.],
-     '即使先移开侧甲，颊板仍会碰到内构。')]
+    ('顶盖与炮罩','crown hinge','Armor_02_B','Armor_04','X',.358,(1.405,2.357,.908),15.,
+     '炮罩尾端内收，轴耳可过。'),
+    ('顶盖与后箍','crown hinge','Armor_02_B','Armor_01_C','X',.329,(1.49,2.108,.430),31.,
+     '后箍中梁两侧各留一条圆底槽。'),
+    ('前额窗','forehead tilt','Armor_02_C','Armor_14','X',.105,(-1.802,2.769,.268),3.,
+     '先留在横销上前倾，勿拔出。'),
+    ('传感器','sensor rise','Frame_13','Armor_02_A','X',.254,(-.011,2.938,1.441),.41,
+     '顶盖已打开，镜座从两架之间上提。'),
+    ('左侧甲','side swing L','Armor_01_L','Armor_13','Z',1.956,(1.081,-1.256,.083),.30,
+     '前唇脱离额架。原版即使终点分离，中途仍会相交。'),
+    ('左颊板','cheek L','Armor_20','Frame_08','Z',.320,(1.028,-.797,.520),12.,
+     '同侧外甲先展开。下缘沿内构折边外侧通过。')]
 
 
-def sections():
+def sections(baseline):
     mode='Combined'
-    info=scan(mode)
-    steps=[r for r in read_table('Steps') if r['mode']==mode]
-    groups,issues=assemble(mode,steps,info)
-    if issues:
-        raise ValueError(issues)
-    paths={p[1]:p for p in routes(mode,groups)}
-    with (HOME/'FirstHits.csv').open(encoding='utf-8-sig',newline='') as stream:
-        stops={(r['moving'],r['fixed']):r for r in csv.DictReader(stream)
-               if r['mode']==mode and r['version']=='v0.3.9'}
+    old,checked=snapshot(baseline,mode)
+    new,info=snapshot(ROOT,mode)
+    if abs(checked['mm_per_bu']-info['mm_per_bu'])>1.e-8:
+        raise ValueError('Mismatched scales')
+    paths={s:(ks,op,end) for s,ks,op,end in operations(mode)}
+    with (HOME/'PairTests.csv').open(encoding='utf-8-sig',newline='') as stream:
+        stops={(r['moving'],r['fixed_at_rest'],r['version']):r for r in csv.DictReader(stream)
+               if r['mode']==mode}
     local=np.linalg.inv(head(mode))[:3]
-    for title,label,k,j,offset,window,angles,note in VIEWS:
-        hit=stops[k,j]
-        step,_,unit,moving,_,_,op=paths[label]
-        if hit['axis_source']!=step or unit!='deg' or k not in moving or j in moving:
-            raise ValueError((k,j,'wrong assembly stage'))
-        original,fixed=body(k),body(j)
-        lo,hi=[float(hit['bracket_'+name+'_deg']) for name in ('low','high')]
-        if not (op(original,lo).min_gap(fixed,.01)>float(hit['reserve_BU'])
-                >=op(original,hi).min_gap(fixed,.01)):
-            raise ValueError('Recalculate first contact: '+label)
-        datum=local[[1,2,0]] if label=='crown hinge' else local
-        still=fixed.transform(datum).slice(offset)
+    for title,label,k,j,plane,offset,window,value,note in VIEWS:
+        hit=stops[k,j,'v0.3.9']
+        clear=stops[k,j,'v0.3.10']
+        moving,op,end=paths[label]
+        if k not in moving or j in moving or clear['result']!='pass' or float(clear['certified_to'])<end:
+            raise ValueError((label,k,j,'review the motion evidence'))
+        lo,hi=[float(hit['bracket_'+name]) for name in ('low','high')]
+        if not (op(old(k)[0],lo).min_gap(old(j)[0],.01)>float(hit['reserve_BU'])
+                >=op(old(k)[0],hi).min_gap(old(j)[0],.01)):
+            raise ValueError('Recalculate first contact for '+label)
+        datum=local[[1,2,0]] if plane=='X' else local
         frames=[]
-        for angle in angles:
-            test=op(original,angle)
+        for mesh,t in ((old,0.),(old,value),(new,value)):
+            fixed=mesh(j)[0]
+            test=op(mesh(k)[0],t)
             volume=(test^fixed).volume()*info['mm_per_bu']**3
+            still=fixed.transform(datum).slice(offset)
             current=test.transform(datum).slice(offset)
             shared=still^current
-            # Positive samples are illustrative. Do not infer free travel
-            # from the zero overlap at the last side-shell sample.
-            expected=angle>0 and not (label=='side swing L' and angle==1.)
+            expected=mesh is old and t>0.
             if (volume>1.e-9)!=expected or (shared.area()>1.e-12)!=expected:
-                raise ValueError((label,angle,volume,shared.area()))
-            frames.append((angle,volume,still,current,shared))
-        yield title,label,k,j,offset,window,note,hi,frames
+                raise ValueError((label,t,volume,shared.area()))
+            frames.append((t,volume,still,current,shared))
+        unit='°' if hit['unit']=='deg' else ' BU'
+        yield title,k,j,plane,offset,window,note,hi,frames,unit,end
 
 
 def pen(svg):
@@ -86,6 +93,8 @@ def overlay(svg,x,y,w,h,center,span,layers):
     view=CrossSection.square((w/scale,span),center=True).translate(center)
     for shape,color in layers:
         clipped=shape^view
+        if color in (FIXED,MOBILE) and clipped.is_empty():
+            raise ValueError(('Both bodies must be visible',center,span))
         if color==COLLISION and shape.area()>0 and not clipped.area()>.98*shape.area():
             raise ValueError(('Check field of view',center,span))
         parts=[]
@@ -96,31 +105,30 @@ def overlay(svg,x,y,w,h,center,span,layers):
             svg.append(f'<path fill="{color}" fill-rule="evenodd" d="{" ".join(parts)}"/>')
 
 
-def drawing():
-    svg=['<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" viewBox="0 0 1560 1370" width="100%" role="img" aria-labelledby="title desc">',
-         '<title id="title">合体头部的三处转动限制</title>',
-         '<desc id="desc">每行同尺度，左列为闭合位。中列是越过首碰后的干涉试位。右列是更大转角的诊断位置，未通过从闭合位转到该处的验证。</desc>',
+def drawing(baseline):
+    svg=['<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" viewBox="0 0 1560 2390" width="100%" role="img" aria-labelledby="title desc">',
+         '<title id="title">合体头甲六处开合截面</title>',
+         '<desc id="desc">每行左列是旧版闭合位。中列和右列按相同角度或行程对比旧版干涉和新版间隙。</desc>',
          '<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}.id{font-family:Consolas,monospace}</style>']
     rect,text=pen(svg)
-    rect(0,0,1560,1370,'#eff4f7')
+    rect(0,0,1560,2390,'#eff4f7')
     rect(0,0,1560,140,NAVY)
-    text(42,41,'GUNDAM-CAPSULE    /    v0.3.9    /    Combined',19,'#97dfd9',500,code=True)
-    text(40,103,'合体后，头部在哪里受阻？',41,WHITE,700)
-    for x,label,color in ((898,'转动件','#51c8b8'),(1082,'固定件','#90a8bd'),(1264,'截面重叠','#ff7653')):
+    text(42,41,'GUNDAM-CAPSULE    /    M36    /    v0.3.9  →  v0.3.10',19,'#97dfd9',500,code=True)
+    text(40,103,'合体头甲怎样让开？',41,WHITE,700)
+    for x,label,color in ((898,'活动件','#51c8b8'),(1082,'固定件','#90a8bd'),(1264,'截面重叠','#ff7653')):
         rect(x,70,26,26,color,4)
         text(x+39,92,label,23,WHITE,500)
-    text(43,185,'闭合位',24,NAVY,700)
-    text(546,185,'越过首碰后',24,NAVY,700)
-    text(1049,185,'继续试位',24,NAVY,700)
-    for row,case in enumerate(sections()):
-        title,label,k,j,offset,window,note,stop,frames=case
+    text(43,185,'v0.3.9    闭合位',24,NAVY,700)
+    text(546,185,'v0.3.9    干涉试位',24,NAVY,700)
+    text(1049,185,'v0.3.10    同一位置',24,MOBILE,700)
+    for row,case in enumerate(sections(baseline)):
+        title,k,j,plane,offset,window,note,stop,frames,unit,end=case
         y=208+row*340
         rect(28,y,1504,321,WHITE,15)
         text(49,y+39,title,25,NAVY,700)
         text(207,y+39,k+'  /  '+j,21,DETAIL,600,code=True)
-        plane='X' if row==0 else 'Z'
-        text(548,y+39,f'首碰角约 {stop:.6f}°',20,NAVY,600)
-        text(848,y+39,f'{plane} = {offset:.3f} BU',18,DETAIL,code=True)
+        text(548,y+39,f'原首碰约 {stop:.6f}{unit}',20,NAVY,600)
+        text(839,y+39,f'{plane} = {offset:.3f} BU',18,DETAIL,code=True)
         text(1507,y+39,note,18,DETAIL,end=True)
         w,h=466,201
         cx,cy,span=window
@@ -129,12 +137,15 @@ def drawing():
             rect(x,y+57,w,h,'#f0f5f6')
             overlay(svg,x,y+57,w,h,(cx,cy),span,
                     [(still,FIXED),(current,MOBILE),(shared,COLLISION)])
-            text(x+1,y+297,format(a,'g')+'°',24,NAVY,700)
-            amount=f'相交 {volume:.4f} mm³' if volume else '此姿态无相交'
+            text(x+1,y+297,format(a,'g')+unit,24,NAVY,700)
+            if col==2:
+                amount=f'两件可通过至 {end:g}{unit}'
+            else:
+                amount=f'相交 {volume:.4f} mm³' if volume else '此姿态无相交'
             text(x+w,y+296,amount,20,COLLISION if volume else DETAIL,600,end=True)
-    text(43,1265,'读图时请沿每一行从左向右看。三幅图使用同一截面和比例。相交体积来自这对完整的三维网格。',21,NAVY,600)
-    text(43,1302,'每次只测指定两件。首碰角取净距降到 0.000001 BU 时的区间上界。越过受阻位置的试位只用于定位干涉。',19,DETAIL)
-    text(43,1336,'坐标取未俯仰的头架。上排为 Y–Z 面，下两排为 X–Y 面。合体名义高度 200 mm，1 BU 约为 20.62924 mm。',19,DETAIL)
+    text(43,2285,'每行取相同截面和比例。红色标出截面相交处，体积来自完整的两件网格。右列的终点另经连续行程检查。',21,NAVY,600)
+    text(43,2322,'每次隔离一对零件。原首碰取净距降至 0.000001 BU 的区间上界。旧版过冲只用于诊断，成品开合顺序见 M36。',19,DETAIL)
+    text(43,2356,'坐标取未俯仰的头架。前四排为 Y–Z 面，后两排为 X–Y 面。合体名义高度 200 mm，1 BU 约为 20.62924 mm。',19,DETAIL)
     svg.append('</svg>')
     return '\n'.join(svg)+'\n'
 
@@ -173,7 +184,7 @@ def pilot_drawing():
     rect,text=pen(svg)
     rect(0,0,1560,1370,'#eff4f7')
     rect(0,0,1560,140,NAVY)
-    text(42,41,'GUNDAM-CAPSULE    /    v0.3.9    /    Cockpit    /    C01',19,'#97dfd9',500,code=True)
+    text(42,41,'GUNDAM-CAPSULE    /    v0.3.10    /    Cockpit    /    C01',19,'#97dfd9',500,code=True)
     text(40,103,'瞄准镜何时装回？',41,WHITE,700)
     seat_color='#9aafbe'
     for x,label,color in ((746,'驾驶员','#51c8b8'),(924,'座椅','#a9c1cc'),(1082,'瞄准镜','#6685ab'),(1270,'截面重叠','#ff7653')):
@@ -241,15 +252,18 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write',action='store_true')
     parser.add_argument('--sight',action='store_true',help='Check pilot and sight sections')
+    parser.add_argument('--baseline',type=Path)
     args=parser.parse_args()
-    svg=pilot_drawing() if args.sight else drawing()
+    if not args.sight and not args.baseline:
+        parser.error('Provide the checked v0.3.9 archive with --baseline')
+    svg=pilot_drawing() if args.sight else drawing(args.baseline)
     target=HOME/'Pilot.svg' if args.sight else PAGE
     if args.write:
         target.write_text(svg,encoding='utf8',newline='\n')
     elif target.read_text(encoding='utf8')!=svg:
         raise ValueError('Review the saved sections in '+target.name)
     print('Checked the preparation and its counterexample.' if args.sight else
-          'Checked three paired head sections at nine positions.',target.name)
+          'Checked six paired head sections at eighteen positions.',target.name)
 
 
 if __name__=='__main__':

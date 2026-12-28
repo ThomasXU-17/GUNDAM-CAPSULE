@@ -135,7 +135,7 @@ def hardline(path,r,m,join='steel'):
         sleeve(p,q,.72,.84,r*1.5,D,16,.001)
 
 
-def conform_case():
+def conform_case(recess=False):
     """Form the inventory pieces around the egg-shaped cranial profile.
 
     Map side plates and back detail through the same curvature field so the
@@ -159,6 +159,21 @@ def conform_case():
     if obj['manual_number'] in (7,8):
         fixed=(z>2.335) & (y<-.79) & (y>-1.102) & (np.abs(x)>.49) & (np.abs(x)<.82)
         arr[fixed]=points[fixed]-np.asarray(obj.location-geometry.OFFSET)
+    if recess:
+        # Roll the intake back below the brow, leaving the mask hooks,
+        # shell keys and the contacts along the centre seam on their datums.
+        x1,y1,z1=(arr+np.asarray(obj.location-geometry.OFFSET)).T
+        blend=np.clip((1.495-z1)/.48,0.,1.)
+        edge=np.clip((np.abs(x1)-.538)/.157,0.,1.)
+        arr[:,1]+=.265*np.maximum(-.232-y1,0.)*blend*edge
+        # Roll the five banks and their support as a single casting.
+        # The return steepens towards the brow. Stop short of the neck
+        # journal and the pads on the first longitudinal wall.
+        x2,y2,z2=(arr+np.asarray(obj.location-geometry.OFFSET)).T
+        level=np.clip((1.716-z2)/.15,0.,1.)
+        edge=np.clip((np.abs(x2)-.678)/.043,0.,1.)
+        rake=.391+.12*np.clip((z2-.92)/.478,0.,1.)
+        arr[:,1]+=level*edge*rake*np.maximum(-.209-y2,0.)
     data.vertices.foreach_set('co',verts)
     data.update()
 
@@ -264,8 +279,9 @@ def gantry(s,refined,fixture):
             hardline([(1.028*s,y,1.958),(1.13*s,y,1.817),
                       (1.139*s,y+.08,1.749),(1.147*s,y+.08,1.503)],.017,T)
     # Swept temple rim, its radius tightening near the muzzle and the nape.
-    path=spline([(.688*s,-1.202,1.647),(.915*s,-1.13,1.61),
-                 (1.072*s,-.929,1.554),(1.119*s,-.705,1.572),(1.181*s,-.487,1.523),
+    front=([(.688*s,-1.202,1.647),(.915*s,-1.13,1.61),(1.072*s,-.929,1.554)]
+           if fixture else [(.688*s,-.986,1.647),(.915*s,-.959,1.618),(1.072*s,-.851,1.572)])
+    path=spline(front+[(1.119*s,-.705,1.572),(1.181*s,-.487,1.523),
                  (1.2*s,-.23,1.483),(1.202*s,.474,1.52),(1.09*s,.85,1.585),
                  (.83*s,1.081,1.535),(.487*s,1.194,1.503)],5)
     loops=[]
@@ -294,10 +310,11 @@ def side_case(sign,refined,fixture=False):
     torus((s*.616,0,.357),(1,0,0),.125,.026,B)
     # Recessed casing below the inspection rails
     yz(.83*s,[(-.63,.04),(.68,.04),(1.16,.30),(1.22,1.19),(.82,1.60),
-              (-.35,1.7),(-.69,1.49),(-.73,.80)],.318*s,D,.058)
+              (-.35,1.7),(-.69 if fixture else -.608,1.49),(-.73,.80)],.318*s,D,.058)
     gantry(s,refined,fixture)
     # Lateral gold heatsinks and stepped carrier casting
-    lip=[(-.78,.04),(-.80,.66),(-.69,1.10),(-.69,1.53),(-.37,1.52),
+    front=-.69 if fixture else -.65
+    lip=[(-.78,.04),(-.80,.66),(front,1.10),(front,1.53),(-.37,1.52),
          (-.38,1.07),(-.51,.66),(-.51,.05)]
     yz(.75*s,lip,.47*s,G,.027)
     box((s*.83,-.58,.088),(.42,.44,.16),G,.036)
@@ -387,7 +404,7 @@ def side_case(sign,refined,fixture=False):
     head_joints.port(s,recessed=not fixture)
     # A gusset under the new hood joins the key to the ribbed arch.
     rod((s*.61,-.928,2.25),(s*.65,-.85,2.128),.141,G)
-    conform_case()
+    conform_case(recess=not fixture)
     if fixture:
         return
     from cannon_rim import frame_rim

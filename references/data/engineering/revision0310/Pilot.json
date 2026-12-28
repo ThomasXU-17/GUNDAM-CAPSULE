@@ -1,0 +1,126 @@
+{
+  "action": 1,
+  "approach_BU": 2.1555000267,
+  "early_return": {
+    "certified_drop_BU": 0.2934332329647778,
+    "cockpit_bounds_BU": [
+      -0.039908321832025834,
+      -1.5198151603335401,
+      4.3806724311747995,
+      0.039908102972605095,
+      -1.5057947040067041,
+      4.388444097022317
+    ],
+    "drop_bracket_BU": [
+      0.2934333329647778,
+      0.29343334402889
+    ],
+    "intervals": 89,
+    "overlap_BU3": 5.378886915490508e-07,
+    "remaining_lift_BU": 1.6865666559711099,
+    "reserve_BU": 1e-06,
+    "seat_local_bounds_BU": [
+      -0.039908321832025834,
+      -0.5294116471566848,
+      0.30064989805221387,
+      0.039908102972605095,
+      -0.5133813013819675,
+      0.3023981404709435
+    ],
+    "test_drop_BU": 0.29543334402889
+  },
+  "library": "9925ce1348b3eedc1a5cf74cad770bec598a8df6c3475f5e99d510bd2840fa89",
+  "lower_BU": 0.72,
+  "mm_per_BU": 20.629243399280288,
+  "parked_through": 7,
+  "preparation_sha256": "30695d7fec0554da768ebc1086f5d6649543dab0977ed56f35977ec09ed7fdfb",
+  "return_action": 8,
+  "samples": [
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 1.98,
+      "raised_overlap_BU3": 0.0
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 1.85625,
+      "raised_overlap_BU3": 0.0
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 1.7325,
+      "raised_overlap_BU3": 0.0
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 1.6087500000000001,
+      "raised_overlap_BU3": 0.00020602718557625747
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 1.4849999999999999,
+      "raised_overlap_BU3": 0.00014889103552691573
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 1.36125,
+      "raised_overlap_BU3": 0.002132088181326916
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 1.2375,
+      "raised_overlap_BU3": 0.0014583675948764364
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 1.11375,
+      "raised_overlap_BU3": 0.0
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 0.99,
+      "raised_overlap_BU3": 0.0006693390325354764
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 0.86625,
+      "raised_overlap_BU3": 0.002798274276299738
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 0.7424999999999999,
+      "raised_overlap_BU3": 0.00404528208906111
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 0.6187499999999999,
+      "raised_overlap_BU3": 0.004324866558366016
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 0.4950000000000001,
+      "raised_overlap_BU3": 0.0036786618278243305
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 0.3712500000000001,
+      "raised_overlap_BU3": 0.0033811375412509106
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 0.24750000000000005,
+      "raised_overlap_BU3": 0.0034284419274512486
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 0.12375000000000003,
+      "raised_overlap_BU3": 0.0030727470811900137
+    },
+    {
+      "forward_y_clearance_BU": 0.4739976097562617,
+      "lift_BU": 0.0,
+      "raised_overlap_BU3": 0.0004376302508402567
+    }
+  ],
+  "step": "C01"
+}

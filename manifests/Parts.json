@@ -1,7 +1,7 @@
 {
   "library": "assets/Parts.blend",
-  "sha256": "7152d61c0efecdf6048a47b47f81cfe75fa94ec0d7bd24aa24c79d2c317c3152",
-  "source_sha256": "422d3a3188ede7b0dec9efd7dcb46415f87d0a032527d99024fbfef55ea2856a",
+  "sha256": "9925ce1348b3eedc1a5cf74cad770bec598a8df6c3475f5e99d510bd2840fa89",
+  "source_sha256": "6f8e44fc0d881d22ef41fdafeaf4c1835d6225fe50017d0ae7f632d8665b2afb",
   "meshes": {
     "Armor_01_Arm_L": {
       "item": "Swivel_Link",
@@ -35,9 +35,9 @@
         0.7900929152965546,
         1.9473896901033858
       ],
-      "vertices": 4615,
-      "faces": 9226,
-      "sha256": "a63e2b1683ca2c4256c85860d90287028c00a703224227b9e8f132c4c69e2a52"
+      "vertices": 4436,
+      "faces": 8868,
+      "sha256": "f027f58ab1961be507006cf38dbf96e47e6310c2f75bf64c839a18b95d8cc2b7"
     },
     "Armor_01_D": {
       "item": "Rear_Hatch",
@@ -67,49 +67,49 @@
       "item": "Side_Armor",
       "group": "Helmet",
       "pivot": [
-        1.253591353367594,
-        -0.1196450559973552,
+        1.2535913721613536,
+        -0.11964502615395034,
         1.082332968711853
       ],
-      "vertices": 14794,
-      "faces": 29708,
-      "sha256": "38f52b059911336c65a3db467e62d1c4d5b0315726ca8af5a2df0c7a09636025"
+      "vertices": 15921,
+      "faces": 31966,
+      "sha256": "706540ab1034ece2346c88de5c45319e8c1e6e6f11719c00bad3ee17ef558b7f"
     },
     "Armor_01_R": {
       "item": "Side_Armor",
       "group": "Helmet",
       "pivot": [
-        -1.2536803576375468,
-        -0.11964848424917485,
+        -1.2536803294469074,
+        -0.11964846933564544,
         1.0823384523391724
       ],
-      "vertices": 14795,
-      "faces": 29710,
-      "sha256": "8e688ebd671a4fd7083488f01735e3694e65c485902810e1431f78efa3409a02"
+      "vertices": 15932,
+      "faces": 31988,
+      "sha256": "cdf50368bfc33b944a187dbc2c364b5841322f065d7535f8e65e5fa505cdbdd1"
     },
     "Armor_02_A": {
       "item": "Sensor_Chassis",
       "group": "Helmet",
       "pivot": [
-        0.2074500024318695,
+        0.22470000338554383,
         0.02382129291072488,
         2.724999964237213
       ],
-      "vertices": 2363,
-      "faces": 4730,
-      "sha256": "5c65958fe88827062aedeeaeebdd8a5571e8ecfbc2f8bb1125208a297c8f6c6a"
+      "vertices": 2083,
+      "faces": 4170,
+      "sha256": "401d8d74cf08739f776015c5c75575aeee8ef16c7aacf85327df0aab9eb0228b"
     },
     "Armor_02_A_R": {
       "item": "Sensor_Chassis",
       "group": "Helmet",
       "pivot": [
-        -0.2074500024318695,
+        -0.22470000338554383,
         0.02382127067539841,
         2.724999964237213
       ],
-      "vertices": 2366,
-      "faces": 4736,
-      "sha256": "fc3c13609ec6dea97296e48d2ef66500f06ae3e9103fa697e061037913c1cd3b"
+      "vertices": 2088,
+      "faces": 4180,
+      "sha256": "ba4d4cad4cff1482e61f3cf3c3158029e46ac9491113a8b0e74769df27fb6064"
     },
     "Armor_02_B": {
       "item": "Crown_Shell",
@@ -119,45 +119,45 @@
         0.2640625750628782,
         2.827683389186859
       ],
-      "vertices": 5245,
-      "faces": 10486,
-      "sha256": "898c297fd05a570f7e149571398ea99424efd97d55aeff1dee76d365a8819d80"
+      "vertices": 5204,
+      "faces": 10404,
+      "sha256": "9e2b255e0fa0b9bfdf5b998d5733235d4722b2d235643ee0dcbfe9743a1b131a"
     },
     "Armor_02_C": {
       "item": "Forehead_Camera",
       "group": "Helmet",
       "pivot": [
         2.561137080192566e-09,
-        -1.4815012216567993,
-        3.0711723941620566
+        -1.4113509058952332,
+        3.1261759234098783
       ],
-      "vertices": 1464,
-      "faces": 2924,
-      "sha256": "c93512845249961d84bb97e5ca14fe8e5cfb449ab14371c30c3a64eada96b9d8"
+      "vertices": 1339,
+      "faces": 2674,
+      "sha256": "4d0de97d27e80f0c638269bbb400e96af5b15bfa42d80841e1bd044854f9f02b"
     },
     "Armor_03": {
       "item": "Vulcan_Cowling",
       "group": "Helmet",
       "pivot": [
         -0.9174931645393372,
-        -0.17644317255569142,
+        -0.18306581890527307,
         2.6740578413009644
       ],
-      "vertices": 10403,
-      "faces": 20810,
-      "sha256": "1b5e29d8a340c2ebfc0bd56a63a5b5b1ec53bc93069e019b02fb3f8887d48161"
+      "vertices": 10197,
+      "faces": 20398,
+      "sha256": "c61cab2e3799522f17fd7f30608bf63ccd645fe38f2b3d3500bdfab071d87483"
     },
     "Armor_04": {
       "item": "Vulcan_Cowling",
       "group": "Helmet",
       "pivot": [
         0.9174931645393372,
-        -0.17644463938079835,
+        -0.18306724153988085,
         2.6740578413009644
       ],
-      "vertices": 10401,
-      "faces": 20806,
-      "sha256": "5b3dd9645284a2e3ab22c2652a50f34b44a779d2d1fac85763f18d0987e8e0e8"
+      "vertices": 10191,
+      "faces": 20386,
+      "sha256": "7855b78b00118c5dfa793eed68ff45994c00bcae761fbf6bba05b94d875b87a0"
     },
     "Armor_05": {
       "item": "Pedestal_Foot",
@@ -263,9 +263,9 @@
         0.2848874479532242,
         2.477505557444201
       ],
-      "vertices": 5080,
-      "faces": 10156,
-      "sha256": "174b5fa85c5554f8fb6f57581c25885e0dbcd9bcf3329a61426f7e5e0a5bfa6d"
+      "vertices": 5848,
+      "faces": 11692,
+      "sha256": "25afd9741f6c2fd456e9130733fc47df2a062f1162f4f2219c68876f1d598e01"
     },
     "Armor_12": {
       "item": "Antenna_Key",
@@ -355,25 +355,25 @@
       "item": "Cheek_Plate",
       "group": "Helmet",
       "pivot": [
-        -0.6309890747070312,
+        -0.6729183495044708,
         -1.071696937084198,
-        0.7635727822780609
+        0.8221528232097626
       ],
-      "vertices": 2530,
-      "faces": 5060,
-      "sha256": "5676fb21c8e6d64fc761c595244069da6e61c35b6396e29741ae755b90ba86df"
+      "vertices": 3463,
+      "faces": 6926,
+      "sha256": "dd4ec0679c6676f145d3e0aa41a5d76db456fb4f3941cfe663252cfa059a2d60"
     },
     "Armor_20": {
       "item": "Cheek_Plate",
       "group": "Helmet",
       "pivot": [
-        0.6309890747070312,
+        0.6729365885257721,
         -1.0717071890830994,
-        0.7635727822780609
+        0.8221528232097626
       ],
-      "vertices": 2521,
-      "faces": 5042,
-      "sha256": "02fb21690490a8bb454aaf19d370b1036e01a0f29ee9361a326adc1b1370d42a"
+      "vertices": 3452,
+      "faces": 6904,
+      "sha256": "1848fa91e9bc029e3b288d2218e7a8589fdac435ed08ccdde5fb30f583e37465"
     },
     "Armor_21": {
       "item": "Mandible_Yoke",
@@ -419,9 +419,9 @@
         -0.2789006531238556,
         0.9775888919830322
       ],
-      "vertices": 3566,
-      "faces": 7148,
-      "sha256": "8ce8e59d7cbec5406ec594f5e77f20a516eeffd985fb06d5e11d2f4159213aa9"
+      "vertices": 2998,
+      "faces": 6012,
+      "sha256": "d129a30d3c0b252324063d2d495eed1f3d09cab6d6273f2878900bc9726109df"
     },
     "Armor_25": {
       "item": "Pivot_Truss",
@@ -431,9 +431,9 @@
         -0.2789006531238556,
         0.9775889217853546
       ],
-      "vertices": 3565,
-      "faces": 7146,
-      "sha256": "7066bee0b968db6f18018752738bd816a323d80100a0307585588a5e1e5a33aa"
+      "vertices": 2991,
+      "faces": 5998,
+      "sha256": "9b4a12ad9e6c9732f5352f4a6638639489de3e0bb6fe7f461cba6190a5864bf7"
     },
     "Armor_26": {
       "item": "Mask_Spine",
@@ -803,9 +803,9 @@
         0.9286761581897736,
         2.636999948501587
       ],
-      "vertices": 5787,
-      "faces": 11774,
-      "sha256": "ea28fae4e3f188c3bb80c084f785a4f0fcb9f078ec7891c17e33c78b90412919"
+      "vertices": 10033,
+      "faces": 20294,
+      "sha256": "73b60df56de95bb4425accf73714b7f7fe8a1ef650ffb65ef7cea0ee926acd1f"
     },
     "Cockpit_16": {
       "item": "Intake",
@@ -1127,9 +1127,9 @@
         1.1466911995000002,
         0.65925
       ],
-      "vertices": 1496,
-      "faces": 2992,
-      "sha256": "614591a3ef778effc017879103f418620712b9fed2059e33d4dca2e1afe1a24a"
+      "vertices": 1500,
+      "faces": 3000,
+      "sha256": "fa832d55e6f8108a0543fad7a31bf6580ab5dd37d9ef37e5ffa110ebda25ecd3"
     },
     "Frame_05": {
       "item": "Occipital_Rail",
@@ -1139,9 +1139,9 @@
         1.1466911995000002,
         0.65925
       ],
-      "vertices": 1487,
-      "faces": 2974,
-      "sha256": "837e33a021618ccf03a372c93f823ebe873c43cd47cdc86db55c42a6d99f34c5"
+      "vertices": 1490,
+      "faces": 2980,
+      "sha256": "6f2bbbea0d41deae9b1ab939e095cdfe7a2e187b5344284c391a93e122618eac"
     },
     "Frame_06": {
       "item": "Twin_Throttle",
@@ -1159,13 +1159,13 @@
       "item": "Cranial_Chassis",
       "group": "Frame",
       "pivot": [
-        -0.6580218221860621,
-        0.0009196458338078806,
+        -0.6580218201624182,
+        0.0009196830867108652,
         1.303271484585663
       ],
-      "vertices": 34696,
-      "faces": 69776,
-      "sha256": "829e14812ba4c8b9bd785cd114b40b0fdc0566e1c88ef21ba87914647fdf241e"
+      "vertices": 35960,
+      "faces": 72304,
+      "sha256": "9f413eb41eba6ab63587811c623b75acf63aaafc89de5647eabd23e26e31cdee"
     },
     "Frame_07_Rim": {
       "item": "Cannon_Surround",
@@ -1183,13 +1183,13 @@
       "item": "Cranial_Chassis",
       "group": "Frame",
       "pivot": [
-        0.6580218155829713,
-        0.0009195633025289585,
+        0.6580218141664385,
+        0.0009195893795610477,
         1.303271484585663
       ],
-      "vertices": 35728,
-      "faces": 71844,
-      "sha256": "e932ff257a0218ef361217589ae7d71c7c73642ec34d5ffdba6e298758545b93"
+      "vertices": 36196,
+      "faces": 72800,
+      "sha256": "a1efc154f6de452ce71165a4da25fad99a97025fb5f400eb288bd307de12e22f"
     },
     "Frame_08_Rim": {
       "item": "Cannon_Surround",
@@ -1209,11 +1209,11 @@
       "pivot": [
         -1.4726538211107254e-08,
         -1.3077499866485596,
-        1.9755000143051147
+        2.014500014305115
       ],
-      "vertices": 1280,
-      "faces": 2556,
-      "sha256": "81407ae51d41168ee2346450dbd71ce1a8101aaa74be007332fe9b834a06fecc"
+      "vertices": 1300,
+      "faces": 2596,
+      "sha256": "be367e80f3bdac16adb1536a54fd5a266b5e193731cba91f285c846c892125cd"
     },
     "Frame_10": {
       "item": "Antenna_Core",
@@ -1259,9 +1259,9 @@
         -0.01100000000000001,
         2.5267166158379113
       ],
-      "vertices": 12100,
-      "faces": 24252,
-      "sha256": "603741c94c73b26ac3d83ac1c646f5b8683feb4cde5332303016b5036982b056"
+      "vertices": 12440,
+      "faces": 24940,
+      "sha256": "b4c3651a77895426006b6902a2ee9ad4f3697f0fb99886496ce70a33321cd31a"
     },
     "Frame_14": {
       "item": "Face_Optics",

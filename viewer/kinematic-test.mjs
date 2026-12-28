@@ -188,6 +188,17 @@ function checkPackets(book) {
 export function checkActivities(steps) {
   const loops=activities(steps);
   for (const {actions,activity,sequence} of loops) {
+    if (activity==='display') {
+      assert.equal(actions[9].runs[0].path,'installed chin hinge');
+      assert.equal(actions[9].shown.length,114);
+      const s=steps.find(s=>s.id==='M36').actions;
+      for (const a of actions.slice(2,-2)) {
+        for (const i of [1,2]) for (const k of s[i].runs[0].moving)
+          compare(pose(a,k,0),pose(s[i],k,1),'M36 parked chest '+k);
+        for (const k of s[8].runs[0].moving)
+          compare(pose(a,k,0),pose(s[8],k,0),'M36 lowered sensor '+k);
+      }
+    }
     for (const [i,a] of actions.entries()) {
       const b=actions[(i+1)%actions.length];
       const msg=activity+' joint after shot '+sequence[i];
@@ -543,7 +554,7 @@ export async function kinematicTest(models,probes,packed,meshes) {
   assert.equal(approach,100);
   assert.equal(exitRoutes,100);
   assert.equal(cameras.filter(c=>c.approach).length,approach);
-  assert.equal(cameras.length,648);
+  assert.equal(cameras.length,736);
   console.log('PASS',approach,'approaches and',exitRoutes,'withdrawals joined to their exact pose');
   assert.equal(prepActions,47);
   assert.equal(prepPairs,65);
@@ -552,20 +563,20 @@ export async function kinematicTest(models,probes,packed,meshes) {
   assert.ok([...prepPlanes].every(c=>planes.has(c)));
   console.log('PASS',extra.length,'reversible preparation actions,',prepPairs,'surface pairs and',prepCuts,'live cuts');
   const weakest=main.reduce((a,b)=>a.average<b.average?a:b);
-  assert.equal(main.length,376);
+  assert.equal(main.length,410);
   console.log('PASS',cameras.length,'camera checks including activity loops, minimum guide shot mean',
     weakest.id,(100*weakest.average).toFixed(1)+'% of moving group visible');
   assert.equal(masters.size,Object.keys(meshes).length);
   console.log('PASS',masters.size,'shared meshes, exact counts, closed edges, no degenerate triangles');
   assert.equal(planes.size,Object.values(models).reduce((n,m)=>n+m.sections.length,0));
-  assert.equal(slices,189);
+  assert.equal(slices,215);
   console.log('PASS',slices,'live cuts using all',planes.size,'bearing planes');
-  assert.equal(matches,503);
-  assert.equal(paired,367);
+  assert.equal(matches,559);
+  assert.equal(paired,401);
   console.log('PASS',matches,'matching surface points across',paired,'actions');
   assert.equal(removed,330);
   console.log('PASS',removed,'teardown operations with matching spring position and reversible travel');
-  assert.equal(loops,35);
+  assert.equal(loops,38);
   console.log('PASS',loops,'cycles with continuous motion at every transition');
   console.log('PASS motion laws',laws,probes.size?'cross-checked with Blender coordinates':'(draft)',
     'and',springs,'GLB flexures including recovery');

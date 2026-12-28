@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1100" viewBox="0 0 1560 1100" role="img" aria-labelledby="title desc">
+<title id="title">合体头甲的分段行程 · Partial openings in Combined</title>
+<desc id="desc">每行标明先开件的角度范围、第二件已验证的行程、先开件停在区间起点时的受阻测值。Green shows the tested travel over the whole band. Orange shows the numerical stop at its lower angle only.</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1560.000" height="1100" rx="0" fill="#f3f7f8"/>
+<rect x="0" y="0" width="1560.000" height="134" rx="0" fill="#112e40"/>
+<text x="48" y="62" font-size="38" font-weight="700" text-anchor="start" fill="white">合体头甲半开时，还能动多少？</text>
+<text x="50" y="104" font-size="22" font-weight="400" text-anchor="start" fill="#d4e6ec">先查侧甲或顶盖所在的区间，再读绿色行程。先合颊板再收侧甲，先降传感器再合盖。</text>
+<text x="1510" y="55" font-size="20" font-weight="600" text-anchor="end" fill="#a3d9d6">M36     /     COMBINED     /     v0.3.10</text>
+<text x="1510" y="99" font-size="25" font-weight="600" text-anchor="end" fill="white">Partial opening limits</text>
+<rect x="40" y="160" width="726.000" height="786" rx="12" fill="white"/>
+<text x="65" y="206" font-size="26" font-weight="700" text-anchor="start" fill="#112e40">先摆侧甲，再展同侧颊板</text>
+<text x="739" y="204" font-size="17" font-weight="600" text-anchor="end" fill="#486375">SHELL  /  CHEEK</text>
+<rect x="58" y="230" width="690.000" height="52" rx="4" fill="#e8eff2"/>
+<text x="74" y="264" font-size="20" font-weight="600" text-anchor="start" fill="#486375">侧甲角度</text>
+<text x="233" y="264" font-size="20" font-weight="600" text-anchor="start" fill="#087970">颊板可开角度</text>
+<text x="725" y="264" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">起点受阻值</text>
+<text x="74" y="324" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">0° – 1°</text>
+<rect x="233" y="310" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="233" y="310" width="0.052" height="12" rx="0.026111111111111113" fill="#087970"/>
+<text x="558" y="325" font-size="23" font-weight="700" text-anchor="end" fill="#087970">0.02°</text>
+<text x="725" y="324" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">0.042°</text>
+<rect x="58" y="346" width="690.000" height="57" rx="4" fill="#f4f8f9"/>
+<text x="74" y="383" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">1° – 2°</text>
+<rect x="233" y="369" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="233" y="369" width="7.833" height="12" rx="3.9166666666666665" fill="#087970"/>
+<text x="558" y="384" font-size="23" font-weight="700" text-anchor="end" fill="#087970">3°</text>
+<text x="725" y="383" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">3.116°</text>
+<text x="74" y="442" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">2° – 4°</text>
+<rect x="233" y="428" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="233" y="428" width="15.667" height="12" rx="6" fill="#087970"/>
+<text x="558" y="443" font-size="23" font-weight="700" text-anchor="end" fill="#087970">6°</text>
+<text x="725" y="442" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">6.400°</text>
+<rect x="58" y="464" width="690.000" height="57" rx="4" fill="#f4f8f9"/>
+<text x="74" y="501" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">4° – 6°</text>
+<rect x="233" y="487" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="233" y="487" width="31.333" height="12" rx="6" fill="#087970"/>
+<text x="558" y="502" font-size="23" font-weight="700" text-anchor="end" fill="#087970">12°</text>
+<text x="725" y="501" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">12.993°</text>
+<text x="74" y="560" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">6° – 8°</text>
+<rect x="233" y="546" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="233" y="546" width="49.611" height="12" rx="6" fill="#087970"/>
+<text x="558" y="561" font-size="23" font-weight="700" text-anchor="end" fill="#087970">19°</text>
+<text x="725" y="560" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">19.327°</text>
+<rect x="58" y="582" width="690.000" height="57" rx="4" fill="#f4f8f9"/>
+<text x="74" y="619" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">8° – 10°</text>
+<rect x="233" y="605" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="233" y="605" width="67.889" height="12" rx="6" fill="#087970"/>
+<text x="558" y="620" font-size="23" font-weight="700" text-anchor="end" fill="#087970">26°</text>
+<text x="725" y="619" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">26.677°</text>
+<text x="74" y="678" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">10° – 12°</text>
+<rect x="233" y="664" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="233" y="664" width="99.222" height="12" rx="6" fill="#087970"/>
+<text x="558" y="679" font-size="23" font-weight="700" text-anchor="end" fill="#087970">38°</text>
+<text x="725" y="678" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">38.254°</text>
+<rect x="58" y="700" width="690.000" height="57" rx="4" fill="#f4f8f9"/>
+<text x="74" y="737" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">12° – 14°</text>
+<rect x="233" y="723" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="233" y="723" width="122.722" height="12" rx="6" fill="#087970"/>
+<text x="558" y="738" font-size="23" font-weight="700" text-anchor="end" fill="#087970">47°</text>
+<text x="725" y="737" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">47.066°</text>
+<text x="74" y="796" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">14° – 15°</text>
+<rect x="233" y="782" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="233" y="782" width="174.944" height="12" rx="6" fill="#087970"/>
+<text x="558" y="797" font-size="23" font-weight="700" text-anchor="end" fill="#087970">67°</text>
+<text x="725" y="796" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">67.687°</text>
+<rect x="58" y="818" width="690.000" height="57" rx="4" fill="#f4f8f9"/>
+<text x="74" y="855" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">15° – 16°</text>
+<rect x="233" y="841" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="233" y="841" width="206.278" height="12" rx="6" fill="#087970"/>
+<text x="558" y="856" font-size="23" font-weight="700" text-anchor="end" fill="#087970">79°</text>
+<text x="725" y="855" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">79.520°</text>
+<rect x="58" y="877" width="690.000" height="57" rx="4" fill="#def3ef"/>
+<text x="74" y="914" font-size="22" font-weight="700" text-anchor="start" fill="#112e40">16° – 68°</text>
+<rect x="233" y="900" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="233" y="900" width="235.000" height="12" rx="6" fill="#087970"/>
+<text x="558" y="915" font-size="23" font-weight="700" text-anchor="end" fill="#087970">90°</text>
+<text x="725" y="914" font-size="20" font-weight="600" text-anchor="end" fill="#087970">全程通过</text>
+<rect x="794" y="160" width="726.000" height="786" rx="12" fill="white"/>
+<text x="819" y="206" font-size="26" font-weight="700" text-anchor="start" fill="#112e40">先抬顶盖，再提传感器</text>
+<text x="1493" y="204" font-size="17" font-weight="600" text-anchor="end" fill="#486375">ROOF  /  SENSOR</text>
+<rect x="812" y="230" width="690.000" height="52" rx="4" fill="#e8eff2"/>
+<text x="828" y="264" font-size="20" font-weight="600" text-anchor="start" fill="#486375">顶盖角度</text>
+<text x="987" y="264" font-size="20" font-weight="600" text-anchor="start" fill="#087970">传感器可升行程  (BU)</text>
+<text x="1479" y="264" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">起点受阻值</text>
+<text x="828" y="324" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">0° – 1°</text>
+<rect x="987" y="310" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="987" y="310" width="86.167" height="12" rx="6" fill="#087970"/>
+<text x="1312" y="325" font-size="23" font-weight="700" text-anchor="end" fill="#087970">0.22</text>
+<text x="1479" y="324" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">0.2252</text>
+<rect x="812" y="346" width="690.000" height="57" rx="4" fill="#f4f8f9"/>
+<text x="828" y="383" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">1° – 2°</text>
+<rect x="987" y="369" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="987" y="369" width="94.000" height="12" rx="6" fill="#087970"/>
+<text x="1312" y="384" font-size="23" font-weight="700" text-anchor="end" fill="#087970">0.24</text>
+<text x="1479" y="383" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">0.2455</text>
+<text x="828" y="442" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">2° – 4°</text>
+<rect x="987" y="428" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="987" y="428" width="101.833" height="12" rx="6" fill="#087970"/>
+<text x="1312" y="443" font-size="23" font-weight="700" text-anchor="end" fill="#087970">0.26</text>
+<text x="1479" y="442" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">0.2662</text>
+<rect x="812" y="464" width="690.000" height="57" rx="4" fill="#f4f8f9"/>
+<text x="828" y="501" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">4° – 6°</text>
+<rect x="987" y="487" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="987" y="487" width="117.500" height="12" rx="6" fill="#087970"/>
+<text x="1312" y="502" font-size="23" font-weight="700" text-anchor="end" fill="#087970">0.30</text>
+<text x="1479" y="501" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">0.3091</text>
+<text x="828" y="560" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">6° – 8°</text>
+<rect x="987" y="546" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="987" y="546" width="137.083" height="12" rx="6" fill="#087970"/>
+<text x="1312" y="561" font-size="23" font-weight="700" text-anchor="end" fill="#087970">0.35</text>
+<text x="1479" y="560" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">0.3538</text>
+<rect x="812" y="582" width="690.000" height="57" rx="4" fill="#f4f8f9"/>
+<text x="828" y="619" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">8° – 10°</text>
+<rect x="987" y="605" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="987" y="605" width="156.667" height="12" rx="6" fill="#087970"/>
+<text x="1312" y="620" font-size="23" font-weight="700" text-anchor="end" fill="#087970">0.40</text>
+<text x="1479" y="619" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">0.4003</text>
+<text x="828" y="678" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">10° – 12°</text>
+<rect x="987" y="664" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="987" y="664" width="172.333" height="12" rx="6" fill="#087970"/>
+<text x="1312" y="679" font-size="23" font-weight="700" text-anchor="end" fill="#087970">0.44</text>
+<text x="1479" y="678" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">0.4492</text>
+<rect x="812" y="700" width="690.000" height="57" rx="4" fill="#f4f8f9"/>
+<text x="828" y="737" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">12° – 14°</text>
+<rect x="987" y="723" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="987" y="723" width="195.833" height="12" rx="6" fill="#087970"/>
+<text x="1312" y="738" font-size="23" font-weight="700" text-anchor="end" fill="#087970">0.50</text>
+<text x="1479" y="737" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">0.5009</text>
+<text x="828" y="796" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">14° – 15°</text>
+<rect x="987" y="782" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="987" y="782" width="215.417" height="12" rx="6" fill="#087970"/>
+<text x="1312" y="797" font-size="23" font-weight="700" text-anchor="end" fill="#087970">0.55</text>
+<text x="1479" y="796" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">0.5554</text>
+<rect x="812" y="818" width="690.000" height="57" rx="4" fill="#f4f8f9"/>
+<text x="828" y="855" font-size="22" font-weight="500" text-anchor="start" fill="#112e40">15° – 16°</text>
+<rect x="987" y="841" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="987" y="841" width="227.167" height="12" rx="6" fill="#087970"/>
+<text x="1312" y="856" font-size="23" font-weight="700" text-anchor="end" fill="#087970">0.58</text>
+<text x="1479" y="855" font-size="20" font-weight="600" text-anchor="end" fill="#9a4418">0.5836</text>
+<rect x="812" y="877" width="690.000" height="57" rx="4" fill="#def3ef"/>
+<text x="828" y="914" font-size="22" font-weight="700" text-anchor="start" fill="#112e40">16° – 90°</text>
+<rect x="987" y="900" width="235.000" height="12" rx="6" fill="#dce8eb"/>
+<rect x="987" y="900" width="235.000" height="12" rx="6" fill="#087970"/>
+<text x="1312" y="915" font-size="23" font-weight="700" text-anchor="end" fill="#087970">0.60</text>
+<text x="1479" y="914" font-size="20" font-weight="600" text-anchor="end" fill="#087970">全程通过</text>
+<text x="49" y="993" font-size="22" font-weight="600" text-anchor="start" fill="#112e40">绿色为整个角度区间都能从零走到的数值。橙色仅在区间起始角测得。左右颊板取较小值，高位传感器需手扶。</text>
+<text x="49" y="1033" font-size="19" font-weight="400" text-anchor="start" fill="#486375">Green covers the entire band. Orange marks the stop at its lower angle only. Support the raised sensor by hand.</text>
+<text x="49" y="1072" font-size="19" font-weight="400" text-anchor="start" fill="#486375">数模试位，未测实物公差。按合体高度 200 mm 换算，1 BU ≈ 20.63 mm。</text>
+<text x="1506" y="1072" font-size="18" font-weight="600" text-anchor="end" fill="#486375">Openings.csv   /   33 tests</text>
+</svg>

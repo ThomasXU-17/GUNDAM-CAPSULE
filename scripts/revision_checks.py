@@ -1,4 +1,4 @@
-"""Re-test the v0.3.9 disputed poses against the reopened checkpoint meshes.
+"""Re-test the v0.3.10 disputed poses against the reopened checkpoint meshes.
 
 Run after Blender verify.py with the same PYTHONPATH as motion_check.py.
 A rejected position is a counterexample, never an installation step. All
@@ -19,7 +19,7 @@ from retainers import CATCHES, PINS, pose
 from solid_mesh import ROOT, Manifold, np, solid
 from hinges import JAW
 
-OUTPUT = ROOT/'references/data/engineering/revision039/Witness.json'
+OUTPUT = ROOT/'references/data/engineering/revision0310/Witness.json'
 
 
 @lru_cache(None)
@@ -182,46 +182,16 @@ def cheeks(mode):
         pre=certify(k,piece,points,obstacles(fixed,op,stock),op,0.,90.)
         scene={j:parked[j] if j in parked else stock(j) for j in installed-moving}
         entry=dict(step=step, preassembly_90_deg=dict(pre))
-        if mode=='Armor':
-            entry['parked_90_deg']=dict(certify(k,piece,points,scene,op,0.,90.))
-        else:
-            def hits(a):
-                item=op(piece,a)
-                return sorted(j for j,c in scene.items()
-                              if gap_box(item.bounding_box(),c.bounding_box())<1.e-6
-                              and item.min_gap(c,.00001)<1.e-6)
-            lo,hi=0.,.25
-            if hits(lo) or not hits(hi):
-                raise ValueError(('review cheek sweep',k,hits(lo),hits(hi)))
-            for _ in range(18):
-                mid=(lo+hi)/2
-                if hits(mid):
-                    hi=mid
-                else:
-                    lo=mid
-            against,=hits(hi)
-            datum=np.linalg.inv(head(mode))
-            tests=[]
-            for angle in (.18,1.,12.,45.,90.):
-                cut=(op(piece,angle)^scene[against]).transform(datum[:3])
-                if cut.volume()<=0:
-                    raise ValueError(('revisit interference',k,angle))
-                tests.append(dict(angle_deg=angle,volume_BU3=cut.volume(),bounds_BU=cut.bounding_box()))
-            entry.update(parked_gap_below_1e_6_deg=[lo,hi], obstacles=[against], interference=tests)
+        entry['parked_90_deg']=dict(certify(k,piece,points,scene,op,0.,90.))
         records[k]=entry
     return records
 
 
 def top_end(mode,report=None):
-    """Separate the in-slot stroke from a hypothetical opening of the finished kit."""
-    from mask_roof import read_scene, installed_sensor, sweep, lid, LID, OPEN
+    """Distinguish free travel after opening from the closed-lid control."""
+    from mask_roof import mode_report
     if report is None:
-        objects,info=read_scene(mode)
-        report=dict(scene=info)
-        if mode!='Armor':
-            report['installed_sensor']=installed_sensor(objects,mode)
-        if mode!='Frame':
-            report['open_lid']=sweep(objects,LID,lid,OPEN,3.,'deg')
+        report=mode_report(mode)
     info=report['scene']
     if info['parts_sha256']!=scan(mode)['parts_sha256']:
         raise ValueError('Wrong roof test '+mode)
@@ -236,8 +206,18 @@ def top_end(mode,report=None):
                       sampled_gap_BU_and_pose=sensor['near_minimum_BU_and_pose'],
                       limit=stop['obstacle'],limit_bracket_BU=stop['bracket'])
     if mode!='Frame':
-        hit=report['open_lid']['first_refined'][0]
-        result.update(roof_first_hit=hit['obstacle'],roof_bracket_deg=hit['bracket'])
+        for key in ('open_lid','press_cap'):
+            stage=report[key]
+            if stage['first_refined'] or not stage['sampled_pairs_clear']:
+                raise ValueError((mode,key,'Revisit roof motion'))
+            result[key]=dict(travel_deg=stage['range'],minimum=stage['near_minimum_BU_and_pose'],
+                             reverse_error_BU=stage['reverse_transform_error_BU'])
+        result['seam']=report['isolated_reclosure']
+        if mode=='Combined':
+            hit=report['closed_sensor']['first_refined'][0]
+            if hit['obstacle']!='Armor_02_B':
+                raise ValueError('Check closed-lid overtravel')
+            result.update(closed_sensor_hit=hit['obstacle'],closed_sensor_bracket_BU=hit['bracket'])
     return result
 
 

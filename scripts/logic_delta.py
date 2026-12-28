@@ -1,6 +1,6 @@
 """Compare two reopened libraries, once per geometry_id, in the drawing datum.
 
-    python -B scripts/logic_delta.py --old cache/review_v039/old --new . --write
+    python -B scripts/logic_delta.py --old cache/review_v0310/old --new . --write
 
 The cache arguments default to <corresponding root>/cache/print_audit. Omit
 --write to verify the CSV. Each scan must belong to its own library and
@@ -163,7 +163,7 @@ def compare(old, new):
     history=OUT.parent.parent/'appearance'/'Pass-v0.3.8.csv'
     scope=OUT.parent.parent/'revision039'/'Scope.csv'
     for source,field in ((history if history.is_file() else history.with_name('Pass.csv'),'feature'),
-                         (scope,'operation')):
+                         (scope,'operation'), (scope.parents[1]/'revision0310'/'Scope.csv','operation')):
         if not source.is_file():
             continue
         with source.open(encoding='utf-8-sig',newline='') as stream:

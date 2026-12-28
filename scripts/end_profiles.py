@@ -60,7 +60,14 @@ def ram_eye(body, _):
     for sign in (-1,1):
         body-=ring(.091,*sorted((sign*.317,sign*.363)))
     eye=ring(.117,-.112,.112)+ring(.097,-.145,.145)
-    return body+eye
+    # V2 11919 / 11955 show a round end on each side of the fork.
+    # Keep both key flats inside the ears. A short circular pilot clears
+    # the slot before the rolled rim starts, at X = +/-0.319.
+    half = ring(.054, .308, .320)
+    contour = CrossSection([[(0., .319), (.079, .319), (.079, .3235),
+                             (.077, .3252), (.074, .326), (0., .326)]])
+    half += stamped(contour.revolve(64).rotate((0., 90., 0.)).translate(RAM), 1)
+    return body + eye + half + half.mirror((1., 0., 0.))
 
 
 def elbow_ports(body, _):
@@ -89,7 +96,23 @@ def small_eye(body, sign):
 def truss_eye(body, sign):
     lo,hi=sorted((sign*.318,sign*.645))
     hole=CrossSection.circle(TRUSS['ear_bore'],44).translate(TRUSS['ear_yz'])
-    return body-transverse(hole,lo,hi,1)
+    body-=transverse(hole,lo,hi,1)
+    # Preserve the axis and the annular latch groove. The shoulder faces
+    # the viewer in two different clockings, with one common hex recess.
+    shoulder=np.asarray(TRUSS['shoulder_yz'])
+    foot=np.asarray(TRUSS['foot_yz'])
+    lower=shoulder+(foot-shoulder)*(TRUSS['socket_t']/TRUSS['peg_t'])
+    if sign<0:
+        body=body.mirror((1.,0.,0.))
+    profile=CrossSection([[(0.,.624),(.118,.624),(.137,.634),
+                           (.221,.634),(.221,.728),(0.,.728)]])
+    turn=stamped(profile.revolve(64).rotate((0.,90.,0.)).translate((0.,*shoulder)),1)
+    opening=CrossSection.circle(.117,6).translate(shoulder)
+    key=CrossSection.circle(.074,6).translate(lower)
+    body-=turn
+    body-=transverse(opening,.563,.72,3)
+    body-=transverse(key,.554,.72,4)
+    return body if sign>0 else body.mirror((1.,0.,0.))
 
 
 def foot_seats(body, _):

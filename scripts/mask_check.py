@@ -132,8 +132,17 @@ def probes(mode, paths, body):
         targets['brow local -Y'] = 'Armor_22'
     else:
         targets.update({'top sensor':'Frame_13', 'visor':'Frame_12', 'inner face':'Frame_14'})
+    # Include only the new in-place movements, separate from the
+    # manual's insertion / release strokes with their earlier fixtures.
+    from head_display import operations
+    for label,keys,_,_ in operations(mode):
+        path='installed '+label
+        for k in sorted(keys):
+            require(k in paths[path][3] and POST in paths[path][4],mode+' '+path)
     results = []
-    for name, key in targets.items():
+    cases=list(targets.items())+[
+        ('installed '+label,k) for label,keys,_,_ in operations(mode) for k in sorted(keys)]
+    for name, key in cases:
         step, _, unit, moving, fixed, offsets, op = paths[name]
         require(key in moving and POST in fixed, mode+' missing pair '+name)
         if name == 'optics':
@@ -274,6 +283,7 @@ def sequences(mode, book, markers, removed):
              if not any(lo<=key[1]<=hi for lo,hi in skip.get(key[0],[]))]
     require(order == [(s,n) for s,n,a in removed], mode+' reverse action order')
     marked = {}
+    chin_markers = []
     principal = []
     for (step,n), a in forward.items():
         runs = a['runs']
@@ -297,8 +307,18 @@ def sequences(mode, book, markers, removed):
         for mate in markers[step][n-1]:
             if POST in (mate['a'],mate['b']) and mate['interface']:
                 other = mate['b'] if mate['a']==POST else mate['a']
-                require(mate['at']=='stop' and mate['gap']>0 and other in keys, label+' mate')
-                marked[other] = mate['interface']
+                installed = path=='installed chin hinge'
+                at = 'start' if installed and runs[0]['start']==0. else 'stop'
+                require(mate['at']==at and mate['gap']>0 and other in keys and
+                        mate['interface']==MATES[mode].get(other), label+' mate')
+                if installed:
+                    # The mandible is already seated at the start of the
+                    # opening stroke and returns to that seat on closing.
+                    require(a.get('demo') and other=='Armor_18' and runs[0][at]==0.,
+                            label+' seated chin')
+                    chin_markers.append((step,n,at))
+                else:
+                    marked[other] = mate['interface']
         if path in ('crown bearing L','crown bearing R','top sensor','jaw clip','cheek yoke',
                     'inner face','optics','chin hinge','cheek L','cheek R','visor','brow local -Y'):
             principal.append((step,path))
@@ -341,6 +361,18 @@ def sequences(mode, book, markers, removed):
          ('M26','cheek yoke'),('M26','cheek L'),('M26','cheek R'),('M26','inner face'),('M26','cheek L'),
          ('M27','optics'),('M27','cheek L'),('M27','cheek R'),('M27','chin hinge'),('M29','visor')])
     require(principal==expected, f'{mode} changed sequence: {principal}')
+    from head_display import operations
+    seq=[('installed '+k,stop) for k,_,_,stop in operations(mode)]
+    sid='M36' if mode=='Combined' else 'A17'
+    start=7 if mode=='Combined' else 2
+    peak=start+len(seq)-1
+    require(chin_markers==[(sid,peak,'start'),(sid,peak+1,'stop')],mode+' reversible chin markers')
+    for i,(name,stop) in enumerate(seq+seq[::-1],start):
+        shot,=forward[sid,i]['runs']
+        positions=(0.,stop) if i<start+len(seq) else (stop,0.)
+        require(shot['path']==name and (shot['start'],shot['stop'])==positions
+                and (sid,i) not in order, f'{mode} {sid}.{i} in-place movement')
+
     for s,n,back in removed:
         a = forward[s,n]
         flipped = [dict(r,start=r['stop'],stop=r['start']) for r in a['runs']]

@@ -59,7 +59,7 @@ class BookletLogic(unittest.TestCase):
                              [('pilot tilt',0,29),('pilot lift',0,1.98),
                               ('pilot lift',1.98,0),('pilot tilt',29,0)])
         self.assertEqual(self.moves['M07'][7],'sight')
-        for step,start,stop,base in [('F11',2,.30,'Frame_08'),('M24',8,.18,'Armor_02_A')]:
+        for step,start,stop,base in [('F11',2,.60,'Frame_08'),('M24',8,.60,'Armor_02_A')]:
             moves=self.page[step]['actions'][start-1:start+1]
             self.assertTrue(all(a.get('demo') and base in a['shown'] and 'Armor_02_B' not in a['shown']
                                 and a['runs'][0]['moving']==['Frame_13'] for a in moves))

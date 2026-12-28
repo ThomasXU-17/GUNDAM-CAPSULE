@@ -1,0 +1,662 @@
+{
+  "version": "v0.3.10",
+  "html_sha256": "ed867961e23cb4642b403b6e622dcb4c24047d46a1c798d4ff38003c0c424dfe",
+  "packed_library_sha256": "6ddd22e48a3807063171b6102460f36ac04eebb0f370c8e2b34cad26b157abc2",
+  "parts_sha256": "9925ce1348b3eedc1a5cf74cad770bec598a8df6c3475f5e99d510bd2840fa89",
+  "comparison": {
+    "Combined": {
+      "installed": 114,
+      "oriented_triangles": 1213958,
+      "max_vertex_error_BU": 3.552852837806867e-07,
+      "part": "Armor_25"
+    },
+    "Armor": {
+      "installed": 47,
+      "oriented_triangles": 392824,
+      "max_vertex_error_BU": 5.047263845970425e-08,
+      "part": "Armor_01_Frame"
+    },
+    "Frame": {
+      "installed": 37,
+      "oriented_triangles": 490294,
+      "max_vertex_error_BU": 1.3333262916156875e-07,
+      "part": "Frame_17_Rear_R"
+    },
+    "Cockpit": {
+      "installed": 41,
+      "oriented_triangles": 472620,
+      "max_vertex_error_BU": 1.3116872126557685e-07,
+      "part": "Cockpit_17_Door_L"
+    }
+  },
+  "poses": {
+    "Combined-rest": {
+      "pairs_checked": 6441,
+      "near_boxes": 554,
+      "contact_pairs": 236,
+      "min_gap_bu": 0.000605861746206058,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "nearest": [
+        "Armor_28",
+        "Cockpit_08"
+      ],
+      "gap_mm": 0.01249846942879775,
+      "moving": 0,
+      "wdh_mm": [
+        102.81682225321244,
+        107.02585020604049,
+        199.99963989479306
+      ]
+    },
+    "Combined-helmet": {
+      "pairs_checked": 6441,
+      "near_boxes": 510,
+      "contact_pairs": 222,
+      "min_gap_bu": 0.00039773259642132165,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "nearest": [
+        "Armor_02_A",
+        "Armor_02_C"
+      ],
+      "gap_mm": 0.008204922539403161,
+      "moving": 11,
+      "wdh_mm": [
+        151.79218494480656,
+        135.48915304048487,
+        228.80636814958285
+      ]
+    },
+    "Combined-display": {
+      "pairs_checked": 6441,
+      "near_boxes": 497,
+      "contact_pairs": 216,
+      "min_gap_bu": 0.00039773259642132165,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "nearest": [
+        "Armor_02_A",
+        "Armor_02_C"
+      ],
+      "gap_mm": 0.008204922539403161,
+      "moving": 19,
+      "wdh_mm": [
+        151.79218494480656,
+        184.6899005960803,
+        228.80636814958285
+      ]
+    },
+    "Armor-rest": {
+      "pairs_checked": 1081,
+      "near_boxes": 156,
+      "contact_pairs": 91,
+      "min_gap_bu": 0.0006104481931119505,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "nearest": [
+        "Armor_29",
+        "Armor_32"
+      ],
+      "gap_mm": 0.012593084358357282,
+      "moving": 0,
+      "wdh_mm": [
+        93.62266009555829,
+        107.16006005897688,
+        116.23693926022055
+      ]
+    },
+    "Armor-shells": {
+      "pairs_checked": 1081,
+      "near_boxes": 127,
+      "contact_pairs": 76,
+      "min_gap_bu": 0.00039790015230826807,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "nearest": [
+        "Armor_02_A",
+        "Armor_02_C"
+      ],
+      "gap_mm": 0.00820837909057796,
+      "moving": 10,
+      "wdh_mm": [
+        151.79218564281487,
+        135.19453879436574,
+        142.3624261475756
+      ]
+    },
+    "Frame-rest": {
+      "pairs_checked": 666,
+      "near_boxes": 107,
+      "contact_pairs": 54,
+      "min_gap_bu": 0.0006288388975750659,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "nearest": [
+        "Frame_04",
+        "Frame_08"
+      ],
+      "gap_mm": 0.01297247067701112,
+      "moving": 0,
+      "wdh_mm": [
+        102.81682225321244,
+        73.79300522621358,
+        115.2700469138621
+      ]
+    },
+    "Cockpit-rest": {
+      "pairs_checked": 820,
+      "near_boxes": 126,
+      "contact_pairs": 77,
+      "min_gap_bu": 0.0006073536522156408,
+      "attachment_groups": 1,
+      "volume_overlaps": 0,
+      "surface_crossings": 0,
+      "nearest": [
+        "Cockpit_07",
+        "Cockpit_15"
+      ],
+      "gap_mm": 0.012529246320998283,
+      "moving": 0,
+      "wdh_mm": [
+        98.48400899151666,
+        161.0967105974991,
+        86.6853108149929
+      ]
+    }
+  },
+  "threejs_matrix_samples": {
+    "strokes": 50,
+    "frames_per_stroke": 17,
+    "frames": 850,
+    "transforms": 78676,
+    "max_element_error": 4.534150832569139e-12
+  },
+  "reserve_BU": 1e-06,
+  "motion_note": "Opening direction. The same rigid poses occur in reverse order on closure. All installed bodies are present. The display trial starts with the 3 door and 6 seat pieces parked forward. The two 16 degree tests leave the rear panel and forehead closed. The sensor stays down in display.",
+  "paths": {
+    "helmet-full": {
+      "mode": "Combined",
+      "strokes": 9,
+      "bodies": 11,
+      "pairs": 1239,
+      "intervals": 29391,
+      "queries": 62525,
+      "rows": [
+        {
+          "move": "crown hinge",
+          "part": "Armor_02_B",
+          "stop": 90.0,
+          "fixed": 113,
+          "intervals": 5739,
+          "queries": 17496,
+          "unit": "deg"
+        },
+        {
+          "move": "forehead tilt",
+          "part": "Armor_02_C",
+          "stop": 48.0,
+          "fixed": 113,
+          "intervals": 2195,
+          "queries": 6555,
+          "unit": "deg"
+        },
+        {
+          "move": "sensor rise",
+          "part": "Frame_13",
+          "stop": 0.6,
+          "fixed": 113,
+          "intervals": 771,
+          "queries": 2795,
+          "unit": "BU"
+        },
+        {
+          "move": "rear panel",
+          "part": "Armor_01_D",
+          "stop": 90.0,
+          "fixed": 113,
+          "intervals": 2261,
+          "queries": 3278,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing L",
+          "part": "Armor_01_Arm_L",
+          "stop": 68.0,
+          "fixed": 112,
+          "intervals": 1023,
+          "queries": 1110,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing L",
+          "part": "Armor_01_L",
+          "stop": 68.0,
+          "fixed": 112,
+          "intervals": 1119,
+          "queries": 4005,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing R",
+          "part": "Armor_01_Arm_R",
+          "stop": 68.0,
+          "fixed": 112,
+          "intervals": 1023,
+          "queries": 1110,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing R",
+          "part": "Armor_01_R",
+          "stop": 68.0,
+          "fixed": 112,
+          "intervals": 1119,
+          "queries": 4007,
+          "unit": "deg"
+        },
+        {
+          "move": "cheek L",
+          "part": "Armor_20",
+          "stop": 90.0,
+          "fixed": 113,
+          "intervals": 4095,
+          "queries": 6745,
+          "unit": "deg"
+        },
+        {
+          "move": "cheek R",
+          "part": "Armor_19",
+          "stop": 90.0,
+          "fixed": 113,
+          "intervals": 4095,
+          "queries": 6745,
+          "unit": "deg"
+        },
+        {
+          "move": "chin hinge",
+          "part": "Armor_18",
+          "stop": 90.0,
+          "fixed": 113,
+          "intervals": 5951,
+          "queries": 8679,
+          "unit": "deg"
+        }
+      ]
+    },
+    "display-full": {
+      "mode": "Combined",
+      "strokes": 8,
+      "bodies": 10,
+      "pairs": 1126,
+      "intervals": 28620,
+      "queries": 59730,
+      "rows": [
+        {
+          "move": "crown hinge",
+          "part": "Armor_02_B",
+          "stop": 90.0,
+          "fixed": 113,
+          "intervals": 5739,
+          "queries": 17496,
+          "unit": "deg"
+        },
+        {
+          "move": "forehead tilt",
+          "part": "Armor_02_C",
+          "stop": 48.0,
+          "fixed": 113,
+          "intervals": 2195,
+          "queries": 6555,
+          "unit": "deg"
+        },
+        {
+          "move": "rear panel",
+          "part": "Armor_01_D",
+          "stop": 90.0,
+          "fixed": 113,
+          "intervals": 2261,
+          "queries": 3278,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing L",
+          "part": "Armor_01_Arm_L",
+          "stop": 68.0,
+          "fixed": 112,
+          "intervals": 1023,
+          "queries": 1110,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing L",
+          "part": "Armor_01_L",
+          "stop": 68.0,
+          "fixed": 112,
+          "intervals": 1119,
+          "queries": 4005,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing R",
+          "part": "Armor_01_Arm_R",
+          "stop": 68.0,
+          "fixed": 112,
+          "intervals": 1023,
+          "queries": 1110,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing R",
+          "part": "Armor_01_R",
+          "stop": 68.0,
+          "fixed": 112,
+          "intervals": 1119,
+          "queries": 4007,
+          "unit": "deg"
+        },
+        {
+          "move": "cheek L",
+          "part": "Armor_20",
+          "stop": 90.0,
+          "fixed": 113,
+          "intervals": 4095,
+          "queries": 6745,
+          "unit": "deg"
+        },
+        {
+          "move": "cheek R",
+          "part": "Armor_19",
+          "stop": 90.0,
+          "fixed": 113,
+          "intervals": 4095,
+          "queries": 6745,
+          "unit": "deg"
+        },
+        {
+          "move": "chin hinge",
+          "part": "Armor_18",
+          "stop": 90.0,
+          "fixed": 113,
+          "intervals": 5951,
+          "queries": 8679,
+          "unit": "deg"
+        }
+      ]
+    },
+    "shells-full": {
+      "mode": "Armor",
+      "strokes": 8,
+      "bodies": 10,
+      "pairs": 456,
+      "intervals": 20078,
+      "queries": 39405,
+      "rows": [
+        {
+          "move": "crown hinge",
+          "part": "Armor_02_B",
+          "stop": 90.0,
+          "fixed": 46,
+          "intervals": 5739,
+          "queries": 16041,
+          "unit": "deg"
+        },
+        {
+          "move": "forehead tilt",
+          "part": "Armor_02_C",
+          "stop": 48.0,
+          "fixed": 46,
+          "intervals": 2195,
+          "queries": 6429,
+          "unit": "deg"
+        },
+        {
+          "move": "rear panel",
+          "part": "Armor_01_D",
+          "stop": 90.0,
+          "fixed": 46,
+          "intervals": 2261,
+          "queries": 3001,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing L",
+          "part": "Armor_01_Arm_L",
+          "stop": 68.0,
+          "fixed": 45,
+          "intervals": 1023,
+          "queries": 960,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing L",
+          "part": "Armor_01_L",
+          "stop": 68.0,
+          "fixed": 45,
+          "intervals": 847,
+          "queries": 2574,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing R",
+          "part": "Armor_01_Arm_R",
+          "stop": 68.0,
+          "fixed": 45,
+          "intervals": 1023,
+          "queries": 960,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing R",
+          "part": "Armor_01_R",
+          "stop": 68.0,
+          "fixed": 45,
+          "intervals": 847,
+          "queries": 2576,
+          "unit": "deg"
+        },
+        {
+          "move": "cheek L",
+          "part": "Armor_20",
+          "stop": 90.0,
+          "fixed": 46,
+          "intervals": 2047,
+          "queries": 2439,
+          "unit": "deg"
+        },
+        {
+          "move": "cheek R",
+          "part": "Armor_19",
+          "stop": 90.0,
+          "fixed": 46,
+          "intervals": 2047,
+          "queries": 2439,
+          "unit": "deg"
+        },
+        {
+          "move": "chin hinge",
+          "part": "Armor_18",
+          "stop": 90.0,
+          "fixed": 46,
+          "intervals": 2049,
+          "queries": 1986,
+          "unit": "deg"
+        }
+      ]
+    },
+    "helmet-guard": {
+      "mode": "Combined",
+      "strokes": 7,
+      "bodies": 9,
+      "pairs": 1013,
+      "intervals": 18967,
+      "queries": 38042,
+      "rows": [
+        {
+          "move": "side swing L",
+          "part": "Armor_01_Arm_L",
+          "stop": 16.0,
+          "fixed": 112,
+          "intervals": 231,
+          "queries": 376,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing L",
+          "part": "Armor_01_L",
+          "stop": 16.0,
+          "fixed": 112,
+          "intervals": 773,
+          "queries": 2258,
+          "unit": "deg"
+        },
+        {
+          "move": "cheek L",
+          "part": "Armor_20",
+          "stop": 90.0,
+          "fixed": 113,
+          "intervals": 4095,
+          "queries": 6873,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing R",
+          "part": "Armor_01_Arm_R",
+          "stop": 16.0,
+          "fixed": 112,
+          "intervals": 231,
+          "queries": 376,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing R",
+          "part": "Armor_01_R",
+          "stop": 16.0,
+          "fixed": 112,
+          "intervals": 773,
+          "queries": 2262,
+          "unit": "deg"
+        },
+        {
+          "move": "cheek R",
+          "part": "Armor_19",
+          "stop": 90.0,
+          "fixed": 113,
+          "intervals": 4095,
+          "queries": 6873,
+          "unit": "deg"
+        },
+        {
+          "move": "chin hinge",
+          "part": "Armor_18",
+          "stop": 90.0,
+          "fixed": 113,
+          "intervals": 5951,
+          "queries": 8679,
+          "unit": "deg"
+        },
+        {
+          "move": "crown hinge",
+          "part": "Armor_02_B",
+          "stop": 16.0,
+          "fixed": 113,
+          "intervals": 2047,
+          "queries": 7392,
+          "unit": "deg"
+        },
+        {
+          "move": "sensor rise",
+          "part": "Frame_13",
+          "stop": 0.6,
+          "fixed": 113,
+          "intervals": 771,
+          "queries": 2953,
+          "unit": "BU"
+        }
+      ]
+    },
+    "shells-guard": {
+      "mode": "Armor",
+      "strokes": 5,
+      "bodies": 7,
+      "pairs": 318,
+      "intervals": 7567,
+      "queries": 10664,
+      "rows": [
+        {
+          "move": "side swing L",
+          "part": "Armor_01_Arm_L",
+          "stop": 16.0,
+          "fixed": 45,
+          "intervals": 231,
+          "queries": 328,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing L",
+          "part": "Armor_01_L",
+          "stop": 16.0,
+          "fixed": 45,
+          "intervals": 481,
+          "queries": 1442,
+          "unit": "deg"
+        },
+        {
+          "move": "cheek L",
+          "part": "Armor_20",
+          "stop": 90.0,
+          "fixed": 46,
+          "intervals": 2047,
+          "queries": 2567,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing R",
+          "part": "Armor_01_Arm_R",
+          "stop": 16.0,
+          "fixed": 45,
+          "intervals": 231,
+          "queries": 328,
+          "unit": "deg"
+        },
+        {
+          "move": "side swing R",
+          "part": "Armor_01_R",
+          "stop": 16.0,
+          "fixed": 45,
+          "intervals": 481,
+          "queries": 1446,
+          "unit": "deg"
+        },
+        {
+          "move": "cheek R",
+          "part": "Armor_19",
+          "stop": 90.0,
+          "fixed": 46,
+          "intervals": 2047,
+          "queries": 2567,
+          "unit": "deg"
+        },
+        {
+          "move": "chin hinge",
+          "part": "Armor_18",
+          "stop": 90.0,
+          "fixed": 46,
+          "intervals": 2049,
+          "queries": 1986,
+          "unit": "deg"
+        }
+      ]
+    }
+  },
+  "kinds": {
+    "full": "playback with head fitted",
+    "guard": "16 degree shell and lid test"
+  }
+}

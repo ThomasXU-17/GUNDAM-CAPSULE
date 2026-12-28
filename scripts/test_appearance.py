@@ -46,19 +46,43 @@ class AppearanceTests(unittest.TestCase):
             for name in ('change','old_sha256','new_sha256'):
                 self.assertEqual(delta[key][name],trial[name])
 
-    def test_rebuilt_masters(self):
+    def test_frozen_v039_masters(self):
         before={r['geometry_id']:r['new_sha256'] for r in rows('Pass-v0.3.8',REPORTS)}
-        delta={r['geometry_id']:r for r in rows('Delta',LOGIC)}
-        reviews={r['part_id']:r for r in rows('Review',LOGIC)}
+        delta={r['geometry_id']:r for r in rows('Delta-v0.3.9',LOGIC)}
+        next_pass=rows('Pass-v0.3.9',REPORTS)
+        library={r['geometry_id']:r['new_sha256'] for r in next_pass}
         scope=rows('Scope',REPORTS.parent/'revision039')
         changed={r['geometry_id']:r for r in scope}
         self.assertEqual(len(scope),len(changed))
         self.assertEqual(len(changed),41)
         self.assertEqual(set(before)|{'Cockpit_02_H'},set(delta))
-        self.assertEqual(set(delta),set(self.library))
-        self.assertEqual({k for k,t in self.library.items() if before.get(k)!=t['sha256']},set(changed))
+        self.assertEqual(set(delta),set(library))
+        self.assertEqual({k for k,h in library.items() if before.get(k)!=h},set(changed))
         for k,r in changed.items():
-            self.assertEqual((r['old_sha256'],r['new_sha256']),(before.get(k,''),self.library[k]['sha256']))
+            self.assertEqual((r['old_sha256'],r['new_sha256']),(before.get(k,''),library[k]))
+            self.assertEqual(r['operation'],delta[k]['detail'])
+            self.assertIn('REC-',r['recommendations'])
+        for row in next_pass:
+            key=row['geometry_id']
+            self.assertEqual(delta[key]['change'],'新增' if key=='Cockpit_02_H' else
+                             '实体改形' if key in changed else '未变',key)
+            self.assertEqual(delta[key]['detail'],row['operations'])
+            for field in ('change','old_sha256','new_sha256'):
+                self.assertEqual(delta[key][field],row[field])
+
+    def test_rebuilt_masters(self):
+        before={r['geometry_id']:r['new_sha256'] for r in rows('Pass-v0.3.9',REPORTS)}
+        delta={r['geometry_id']:r for r in rows('Delta',LOGIC)}
+        reviews={r['part_id']:r for r in rows('Review',LOGIC)}
+        scope=rows('Scope',REPORTS.parent/'revision0310')
+        changed={r['geometry_id']:r for r in scope}
+        self.assertEqual(len(scope),len(changed))
+        self.assertEqual(len(changed),21)
+        self.assertEqual(set(before),set(delta))
+        self.assertEqual(set(delta),set(self.library))
+        self.assertEqual({k for k,t in self.library.items() if before[k]!=t['sha256']},set(changed))
+        for k,r in changed.items():
+            self.assertEqual((r['old_sha256'],r['new_sha256']),(before[k],self.library[k]['sha256']))
             self.assertEqual(r['operation'],delta[k]['detail'])
             self.assertIn('REC-',r['recommendations'])
         for trial in self.results:
@@ -69,7 +93,7 @@ class AppearanceTests(unittest.TestCase):
             self.assertEqual(before.get(key,''),trial['old_sha256'])
             self.assertEqual(self.library[key]['sha256'],trial['new_sha256'])
             self.assertEqual(trial['operations'],changed.get(key,{}).get('operation',''))
-            self.assertEqual(delta[key]['change'],'新增' if key=='Cockpit_02_H' else
+            self.assertEqual(delta[key]['change'],'仅微差' if key in {'Frame_04','Frame_05'} else
                              '实体改形' if key in changed else '未变',key)
             self.assertEqual(delta[key]['detail'],trial['operations'])
             for name in ('change','old_sha256','new_sha256'):

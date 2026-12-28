@@ -191,6 +191,10 @@ for s,zh,en in [('L','左','left'),('R','右','right')]:
 
 def reverse_caption(run):
     name=run['path'].removeprefix('installed ')
+    if name!=run['path']:
+        from head_display import CUES
+        if name in CUES:
+            return CUES[name][3 if run['start']<run['stop'] else 2]
     if name=='cheek L' and run['stop']==35. and run['start']==70.:
         return '将两颊重新向外展开，给内脸让位','Swing both cheeks out again to clear the inner face'
     if name=='side swing L' and run['start']<run['stop']:

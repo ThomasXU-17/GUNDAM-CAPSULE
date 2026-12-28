@@ -78,9 +78,13 @@ def sleeve(s,sidepoint):
         rod((x,y,z),sidepoint(y,z,-.054),.106,'dark',.01,.154)
     # Two short ribs continue into the inside return flange of the vent.
     for z in (.28,1.33):
-        for y in (-.37,.458):
-            rod((s*1.21,y,z),sidepoint(y,z,-.035),.114,'dark',.016)
-        rod((s*1.2,-.61,z),(s*1.223,.69,z),.137,'dark')
+        # The leading return follows the inside of the shell above and
+        # below the arm socket. Step inboard only behind the heat sinks.
+        rod((s*1.389,-.37,z),sidepoint(-.37,z,-.035),.114,'dark',.016)
+        rod((s*1.21,.458,z),sidepoint(.458,z,-.035),.114,'dark',.016)
+        rod((s*1.388,-.61,z),(s*1.406,.042,z),.122,'dark')
+        rod((s*1.414,.010,z),(s*1.206,.182,z),.127,'dark')
+        rod((s*1.213,.159,z),(s*1.223,.69,z),.137,'dark')
         if z<1.:
             rod((s*1.223,.69,z),sidepoint(.96,z,-.048),.108,'gunmetal',.011)
             cyl((s*1.185,.68,z-.118),(s*1.185,.68,z+.118),.11,'steel')

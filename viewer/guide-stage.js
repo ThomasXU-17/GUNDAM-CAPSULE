@@ -39,7 +39,8 @@ export class GuideStage {
   }
 
   show(shot, progress=0, sequence=null) {
-    const hold=sequence && this.sequence===sequence && !this.pair;
+    const hold=sequence && this.sequence===sequence && !this.pair &&
+      (sequence.view!=='byShot' || shot.view===this.shot.view);
     this.releaseCut();
     this.pair=null;
     this.mateIndex=-1;
@@ -239,7 +240,8 @@ export class GuideStage {
 
   fit() {
     const v = this.v;
-    const look = this.cutaway?.eye || point(this.views[this.sequence?.view || this.shot.view]).normalize();
+    const view=this.sequence?.view;
+    const look = this.cutaway?.eye || point(this.views[view && view!=='byShot' ? view : this.shot.view]).normalize();
     v.orbit.enableDamping = false;
     v.orbit.update();
     v.orbit.target.set(0,0,0);

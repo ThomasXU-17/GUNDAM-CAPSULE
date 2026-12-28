@@ -32,14 +32,20 @@ export function destination(fragment,models) {
     }
     return;
   }
-  const trial=/^#play\/([a-z]+)$/.exec(fragment);
+  const trial=/^#play\/([a-z]+)(?:\/([1-9]\d?))?$/.exec(fragment);
   const page=/^#(install|remove|manual|cut|align|slice|compare)\/([MAFC]\d{2})(?:\/([1-9]\d?)(?:\/([1-9]\d?))?)?$/.exec(fragment);
   if (!page && !trial) return;
   for (const [mode,model] of Object.entries(models)) {
     const pages=model.guide.steps;
     if (trial) {
       const entry=activities(pages).find(s=>s.activity===trial[1]);
-      if (entry) return {mode,walk:true,cursor:{step:entry.index,activity:entry.activity}};
+      // A numbered link pauses at the start of the selected move.
+      // Use the activity's own numbering, as its shots may skip or reverse.
+      if (entry) {
+        const action=Number(trial[2]||1)-1;
+        if (!entry.actions[action]) return;
+        return {mode,walk:true,cursor:{step:entry.index,activity:entry.activity,action}};
+      }
       continue;
     }
     if (!pages.some(p=>p.id===page[2])) continue;

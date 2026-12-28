@@ -14,7 +14,10 @@ VIEWS = dict(front=(.41,-2,.64), rear=(-.45,2,.58), topFront=(.6,-1.65,1.65),
              jaw=(2,.2,-.91), lower=(.03,-1.85,-1.8), over=(-.5,1.3,2),
              leftPin=(1.93,-.72,1.48), rightPin=(-1.93,-.72,1.48),
              leftBeam=(1.9,.57,.7), rightBeam=(-1.9,.57,.7),
-             cradle=(.78,-2,.06), slide=(-.5,-2,-.37), shoulders=(.37,2,-.46))
+             cradle=(.78,-2,.06), slide=(-.5,-2,-.37), shoulders=(.37,2,-.46),
+             sensorWell=(0,-1.6,2))
+
+from head_display import play as fitted_helmet
 
 SIDES = (('L','左','left'),('R','右','right'))
 
@@ -22,9 +25,9 @@ SIDES = (('L','左','left'),('R','右','right'))
 def sensor_demo(g,combined):
     focus='F13 A02_A A02_A_R' if combined else 'F13 F07 F08'
     g.play('sensor rise',
-           '扶稳两半顶架，沿导槽试提 13，碰到限位即停' if combined else '捏住护罩，沿头架导槽提起 13',
-           'Hold the two webs together. Lift 13 in its guide and stop at the shoulder.' if combined
-           else 'Grip the shield and lift 13 along the head guides.',
+           '扶稳两半顶架，将 13 提到止肩，手扶高位' if combined else '捏住护罩，沿头架导槽提起 13，高位需手扶',
+           'Hold the two webs together. Lift 13 to the shoulder and support it by hand.' if combined
+           else 'Grip the shield and lift 13 along the guides. Hold it up by hand.',
            out=True,game=True,focus=focus,view='left')
     g.play('sensor rise','沿原槽压回，检查后镜一端落座',
            'Slide back down and check that the rear optic is seated.',
@@ -278,6 +281,7 @@ def armor(g):
             '让颈孔套上红柱，检查下巴对准前格栅。拆卸时先释放柱顶的开槽卡销。',
             'Align chin and grille. To remove the head, release the split pin at the top of the red strut.')
     g.play('head +Z','头部沿红柱落下并锁定','Lower the head onto the red post until it locks')
+    fitted_helmet(g)
 
 def hub(g, combined):
     from cradle import SPREAD,folded_link
@@ -779,6 +783,8 @@ def combined(g):
            focus='C17 C02_A C02_H C04 C03 A28')
     g.play('installed rotor L rotation|installed rotor R rotation','转动双肩圆盘并复核整机','Turn both shoulder disks and inspect the build',
            view='shoulders',out=True,game=True)
+
+    fitted_helmet(g)
 
 
 chapters = dict(Armor=armor, Frame=frame, Cockpit=cockpit, Combined=combined)

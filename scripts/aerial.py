@@ -15,9 +15,15 @@ def hub(body):
                    (-1.213,2.111),(-1.592,2.111)])
     for s in (1,-1):
         body-=transverse(cheek,*sorted((s*.150,s*.173)),2)
-    cap=polygon([(-1.479,2.041),(-1.229,2.036),(-1.255,2.094),
-                 (-1.311,2.106),(-1.440,2.106)],.009)
-    body+=transverse(cap,-.142,.142,2)
+    cap=polygon([(-1.479,2.041),(-1.229,2.036),(-1.271,2.112),
+                 (-1.329,2.184),(-1.356,2.184),(-1.404,2.157),
+                 (-1.462,2.095)],.020)
+    hood=transverse(cap,-.142,.142,2)
+    # Fold the edges inward over the web. Leave the front slots and the
+    # bearing shoes untouched at their original mounting height.
+    for s in (-1,1):
+        hood=hood.trim_by_plane((-s,0.,-.39),-.954/np.hypot(1,.39))
+    body+=stamped(hood,2)
     # Square recesses below the two angular inlets. Keep an intact web
     # at each end and leave the back wall of the mounting slot untouched.
     for x in (-.096,-.032,.032,.096):
@@ -81,6 +87,6 @@ DEPLOYED={'Frame_10':22., 'Frame_11':19.}
 
 
 def profiles(read):
-    yield 'Frame_09',hub(read('Frame_09')),(.027,.031),0
+    yield 'Frame_09',hub(read('Frame_09')),(.031,.032),0
     for key,sign in [('Frame_10',-1),('Frame_11',1)]:
         yield key,blade(read(key),sign,DEPLOYED[key]),(.009,.011),0

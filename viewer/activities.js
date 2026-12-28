@@ -6,6 +6,16 @@ import { invertAction } from './teardown.js';
 const choices = [
   ['hatch','M36',[2,3,4,5],'开胸门，拉出座舱','Open the hatch and slide out the seat',
     '把门掀到直角，拉到导轨止挡，再把座舱推回卡点。确认锁止后合门。','Raise the hatch 90°, draw the seat to the stops and push it back to the detent. Close the hatch once seated.','slide'],
+  ['helmet','M36',Array.from({length:18},(_,i)=>i+7),'合体头甲完整开合','Open the fitted helmet',
+    '保留额角和炮罩。顶盖打开至少 16°，额窗绕销前倾。提起传感器，高位需手扶。翻下后盖。侧甲摆开至少 16° 再展颊板，最后下翻面罩。收回时先合颊板再合侧甲，压回传感器再合顶盖。',
+    'Keep the crest and gun covers on. Raise the roof at least 16°, tilt the window and support the raised sensor. Lower the rear hatch. Open the shells at least 16° before the cheeks, then lower the chin. Reverse to close. Fold in the cheeks before the shells and seat the sensor before the roof. Angles are model trials.','byShot'],
+  ['display','M36',[2,3,7,8,10,11,12,13,14,15,16,17,18,19,20,21,23,24,4,5],
+    '打开胸门、滑舱和头甲','Open the hatch, cabin and helmet',
+    '先开门并拉出座舱。传感器留在槽底，额角和炮罩留在头上。第 10 段结束时暂停可查看整机开位。复位时先收头甲和座舱，最后关门。',
+    'Open the door and draw the seat forward. Leave the sensor down, with the crest and gun covers on. Pause after move 10 for the open assembly. Close the helmet, retract the seat and close the door last.','byShot'],
+  ['shells','A17',Array.from({length:16},(_,i)=>i+2),'独立外甲完整开合','Open the standalone helmet',
+    '红柱和眼罩留在原位。掀开顶盖，额窗绕销前倾，再翻下后盖。侧甲摆开至少 16° 再展颊板。收回时先抬面罩，合颊板、侧甲和后盖。角度为模型试位。',
+    'Leave the red post and visor in place. Raise the roof, tilt the window on its pin and lower the rear hatch. Open the shells at least 16° before the cheeks. Close the chin guard, cheeks, shells and rear hatch in order. Angles are model trials.','byShot'],
   ['rail','M08',[9,10],'近看座舱止挡和回锁','Inspect the seat detent',
     '观察滑动壁的缺口。两侧锁舌沿斜面向内让位，座舱回到底时弹回槽内。','Watch the notches in the rails. The two tongues flex inwards on the ramps and recover in the recesses.'],
   ['rotor','M36',[6],'转动双肩圆盘','Spin both shoulder discs',
@@ -54,9 +64,9 @@ const choices = [
   ['antenna', 'F08',[-4,4],'用半框横销锁住内天线','Capture the inner antenna',
     '向外移开左半框，露出内天线根部的小孔。装回半框时，横销从侧面进入这个孔。','Draw the left half out to reveal the small hole in the antenna root. The pin on the frame enters that hole on refitting.','backLeft'],
   ['sensor','F11',[2,3],'试提内构传感器','Check the frame sensor slide',
-    '扶住两片头架，沿导槽提起 13 再压回。这是模型试动，行程按导槽推定。','Brace both head halves and lift 13 along the guides. Reseat it in the same slots. Travel is inferred from the model.'],
+    '扶住两片头架，沿导槽试提 13，手扶高位再压回。这是模型试动，行程按导槽推定。','Brace both head halves and hold 13 as you lift it along the guides. Reseat it in the same slots. Travel is inferred from the model.'],
   ['optics','M24',[8,9],'合盖前检查传感器','Check the sensor before closing the roof',
-    '在两片半顶架之间试提 13。后镜压回槽底，再按 M24 装顶盖。装好后的行程另作检查。','Test part 13 between the roof webs. Reseat the rear optic before fitting the roof in M24. Travel after closing is checked separately.'],
+    '在两片半顶架之间试提 13，手扶高位。后镜压回槽底，再按 M24 装顶盖。成品试动见「合体头甲完整开合」。','Support part 13 while lifting it between the roof webs. Reseat the rear optic before fitting the roof in M24. For the installed trial, select “Open the fitted helmet”.'],
   ['canopy','C13',[4,9],'透明舱盖开合','Cycle the clear canopy',
     '机首的卡销释放后，舱盖绕后轴翻起。沿原弧线放下，让前缘重新锁定。','Release the nose catch before pivoting the canopy around its rear hinge. Lower it along the same arc to latch the front edge.'],
   ['pilot','C13',[4,5,6,7,8,9],'取放驾驶员','Remove and refit the pilot',
@@ -77,6 +87,20 @@ const choices = [
     '轮架保持就位，沿横轴转动两只轮子。切换透视可以看见内侧轮毂。','With the strut in place, turn both wheels on the axle. Use X-ray to see the inner hubs.']
 ];
 
+// M36 display uses the parked chest pose and the sensor at its lower stop.
+// See helmet_pose.py for the additional pairs against the open door and seat.
+// The underlying installation guide keeps its original preconditions.
+function withOpenChest(step,shot) {
+  const seat=step.actions[2], run=seat.runs[0], sensor=step.actions[8].runs[0];
+  if (run.path!=='installed seat -Y door open' || run.start || run.center ||
+      sensor.path!=='installed sensor rise') throw new Error('Check M36 display fixtures');
+  const pose={...shot.pose,...seat.pose};
+  const [x,y,z]=run.axis.map(v=>v*run.stop);
+  for (const k of run.moving) pose[k]=[1,0,0,x,0,1,0,y,0,0,1,z];
+  for (const k of sensor.moving) delete pose[k];
+  return {...shot,pose};
+}
+
 export function activities(steps) {
   const entries=[];
   for (const [id,key,sequence,zh,en,tipZh,tipEn,view] of choices) {
@@ -85,6 +109,7 @@ export function activities(steps) {
     const step=steps[index];
     const actions=sequence.map(i=>{
       const a=step.actions[Math.abs(i)-1];
+      if (id==='display' && i>=7) return withOpenChest(step,a);
       if (i>0) return a;
       return invertAction(a);
     });

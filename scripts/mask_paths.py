@@ -1,7 +1,7 @@
 """Certified subsets of T04 from the assembled, neutral head.
 
-Sweep the mask alone, then try an alternate sequence with the removable
-V-fin group pulled clear. Keep the withdrawn pieces in the collision scene
+Sweep the mask alone, then test the fitted face before the roof assembly.
+Also retain the earlier alternate with the removable V-fin pulled clear. Keep the withdrawn pieces in the collision scene
 at the end of their normal stroke. Never remove the inner frame to pass.
 """
 import json
@@ -19,7 +19,10 @@ def prove(mode):
     doc = checked_scan(mode)
     tag = 'crest local -Y'
     groups, _ = assemble(mode, [r for r in read_table('Steps') if r['mode'] == mode], doc)
+    from head_display import paths as fitted
     paths = {r[1]: r for r in routes(mode, groups) if r[1] in K10+K11+[tag]}
+    demo=list(fitted(mode,groups,[0],lambda x:[0,x],face_first=True))
+    paths.update((r[1],r) for r in demo)
     parts = {}
     for row in doc['parts']:
         if row['installed']:
@@ -74,13 +77,13 @@ def prove(mode):
                               reverse=[item['path'] for item in reversed(result)])
 
     sequence('jaw_only', ['chin hinge'])
-    # The measured F07 / F08 collisions in Combined preclude cheek opening.
-    sequence('crest_parked', [tag]+K10+(K11 if mode=='Armor' else ['chin hinge']))
+    sequence('face_first',[r[1] for r in demo])
+    sequence('crest_parked', [tag]+K10+K11)
     if checked_scan(mode) != doc:
         raise RuntimeError('Scan changed')
     return dict(mode=mode, masters_sha256=doc['parts_sha256'], scene_sha256=doc['sha256'],
                 installed=len(parts), script_sha256=digest(Path(__file__)), sequences=measured,
-                full_cheek_path_with_crest_parked=(mode=='Armor'))
+                full_cheek_path_with_crest_parked=True)
 
 
 if __name__ == '__main__':

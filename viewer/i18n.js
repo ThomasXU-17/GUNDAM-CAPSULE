@@ -58,7 +58,7 @@ const messages = {
   toStep: ['回到对应步骤', 'Go to step'],
   key: ['扁轴铰链', 'Keyed hinge'],
   sensorStop: ['监视器升程限位', 'Sensor travel stop'],
-  sensorTip: ['沿头架导槽升降。合体时先用手扶住两半顶架，确认后镜落座后再装顶盖。', 'Slide along the head guides. In Combined, support both webs and seat the rear optic before fitting the roof.'],
+  sensorTip: ['沿头架导槽升降。预装时扶住两半顶架。合体成品先掀开顶盖、前翻额窗，再提传感器。压回槽底才能关盖。', 'Hold both webs during assembly. On the completed bust, open the roof and tip the window forward before lifting the sensor. Lower it fully before closing.'],
   sensorWrong: ['红区显示超过升程后底托或护罩与挡肩发生的干涉。', 'Red shows the shoe or shield running into its stop beyond the allowed travel.'],
   sensorRaised: ['升程内', 'Within travel'],
   sensorBeyond: ['越限干涉', 'Overtravel'],

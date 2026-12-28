@@ -1,0 +1,60 @@
+mode,test,first,second,pairs,rectangles,queries,lower_bound_BU,reserve_BU
+Armor,roof and face,crown hinge,rear panel,1,179,0,0.003928246551,1e-06
+Armor,roof and face,crown hinge,side swing L,2,174,0,0.008750402016,1e-06
+Armor,roof and face,crown hinge,side swing R,2,174,0,0.00874998324,1e-06
+Armor,roof and face,crown hinge,cheek L,1,45,0,0.06589584187,1e-06
+Armor,roof and face,crown hinge,cheek R,1,45,0,0.06584621458,1e-06
+Armor,roof and face,crown hinge,chin hinge,1,13,0,0.141741873,1e-06
+Armor,roof and face,forehead tilt,rear panel,1,1,0,1.108763138,1e-06
+Armor,roof and face,forehead tilt,side swing L,2,18,0,0.01602198323,1e-06
+Armor,roof and face,forehead tilt,side swing R,2,18,0,0.01602156176,1e-06
+Armor,roof and face,forehead tilt,cheek L,1,3,0,0.160122407,1e-06
+Armor,roof and face,forehead tilt,cheek R,1,3,0,0.1600772975,1e-06
+Armor,roof and face,forehead tilt,chin hinge,1,1,0,0.4969860513,1e-06
+Armor,left and right,side swing L,side swing R,4,14,0,0.06503685346,1e-06
+Armor,left and right,side swing L,cheek R,2,4,0,0.003347394781,1e-06
+Armor,left and right,cheek L,side swing R,2,4,0,0.00332878066,1e-06
+Armor,left and right,cheek L,cheek R,1,3,0,0.1969323891,1e-06
+Armor,chin,chin hinge,rear panel,1,1,0,0.1146638829,1e-06
+Armor,chin,chin hinge,side swing L,2,344,80,0.001351832056,1e-06
+Armor,chin,chin hinge,side swing R,2,344,80,0.001351646396,1e-06
+Armor,chin,chin hinge,cheek L,1,923,796,3.180879555e-06,1e-06
+Armor,chin,chin hinge,cheek R,1,921,794,3.40221343e-06,1e-06
+Combined,roof and face,crown hinge,rear panel,1,207,0,0.007510318088,1e-06
+Combined,roof and face,crown hinge,side swing L,2,174,0,0.008750400181,1e-06
+Combined,roof and face,crown hinge,side swing R,2,174,0,0.008749984567,1e-06
+Combined,roof and face,crown hinge,cheek L,1,35,0,0.01699371446,1e-06
+Combined,roof and face,crown hinge,cheek R,1,35,0,0.01695004476,1e-06
+Combined,roof and face,crown hinge,chin hinge,1,7,0,0.04782880612,1e-06
+Combined,roof and face,forehead tilt,rear panel,1,1,0,1.198841852,1e-06
+Combined,roof and face,forehead tilt,side swing L,2,18,0,0.01602219365,1e-06
+Combined,roof and face,forehead tilt,side swing R,2,18,0,0.0160217784,1e-06
+Combined,roof and face,forehead tilt,cheek L,1,3,0,0.1222709113,1e-06
+Combined,roof and face,forehead tilt,cheek R,1,3,0,0.1222255536,1e-06
+Combined,roof and face,forehead tilt,chin hinge,1,1,0,0.5116043699,1e-06
+Combined,roof and face,sensor rise,rear panel,1,9,0,0.06596677729,1e-06
+Combined,roof and face,sensor rise,side swing L,2,18,0,0.004176731424,1e-06
+Combined,roof and face,sensor rise,side swing R,2,18,0,0.04717630006,1e-06
+Combined,roof and face,sensor rise,cheek L,1,7,0,0.03382683014,1e-06
+Combined,roof and face,sensor rise,cheek R,1,7,0,0.03377688781,1e-06
+Combined,roof and face,sensor rise,chin hinge,1,1,0,0.2459534979,1e-06
+Combined,left and right,side swing L,side swing R,4,14,0,0.06503686251,1e-06
+Combined,left and right,side swing L,cheek R,2,4,0,0.003347397455,1e-06
+Combined,left and right,cheek L,side swing R,2,4,0,0.003328778311,1e-06
+Combined,left and right,cheek L,cheek R,1,3,0,0.1969323897,1e-06
+Combined,chin,chin hinge,rear panel,1,1,0,0.1064104907,1e-06
+Combined,chin,chin hinge,side swing L,2,348,80,0.00135181549,1e-06
+Combined,chin,chin hinge,side swing R,2,348,80,0.00135163759,1e-06
+Combined,chin,chin hinge,cheek L,1,923,796,3.220053285e-06,1e-06
+Combined,chin,chin hinge,cheek R,1,921,794,3.442533753e-06,1e-06
+Combined,pitch,crown hinge,Armor_02_B,73,117,0,0.03840708104,1e-06
+Combined,pitch,forehead tilt,Armor_02_C,73,73,0,1.537076932,1e-06
+Combined,pitch,sensor rise,Frame_13,73,73,0,1.334615523,1e-06
+Combined,pitch,rear panel,Armor_01_D,73,861,0,0.001702837928,1e-06
+Combined,pitch,side swing L,Armor_01_Arm_L,73,73,0,0.7648090214,1e-06
+Combined,pitch,side swing L,Armor_01_L,73,1959,435,0.0006607253604,1e-06
+Combined,pitch,side swing R,Armor_01_Arm_R,73,73,0,0.7648090214,1e-06
+Combined,pitch,side swing R,Armor_01_R,73,1959,435,0.0006605138724,1e-06
+Combined,pitch,cheek L,Armor_20,73,639,166,0.0004437213181,1e-06
+Combined,pitch,cheek R,Armor_19,73,639,166,0.0004501728759,1e-06
+Combined,pitch,chin hinge,Armor_18,73,2125,581,0.0001631928404,1e-06

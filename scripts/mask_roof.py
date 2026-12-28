@@ -17,14 +17,16 @@ if __name__ == '__main__':
 from solid_mesh import ROOT, Manifold, np, solid
 from motion_check import CACHE, checked_scan, digest, gap_box, RESERVE
 from placements import at, head, translate, turn, MECHANISMS
-from hinges import CROWN
+from hinges import CROWN, FOREHEAD
 from guide_ranges import interval_check, frozen
 
 OUT = ROOT / 'cache/a26/roof'
 POST, LEFT, RIGHT = BEARINGS = ('Armor_26', 'Armor_02_A', 'Armor_02_A_R')
 LID, CAP, SENSOR = 'Armor_02_B', 'Armor_02_C', 'Frame_13'
-FOREHEAD = (0., -1.312, 2.80)  # armor_head.crown forward lugs, hypothesized axis
-OPEN, PRESS, RISE, PULL = 90., 45., .30, .30
+OPEN = MECHANISMS['head_display']['crown_deg']
+PRESS = MECHANISMS['head_display']['forehead_deg']
+RISE = MECHANISMS['sensor_slide']['Combined']['lift']
+PULL = .30
 EPS = 1.e-9
 
 
@@ -156,34 +158,6 @@ def sweep(scene, key, matrix, stop, step, unit, *, focus=BEARINGS):
                 sampled_pairs_clear=not first, poses_and_hits=samples)
 
 
-def block(x, y, z):
-    return Manifold.cube((2*x, y[1]-y[0], z[1]-z[0])).translate((-x, y[0], z[0]))
-
-
-def lid_relief(scene):
-    """Counterfactual reliefs under the two lug tracks and the rear lamp.
-
-    Rectangles only localize the problem for the next modeling pass. They
-    do not preserve the look or guarantee thickness, restraint or retention.
-    """
-    bands = ((1.470,1.690), (1.840,2.260))
-    slots = block(.381, *bands) - block(.280, *bands)
-    rear = (slots + block(.381, (1.650,1.690), (1.850,2.025))
-            + block(.381, (1.575,1.690), (2.200,2.260)))
-    side = block(.381, (1.44,1.60), (2.02,2.52))
-    result = {}
-    for k, tool in [('Armor_03',side),('Armor_04',side),('Armor_01_C',rear)]:
-        relieved = scene[k] - tool
-        low, q = min((measured(moved(scene[LID], lid(i)), relieved, .008),i)
-                     for i in range(91))
-        result[k] = dict(loss_percent=100*(1-relieved.volume()/scene[k].volume()),
-                         single_body=len(relieved.decompose()) == 1,
-                         minimum_BU=min(low,.008), censored=low>=.008, at_deg=q,
-                         removed_bounds_BU=(scene[k] ^ tool).bounding_box())
-    return dict(only_modified_neighbors=result, step_deg=1., range_deg=[0,90],
-                note='Temporary relief witness. Other interfaces and strength not retested.')
-
-
 def reclose(scene):
     """Compare return to the design datum with F13 deliberately left proud.
 
@@ -219,12 +193,13 @@ def reclose(scene):
 
 
 def installed_sensor(scene, mode):
-    """Check the full reopened part with all installed neighbours at rest.
+    """The complete sensor stays engaged with the paired guides.
 
-    In Combined this tests geometric clearance under the closed lid, not
-    access for fingers. The two-handed assembly exercise is on M24, before
-    inserting the roof. The design stroke precedes the physical hard stop.
+    In Combined keep the roof and tilting window on their pivots, open
+    both to the tested positions. Check a closed roof separately.
     """
+    if mode=='Combined':
+        scene={**scene,LID:moved(scene[LID],lid(OPEN)),CAP:moved(scene[CAP],tilt(PRESS))}
     from assembly_review import Slide
     from motion_check import certify
     rule=MECHANISMS['sensor_slide']
@@ -269,31 +244,29 @@ def cap_candidate(opened):
 
 def mode_report(mode):
     objects, info = read_scene(mode)
+    objects_closed = objects
     out = dict(scene=info)
     if SENSOR in objects:
         out['installed_sensor']=installed_sensor(objects,mode)
     if LID in objects:
         out['open_lid'] = sweep(objects, LID, lid, OPEN, 3., 'deg')
-        out['temporary_lid_relief'] = lid_relief(objects)
         out['isolated_reclosure'] = reclose(objects)
         opened = {**objects, LID:moved(objects[LID], lid(OPEN))}
         out['press_cap'] = sweep(opened, CAP, tilt, PRESS, 2.5, 'deg')
         out['pull_then_press'] = cap_candidate(opened)
         objects = {**opened, CAP:moved(opened[CAP], tilt(PRESS))}
-    if SENSOR in objects:
-        out['whole_sensor'] = sweep(objects, SENSOR, raise_sensor, RISE, .015, 'BU',
-                                    focus=(*BEARINGS,'Frame_07','Frame_08'))
+    if mode=='Combined':
+        out['closed_sensor'] = sweep(objects_closed, SENSOR, raise_sensor, RISE, .015, 'BU',focus=(LID,))
     return out
 
 
 def summary(result):
     lines = ['# T03 · K07 and K08', '',
              'Diagnostic sweeps of the finished assemblies in head-local coordinates.',
-             'The installed path is blocked. Later poses are virtual clearance tests.',
+             'Keep the installed roof upright and tip the window forward before lifting the sensor.',
              'Reverse motion retraces the samples. Zero pose error does not imply a physical reset.',
              '', 'Distances are BU. First hits are refined sampled transitions.',
-             'Only the pre-slid cap against the three bearing parts uses interval checks.',
-             'The temporary slider has a separate conservative swept-box test.', '']
+             'The registered paths in Travel.csv cover the intervals. Closed-lid lift is a negative control.', '']
     for mode in ('Combined','Frame','Armor'):
         rec = result[mode]
         lines += ['## '+mode, '', 'F13 installed = '+str(rec['scene']['sensor_installed']),
@@ -304,9 +277,10 @@ def summary(result):
             phases += [('Roof open',rec['open_lid']), ('Cap press',rec['press_cap']),
                        ('Cap slide',rec['pull_then_press']['slide']),
                        ('Press after slide',rec['pull_then_press']['press'])]
-        if 'whole_sensor' in rec:
-            phases += [('Design stroke in closed assembly',rec['installed_sensor']),
-                       ('0.30 BU trial with covers cleared',rec['whole_sensor'])]
+        if 'installed_sensor' in rec:
+            phases += [('Installed slide',rec['installed_sensor'])]
+        if 'closed_sensor' in rec:
+            phases += [('Lift with roof closed (control)',rec['closed_sensor'])]
         for label, row in phases:
             hit = row['first_refined']
             first = ('None sampled' if not hit else
@@ -337,7 +311,7 @@ def main():
                          'The return follows the exact reverse pose grid. No measured springback.',
                          'Contacts use sampled poses plus local bisection, not certified limits.',
                          'Other neighbors are listed below 0.002 BU. Protected minima are uncapped.',
-                         'Installed sensor stroke is checked with covers closed, manual operation is shown at M24 before the roof is installed.'])
+                         'F11 and M24 cover assembly. M36 uses the installed roof and window in their open positions.'])
     for mode in ('Combined','Frame','Armor'):
         result[mode] = mode_report(mode)
         (OUT/(mode+'.json')).write_text(json.dumps(result[mode], indent=2, allow_nan=False)

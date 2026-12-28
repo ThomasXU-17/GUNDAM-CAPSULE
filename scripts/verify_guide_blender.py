@@ -602,7 +602,7 @@ def test(draft):
     print('Verified',steps,'steps,',total,'shots,',count,'world matrices,',vertices_checked,
           'evaluated vertices. Max GN error',maximum,'BU')
     print('Verified',len(masters),'instances,',len(set(masters.values())),'linked meshes, slider and reversal')
-    if (steps,total,len(masters),len(set(masters.values())))!=(78,376,126,114):
+    if (steps,total,len(masters),len(set(masters.values())))!=(78,410,126,114):
         raise AssertionError('Review coverage for the new inventory')
 
 

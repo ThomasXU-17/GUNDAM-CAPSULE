@@ -1,0 +1,695 @@
+{
+  "library": "9925ce1348b3eedc1a5cf74cad770bec598a8df6c3475f5e99d510bd2840fa89",
+  "length": "BU",
+  "angle": "deg",
+  "reserve_BU": 1e-06,
+  "local_pin_yz": [
+    -0.18,
+    3.28
+  ],
+  "closed_X": {
+    "Armor_03": [
+      [
+        -0.657275,
+        -0.3556505
+      ]
+    ],
+    "Armor_04": [
+      [
+        0.3556509,
+        0.6572757
+      ]
+    ],
+    "Armor_02_B": [
+      [
+        -0.355,
+        -0.297
+      ],
+      [
+        0.297,
+        0.355
+      ]
+    ],
+    "Armor_02_A": [],
+    "Armor_02_A_R": [],
+    "Frame_13": []
+  },
+  "fork_Y": {
+    "origin": [
+      0.189,
+      0.0,
+      2.191
+    ],
+    "material": [
+      [
+        -1.8210001,
+        -1.497
+      ]
+    ]
+  },
+  "F12_Y": {
+    "2.129": [
+      [
+        -1.58985,
+        -1.579522
+      ],
+      [
+        -1.475,
+        -1.231
+      ]
+    ],
+    "2.245": [
+      [
+        -1.5969394,
+        -1.5643136
+      ],
+      [
+        -1.475,
+        -1.231
+      ]
+    ]
+  },
+  "parked": {
+    "Armor_02_B": 90,
+    "Armor_02_C": 48,
+    "Frame_13": 0.6,
+    "Armor_01_D": 90.0,
+    "Armor_01_Arm_L": 68,
+    "Armor_01_L": 68,
+    "Armor_01_Arm_R": 68,
+    "Armor_01_R": 68
+  },
+  "cases": [
+    {
+      "part": "Armor_04",
+      "crest_draw_BU": 0.0,
+      "lateral_BU": {
+        "low": 0.0033509063720703128,
+        "high": 0.0033509521484375,
+        "obstacle": [
+          "Armor_13"
+        ],
+        "probe": 0.0038509521484375,
+        "overlap_mm3": 0.00015529940731581098,
+        "certified_to": 0.0033009063720703126,
+        "intervals": 19,
+        "queries": 60
+      },
+      "attempts": [
+        {
+          "dx_BU": 0.0,
+          "axis": "X",
+          "sign": -1,
+          "local_center": [
+            0.35565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.023026351928710935,
+            "high": 0.02302658081054687,
+            "obstacle": [
+              "Armor_01_C"
+            ],
+            "probe": 0.03802658081054687,
+            "overlap_mm3": 0.0014407223074786957,
+            "certified_to": 0.022526351928710935,
+            "intervals": 5,
+            "queries": 24
+          }
+        },
+        {
+          "dx_BU": 0.0,
+          "axis": "Y",
+          "sign": -1,
+          "local_center": [
+            0.35565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.06402587890625,
+            "high": 0.06402664184570313,
+            "obstacle": [
+              "Armor_10"
+            ],
+            "probe": 0.07902664184570313,
+            "overlap_mm3": 0.0007091954609987301,
+            "certified_to": 0.06352587890625,
+            "intervals": 15,
+            "queries": 42
+          }
+        }
+      ]
+    },
+    {
+      "part": "Armor_03",
+      "crest_draw_BU": 0.0,
+      "lateral_BU": {
+        "low": 0.003342575073242188,
+        "high": 0.0033426208496093756,
+        "obstacle": [
+          "Armor_13"
+        ],
+        "probe": 0.0038426208496093756,
+        "overlap_mm3": 0.00015409689380511873,
+        "certified_to": 0.0032925750732421878,
+        "intervals": 19,
+        "queries": 58
+      },
+      "attempts": [
+        {
+          "dx_BU": 0.0,
+          "axis": "X",
+          "sign": -1,
+          "local_center": [
+            -0.35565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.022980804443359374,
+            "high": 0.022981033325195313,
+            "obstacle": [
+              "Armor_01_C"
+            ],
+            "probe": 0.03798103332519531,
+            "overlap_mm3": 0.0013472189806293686,
+            "certified_to": 0.022480804443359374,
+            "intervals": 3,
+            "queries": 20
+          }
+        },
+        {
+          "dx_BU": 0.0,
+          "axis": "Y",
+          "sign": 1,
+          "local_center": [
+            -0.35565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.06404800415039062,
+            "high": 0.06404876708984375,
+            "obstacle": [
+              "Armor_09"
+            ],
+            "probe": 0.07904876708984375,
+            "overlap_mm3": 0.0007089434959615456,
+            "certified_to": 0.06354800415039062,
+            "intervals": 15,
+            "queries": 40
+          }
+        }
+      ]
+    },
+    {
+      "part": "Armor_04",
+      "crest_draw_BU": 0.06,
+      "lateral_BU": {
+        "clear": true,
+        "certified_to": 0.16,
+        "intervals": 261,
+        "queries": 686
+      },
+      "attempts": [
+        {
+          "dx_BU": 0.0,
+          "axis": "X",
+          "sign": -1,
+          "local_center": [
+            0.35565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.023026351928710935,
+            "high": 0.02302658081054687,
+            "obstacle": [
+              "Armor_01_C"
+            ],
+            "probe": 0.03802658081054687,
+            "overlap_mm3": 0.0014407223074786957,
+            "certified_to": 0.022526351928710935,
+            "intervals": 5,
+            "queries": 24
+          }
+        },
+        {
+          "dx_BU": 0.0,
+          "axis": "Y",
+          "sign": -1,
+          "local_center": [
+            0.35565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.06402587890625,
+            "high": 0.06402664184570313,
+            "obstacle": [
+              "Armor_10"
+            ],
+            "probe": 0.07902664184570313,
+            "overlap_mm3": 0.0007091954609987301,
+            "certified_to": 0.06352587890625,
+            "intervals": 19,
+            "queries": 50
+          }
+        },
+        {
+          "dx_BU": 0.02,
+          "axis": "X",
+          "sign": -1,
+          "local_center": [
+            0.37565000000000004,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.02302566528320312,
+            "high": 0.023025894165039057,
+            "obstacle": [
+              "Armor_01_C"
+            ],
+            "probe": 0.038025894165039056,
+            "overlap_mm3": 2.195343335607886e-05,
+            "certified_to": 0.02252566528320312,
+            "intervals": 3,
+            "queries": 19
+          }
+        },
+        {
+          "dx_BU": 0.02,
+          "axis": "Y",
+          "sign": -1,
+          "local_center": [
+            0.37565000000000004,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.06631088256835938,
+            "high": 0.0663116455078125,
+            "obstacle": [
+              "Armor_10"
+            ],
+            "probe": 0.0813116455078125,
+            "overlap_mm3": 0.0002458344519368342,
+            "certified_to": 0.06581088256835937,
+            "intervals": 17,
+            "queries": 35
+          }
+        },
+        {
+          "dx_BU": 0.06,
+          "axis": "X",
+          "sign": -1,
+          "local_center": [
+            0.41565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.02909698486328125,
+            "high": 0.029097366333007815,
+            "obstacle": [
+              "Armor_10"
+            ],
+            "probe": 0.044097366333007815,
+            "overlap_mm3": 0.0009364423249550865,
+            "certified_to": 0.02859698486328125,
+            "intervals": 11,
+            "queries": 25
+          }
+        },
+        {
+          "dx_BU": 0.06,
+          "axis": "Y",
+          "sign": -1,
+          "local_center": [
+            0.41565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.071282958984375,
+            "high": 0.07128372192382813,
+            "obstacle": [
+              "Armor_10"
+            ],
+            "probe": 0.08628372192382813,
+            "overlap_mm3": 0.00016797250455266276,
+            "certified_to": 0.070782958984375,
+            "intervals": 25,
+            "queries": 41
+          }
+        },
+        {
+          "dx_BU": 0.1,
+          "axis": "X",
+          "sign": -1,
+          "local_center": [
+            0.45565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.0281005859375,
+            "high": 0.028100967407226562,
+            "obstacle": [
+              "Armor_10"
+            ],
+            "probe": 0.04310096740722656,
+            "overlap_mm3": 0.0009462053926993719,
+            "certified_to": 0.027600585937499998,
+            "intervals": 11,
+            "queries": 24
+          }
+        },
+        {
+          "dx_BU": 0.1,
+          "axis": "Y",
+          "sign": -1,
+          "local_center": [
+            0.45565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.07676696777343751,
+            "high": 0.07676773071289064,
+            "obstacle": [
+              "Armor_10"
+            ],
+            "probe": 0.09176773071289064,
+            "overlap_mm3": 0.00013075229287983314,
+            "certified_to": 0.07626696777343751,
+            "intervals": 27,
+            "queries": 43
+          }
+        },
+        {
+          "dx_BU": 0.16,
+          "axis": "X",
+          "sign": -1,
+          "local_center": [
+            0.51565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.027429962158203126,
+            "high": 0.02743034362792969,
+            "obstacle": [
+              "Armor_10"
+            ],
+            "probe": 0.04243034362792969,
+            "overlap_mm3": 0.0008167979803695515,
+            "certified_to": 0.026929962158203126,
+            "intervals": 9,
+            "queries": 20
+          }
+        },
+        {
+          "dx_BU": 0.16,
+          "axis": "Y",
+          "sign": -1,
+          "local_center": [
+            0.51565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.08840789794921874,
+            "high": 0.08840866088867187,
+            "obstacle": [
+              "Armor_10"
+            ],
+            "probe": 0.10340866088867187,
+            "overlap_mm3": 8.496674372374515e-05,
+            "certified_to": 0.08790789794921874,
+            "intervals": 31,
+            "queries": 42
+          }
+        }
+      ]
+    },
+    {
+      "part": "Armor_03",
+      "crest_draw_BU": 0.06,
+      "lateral_BU": {
+        "clear": true,
+        "certified_to": 0.16,
+        "intervals": 261,
+        "queries": 676
+      },
+      "attempts": [
+        {
+          "dx_BU": 0.0,
+          "axis": "X",
+          "sign": -1,
+          "local_center": [
+            -0.35565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.022980804443359374,
+            "high": 0.022981033325195313,
+            "obstacle": [
+              "Armor_01_C"
+            ],
+            "probe": 0.03798103332519531,
+            "overlap_mm3": 0.0013472189806293686,
+            "certified_to": 0.022480804443359374,
+            "intervals": 3,
+            "queries": 20
+          }
+        },
+        {
+          "dx_BU": 0.0,
+          "axis": "Y",
+          "sign": 1,
+          "local_center": [
+            -0.35565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.06404800415039062,
+            "high": 0.06404876708984375,
+            "obstacle": [
+              "Armor_09"
+            ],
+            "probe": 0.07904876708984375,
+            "overlap_mm3": 0.0007089434959615456,
+            "certified_to": 0.06354800415039062,
+            "intervals": 19,
+            "queries": 48
+          }
+        },
+        {
+          "dx_BU": 0.02,
+          "axis": "X",
+          "sign": -1,
+          "local_center": [
+            -0.37565000000000004,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.02302223205566406,
+            "high": 0.023022460937499996,
+            "obstacle": [
+              "Armor_01_C"
+            ],
+            "probe": 0.038022460937499995,
+            "overlap_mm3": 2.200966147913643e-05,
+            "certified_to": 0.02252223205566406,
+            "intervals": 3,
+            "queries": 19
+          }
+        },
+        {
+          "dx_BU": 0.02,
+          "axis": "Y",
+          "sign": 1,
+          "local_center": [
+            -0.37565000000000004,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.06633453369140627,
+            "high": 0.06633529663085938,
+            "obstacle": [
+              "Armor_09"
+            ],
+            "probe": 0.08133529663085938,
+            "overlap_mm3": 0.0002457674874170582,
+            "certified_to": 0.06583453369140627,
+            "intervals": 17,
+            "queries": 35
+          }
+        },
+        {
+          "dx_BU": 0.06,
+          "axis": "X",
+          "sign": -1,
+          "local_center": [
+            -0.41565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.029107284545898435,
+            "high": 0.029107666015625,
+            "obstacle": [
+              "Armor_09"
+            ],
+            "probe": 0.044107666015625,
+            "overlap_mm3": 0.0009312263457716163,
+            "certified_to": 0.028607284545898434,
+            "intervals": 11,
+            "queries": 24
+          }
+        },
+        {
+          "dx_BU": 0.06,
+          "axis": "Y",
+          "sign": 1,
+          "local_center": [
+            -0.41565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.07134857177734377,
+            "high": 0.07134933471679689,
+            "obstacle": [
+              "Armor_09"
+            ],
+            "probe": 0.08634933471679689,
+            "overlap_mm3": 0.00016649437360864808,
+            "certified_to": 0.07084857177734377,
+            "intervals": 25,
+            "queries": 40
+          }
+        },
+        {
+          "dx_BU": 0.1,
+          "axis": "X",
+          "sign": -1,
+          "local_center": [
+            -0.45565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.02811012268066406,
+            "high": 0.028110504150390625,
+            "obstacle": [
+              "Armor_09"
+            ],
+            "probe": 0.043110504150390624,
+            "overlap_mm3": 0.0009390266134776264,
+            "certified_to": 0.02761012268066406,
+            "intervals": 11,
+            "queries": 24
+          }
+        },
+        {
+          "dx_BU": 0.1,
+          "axis": "Y",
+          "sign": 1,
+          "local_center": [
+            -0.45565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.07698287963867188,
+            "high": 0.07698364257812501,
+            "obstacle": [
+              "Armor_09"
+            ],
+            "probe": 0.09198364257812501,
+            "overlap_mm3": 0.00013117939417167985,
+            "certified_to": 0.07648287963867188,
+            "intervals": 27,
+            "queries": 42
+          }
+        },
+        {
+          "dx_BU": 0.16,
+          "axis": "X",
+          "sign": -1,
+          "local_center": [
+            -0.51565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.02743949890136719,
+            "high": 0.027439880371093753,
+            "obstacle": [
+              "Armor_09"
+            ],
+            "probe": 0.04243988037109375,
+            "overlap_mm3": 0.0008167754122867557,
+            "certified_to": 0.02693949890136719,
+            "intervals": 9,
+            "queries": 20
+          }
+        },
+        {
+          "dx_BU": 0.16,
+          "axis": "Y",
+          "sign": 1,
+          "local_center": [
+            -0.51565,
+            -0.18,
+            3.28
+          ],
+          "rotation_deg": {
+            "low": 0.08843917846679689,
+            "high": 0.08843994140625001,
+            "obstacle": [
+              "Armor_09"
+            ],
+            "probe": 0.10343994140625001,
+            "overlap_mm3": 8.497100382603561e-05,
+            "certified_to": 0.08793917846679689,
+            "intervals": 31,
+            "queries": 42
+          }
+        }
+      ]
+    }
+  ],
+  "front_draw_after_opening": {
+    "Armor_12": {
+      "intervals": 127,
+      "queries": 264
+    },
+    "Armor_13": {
+      "intervals": 127,
+      "queries": 804
+    },
+    "Armor_14": {
+      "intervals": 127,
+      "queries": 208
+    },
+    "Armor_15": {
+      "intervals": 115,
+      "queries": 156
+    },
+    "Armor_16": {
+      "intervals": 115,
+      "queries": 156
+    }
+  },
+  "fork_to_F12_BU": 0.0006413002034848963
+}

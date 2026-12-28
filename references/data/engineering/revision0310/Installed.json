@@ -1,0 +1,428 @@
+{
+  "library": "9925ce1348b3eedc1a5cf74cad770bec598a8df6c3475f5e99d510bd2840fa89",
+  "mm_per_BU": 20.629243399280288,
+  "installed": 114,
+  "reserve_BU": 1e-06,
+  "changed_chest": [
+    "Cockpit_02_A",
+    "Cockpit_02_B",
+    "Cockpit_02_F",
+    "Cockpit_02_G",
+    "Cockpit_02_H",
+    "Cockpit_09",
+    "Cockpit_17",
+    "Cockpit_17_Door_L",
+    "Cockpit_17_Door_R"
+  ],
+  "extended_detent": {
+    "intervals": 63,
+    "queries": 320
+  },
+  "poses": {
+    "rest": {
+      "size_mm": [
+        102.81682225321244,
+        107.02585029913651,
+        199.99964028029126
+      ],
+      "centroid_BU": [
+        -0.00040507259290210597,
+        -0.6398581103947671,
+        4.197157551946971
+      ],
+      "door_ymin_BU": -3.2739998425168513,
+      "seat_ymin_BU": -2.579499840736389,
+      "rear_panel_ymax_BU": 1.6860647362596781,
+      "bottom_of_door_mm": 30.778833152709957,
+      "bottom_of_rear_panel_mm": 126.39266299698863,
+      "uniform_density_margin_mm": 42.185444759804675,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.12175616900322
+    },
+    "installed door -RX": {
+      "size_mm": [
+        102.81682225321244,
+        156.2265937218235,
+        199.99964028029126
+      ],
+      "centroid_BU": [
+        -0.0004050725929022914,
+        -0.71420230199447,
+        4.24647135576207
+      ],
+      "door_ymin_BU": -5.886999903002561,
+      "seat_ymin_BU": -2.579499840736389,
+      "rear_panel_ymax_BU": 1.6860647362596781,
+      "bottom_of_door_mm": 74.31684678133463,
+      "bottom_of_rear_panel_mm": 126.39266299698863,
+      "uniform_density_margin_mm": 43.13301865885284,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.12175616900321
+    },
+    "installed seat -Y door open": {
+      "size_mm": [
+        102.81682225321244,
+        156.2265937218235,
+        199.99964028029126
+      ],
+      "centroid_BU": [
+        -0.0004050725929023094,
+        -0.7430592914787322,
+        4.246471355762071
+      ],
+      "door_ymin_BU": -5.886999903002561,
+      "seat_ymin_BU": -3.1794998407363892,
+      "rear_panel_ymax_BU": 1.6860647362596781,
+      "bottom_of_door_mm": 74.31684678133463,
+      "bottom_of_rear_panel_mm": 126.39266299698863,
+      "uniform_density_margin_mm": 42.537800521788746,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.12175616900321
+    },
+    "crown hinge": {
+      "size_mm": [
+        102.81682225321244,
+        174.06846450147933,
+        228.80636879475915
+      ],
+      "centroid_BU": [
+        -0.00040507259290221374,
+        -0.7143780998965202,
+        4.24811016704832
+      ],
+      "door_ymin_BU": -5.886999903002561,
+      "seat_ymin_BU": -3.1794998407363892,
+      "rear_panel_ymax_BU": 1.6860647362596781,
+      "bottom_of_door_mm": 74.31684678133463,
+      "bottom_of_rear_panel_mm": 126.39266299698863,
+      "uniform_density_margin_mm": 43.12939256681662,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.12175616900322
+    },
+    "forehead tilt": {
+      "size_mm": [
+        102.81682225321244,
+        174.06846450147933,
+        228.80636879475915
+      ],
+      "centroid_BU": [
+        -0.000405072592902142,
+        -0.7155620347249374,
+        4.246736656099911
+      ],
+      "door_ymin_BU": -5.886999903002561,
+      "seat_ymin_BU": -3.1794998407363892,
+      "rear_panel_ymax_BU": 1.6860647362596781,
+      "bottom_of_door_mm": 74.31684678133463,
+      "bottom_of_rear_panel_mm": 126.39266299698863,
+      "uniform_density_margin_mm": 43.104972157911526,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.121756169003206
+    },
+    "sensor rise": {
+      "size_mm": [
+        102.81682225321244,
+        174.06846450147933,
+        228.80636879475915
+      ],
+      "centroid_BU": [
+        -0.00040507259290213757,
+        -0.7170991031337653,
+        4.25592181472308
+      ],
+      "door_ymin_BU": -5.886999903002561,
+      "seat_ymin_BU": -3.1794998407363892,
+      "rear_panel_ymax_BU": 1.6860647362596781,
+      "bottom_of_door_mm": 74.31684678133463,
+      "bottom_of_rear_panel_mm": 126.39266299698863,
+      "uniform_density_margin_mm": 43.07326784602058,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.121756169003206
+    },
+    "rear panel": {
+      "size_mm": [
+        102.81682225321244,
+        184.6898968439247,
+        228.80636879475915
+      ],
+      "centroid_BU": [
+        -0.0004050725929024129,
+        -0.7062700043696091,
+        4.2431396844768114
+      ],
+      "door_ymin_BU": -5.886999903002561,
+      "seat_ymin_BU": -3.1794998407363892,
+      "rear_panel_ymax_BU": 3.0658198039173827,
+      "bottom_of_door_mm": 74.31684678133463,
+      "bottom_of_rear_panel_mm": 121.49782123160841,
+      "uniform_density_margin_mm": 43.29649860701457,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.12175616900319
+    },
+    "side swing L": {
+      "size_mm": [
+        126.84541489485167,
+        184.6898968439247,
+        228.80636879475915
+      ],
+      "centroid_BU": [
+        0.025283054425837916,
+        -0.6774460352674,
+        4.247963162670457
+      ],
+      "door_ymin_BU": -5.886999903002561,
+      "seat_ymin_BU": -3.1794998407363892,
+      "rear_panel_ymax_BU": 3.0658198039173827,
+      "bottom_of_door_mm": 74.31684678133463,
+      "bottom_of_rear_panel_mm": 121.49782123160841,
+      "uniform_density_margin_mm": 42.7271832106672,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.1217561690032
+    },
+    "side swing R": {
+      "size_mm": [
+        151.79218618999224,
+        184.6898968439247,
+        228.80636879475915
+      ],
+      "centroid_BU": [
+        -0.00040640103009332884,
+        -0.648620732571463,
+        4.252786864031154
+      ],
+      "door_ymin_BU": -5.886999903002561,
+      "seat_ymin_BU": -3.1794998407363892,
+      "rear_panel_ymax_BU": 3.0658198039173827,
+      "bottom_of_door_mm": 74.31684678133463,
+      "bottom_of_rear_panel_mm": 121.49782123160841,
+      "uniform_density_margin_mm": 42.36618637898658,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.121756169003135
+    },
+    "cheek L": {
+      "size_mm": [
+        151.79218618999224,
+        184.6898968439247,
+        228.80636879475915
+      ],
+      "centroid_BU": [
+        0.001187256404987973,
+        -0.6472238728274436,
+        4.253020618185238
+      ],
+      "door_ymin_BU": -5.886999903002561,
+      "seat_ymin_BU": -3.1794998407363892,
+      "rear_panel_ymax_BU": 3.0658198039173827,
+      "bottom_of_door_mm": 74.31684678133463,
+      "bottom_of_rear_panel_mm": 121.49782123160841,
+      "uniform_density_margin_mm": 42.33711038453851,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.12175616900315
+    },
+    "cheek R": {
+      "size_mm": [
+        151.79218618999224,
+        184.6898968439247,
+        228.80636879475915
+      ],
+      "centroid_BU": [
+        -0.0004063417839058947,
+        -0.6458270562249113,
+        4.253254365119915
+      ],
+      "door_ymin_BU": -5.886999903002561,
+      "seat_ymin_BU": -3.1794998407363892,
+      "rear_panel_ymax_BU": 3.0658198039173827,
+      "bottom_of_door_mm": 74.31684678133463,
+      "bottom_of_rear_panel_mm": 121.49782123160841,
+      "uniform_density_margin_mm": 42.30856268443569,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.12175616900312
+    },
+    "chin hinge": {
+      "size_mm": [
+        151.79218618999224,
+        184.6898968439247,
+        228.80636879475915
+      ],
+      "centroid_BU": [
+        -0.00040634178390590655,
+        -0.6448935070567353,
+        4.2485150239247655
+      ],
+      "door_ymin_BU": -5.886999903002561,
+      "seat_ymin_BU": -3.1794998407363892,
+      "rear_panel_ymax_BU": 3.0658198039173827,
+      "bottom_of_door_mm": 74.31684678133463,
+      "bottom_of_rear_panel_mm": 121.49782123160841,
+      "uniform_density_margin_mm": 42.28930684943166,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.12175616900313
+    },
+    "open at -6.0": {
+      "size_mm": [
+        151.79218618999224,
+        185.1018959894413,
+        223.71176046773104
+      ],
+      "centroid_BU": [
+        -0.00040633387654157596,
+        -0.5846925197368062,
+        4.247217351814615
+      ],
+      "door_ymin_BU": -5.886999903002561,
+      "seat_ymin_BU": -3.1794998407363892,
+      "rear_panel_ymax_BU": 3.0857914110937723,
+      "bottom_of_door_mm": 74.31684678133463,
+      "bottom_of_rear_panel_mm": 117.44441179537522,
+      "uniform_density_margin_mm": 41.04757227782259,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.12175616900313
+    },
+    "open at 6.0": {
+      "size_mm": [
+        151.79218618999224,
+        183.66935280069984,
+        232.83267089404518
+      ],
+      "centroid_BU": [
+        -0.00040634817046923975,
+        -0.7048958269877291,
+        4.243508117665532
+      ],
+      "door_ymin_BU": -5.886999903002561,
+      "seat_ymin_BU": -3.1794998407363892,
+      "rear_panel_ymax_BU": 3.016349058748876,
+      "bottom_of_door_mm": 74.31684678133463,
+      "bottom_of_rear_panel_mm": 125.01667058663837,
+      "uniform_density_margin_mm": 43.32475452974037,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.121756169003206
+    },
+    "open with sensor down": {
+      "size_mm": [
+        151.79218618999224,
+        184.6898968439247,
+        228.80636879475915
+      ],
+      "centroid_BU": [
+        -0.00040634178390591105,
+        -0.6433564386479074,
+        4.239329865301595
+      ],
+      "door_ymin_BU": -5.886999903002561,
+      "seat_ymin_BU": -3.1794998407363892,
+      "rear_panel_ymax_BU": 3.0658198039173827,
+      "bottom_of_door_mm": 74.31684678133463,
+      "bottom_of_rear_panel_mm": 121.49782123160841,
+      "uniform_density_margin_mm": 42.25760253574443,
+      "table_z_BU": 0.0,
+      "feet": [
+        "Cockpit_01"
+      ],
+      "support_polygon_mm2": 5925.025849487303,
+      "volume_BU3": 37.12175616900313
+    }
+  },
+  "pitch_limits_deg": [
+    -6.0,
+    6.0
+  ],
+  "chest_pitch": {
+    "pairs": 441,
+    "lower_bound_BU": 0.0030000000000000027,
+    "pair": [
+      "Frame_19",
+      "Cockpit_02_A"
+    ],
+    "rectangles": 477,
+    "queries": 2
+  },
+  "reverse_max_BU": 2.5121479338940403e-15,
+  "open": {
+    "pairs": 6441,
+    "near": 237,
+    "nearest": [
+      "Armor_02_A",
+      "Armor_02_C"
+    ],
+    "gap_mm": 0.008204208460386364,
+    "down_probe_BU": 0.012,
+    "supported": 113,
+    "no_down_path": [
+      "Frame_13"
+    ]
+  },
+  "sensor_with_open_helmet": {
+    "intervals": 771,
+    "queries": 2795
+  },
+  "sensor_down": {
+    "pairs": 6441,
+    "near": 236,
+    "nearest": [
+      "Armor_02_A",
+      "Armor_02_C"
+    ],
+    "gap_mm": 0.008204208460386364,
+    "down_probe_BU": 0.012,
+    "supported": 114,
+    "no_down_path": []
+  }
+}

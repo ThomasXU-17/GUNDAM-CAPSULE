@@ -1,4 +1,4 @@
-"""Compile v0.3.9's handover index from immutable dated research entries.
+"""Compile v0.3.10's handover index from immutable dated research entries.
 
 The local companion page points at the two-library Compare.html, the formal
 viewer and available local photo plates. Only the path-based CSV is tracked.
@@ -18,49 +18,26 @@ import struct
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'references/data'
-OUT=DATA/'engineering/revision039'
-VIEW=ROOT/'cache/review_v039'
+OUT=DATA/'engineering/revision0310'
+VIEW=ROOT/'cache/review_v0310'
 STATUS={'verified':'已验收','partial':'部分完成','blocked':'受阻','declined':'未采纳'}
 MODE={'A':'Armor','F':'Frame','C':'Cockpit'}
 
-# ID, affected family/instances, common-camera sheet, priority.
-ITEMS=[
-    ('C06','C06','posts','P0'),
-    ('C11','C11 C12','rails','P0'),
-    ('C11-02','C11 C12','rails','P0'),
-    ('C01-02','C01','rails','P0'),
-    ('C15','C15','C15','P0'),
-    ('A01','A01_L A01_R','A01-A02','P0'),
-    ('A02','A02_A A02_A_R','A01-A02','P0'),
-    ('A11','A11_Ram','A11-A21','P0'),
-    ('A21','A21','A11-A21','P0'),
-    ('A26','A26 A18','A26-probe','P1'),
-    ('A26-02','A26','A19-A26','P1'),
-    ('A19','A19 A20','A19-A26','P1'),
-    ('A24','A24 A25 A05 A23','A24','P1'),
-    ('C27','C27 C28','C27-C29','P1'),
-    ('C29','C29 C30','C27-C29','P1'),
-    ('C14','C14','C14-seat','P1'),
-    ('C02','C02_A C02_H','C02','P1'),
-    ('F07','F07 F08 F07_Rim F08_Rim','temples','P1'),
-    ('F07-02','F07_Rim F08_Rim','temples','P1'),
-    ('F02','F02 F07 F08','occipital','P1'),
-    ('F15','F15 F07 F08','saddle','P1'),
-    ('F04','F04 F05 A01_Frame','rear-windows','P2'),
-    ('F09','F09','hinge','P2'),
-    ('F10','F10 F11','aerial','P2'),
-    ('F11','F11 F10','aerial','P2'),
-    ('F13','F13','optical','P2'),
-    ('F19','F19 F20','lugs','P2'),
-    ('F21','F21_L F21_R F21_Foot_L F21_Foot_R','boot','P2'),
-    ('A07','A07_L A07_R','shoulder','P3'),
-    ('A09','A09 A10','barrel','P3'),
-    ('C07','C07 C08','posts','核实'),
-]
-# First relevant row on the common plates (one-based). Figures contain
-# square views with a 34px strip below each matched pair.
-FIRST={'C11-02':3,'C01-02':6,'A02':4,'A21':3,'A19':3,'C29':3,
-       'F07-02':3,'F11':2,'C07':3,'A26':2}
+# Review only the seven partial and two blocked recommendations in v0.3.9.
+# Include retained neighbours for traceability through actual installed motions.
+FOLLOW_UP={
+    'A19':'A19 A20 A21 A17 A18 A01_L A01_R F07 F08 F04 F05 F14',
+    'A01':'A01_L A01_R A01_Arm_L A01_Arm_R A01_Frame A01_C A01_D A02_B A03 A04 A13',
+    'F13':'F13 F07 F08 A02_A A02_A_R A02_B A02_C A03 A04 A09 A10',
+    'F09':'F09 F10 F11 A02_C A14 A12',
+    'A26':'A26 A18 A21 A17 F14',
+    'A11':'A11_Ram A11 A24 A25',
+    'A24':'A24 A25 A05 A23 A07_L A07_R A08_L A08_R A11 C22_L C22_R',
+    'C06':'C06 C08 F03_Neck F15 F16_L',
+    'C15':'C15 C03 C05 C20 C29 C07 C17',
+}
+PRIOR=OUT.parent/'revision039'
+FIRST={'A19':5,'A01':3,'F13':8,'F09':1,'A26':4,'C06':3,'C15':2,'A11':3,'A24':3}
 
 SUPERSEDED={'C25':'declined','C02-02':'declined','C02-03':'declined','C01':'partial'}
 
@@ -108,14 +85,27 @@ def content(row):
     return ''.join(blocks)
 
 
+def queue():
+    """Freeze the decision to reopen a REC at the previous signed-off snapshot."""
+    with (PRIOR/'Receipts.csv').open(encoding='utf-8-sig',newline='') as f:
+        prior=list(csv.DictReader(f))
+    book={r['recommendation']:r for r in prior}
+    pending={r['recommendation'] for r in prior if r['status'] in ('partial','blocked')}
+    if (len(book)!=len(prior) or len(prior)!=31 or pending!={rec(k) for k in FOLLOW_UP} or
+            Counter(r['status'] for r in prior)!=dict(verified=19,partial=7,blocked=2,declined=3)):
+        raise ValueError('Check v0.3.9 receipt snapshot')
+    return book
+
+
 def compile_rows():
     lines=(DATA/'research/records.jsonl').read_text(encoding='utf-8-sig').splitlines()
     records={r['id']:r for r in map(json.loads,lines)}
     if len(records)!=len(lines):
         raise ValueError('Repeated research ID')
     all_recs={k for k in records if re.fullmatch(r'REC-\w+-20261227-\d\d',k)}
-    expected={rec(s) for s,_,_,_ in ITEMS}|{rec(k) for k in SUPERSEDED}
-    if all_recs!=expected or len(expected)!=35 or len(ITEMS)!=31:
+    prior=queue()
+    expected=set(prior)|{rec(k) for k in SUPERSEDED}
+    if all_recs!=expected or len(expected)!=35:
         raise ValueError(('Recheck dated queue',all_recs^expected))
     def receipts(number):
         items=[v for k,v in records.items() if re.fullmatch(re.escape(number)+r'-R[0-9]{3}',k)]
@@ -131,7 +121,19 @@ def compile_rows():
         text_record(corrections[0])
     kit={p['id'] for mode in MODE.values() for p in
          json.loads((ROOT/'manifests'/(mode+'.json')).read_bytes())}
-    for index,(short,keys,sheet,priority) in enumerate(ITEMS,1):
+    active={rec(s) for s in FOLLOW_UP}
+    for key,old in prior.items():
+        series=receipts(key)
+        latest=series[-1]
+        n=int(old['receipt'][-3:])
+        if (len(series)!=n+(key in active) or series[n-1]['id']!=old['receipt'] or
+                series[n-1]['status']!=old['status'] or series[n-1]['summary']!=old['summary']):
+            raise ValueError(('Recheck follow-up sequence',key,old['receipt'],latest['id']))
+        for entry in series:
+            text_record(entry)
+    for index,(short,keys) in enumerate(FOLLOW_UP.items(),1):
+        sheet=short
+        priority=prior[rec(short)]['priority']
         original=records[rec(short)]
         appraisal=records['EVAL-'+original['number']+'-20261227']
         if original['role']!='recommendation' or original['status']!='proposed' or appraisal['role']!='auxiliary':
@@ -141,7 +143,7 @@ def compile_rows():
         ids=[full(k) for k in keys.split()]
         if set(ids)-kit or not (OUT/(sheet+'.png')).is_file():
             raise ValueError(('Part sheet or instance missing',sheet,set(ids)-kit))
-        photo=VIEW/'compare'/(('A26' if sheet=='A26-probe' else sheet)+'.jpg')
+        photo=VIEW/'compare'/(sheet+'.jpg')
         with (OUT/(sheet+'.png')).open('rb') as fp:
             fp.seek(16)
             width,height=struct.unpack('>II',fp.read(8))
@@ -152,7 +154,7 @@ def compile_rows():
         entry=dict(sequence=index,priority=priority,number=original['number'],parts=' '.join(ids),
                    recommendation=original['id'],receipt=latest['id'],status=latest['status'],
                    summary=latest['summary'],path=latest['path'],comparison=sheet+'.png')
-        details=dict(**entry,lines=lines,start=start,width=width,withSource=sheet!='A26-probe',
+        details=dict(**entry,lines=lines,start=start,width=width,withSource=True,
                      request=original['summary'],proposal=content(original),
                      appraisal=content(appraisal),title=text_record(original).splitlines()[0].split('·')[-1].strip(),
                      reports=[dict(id=r['id'],body=content(r)) for r in reversed(replies)],
@@ -219,7 +221,10 @@ def run(write):
             for row in csv.DictReader(f):
                 placements.append({k:row[k] for k in ('part_id','mode','step','pages','closest_at_rest',
                                  'nominal_gap_mm','moving_ranges','fixed_ranges','forward','preparation')})
-        if len(placements)!=100:
+        expected={(mode,r['id']) for mode in (*MODE.values(),'Combined')
+                  for r in json.loads((ROOT/'manifests'/(mode+'.json')).read_bytes())
+                  if r['installed'] and any(r['id'] in row['parts'].split() for row in rows)}
+        if len(placements)!=len(expected) or {(p['mode'],p['part_id']) for p in placements}!=expected:
             raise ValueError('Rebuild Usage.csv for all affected instances')
         def read(name):
             return json.loads((OUT.parent/'assembly'/name).read_bytes())
@@ -238,7 +243,7 @@ def run(write):
             path.write_text(body,encoding='utf-8',newline='\n')
         elif path.read_text(encoding='utf-8-sig')!=body:
             raise ValueError('Stale review '+str(path))
-    print(len(rows),'effective recommendations',dict(Counter(r['status'] for r in rows)))
+    print(len(rows),'follow-up recommendations',dict(Counter(r['status'] for r in rows)))
     print(len(SUPERSEDED),'corrections excluded,',len(set(d['photo'] for d in details if d['photo'])),'local plates')
 
 

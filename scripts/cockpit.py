@@ -1037,18 +1037,22 @@ def intake(s,fixture=False):
     for i in range(4):
         x=s*(i-1.5)*.306
         if s<0 and not fixture:
-            # Four angular airways. The aft web ties the thin, folded inlet
-            # edges into the case. C20 slides along the uninterrupted side.
-            edge=x+.125
-            fin=[(-.317,.036),(.019,.532),(.482,.534),(.468,-.442),(-.026,-.443)]
-            p.plate(0,edge,arc_corners(fin,.015),.038,G,.006)
-            p.plate(0,edge,[(-.344,.037),(-.015,.513),(.031,.502),(-.293,.039),
-                            (.004,-.421),(-.046,-.422)],.054,K,.005)
+            # C08. Four broad folded vanes, with a fine toothed channel
+            # beside each. The outboard rail still receives the C20 fork.
+            lip=[(-.344,.037),(-.015,.532),(.031,.527),(-.293,.039),
+                 (.004,-.442),(-.046,-.443)]
+            web=[(-.317,.036),(.019,.532),(.482,.534),(.468,-.442),(-.026,-.443)]
+            def vane(profile,width,mat):
+                verts=[p.p((x-.5*width-.086*(z-.037),y,z)) for y,z in profile]
+                poly(verts,p.v((width,0,0)),mat,.005)
+            vane(arc_corners(web,.015),.097,G)
+            vane(lip,.225,K)
             for j in range(15):
                 z=(j-7)*.062+.045
-                y=-.171+.614*abs(z-.04)
-                p.b((x-.023,y,z),(.316,.165,.028),D,.004)
-                p.b((x-.023,y+.061,z),(.309,.068,.037),T,.004)
+                y=-.222+.647*abs(z-.04)
+                u=x-.086*(z-.037)
+                p.b((u,y,z),(.315,.128,.027),D,.004)
+                p.b((u,y+.049,z),(.309,.067,.037),T,.004)
             continue
         fin=[(-.328,.031),(.005,.528),(.482,.534),(.468,-.442),(-.047,-.436)]
         p.plate(0,x,arc_corners(fin,.018),.138,G,.009)

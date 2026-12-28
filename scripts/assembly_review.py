@@ -314,6 +314,8 @@ def raw_routes(mode, g):
                samples(.8),Slide((0,-1,0),release=next(c for c in CATCHES if c.mode==mode and c.pin=='spoiler')))
         from hinges import face_routes
         yield from face_routes(mode,g,angles,samples)
+        from head_display import paths as fitted_helmet
+        yield from fitted_helmet(mode,g,angles,samples)
         h = placements.head(mode)[:3, :3]
         forward = Slide(tuple(-h[:, 1]))
         up = Slide(tuple(h[:, 2]))

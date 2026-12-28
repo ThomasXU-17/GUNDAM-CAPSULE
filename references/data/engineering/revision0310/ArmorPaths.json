@@ -1,0 +1,341 @@
+{
+  "mode": "Armor",
+  "masters_sha256": "9925ce1348b3eedc1a5cf74cad770bec598a8df6c3475f5e99d510bd2840fa89",
+  "scene_sha256": "a94f8fa1b29d05b3259b83347205877ce5d5187c431052f3326ce6f41aaeaec3",
+  "installed": 47,
+  "script_sha256": "47f39a4a03f1b51983da141b0129d2e8bb4521845df1d6563b431d66bb11ecc0",
+  "sequences": {
+    "jaw_only": {
+      "outbound": [
+        {
+          "path": "chin hinge",
+          "step": "A04",
+          "travel": 90,
+          "units": "deg",
+          "moving": [
+            "Armor_18"
+          ],
+          "obstacles": 46,
+          "bounds": {
+            "Armor_18": {
+              "intervals": 2049,
+              "queries": 2486
+            }
+          }
+        }
+      ],
+      "return_error_BU": 2.220446049250313e-16,
+      "reverse": [
+        "chin hinge"
+      ]
+    },
+    "face_first": {
+      "outbound": [
+        {
+          "path": "installed rear panel",
+          "step": "A17",
+          "travel": 90.0,
+          "units": "deg",
+          "moving": [
+            "Armor_01_D"
+          ],
+          "obstacles": 46,
+          "bounds": {
+            "Armor_01_D": {
+              "intervals": 2261,
+              "queries": 3001
+            }
+          }
+        },
+        {
+          "path": "installed side swing L",
+          "step": "A17",
+          "travel": 68,
+          "units": "deg",
+          "moving": [
+            "Armor_01_Arm_L",
+            "Armor_01_L"
+          ],
+          "obstacles": 45,
+          "bounds": {
+            "Armor_01_Arm_L": {
+              "intervals": 1023,
+              "queries": 960
+            },
+            "Armor_01_L": {
+              "intervals": 847,
+              "queries": 2574
+            }
+          }
+        },
+        {
+          "path": "installed side swing R",
+          "step": "A17",
+          "travel": 68,
+          "units": "deg",
+          "moving": [
+            "Armor_01_Arm_R",
+            "Armor_01_R"
+          ],
+          "obstacles": 45,
+          "bounds": {
+            "Armor_01_Arm_R": {
+              "intervals": 1023,
+              "queries": 960
+            },
+            "Armor_01_R": {
+              "intervals": 847,
+              "queries": 2576
+            }
+          }
+        },
+        {
+          "path": "installed cheek L",
+          "step": "A17",
+          "travel": 90,
+          "units": "deg",
+          "moving": [
+            "Armor_20"
+          ],
+          "obstacles": 46,
+          "bounds": {
+            "Armor_20": {
+              "intervals": 2047,
+              "queries": 2439
+            }
+          }
+        },
+        {
+          "path": "installed cheek R",
+          "step": "A17",
+          "travel": 90,
+          "units": "deg",
+          "moving": [
+            "Armor_19"
+          ],
+          "obstacles": 46,
+          "bounds": {
+            "Armor_19": {
+              "intervals": 2047,
+              "queries": 2439
+            }
+          }
+        },
+        {
+          "path": "installed chin hinge",
+          "step": "A17",
+          "travel": 90.0,
+          "units": "deg",
+          "moving": [
+            "Armor_18"
+          ],
+          "obstacles": 46,
+          "bounds": {
+            "Armor_18": {
+              "intervals": 2049,
+              "queries": 1986
+            }
+          }
+        },
+        {
+          "path": "installed crown hinge",
+          "step": "A17",
+          "travel": 90,
+          "units": "deg",
+          "moving": [
+            "Armor_02_B"
+          ],
+          "obstacles": 46,
+          "bounds": {
+            "Armor_02_B": {
+              "intervals": 5739,
+              "queries": 16041
+            }
+          }
+        },
+        {
+          "path": "installed forehead tilt",
+          "step": "A17",
+          "travel": 48,
+          "units": "deg",
+          "moving": [
+            "Armor_02_C"
+          ],
+          "obstacles": 46,
+          "bounds": {
+            "Armor_02_C": {
+              "intervals": 2195,
+              "queries": 6429
+            }
+          }
+        }
+      ],
+      "return_error_BU": 1.3322676295501878e-15,
+      "reverse": [
+        "installed forehead tilt",
+        "installed crown hinge",
+        "installed chin hinge",
+        "installed cheek R",
+        "installed cheek L",
+        "installed side swing R",
+        "installed side swing L",
+        "installed rear panel"
+      ]
+    },
+    "crest_parked": {
+      "outbound": [
+        {
+          "path": "crest local -Y",
+          "step": "A09",
+          "travel": 1.5,
+          "units": "BU",
+          "moving": [
+            "Armor_12",
+            "Armor_13",
+            "Armor_14",
+            "Armor_15",
+            "Armor_16"
+          ],
+          "obstacles": 42,
+          "bounds": {
+            "Armor_12": {
+              "intervals": 669,
+              "queries": 649
+            },
+            "Armor_13": {
+              "intervals": 643,
+              "queries": 2117
+            },
+            "Armor_14": {
+              "intervals": 17,
+              "queries": 5
+            },
+            "Armor_15": {
+              "intervals": 9
+            },
+            "Armor_16": {
+              "intervals": 9
+            }
+          }
+        },
+        {
+          "path": "rear panel",
+          "step": "A02",
+          "travel": 90,
+          "units": "deg",
+          "moving": [
+            "Armor_01_D"
+          ],
+          "obstacles": 46,
+          "bounds": {
+            "Armor_01_D": {
+              "intervals": 2261,
+              "queries": 3001
+            }
+          }
+        },
+        {
+          "path": "side swing L",
+          "step": "A06",
+          "travel": 68,
+          "units": "deg",
+          "moving": [
+            "Armor_01_Arm_L",
+            "Armor_01_L"
+          ],
+          "obstacles": 45,
+          "bounds": {
+            "Armor_01_Arm_L": {
+              "intervals": 1023,
+              "queries": 960
+            },
+            "Armor_01_L": {
+              "intervals": 847,
+              "queries": 2465
+            }
+          }
+        },
+        {
+          "path": "side swing R",
+          "step": "A06",
+          "travel": 68,
+          "units": "deg",
+          "moving": [
+            "Armor_01_Arm_R",
+            "Armor_01_R"
+          ],
+          "obstacles": 45,
+          "bounds": {
+            "Armor_01_Arm_R": {
+              "intervals": 1023,
+              "queries": 960
+            },
+            "Armor_01_R": {
+              "intervals": 847,
+              "queries": 2467
+            }
+          }
+        },
+        {
+          "path": "cheek L",
+          "step": "A04",
+          "travel": 70,
+          "units": "deg",
+          "moving": [
+            "Armor_20"
+          ],
+          "obstacles": 46,
+          "bounds": {
+            "Armor_20": {
+              "intervals": 1023,
+              "queries": 1367
+            }
+          }
+        },
+        {
+          "path": "cheek R",
+          "step": "A04",
+          "travel": 70,
+          "units": "deg",
+          "moving": [
+            "Armor_19"
+          ],
+          "obstacles": 46,
+          "bounds": {
+            "Armor_19": {
+              "intervals": 1023,
+              "queries": 1367
+            }
+          }
+        },
+        {
+          "path": "chin hinge",
+          "step": "A04",
+          "travel": 90,
+          "units": "deg",
+          "moving": [
+            "Armor_18"
+          ],
+          "obstacles": 46,
+          "bounds": {
+            "Armor_18": {
+              "intervals": 2049,
+              "queries": 2486
+            }
+          }
+        }
+      ],
+      "return_error_BU": 1.3322676295501878e-15,
+      "reverse": [
+        "chin hinge",
+        "cheek R",
+        "cheek L",
+        "side swing R",
+        "side swing L",
+        "rear panel",
+        "crest local -Y"
+      ]
+    }
+  },
+  "full_cheek_path_with_crest_parked": true
+}

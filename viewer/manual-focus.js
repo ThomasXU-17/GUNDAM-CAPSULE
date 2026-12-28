@@ -19,7 +19,8 @@ export const panels = {
   A14:[50,50],
   A15:[26,26,75,75],
   A16:[18,18,48,48,83],
-  A17:[24],
+  // Installed helmet demonstrations share the finished drawing, as in M36.
+  A17:[24,...Array(16).fill(65)],
   F01:[35,66,66,66,75,75,75,75,75,75],
   F02:[50],
   F03:[24,72,24,72],
@@ -85,7 +86,7 @@ export const panels = {
   M33:[27,73],
   M34:[25,25,73,73],
   M35:[31],
-  M36:[18,82,82,82,82,82]
+  M36:[18,...Array(23).fill(82)]
 };
 
 const completed = {

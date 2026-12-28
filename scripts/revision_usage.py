@@ -1,4 +1,4 @@
-"""Cross-check the v0.3.8 to v0.3.9 handover against the approved assembly.
+"""Cross-check the v0.3.9 to v0.3.10 handover against the approved assembly.
 
 Read the old library manifest and four placement lists from --baseline.
 The CSV records only uses of the affected part IDs. Placement invariants
@@ -19,9 +19,6 @@ from revision_report import ROOT, OUT, compile_rows
 
 MODES=('Armor','Frame','Cockpit','Combined')
 ASSEMBLY=OUT.parent/'assembly'
-PILOT='Cockpit_02_H'
-SEAT='Cockpit_02_A'
-RAILS={'Cockpit_11','Cockpit_12'}
 
 
 def need(ok,why):
@@ -62,38 +59,30 @@ def placements(baseline):
         need(sha256((folder/book['library']).read_bytes()).hexdigest()==book['sha256'],
              'Library has changed '+str(folder))
     before={k:v['sha256'] for k,v in a['meshes'].items()}
-    old={r['geometry_id']:r['new_sha256'] for r in table('Pass-v0.3.8',OUT.parent/'appearance')}
-    need(before==old and len(before)==113,'Wrong baseline')
+    old={r['geometry_id']:r['new_sha256'] for r in table('Pass-v0.3.9',OUT.parent/'appearance')}
+    need(before==old and len(before)==114,'Wrong baseline')
     after={k:v['sha256'] for k,v in b['meshes'].items()}
     scope={r['geometry_id']:r for r in table('Scope',OUT)}
-    need(set(after)==set(before)|{PILOT} and
+    need(set(after)==set(before) and
          {k for k,h in after.items() if before.get(k)!=h}==set(scope),'Unexpected master set')
-    need(len(scope)==41 and all(r['old_sha256']==before.get(k,'') and
+    need(len(scope)==21 and all(r['old_sha256']==before.get(k,'') and
          r['new_sha256']==after[k] for k,r in scope.items()),'Unreviewed mesh change')
     updated={}
     for mode in MODES:
         prior=assembly(baseline,mode,a['meshes'])
         current=assembly(ROOT,mode,b['meshes'])
-        added={PILOT} if mode in ('Cockpit','Combined') else set()
-        need(set(current)==set(prior)|added,mode+' missing or extra part')
+        need(set(current)==set(prior),mode+' missing or extra part')
         residual=[]
         for pid,(key,rot,at,shown) in current.items():
-            oldkey,r0,t0,s0=prior[SEAT if pid==PILOT else pid]
-            need(shown==s0 and key==(PILOT if pid==PILOT else oldkey),pid+' assignment')
+            oldkey,r0,t0,s0=prior[pid]
+            need(shown==s0 and key==oldkey,pid+' assignment')
             label='retained'
-            if mode=='Cockpit' and pid in RAILS:
-                # The two pins stay at the same locations on the base.
-                r0=Rotation.from_euler('z',np.pi)*r0
-                t0=np.array([-3.313 if pid=='Cockpit_11' else 3.313,-.464,0.])
-                label='Z 180 deg'
-            elif pid==PILOT:
-                label='seat datum'
             error=float(np.linalg.norm(at-t0))
             # The manifests round origins to five places and angles to six.
             need((rot*r0.inv()).magnitude()<1.e-6 and error<2.e-5,(mode,pid,error))
             residual.append(error)
             if shown:updated[mode,pid]=(key,label)
-        print(mode,len(prior),'existing placements,',len(added),'new. Max residual',
+        print(mode,len(prior),'retained placements. Max residual',
               format(max(residual),'.8g'),'BU')
     return updated,scope
 
@@ -105,7 +94,7 @@ def indexes():
         need(digest(ROOT/file)==h,'Stale input '+file)
     actions=table('Actions')
     proof={(r['mode'],r['step'],int(r['shot'])):r for r in table('GuideCheck')}
-    need(len(proof)==len(actions)==376 and all(
+    need(len(proof)==len(actions)==410 and all(
         r['guide_sha256']==fingerprint and int(r['unresolved'])==0 and
         int(r['poses'])==17 for r in proof.values()),'Guide replay not certified')
     reverse=read(ROOT/'configs/guide_notes.json')['bypass']
@@ -146,7 +135,7 @@ def reports(baseline):
     cases=defaultdict(list)
     for row,_ in compile_rows():
         for pid in row['parts'].split():cases[pid].append(row['recommendation'])
-    need(len(cases)==51,'Part list has changed')
+    need(len(cases)==57,'Part list has changed')
     for (mode,pid),(key,_) in placed.items():
         if key in scope:
             need(set(scope[key]['recommendations'].split())<=set(cases[pid]),
@@ -157,7 +146,7 @@ def reports(baseline):
             near[r['mode'],r[src]].append((float(r['gap_BU']),r['nominal_gap_mm'],r[dst]))
     paths=defaultdict(Counter)
     travel=table('Travel')
-    need(len(travel)==len({(r['mode'],r['path']) for r in travel})==418,'Travel coverage')
+    need(len(travel)==len({(r['mode'],r['path']) for r in travel})==435,'Travel coverage')
     for r in travel:
         need(r['covered']=='True' and int(r['intervals'])>0,r['path'])
         for side in ('moving','fixed'):
@@ -195,7 +184,7 @@ def main():
     parser.add_argument('--write',action='store_true')
     args=parser.parse_args()
     rows=list(reports(args.baseline))
-    need(Counter(r['mode'] for r in rows)==dict(Armor=19,Frame=18,Cockpit=14,Combined=49),
+    need(Counter(r['mode'] for r in rows)==dict(Armor=34,Frame=12,Cockpit=11,Combined=55),
          'Incorrect number of placements')
     target=OUT/'Usage.csv'
     buffer=io.StringIO()

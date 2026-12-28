@@ -45,7 +45,16 @@ class Conversion(unittest.TestCase):
                 for a,b in self.notes['bypass'].get(key,[]):
                     self.assertTrue(set(range(a,b+1)).isdisjoint(pages[m].get(key,[])))
                     omitted+=b+1-a
-        self.assertEqual(omitted,46)
+        # The 46 existing inspection moves and 34 reversible helmet
+        # moves are skipped. None removes a piece during changeover.
+        helmets={'A17':(2,17),'M36':(7,24)}
+        for step,(lo,hi) in helmets.items():
+            self.assertIn([lo,hi],self.notes['bypass'][step])
+            actions=next(s['actions'] for b in self.books.values() for s in b['steps'] if s['id']==step)
+            self.assertEqual(len(actions),hi)
+            self.assertTrue(all(a['demo'] and all(r['path'].startswith('installed ')
+                                for r in a['runs']) for a in actions[lo-1:]))
+        self.assertEqual(omitted,46+sum(hi-lo+1 for lo,hi in helmets.values()))
 
     def test_inventory(self):
         inventory={r['id'] for m in ('Armor','Frame','Cockpit')

@@ -477,7 +477,7 @@ def _link_pair(base,refined,fixture=False):
         # The same rigid link is pivoted forward and up in the bust.
         # The .97 pin seats in #05 beneath #23. On the bust it enters C22.
         seat=Vector((s*.507,*TRUSS['foot_yz']))
-        tip=origin+(seat-origin)/.97
+        tip=origin+(seat-origin)/TRUSS['peg_t']
         vec=(tip-origin).normalized()
         across=Vector((0,-vec.z,vec.y))
         out=Vector((s,0,0))
@@ -513,7 +513,7 @@ def _link_pair(base,refined,fixture=False):
             if not fixture and t>0:
                 # Offset the raised hexagonal seat from the low dowel. The
                 # latter remains on the original A05/C22 line in both poses.
-                p=xy(.838)
+                p=xy(TRUSS['socket_t'])
                 cyl(p+out*.068,p+out*.152,.128,'gunmetal',6,.008)
             cyl(p+out*.15,p+out*.166,r*.642,'dark',24,.003)
             cyl(p+out*.165,p+out*.18,r*.442,'black',8,.007)
@@ -522,7 +522,7 @@ def _link_pair(base,refined,fixture=False):
         poly([xy(.78,-.19),xy(1,-.19),xy(1.077,-.049),
               xy(1.077,.089),xy(.956,.191),xy(.78,.191)],out*.115,'gunmetal',.016)
         # Moulded pin reaches inward to the internal sidewalls.
-        cyl(xy(.97,0,-.19),xy(.97,0,.08),TRUSS['peg_radius'],'steel')
+        cyl(xy(TRUSS['peg_t'],0,-.19),xy(TRUSS['peg_t'],0,.08),TRUSS['peg_radius'],'steel')
         if refined:
             _screw(xy(1.017,0,.124),out,.041)
         if s < 0 or fixture:
